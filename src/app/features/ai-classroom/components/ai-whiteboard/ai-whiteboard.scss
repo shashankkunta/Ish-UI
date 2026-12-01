@@ -1,0 +1,469 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+$navy: #03085f;
+$primary: #4f46e5;
+$primary-light: #eef2ff;
+$border: #e2e8f0;
+$muted: #64748b;
+$text: #0f172a;
+
+.whiteboard-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+
+  border: 1px solid $border;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: $text;
+
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+// ==========================================
+// HEADER
+// ==========================================
+
+.whiteboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding: 16px 20px;
+
+  background: #ffffff;
+}
+
+.whiteboard-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.whiteboard-icon {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: $primary-light;
+  color: $navy;
+
+  .material-icons {
+    font-size: 24px;
+  }
+}
+
+.heading-content {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 5px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: $text;
+  }
+
+  p {
+    margin: 0;
+
+    font-size: 12px;
+    color: $muted;
+  }
+}
+
+// ==========================================
+// PLAYBACK STATUS
+// ==========================================
+
+.whiteboard-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  background: #f1f5f9;
+  color: #475569;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  .material-icons {
+    font-size: 16px;
+  }
+
+  &.is-teaching {
+    background: #ecfdf5;
+    color: #047857;
+  }
+
+  &.is-paused {
+    background: #fffbeb;
+    color: #b45309;
+  }
+
+  &.is-answering {
+    background: $primary-light;
+    color: $primary;
+  }
+}
+
+// ==========================================
+// PROGRESS
+// ==========================================
+
+.whiteboard-progress {
+  width: 100%;
+  height: 3px;
+
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.whiteboard-progress-fill {
+  height: 100%;
+
+  background: $primary;
+
+  transition: width 250ms ease;
+}
+
+// ==========================================
+// TOOLBAR
+// ==========================================
+
+.whiteboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 10px 20px;
+
+  background: #f8fafc;
+
+  border-top: 1px solid $border;
+  border-bottom: 1px solid $border;
+}
+
+.toolbar-label {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: $muted;
+  font-size: 11px;
+  font-weight: 500;
+
+  .material-icons {
+    font-size: 16px;
+    color: $primary;
+  }
+}
+
+.action-counter {
+  color: $muted;
+  font-size: 11px;
+
+  white-space: nowrap;
+}
+
+// ==========================================
+// WHITEBOARD CANVAS
+// ==========================================
+
+.whiteboard-canvas {
+  position: relative;
+
+  width: 100%;
+  min-height: 240px;
+
+  aspect-ratio: 5 / 3;
+
+  overflow: hidden;
+
+  background-color: #ffffff;
+
+  background-image:
+    radial-gradient(
+      circle,
+      #e2e8f0 1px,
+      transparent 1px
+    );
+
+  background-size: 22px 22px;
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 5 / 3;
+  }
+}
+
+// ==========================================
+// DRAWING ELEMENTS
+// ==========================================
+
+.board-element {
+  transition: opacity 180ms ease;
+
+  &.active-element {
+
+    .board-text,
+    .board-equation {
+      fill: $primary;
+      font-weight: 700;
+    }
+  }
+}
+
+.board-text {
+  font-family:
+    Inter,
+    Arial,
+    sans-serif;
+
+  transition: fill 180ms ease;
+}
+
+.board-equation {
+  font-family:
+    'Cambria Math',
+    'Times New Roman',
+    serif;
+
+  transition: fill 180ms ease;
+}
+
+.board-shape {
+  transition:
+    fill 180ms ease,
+    stroke-width 180ms ease;
+}
+
+.board-arrow {
+  transition: stroke-width 180ms ease;
+}
+
+// ==========================================
+// EMPTY STATE
+// ==========================================
+
+.whiteboard-empty {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  padding: 24px;
+
+  text-align: center;
+
+  pointer-events: none;
+
+  h4 {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #334155;
+  }
+
+  p {
+    max-width: 320px;
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: $muted;
+  }
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 64px;
+  height: 64px;
+
+  border: 1px solid #e0e7ff;
+  border-radius: 18px;
+
+  background: $primary-light;
+
+  color: $primary;
+
+  .material-icons {
+    font-size: 32px;
+  }
+}
+
+// ==========================================
+// FOOTER
+// ==========================================
+
+.whiteboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 12px 18px;
+
+  border-top: 1px solid $border;
+
+  background: #f8fafc;
+}
+
+.sync-indicator {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: $muted;
+  font-size: 11px;
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #94a3b8;
+
+  &.sync-active {
+    background: #10b981;
+
+    animation:
+      whiteboard-pulse 1.8s infinite;
+  }
+}
+
+.progress-label {
+  color: $primary;
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+@keyframes whiteboard-pulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(16, 185, 129, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(16, 185, 129, 0.12);
+  }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 600px) {
+
+  .whiteboard-header {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .whiteboard-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .heading-content {
+
+    h3 {
+      font-size: 14px;
+    }
+
+    p {
+      font-size: 11px;
+    }
+  }
+
+  .whiteboard-toolbar {
+    padding: 10px 12px;
+  }
+
+  .whiteboard-canvas {
+    min-height: 200px;
+  }
+
+  .whiteboard-footer {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .whiteboard-empty {
+
+    h4 {
+      font-size: 14px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+}
+
+// ==========================================
+// ACCESSIBILITY
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .whiteboard-progress-fill,
+  .board-element,
+  .board-text,
+  .board-equation,
+  .board-shape,
+  .board-arrow {
+    transition: none;
+  }
+
+  .sync-dot {
+    animation: none !important;
+  }
+}

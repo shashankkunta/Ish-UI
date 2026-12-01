@@ -1,0 +1,62 @@
+:host {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.back-button {
+  display: inline-flex;
+  align-items: center !important;
+  margin-bottom: 24px;
+  padding: 8px 12px;
+  color: #03085f;
+  font-size: 16px;
+  font-weight: 700;
+  background-color: white;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  border: 1px solid rgba($color: #030b64, $alpha: 1.0);
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease !important;
+
+  &:hover {
+    color: #4f46e5;
+    background-color: #eef2ff;
+    border-color: #4f46e5;
+  }
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 5px;
+    font-size: 17px;
+    transition: transform 180ms ease;
+
+  }
+
+  &:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 3px;
+  }
+}
+
+.navigation-error {
+  margin-top: 4px;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .back-button,
+  .back-button mat-icon {
+    transition: none;
+  }
+
+}

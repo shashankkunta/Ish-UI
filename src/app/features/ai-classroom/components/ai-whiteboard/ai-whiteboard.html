@@ -1,0 +1,342 @@
+<section class="whiteboard-shell">
+
+  <!-- WHITEBOARD HEADER -->
+
+  <header class="whiteboard-header">
+
+    <div class="whiteboard-heading">
+
+      <div class="whiteboard-icon">
+
+        <span class="material-icons">
+          draw
+        </span>
+
+      </div>
+
+      <div class="heading-content">
+
+        <h3>Teaching Whiteboard</h3>
+
+        <p>
+          Learn visually with Ish
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      class="whiteboard-status"
+      [class.is-teaching]="
+        playbackStatus() === 'teaching'
+      "
+      [class.is-paused]="
+        playbackStatus() === 'paused'
+      "
+      [class.is-answering]="
+        playbackStatus() === 'answering'
+      ">
+
+      <span class="material-icons">
+        {{ statusIcon() }}
+      </span>
+
+      <span>
+        {{ statusLabel() }}
+      </span>
+
+    </div>
+
+  </header>
+
+  <!-- WHITEBOARD PROGRESS -->
+
+  @if (hasActions()) {
+
+    <div
+      class="whiteboard-progress"
+      role="progressbar"
+      aria-label="Whiteboard demonstration progress"
+      [attr.aria-valuenow]="progressPercentage()"
+      aria-valuemin="0"
+      aria-valuemax="100">
+
+      <div
+        class="whiteboard-progress-fill"
+        [style.width.%]="progressPercentage()">
+      </div>
+
+    </div>
+
+  }
+
+  <!-- WHITEBOARD TOOLBAR -->
+
+  <div class="whiteboard-toolbar">
+
+    <div class="toolbar-label">
+
+      <span class="material-icons">
+        auto_awesome
+      </span>
+
+      <span>
+        AI-guided demonstration
+      </span>
+
+    </div>
+
+    @if (hasActions()) {
+
+      <span class="action-counter">
+
+        {{ completedActions() }}
+        /
+        {{ totalActions() }}
+
+        actions
+
+      </span>
+
+    }
+
+  </div>
+
+  <!-- DRAWING CANVAS -->
+
+  <div class="whiteboard-canvas">
+
+    <svg
+      viewBox="0 0 1000 600"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label="Ish teaching whiteboard">
+
+      <defs>
+
+        <marker
+          [attr.id]="arrowMarkerId"
+          markerWidth="10"
+          markerHeight="10"
+          refX="8"
+          refY="3"
+          orient="auto"
+          markerUnits="strokeWidth">
+
+          <path
+            d="M0,0 L0,6 L9,3 z"
+            fill="context-stroke">
+          </path>
+
+        </marker>
+
+      </defs>
+
+      @for (element of elements(); track element.id) {
+
+        <g
+          class="board-element"
+          [class.active-element]="element.active">
+
+          @switch (element.type) {
+
+            <!-- TEXT -->
+
+            @case ('WRITE_TEXT') {
+
+              <text
+                class="board-text"
+                [attr.x]="element.x"
+                [attr.y]="element.y"
+                [attr.fill]="element.color"
+                font-size="28"
+                font-weight="500">
+
+                @for (
+                  line of element.lines;
+                  track $index
+                ) {
+
+                  <tspan
+                    [attr.x]="element.x"
+                    [attr.dy]="$first ? 0 : 36">
+
+                    {{ line }}
+
+                  </tspan>
+
+                }
+
+              </text>
+
+            }
+
+            <!-- EQUATION -->
+
+            @case ('WRITE_EQUATION') {
+
+              <text
+                class="board-equation"
+                [attr.x]="element.x"
+                [attr.y]="element.y"
+                [attr.fill]="element.color"
+                font-size="34"
+                font-weight="600">
+
+                @for (
+                  line of element.lines;
+                  track $index
+                ) {
+
+                  <tspan
+                    [attr.x]="element.x"
+                    [attr.dy]="$first ? 0 : 44">
+
+                    {{ line }}
+
+                  </tspan>
+
+                }
+
+              </text>
+
+            }
+
+            <!-- RECTANGLE -->
+
+            @case ('DRAW_RECTANGLE') {
+
+              <rect
+                class="board-shape"
+                [attr.x]="element.x"
+                [attr.y]="element.y"
+                [attr.width]="element.width"
+                [attr.height]="element.height"
+                [attr.stroke]="element.color"
+                [attr.stroke-width]="
+                  element.active ? 5 : 3
+                "
+                [attr.fill]="
+                  element.active
+                    ? '#eef2ff'
+                    : 'none'
+                "
+                rx="10">
+              </rect>
+
+            }
+
+            <!-- CIRCLE -->
+
+            @case ('DRAW_CIRCLE') {
+
+              <ellipse
+                class="board-shape"
+                [attr.cx]="element.x"
+                [attr.cy]="element.y"
+                [attr.rx]="element.width / 2"
+                [attr.ry]="element.height / 2"
+                [attr.stroke]="element.color"
+                [attr.stroke-width]="
+                  element.active ? 5 : 3
+                "
+                [attr.fill]="
+                  element.active
+                    ? '#eef2ff'
+                    : 'none'
+                ">
+              </ellipse>
+
+            }
+
+            <!-- ARROW -->
+
+            @case ('DRAW_ARROW') {
+
+              <line
+                class="board-arrow"
+                [attr.x1]="element.x"
+                [attr.y1]="element.y"
+                [attr.x2]="element.endX"
+                [attr.y2]="element.endY"
+                [attr.stroke]="element.color"
+                [attr.stroke-width]="
+                  element.active ? 5 : 3
+                "
+                [attr.marker-end]="
+                  'url(#' + arrowMarkerId + ')'
+                "
+                stroke-linecap="round">
+              </line>
+
+            }
+
+          }
+
+        </g>
+
+      }
+
+    </svg>
+
+    <!-- EMPTY WHITEBOARD -->
+
+    @if (!hasContent()) {
+
+      <div class="whiteboard-empty">
+
+        <div class="empty-icon">
+
+          <span class="material-icons">
+            draw
+          </span>
+
+        </div>
+
+        <h4>
+          Teaching canvas
+        </h4>
+
+        <p>
+          {{ emptyMessage() }}
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- WHITEBOARD FOOTER -->
+
+  <footer class="whiteboard-footer">
+
+    <div class="sync-indicator">
+
+      <span
+        class="sync-dot"
+        [class.sync-active]="
+          playbackStatus() === 'teaching'
+        ">
+      </span>
+
+      <span>
+        Synchronized with teacher narration
+      </span>
+
+    </div>
+
+    @if (hasActions()) {
+
+      <span class="progress-label">
+
+        {{ progressPercentage() }}% complete
+
+      </span>
+
+    }
+
+  </footer>
+
+</section>

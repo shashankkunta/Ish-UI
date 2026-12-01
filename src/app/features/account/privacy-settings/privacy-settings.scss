@@ -1,0 +1,455 @@
+
+:host {
+  display: block;
+}
+
+.privacy-settings {
+  color: #25263b;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+
+  .heading-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #f0ebff;
+    color: #7046d8;
+    display: grid;
+    place-items: center;
+
+    .material-icons {
+      font-size: 27px;
+    }
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 23px;
+  }
+
+  p {
+    margin: 0;
+    color: #77798e;
+    font-size: 14px;
+  }
+}
+
+.settings-section {
+  padding: 26px 0;
+  border-top: 1px solid #ececf3;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  .section-description {
+    margin-bottom: 20px;
+    color: #77798e;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+
+  strong {
+    font-size: 14px;
+  }
+
+  p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #7547df;
+    cursor: pointer;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  select {
+    padding: 12px 14px;
+    height: 45px;
+    border: 1px solid #deddeb;
+    border-radius: 10px;
+    background: #fff;
+    color: #292b42;
+    font: inherit;
+  }
+}
+
+.implementation-note {
+  margin-top: 12px !important;
+  color: #77798e;
+  font-size: 12px !important;
+  line-height: 1.6;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: rgba(3, 8, 95, 0.97);
+  border: 1px solid #7547df;
+  color: #fff;
+}
+
+.secondary-button {
+  background: #fff;
+  border: 1px solid #deddeb;
+  color: #51536b;
+}
+
+.danger-section {
+  h3 {
+    color: #b4232e;
+  }
+}
+
+.danger-button {
+  background: #fff;
+  border: 1px solid #dc525d;
+  color: #b4232e;
+
+  &:hover:not(:disabled) {
+    background: #fff0f1;
+  }
+}
+
+.pending-deletion,
+.confirmation-panel {
+  padding: 20px;
+  border: 1px solid #efc5c9;
+  background: #fff8f8;
+  border-radius: 12px;
+
+  strong {
+    color: #9f2630;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 9px 0 18px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alert {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 13px;
+
+  &.success {
+    background: #eefaf2;
+    color: #246b3d;
+  }
+
+  &.error {
+    background: #fff0f0;
+    color: #b4232e;
+  }
+}
+
+.loading-state {
+  padding: 30px;
+  text-align: center;
+  color: #77798e;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #7547df;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .settings-header {
+    align-items: flex-start;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+
+  .form-actions {
+    justify-content: stretch;
+
+    .primary-button {
+      width: 100%;
+    }
+  }
+}
+
+/* ============================================
+   PRIVACY SETTINGS — SKELETON LOADER
+   ============================================ */
+
+.privacy-skeleton {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============================================
+   BASE SKELETON SHIMMER
+   ============================================ */
+
+.privacy-skeleton-block {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  background: #e9eaf3;
+  border-radius: 7px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.8) 50%,
+      transparent 100%
+    );
+
+    transform: translateX(-100%);
+
+    animation: privacy-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes privacy-skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   SECTION HEADINGS
+   ============================================ */
+
+.privacy-skeleton-heading {
+  margin-bottom: 20px;
+}
+
+.privacy-skeleton .skeleton-section-title {
+  width: 215px;
+  max-width: 70%;
+  height: 18px;
+  margin-bottom: 11px;
+}
+
+.privacy-skeleton .skeleton-section-description {
+  width: 360px;
+  max-width: 90%;
+  height: 12px;
+}
+
+/* ============================================
+   PERSONALIZATION TOGGLE
+   ============================================ */
+
+.privacy-skeleton .skeleton-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+}
+
+.privacy-skeleton .skeleton-toggle-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.privacy-skeleton .skeleton-toggle-title {
+  width: 200px;
+  max-width: 75%;
+  height: 14px;
+  margin-bottom: 11px;
+}
+
+.privacy-skeleton .skeleton-toggle-description {
+  width: 340px;
+  max-width: 95%;
+  height: 11px;
+  margin-bottom: 8px;
+
+  &.short {
+    width: 65%;
+  }
+}
+
+.privacy-skeleton .skeleton-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+/* ============================================
+   IMPLEMENTATION NOTES
+   ============================================ */
+
+.privacy-skeleton .skeleton-note {
+  width: 90%;
+  max-width: 520px;
+  height: 11px;
+  margin-top: 12px;
+
+  &.short {
+    width: 65%;
+    max-width: 350px;
+    margin-top: 8px;
+  }
+}
+
+/* ============================================
+   RETENTION PERIOD SELECT
+   ============================================ */
+
+.privacy-skeleton .skeleton-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+
+.privacy-skeleton .skeleton-field-label {
+  width: 190px;
+  max-width: 80%;
+  height: 13px;
+}
+
+.privacy-skeleton .skeleton-select {
+  width: 100%;
+  height: 45px;
+  border-radius: 10px;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.privacy-skeleton .skeleton-form-actions {
+  margin-top: 18px;
+}
+
+.privacy-skeleton .skeleton-save-button {
+  width: 225px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.privacy-skeleton .skeleton-export-button {
+  width: 190px;
+  max-width: 100%;
+  height: 44px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+
+.privacy-skeleton .skeleton-delete-button {
+  width: 245px;
+  max-width: 100%;
+  height: 44px;
+  margin-top: 18px;
+  border-radius: 10px;
+}
+
+/* ============================================
+   ACCOUNT DELETION
+   ============================================ */
+
+.privacy-skeleton .skeleton-danger-section {
+  border-top: 1px solid #ececf3;
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+   ============================================ */
+
+@media (max-width: 700px) {
+  .privacy-skeleton {
+    .skeleton-save-button,
+    .skeleton-export-button,
+    .skeleton-delete-button {
+      width: 100%;
+    }
+
+    .skeleton-form-group {
+      max-width: 100%;
+    }
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-skeleton-block::after {
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,228 @@
+
+<section class="exam-result-page">
+
+  <!-- LOADING -->
+  @if (loading()) {
+
+    <div class="empty-state">
+      <h2>Loading exam results...</h2>
+      <p>
+        Retrieving your score and answer review.
+      </p>
+    </div>
+
+  } @else if (attempt(); as result) {
+
+    <!-- HEADER -->
+    <header class="result-header">
+
+      <span class="eyebrow">
+        {{ isBackendExam
+          ? 'AI EXAM RESULTS'
+          : 'EXAM RESULTS' }}
+      </span>
+
+      <h1>{{ result.examTitle }}</h1>
+
+      <p>{{ result.subject }}</p>
+
+    </header>
+
+    <!-- SCORE CARD -->
+    <div class="score-card">
+
+      <span
+        class="result-status"
+        [class.passed]="result.passed"
+        [class.failed]="!result.passed"
+      >
+        {{
+          result.passed
+            ? '✓ Passed'
+            : 'Keep Practicing'
+        }}
+      </span>
+
+      <strong class="score">
+        {{ result.scorePercentage }}%
+      </strong>
+
+      <p>
+        You answered
+        {{ result.correctAnswers }}
+        out of
+        {{ result.totalQuestions }}
+        questions correctly.
+      </p>
+
+      <div class="score-details">
+
+        <div>
+          <span>Correct</span>
+          <strong>
+            {{ result.correctAnswers }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Incorrect</span>
+          <strong>
+            {{ result.incorrectAnswers }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Skipped</span>
+          <strong>
+            {{ result.skippedQuestions }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Time Taken</span>
+          <strong>
+            {{ result.timeTakenSeconds }} sec
+          </strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- QUESTION REVIEW -->
+    <section class="review-section">
+
+      <h2>Review Your Answers</h2>
+
+      @for (
+        question of result.results;
+        track question.questionId
+      ) {
+
+        <article class="review-card">
+
+          <div class="review-heading">
+
+            <h3>
+              Question {{ $index + 1 }}
+            </h3>
+
+            <span
+              [class.correct]="question.isCorrect"
+              [class.incorrect]="!question.isCorrect"
+            >
+              @if (
+                question.selectedAnswerIndex === null
+              ) {
+                ○ Skipped
+              } @else if (question.isCorrect) {
+                ✓ Correct
+              } @else {
+                ✗ Incorrect
+              }
+            </span>
+
+          </div>
+
+          @if (question.topic) {
+            <span class="eyebrow">
+              {{ question.topic }}
+            </span>
+          }
+
+          <p class="review-question">
+            {{ question.question }}
+          </p>
+
+          <p>
+            <strong>Your Answer:</strong>
+
+            {{
+              question.selectedAnswerIndex === null
+                ? 'Not answered'
+                : question.options[
+                    question.selectedAnswerIndex
+                  ]
+            }}
+          </p>
+
+          <p>
+            <strong>Correct Answer:</strong>
+
+            {{
+              question.options[
+                question.correctAnswerIndex
+              ]
+            }}
+          </p>
+
+          <div class="explanation">
+
+            <strong>Explanation</strong>
+
+            <p>
+              {{ question.explanation }}
+            </p>
+
+          </div>
+
+        </article>
+
+      }
+
+    </section>
+
+    <!-- ACTIONS -->
+    <div class="result-actions">
+
+      <app-back-button fallbackUrl="/exams" />
+
+      @if (!isBackendExam) {
+
+        <a
+          [routerLink]="[
+            '/exams',
+            result.examId,
+            'take'
+          ]"
+          class="primary-button"
+        >
+          Retake Exam →
+        </a>
+
+      } @else {
+
+        <a
+          routerLink="/exams/create"
+          class="primary-button"
+        >
+          Create Another AI Exam →
+        </a>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- ERROR STATE -->
+    <div class="empty-state">
+
+      <h2>Result not available</h2>
+
+      <p>
+        {{
+          error() ||
+          'This exam attempt could not be found.'
+        }}
+      </p>
+
+      <a routerLink="/exams">
+        Return to Exams
+      </a>
+
+    </div>
+
+  }
+
+</section>

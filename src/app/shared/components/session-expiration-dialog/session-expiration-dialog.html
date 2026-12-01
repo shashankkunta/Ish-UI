@@ -1,0 +1,276 @@
+<section
+  class="session-dialog"
+  [attr.aria-busy]="isBusy()"
+>
+
+  <!-- BRAND HEADER -->
+
+  <header class="dialog-brand">
+
+    <span class="brand-name">
+      MENTORA AI
+    </span>
+
+    <mat-icon aria-hidden="true">
+      verified_user
+    </mat-icon>
+
+  </header>
+
+
+  <!-- SESSION STATUS ICON -->
+
+  <div
+    class="status-icon"
+    [class.status-icon--error]="
+      isUnavailable() || isExpired()
+    "
+  >
+
+    @if (isBusy()) {
+
+      <mat-spinner
+        [diameter]="32"
+        aria-label="Processing session request"
+      />
+
+    } @else {
+
+      <mat-icon aria-hidden="true">
+        {{ dialogIcon() }}
+      </mat-icon>
+
+    }
+
+  </div>
+
+
+  <!-- DIALOG TITLE -->
+
+  <h2
+    mat-dialog-title
+    id="session-expiration-title"
+    class="dialog-title"
+  >
+    {{ dialogTitle() }}
+  </h2>
+
+
+  <!-- DIALOG CONTENT -->
+
+  <mat-dialog-content class="dialog-content">
+
+    <p
+      id="session-expiration-description"
+      class="dialog-description"
+      aria-live="polite"
+    >
+      {{ dialogDescription() }}
+    </p>
+
+
+    <!-- SESSION COUNTDOWN -->
+
+    @if (!isExpired()) {
+
+      <div class="countdown-section">
+
+        <span class="countdown-label">
+
+          @if (isUnavailable()) {
+
+            Session status unverified
+
+          } @else {
+
+            Time remaining
+
+          }
+
+        </span>
+
+        <div
+          class="countdown-value"
+          [class.countdown-value--urgent]="
+            remainingSeconds() <= 30
+          "
+          role="timer"
+          aria-live="off"
+          aria-label="Remaining session time"
+        >
+
+          @if (isUnavailable()) {
+
+            --:--
+
+          } @else {
+
+            {{ countdown() }}
+
+          }
+
+        </div>
+
+
+        <!-- COUNTDOWN PROGRESS -->
+
+        <div
+          class="countdown-track"
+          role="progressbar"
+          aria-label="Remaining session time percentage"
+          [attr.aria-valuemin]="0"
+          [attr.aria-valuemax]="100"
+          [attr.aria-valuenow]="
+            isUnavailable()
+              ? null
+              : progressPercentage()
+          "
+        >
+
+          <div
+            class="countdown-fill"
+            [class.countdown-fill--urgent]="
+              remainingSeconds() <= 30
+            "
+            [style.width.%]="
+              isUnavailable()
+                ? 0
+                : progressPercentage()
+            "
+          ></div>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- ABSOLUTE SESSION LIMIT -->
+
+    @if (
+      isAbsoluteDeadline() &&
+      !isExpired() &&
+      !isUnavailable()
+    ) {
+
+      <div class="session-notice">
+
+        <mat-icon aria-hidden="true">
+          info_outline
+        </mat-icon>
+
+        <span>
+          This session cannot be extended.
+          Signing in again is required.
+        </span>
+
+      </div>
+
+    }
+
+
+    <!-- ACTION ERROR -->
+
+    @if (errorMessage()) {
+
+      <div
+        class="error-message"
+        role="alert"
+      >
+
+        <mat-icon aria-hidden="true">
+          error_outline
+        </mat-icon>
+
+        <span>
+          {{ errorMessage() }}
+        </span>
+
+      </div>
+
+    }
+
+  </mat-dialog-content>
+
+
+  <!-- DIALOG ACTIONS -->
+
+  <mat-dialog-actions class="dialog-actions">
+
+    @if (!isExpired()) {
+
+      <button
+        mat-stroked-button
+        type="button"
+        class="sign-out-button"
+        [disabled]="isBusy()"
+        (click)="onSignOut()"
+      >
+
+        @if (pendingAction() === 'sign-out') {
+
+          <mat-spinner [diameter]="18" />
+
+          Signing out...
+
+        } @else {
+
+          Sign out
+
+        }
+
+      </button>
+
+    }
+
+
+    <!-- PRIMARY ACTION -->
+
+    <button
+      mat-flat-button
+      type="button"
+      class="primary-button"
+      [disabled]="primaryDisabled()"
+      (click)="onPrimaryAction()"
+    >
+
+      @if (
+        isExtending() ||
+        isValidating() ||
+        (
+          pendingAction() !== null &&
+          pendingAction() !== 'sign-out'
+        )
+      ) {
+
+        <mat-spinner [diameter]="18" />
+
+        Please wait...
+
+      } @else {
+
+        {{ primaryButtonLabel() }}
+
+      }
+
+    </button>
+
+  </mat-dialog-actions>
+
+
+  <!-- SECURITY FOOTER -->
+
+  <footer class="dialog-footer">
+
+    <mat-icon aria-hidden="true">
+      lock_outline
+    </mat-icon>
+
+    <span>
+      Your account security is important to us.
+    </span>
+
+  </footer>
+
+</section>

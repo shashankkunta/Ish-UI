@@ -1,0 +1,322 @@
+
+<div class="ish-assistant">
+
+  @if (isOpen()) {
+
+    <section
+      class="ish-chat-panel"
+      role="dialog"
+      aria-label="Chat with Ish"
+    >
+
+      <header class="ish-chat-header">
+
+        <div class="ish-identity">
+          <div class="ish-avatar">
+            <span class="material-icons">school</span>
+          </div>
+
+          <div>
+            <h2>Ish</h2>
+            <p>Your Ish</p>
+          </div>
+        </div>
+
+        
+<div class="ish-header-actions">
+
+  <button
+  type="button"
+  class="icon-button"
+  aria-label="Clear conversation"
+  [title]="clearing() ? 'Clearing conversation...' : 'Clear conversation'"
+  [disabled]="!canClear()"
+  (click)="clearChat()"
+>
+  <span class="material-icons">
+    {{ clearing() ? 'hourglass_empty' : 'delete_outline' }}
+  </span>
+</button>
+
+  <button
+    type="button"
+    class="icon-button"
+    aria-label="Close Ish chat"
+    (click)="close()"
+  >
+    <span class="material-icons">close</span>
+  </button>
+
+</div>
+
+
+      </header>
+
+      <div
+  #messagesContainer
+  class="ish-messages"
+  aria-live="polite"
+>
+
+        @for (message of messages(); track message.id) {
+
+          <div
+            class="message"
+            [class.assistant]="message.role === 'assistant'"
+            [class.user]="message.role === 'user'"
+          >
+
+            @if (message.role === 'assistant') {
+              <div class="message-avatar">
+                <span class="material-icons">school</span>
+              </div>
+            }
+
+            <div class="message-content">
+
+              <div class="message-bubble">
+                {{ message.text }}
+              </div>
+
+              @if (message.actions?.length) {
+
+                <div class="message-actions">
+
+                  @for (action of message.actions; track action.target) {
+
+                    <button
+  type="button"
+  class="action-button"
+  [disabled]="!canInteract()"
+  (click)="navigate(action.target)"
+>
+                      {{ action.label }}
+                      <span class="material-icons">
+                        arrow_forward
+                      </span>
+                    </button>
+
+                  }
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+
+@if (responding()) {
+
+  <div
+    class="message assistant"
+    role="status"
+    aria-label="Ish is thinking"
+  >
+
+    <div class="message-avatar">
+      <span class="material-icons">school</span>
+    </div>
+
+    <div class="message-content">
+
+      <div class="message-bubble ish-typing">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+@if (preparingPlan()) {
+
+  <div
+    class="ish-conversation-status"
+    role="status"
+  >
+
+    <span class="material-icons">
+      hourglass_empty
+    </span>
+
+    <span>Preparing your learning plan...</span>
+
+  </div>
+
+}
+@if (clearing()) {
+
+  <div
+    class="ish-conversation-status"
+    role="status"
+  >
+
+    <span class="material-icons">
+      hourglass_empty
+    </span>
+
+    <span>Clearing conversation...</span>
+
+  </div>
+
+}
+
+@if (clearError(); as error) {
+
+  <div
+    class="ish-clear-error"
+    role="alert"
+  >
+
+    <div class="ish-clear-error-message">
+
+      <span class="material-icons">
+        error_outline
+      </span>
+
+      <span>{{ error }}</span>
+
+    </div>
+
+    <button
+      type="button"
+      class="ish-retry-button"
+      [disabled]="!canClear()"
+      (click)="clearChat()"
+    >
+      Try again
+    </button>
+
+  </div>
+
+}
+
+@if (planError(); as error) {
+
+  <div
+    class="ish-clear-error"
+    role="alert"
+  >
+
+    <div class="ish-clear-error-message">
+
+      <span class="material-icons">
+        error_outline
+      </span>
+
+      <span>{{ error }}</span>
+
+    </div>
+
+    <button
+      type="button"
+      class="ish-retry-button"
+      [disabled]="!canInteract()"
+      (click)="navigate('CREATE_LEARNING_PATH')"
+    >
+      Try again
+    </button>
+
+  </div>
+
+}
+
+@if (navigationError(); as error) {
+
+  <div
+    class="ish-clear-error"
+    role="alert"
+  >
+
+    <div class="ish-clear-error-message">
+
+      <span class="material-icons">
+        error_outline
+      </span>
+
+      <span>{{ error }}</span>
+
+    </div>
+
+  </div>
+
+}
+
+
+      </div>
+
+      <div class="ish-suggestions">
+
+  <button
+    type="button"
+    [disabled]="!canInteract()"
+    (click)="selectSuggestion('I am here for the first time. How do I start?')"
+  >
+    I'm new here
+  </button>
+
+  <button
+    type="button"
+    [disabled]="!canInteract()"
+    (click)="selectSuggestion('Show my learning courses')"
+  >
+    My Learning
+  </button>
+
+  <button
+    type="button"
+    [disabled]="!canInteract()"
+    (click)="selectSuggestion('What can I do on this page?')"
+  >
+    Help with this page
+  </button>
+
+</div>
+
+      <form class="ish-composer" (submit)="$event.preventDefault(); send()">
+
+        <input
+  type="text"
+  placeholder="Ask Ish about learning..."
+  aria-label="Message Ish"
+  maxlength="4000"
+  [disabled]="!available() || clearing() || preparingPlan() || navigating() || clearError() !== null"
+  [value]="draft()"
+  (input)="draft.set($any($event.target).value)"
+/>
+
+        <button
+          type="submit"
+          aria-label="Send message"
+          [disabled]="!canSend()"
+        >
+          <span class="material-icons">send</span>
+        </button>
+
+      </form>
+
+    </section>
+
+  }
+
+  <button
+    type="button"
+    class="ish-launcher"
+    [attr.aria-label]="isOpen() ? 'Close Ish assistant' : 'Chat with Ish'"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggle()"
+  >
+    <span class="material-icons">
+      {{ isOpen() ? 'close' : 'smart_toy' }}
+    </span>
+  </button>
+
+</div>

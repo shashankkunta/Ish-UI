@@ -1,0 +1,322 @@
+<div class="app-shell">
+
+  <header class="app-header">
+
+    <div class="header-inner">
+
+      <a
+        class="brand"
+        routerLink="/"
+        (click)="closeProfileMenu()"
+      >
+
+        <span
+          class="brand-icon"
+          aria-hidden="true"
+        >
+          <mat-icon>forum</mat-icon>
+        </span>
+
+        <span class="brand-name">
+          Mentora <span class="brand-ai">AI</span>
+        </span>
+
+      </a>
+
+      <nav
+        class="sidebar-nav"
+        aria-label="Main navigation"
+      >
+
+        <a
+          routerLink="/"
+          matRipple
+          [matRippleColor]="'rgba(245, 124, 25, 0.28)'"
+          [matRippleUnbounded]="false"
+          class="nav-link"
+          [class.active]="isActive('dashboard')"
+          [attr.aria-current]="
+            isActive('dashboard') ? 'page' : null
+          "
+          (click)="closeProfileMenu()"
+        >
+          Dashboard
+        </a>
+
+        <a
+          routerLink="/exams"
+          matRipple
+          [matRippleColor]="'rgba(245, 124, 25, 0.28)'"
+          [matRippleUnbounded]="false"
+          class="nav-link"
+          [class.active]="isActive('exams')"
+          [attr.aria-current]="
+            isActive('exams') ? 'page' : null
+          "
+          (click)="closeProfileMenu()"
+        >
+          Exams
+        </a>
+
+        <a
+          routerLink="/learning-path"
+          matRipple
+          [matRippleColor]="'rgba(245, 124, 25, 0.28)'"
+          [matRippleUnbounded]="false"
+          class="nav-link"
+          [class.active]="isActive('learning-path')"
+          [attr.aria-current]="
+            isActive('learning-path') ? 'page' : null
+          "
+          (click)="closeProfileMenu()"
+        >
+          Learning Path
+        </a>
+
+        <a
+          routerLink="/learning"
+          matRipple
+          [matRippleColor]="'rgba(245, 124, 25, 0.28)'"
+          [matRippleUnbounded]="false"
+          class="nav-link"
+          [class.active]="isActive('learning')"
+          [attr.aria-current]="
+            isActive('learning') ? 'page' : null
+          "
+          (click)="closeProfileMenu()"
+        >
+          Learning Library
+        </a>
+        <a
+  routerLink="/ask-ish"
+  matRipple
+  [matRippleColor]="'rgba(245, 124, 25, 0.28)'"
+  [matRippleUnbounded]="false"
+  class="nav-link"
+  [class.active]="isActive('ask-ish')"
+  [attr.aria-current]="
+    isActive('ask-ish') ? 'page' : null
+  "
+  (click)="closeProfileMenu()"
+>
+  Ask Ish
+</a>
+
+        @if (isActive('account')) {
+
+          <a
+            routerLink="/account"
+            matRipple
+            [matRippleColor]="'rgba(245, 124, 25, 0.28)'"
+            [matRippleUnbounded]="false"
+            class="nav-link active"
+            aria-current="page"
+            (click)="closeProfileMenu()"
+          >
+            Account Settings
+          </a>
+
+        }
+
+      </nav>
+
+      <div class="profile-menu">
+
+        <button
+          type="button"
+          class="profile-button"
+          [disabled]="isLoggingOut()"
+          [attr.aria-label]="
+            isLoggingOut()
+              ? 'Signing out'
+              : 'Open profile menu'
+          "
+          aria-haspopup="true"
+          [attr.aria-expanded]="profileMenuOpen()"
+          [attr.aria-busy]="isLoggingOut()"
+          (click)="toggleProfileMenu()"
+        >
+
+          <span class="avatar">
+
+            @if (isLoggingOut()) {
+
+              <span
+                class="logout-spinner"
+                aria-hidden="true"
+              ></span>
+
+            } @else if (currentUser(); as user) {
+
+              {{ user.fullName.charAt(0).toUpperCase() }}
+
+            } @else {
+
+              👤
+
+            }
+
+          </span>
+
+          <span
+            class="profile-chevron material-icons"
+            [class.rotated]="profileMenuOpen()"
+            aria-hidden="true"
+          >
+            expand_more
+          </span>
+
+        </button>
+
+
+        @if (profileMenuOpen()) {
+
+          <div class="profile-dropdown">
+
+            @if (currentUser(); as user) {
+
+              <div class="profile-info">
+
+                <strong>{{ user.fullName }}</strong>
+
+                <small>{{ user.email }}</small>
+
+              </div>
+
+            }
+
+            <a
+              routerLink="/account"
+              class="dropdown-item"
+              [attr.aria-current]="
+                isActive('account') ? 'page' : null
+              "
+              (click)="closeProfileMenu()"
+            >
+
+              <span
+                class="material-icons"
+                aria-hidden="true"
+              >
+                manage_accounts
+              </span>
+
+              <span>Account Settings</span>
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              [disabled]="isLoggingOut()"
+              [attr.aria-busy]="isLoggingOut()"
+              (click)="logout()"
+            >
+
+              @if (isLoggingOut()) {
+
+                <span
+                  class="logout-spinner"
+                  aria-hidden="true"
+                ></span>
+
+                <span>Signing out...</span>
+
+              } @else {
+
+                <span
+                  class="material-icons"
+                  aria-hidden="true"
+                >
+                  logout
+                </span>
+
+                <span>Logout</span>
+
+              }
+
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  @if (isLoggingOut()) {
+
+    <div
+      class="logout-status-banner"
+      role="status"
+      aria-live="polite"
+    >
+
+      <span
+        class="logout-spinner"
+        aria-hidden="true"
+      ></span>
+
+      <span>Signing out securely. Please wait...</span>
+
+    </div>
+
+  }
+
+
+
+  @if (logoutError(); as error) {
+
+    <div
+      class="logout-error-banner"
+      role="alert"
+    >
+
+      <mat-icon aria-hidden="true">
+        error_outline
+      </mat-icon>
+
+      <span class="logout-error-message">
+        {{ error }}
+      </span>
+
+      <button
+        type="button"
+        class="logout-error-dismiss"
+        aria-label="Dismiss sign-out error"
+        (click)="dismissLogoutError()"
+      >
+
+        <mat-icon aria-hidden="true">
+          close
+        </mat-icon>
+
+      </button>
+
+    </div>
+
+  }
+
+  <main
+  class="app-main"
+  [class.ask-ish-page]="isActive('ask-ish')"
+>
+
+  <router-outlet />
+
+</main>
+
+  @if (ishAssistantAvailable()) {
+
+    <app-ish-assistant />
+
+  }
+
+
+</div>

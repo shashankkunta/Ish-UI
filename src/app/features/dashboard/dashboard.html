@@ -1,0 +1,130 @@
+<section class="dashboard">
+  <div class="dashboard-heading">
+    <div>
+      <span class="eyebrow">YOUR LEARNING SPACE</span>
+      <h1>
+        @if (profileLoading()) {
+          <span class="skeleton skeleton-welcome" aria-hidden="true"></span>
+        } @else {
+          Welcome@if (currentUser(); as user) { {{ user.fullName }}}.!
+        }
+      </h1>
+      <p>
+        @if (showLearningIntroduction()) {
+          Your journey to mastering new skills starts here.
+        } @else {
+          Pick up where you left off and keep building your skills.
+        }
+      </p>
+    </div>
+    <span class="preview-label">Learning Dashboard</span>
+  </div>
+  @if (profileError()) {
+    <p class="error-message" role="alert">{{ profileError() }}</p>
+  }
+  @if (showLearningIntroduction()) {
+    <section class="learning-introduction">
+      <div class="introduction-hero">
+        <div class="hero-content">
+          <span class="hero-eyebrow">YOUR PERSONAL AI LEARNING EXPERIENCE</span>
+          <h2>Learn what you want.<br />At your own pace.</h2>
+          <p>Turn your learning goals into a personalized course with Ish, your AI teacher. Follow structured lessons, practice your knowledge and build real skills.</p>
+          <div class="hero-actions">
+            <a routerLink="/learning-path/create" class="hero-primary-button">Create My Learning Path <mat-icon>arrow_forward</mat-icon></a>
+            <a routerLink="/ask-ish" class="hero-secondary-button"><mat-icon>chat_bubble_outline</mat-icon> Ask Ish</a>
+          </div>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="hero-icon-circle"><mat-icon>school</mat-icon></div>
+          <div class="floating-icon floating-book"><mat-icon>auto_stories</mat-icon></div>
+          <div class="floating-icon floating-sparkle"><mat-icon>auto_awesome</mat-icon></div>
+          <div class="floating-icon floating-progress"><mat-icon>trending_up</mat-icon></div>
+        </div>
+      </div>
+      <section class="getting-started-section">
+        <div class="section-heading"><div><h2>How it works</h2><p>From your first learning goal to mastering a new skill.</p></div></div>
+        <div class="learning-steps-grid">
+          @for (step of learningSteps; track step.title; let index = $index) {
+            <article class="learning-step-card">
+              <div class="learning-step-top"><div class="introduction-icon"><mat-icon>{{ step.icon }}</mat-icon></div><span class="step-number">0{{ index + 1 }}</span></div>
+              <h3>{{ step.title }}</h3><p>{{ step.description }}</p>
+            </article>
+          }
+        </div>
+      </section>
+      <section class="learning-features-section">
+        <div class="section-heading"><div><h2>What you can do with Mentora AI</h2><p>Everything you need for your personalized learning journey.</p></div></div>
+        <div class="learning-features-grid">
+          @for (feature of learningFeatures; track feature.title) {
+            <article class="learning-feature-card"><div class="introduction-icon"><mat-icon>{{ feature.icon }}</mat-icon></div><div><h3>{{ feature.title }}</h3><p>{{ feature.description }}</p></div></article>
+          }
+        </div>
+      </section>
+    </section>
+  } @else {
+    <section class="overview-section">
+      <div class="section-heading"><div><h2>Learning Overview</h2><p>Your personalized learning progress</p></div></div>
+      @if (coursesLoading()) {
+        <div class="stats-grid" role="status" aria-label="Loading learning overview" aria-busy="true">
+          @for (item of [1,2,3,4]; track item) {
+            <article class="stat-card skeleton-card" aria-hidden="true"><div class="skeleton skeleton-stat-icon"></div><div class="skeleton skeleton-stat-label"></div><div class="skeleton skeleton-stat-value"></div><div class="skeleton skeleton-stat-detail"></div></article>
+          }
+        </div>
+      } @else if (coursesError()) {
+        <div class="status-message" role="alert"><p class="error-message">{{ coursesError() }}</p><button type="button" class="retry-button" (click)="loadMyCourses()">Try Again</button></div>
+      } @else {
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon">🎓</div><span class="stat-label">Active Courses</span><strong>{{ activeCourseCount() }}</strong><span class="stat-detail">Your saved active courses</span></article>
+          <article class="stat-card"><div class="stat-icon">📚</div><span class="stat-label">Total Lessons</span><strong>{{ totalLessons() }}</strong><span class="stat-detail">Across active courses</span></article>
+          <article class="stat-card"><div class="stat-icon">🎯</div><span class="stat-label">Completed Lessons</span><strong>{{ completedLessons() }}</strong><span class="stat-detail">Based on completed AI Classroom lessons</span></article>
+          <article class="stat-card"><div class="stat-icon">📈</div><span class="stat-label">Overall Progress</span><strong>{{ overallProgress() }}%</strong><span class="stat-detail">Across active courses</span></article>
+        </div>
+      }
+    </section>
+    <section class="learning-section">
+      <div class="section-heading"><div><h2>Continue Learning</h2><p>Continue your personalized learning journey</p></div><a routerLink="/learning-path" class="section-link">View Learning Path <mat-icon>arrow_right</mat-icon></a></div>
+      @if (coursesLoading()) {
+        <div class="lessons-grid" role="status" aria-label="Loading your courses" aria-busy="true">
+          @for (item of [1,2,3]; track item) {
+            <article class="lesson-card skeleton-card" aria-hidden="true">
+              <div class="lesson-top"><div class="skeleton skeleton-badge"></div><div class="skeleton skeleton-level"></div></div>
+              <div class="skeleton skeleton-course-title"></div><div class="skeleton-text-group"><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text skeleton-text-short"></div></div>
+              <div class="skeleton-course-details"><div class="skeleton skeleton-detail"></div><div class="skeleton skeleton-detail"></div></div>
+              <div class="skeleton-progress-heading"><div class="skeleton skeleton-progress-label"></div><div class="skeleton skeleton-progress-value"></div></div><div class="skeleton skeleton-progress-bar"></div>
+              <div class="skeleton-next-lesson"><div class="skeleton skeleton-next-label"></div><div class="skeleton skeleton-next-title"></div></div>
+              <div class="skeleton-course-actions"><div class="skeleton skeleton-action-text"></div><div class="skeleton skeleton-action-button"></div></div>
+            </article>
+          }
+        </div>
+      } @else if (coursesError()) {
+        <div class="empty-state"><p class="error-message">Could not load your courses.</p></div>
+      } @else if (activeCourses().length === 0) {
+        <div class="empty-state">
+          @if (pausedCourseCount() > 0) {
+            <div class="empty-status-icon paused"><mat-icon>pause_circle</mat-icon></div><h3>Your learning is currently paused</h3><p>Your progress and learning materials are still available. Visit your learning paths to resume whenever you are ready.</p><a routerLink="/learning-path" class="primary-button">View My Learning Paths <mat-icon>arrow_forward</mat-icon></a>
+          } @else if (completedCourseCount() > 0) {
+            <div class="empty-status-icon completed"><mat-icon>emoji_events</mat-icon></div><h3>Ready for your next challenge?</h3><p>You have completed your existing learning paths. Keep building your skills by starting something new.</p><a routerLink="/learning-path/create" class="primary-button">Create Another Learning Path <mat-icon>arrow_forward</mat-icon></a>
+          } @else {
+            <h3>No active courses yet</h3><p>Create a personalized learning path and start learning at your own pace.</p><a routerLink="/learning-path" class="primary-button">Explore Learning Paths <mat-icon>arrow_forward</mat-icon></a>
+          }
+        </div>
+      } @else {
+        <div class="lessons-grid">
+          @for (course of activeCourses(); track course.id) {
+            <article class="lesson-card">
+              <div class="lesson-top"><span class="subject-badge">{{ course.topic }}</span><span class="course-level">{{ course.level }}</span></div>
+              <h3>{{ course.title }}</h3><p class="course-goal">{{ course.goal }}</p>
+              <div class="course-details"><span>📖 {{ course.modules.length }} modules</span><span>⏳ {{ course.durationWeeks }} weeks</span></div>
+              <div class="lesson-meta"><span>{{ getCourseCompletedLessons(course) }} / {{ getCourseTotalLessons(course) }} lessons</span><strong>{{ getCourseProgress(course) }}%</strong></div>
+              <div class="progress-track" role="progressbar" [attr.aria-label]="course.title + ' progress'" [attr.aria-valuenow]="getCourseProgress(course)" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" [style.width.%]="getCourseProgress(course)"></div></div>
+              @if (getFirstIncompleteLesson(course); as nextLesson) {
+                <div class="next-lesson"><span>Up next</span><strong>{{ nextLesson }}</strong></div>
+              }
+              <div class="lesson-actions"><span>Ready to continue?</span><a class="resume-button" [routerLink]="['/learning-path/course', course.id]">Continue <mat-icon>arrow_right</mat-icon></a></div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</section>

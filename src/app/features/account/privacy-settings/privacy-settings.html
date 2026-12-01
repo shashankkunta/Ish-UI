@@ -1,0 +1,299 @@
+
+<section class="privacy-settings">
+
+  <header class="settings-header">
+    <div class="heading-icon">
+      <span class="material-icons">shield</span>
+    </div>
+
+    <div>
+      <h2>Privacy & Data</h2>
+      <p>Manage your privacy preferences and account data.</p>
+    </div>
+  </header>
+
+  
+@if (loading()) {
+
+  <div
+    class="privacy-skeleton"
+    role="status"
+    aria-label="Loading privacy settings"
+    aria-busy="true"
+  >
+
+    <!-- LEARNING PERSONALIZATION -->
+    <div class="settings-section" aria-hidden="true">
+
+      <div class="privacy-skeleton-heading">
+        <div class="privacy-skeleton-block skeleton-section-title"></div>
+        <div class="privacy-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      <div class="skeleton-toggle-row">
+
+        <div class="skeleton-toggle-copy">
+          <div class="privacy-skeleton-block skeleton-toggle-title"></div>
+          <div class="privacy-skeleton-block skeleton-toggle-description"></div>
+          <div class="privacy-skeleton-block skeleton-toggle-description short"></div>
+        </div>
+
+        <div class="privacy-skeleton-block skeleton-checkbox"></div>
+
+      </div>
+
+      <div class="privacy-skeleton-block skeleton-note"></div>
+      <div class="privacy-skeleton-block skeleton-note short"></div>
+
+    </div>
+
+    <!-- LEARNING HISTORY RETENTION -->
+    <div class="settings-section" aria-hidden="true">
+
+      <div class="privacy-skeleton-heading">
+        <div class="privacy-skeleton-block skeleton-section-title"></div>
+        <div class="privacy-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      <div class="skeleton-form-group">
+        <div class="privacy-skeleton-block skeleton-field-label"></div>
+        <div class="privacy-skeleton-block skeleton-select"></div>
+      </div>
+
+      <div class="privacy-skeleton-block skeleton-note"></div>
+      <div class="privacy-skeleton-block skeleton-note short"></div>
+
+    </div>
+
+    <!-- SAVE PRIVACY PREFERENCES -->
+    <div class="form-actions skeleton-form-actions" aria-hidden="true">
+      <div class="privacy-skeleton-block skeleton-save-button"></div>
+    </div>
+
+    <!-- EXPORT ACCOUNT DATA -->
+    <div class="settings-section" aria-hidden="true">
+
+      <div class="privacy-skeleton-heading">
+        <div class="privacy-skeleton-block skeleton-section-title"></div>
+        <div class="privacy-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      <div class="privacy-skeleton-block skeleton-note"></div>
+      <div class="privacy-skeleton-block skeleton-note short"></div>
+
+      <div class="privacy-skeleton-block skeleton-export-button"></div>
+
+    </div>
+
+    <!-- ACCOUNT DELETION -->
+    <div class="settings-section skeleton-danger-section" aria-hidden="true">
+
+      <div class="privacy-skeleton-heading">
+        <div class="privacy-skeleton-block skeleton-section-title"></div>
+        <div class="privacy-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      <div class="privacy-skeleton-block skeleton-delete-button"></div>
+
+    </div>
+
+  </div>
+
+} @else if (preferences; as settings) {
+
+
+    @if (error()) {
+      <div class="alert error" role="alert">
+        {{ error() }}
+      </div>
+    }
+
+    @if (success()) {
+      <div class="alert success" role="status">
+        {{ success() }}
+      </div>
+    }
+
+    <form #privacyForm="ngForm" (ngSubmit)="save()">
+
+      <div class="settings-section">
+        <h3>Learning Personalization</h3>
+        <p class="section-description">
+          Control how your saved learning preferences may be used.
+        </p>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Allow Personalized Learning</strong>
+            <p>
+              Save whether Tutor AI may use learning activity
+              to tailor future lessons.
+            </p>
+          </div>
+
+          <input
+            type="checkbox"
+            name="learningPersonalization"
+            [(ngModel)]="settings.learningPersonalization"
+            aria-label="Allow personalized learning"
+          />
+        </div>
+
+        <p class="implementation-note">
+          This preference is saved now. Classroom personalization
+          will honor it when that integration is implemented.
+        </p>
+      </div>
+
+      <div class="settings-section">
+        <h3>Learning History Retention</h3>
+        <p class="section-description">
+          Choose your preferred retention period for eligible
+          learning activity.
+        </p>
+
+        <div class="form-group">
+          <label for="retentionDays">Preferred Retention Period</label>
+
+          <select
+            id="retentionDays"
+            name="retentionDays"
+            [(ngModel)]="settings.retentionDays"
+            required
+          >
+            @for (option of retentionOptions; track option.value) {
+              <option [ngValue]="option.value">
+                {{ option.label }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <p class="implementation-note">
+          This setting does not yet delete historical data.
+          Automated retention enforcement will be implemented
+          alongside learning-history storage.
+        </p>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="saving() || privacyForm.invalid"
+        >
+          <span class="material-icons">save</span>
+          {{ saving() ? 'Saving...' : 'Save Privacy Preferences' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="settings-section">
+      <h3>Export Account Data</h3>
+      <p class="section-description">
+        Download a JSON file containing your account identity
+        and saved privacy preferences.
+      </p>
+
+      <p class="implementation-note">
+        Learning history, exams, notes, and other records
+        are not yet included in this export.
+      </p>
+
+      <button
+        type="button"
+        class="secondary-button"
+        [disabled]="exporting()"
+        (click)="exportData()"
+      >
+        <span class="material-icons">download</span>
+        {{ exporting() ? 'Preparing...' : 'Export Account Data' }}
+      </button>
+    </div>
+
+    <div class="settings-section danger-section">
+      <h3>Account Deletion</h3>
+      <p class="section-description">
+        Manage a request to delete your Tutor AI account.
+      </p>
+
+      @if (deletionStatus().status === 'REQUESTED') {
+
+        <div class="pending-deletion">
+          <strong>Deletion request pending</strong>
+          <p>
+            Your request has been recorded.
+            Your account and learning data have not been deleted.
+          </p>
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="deletionBusy()"
+            (click)="cancelDeletion()"
+          >
+            Cancel Deletion Request
+          </button>
+        </div>
+
+      } @else if (confirmDeletion()) {
+
+        <div class="confirmation-panel">
+          <strong>Request account deletion?</strong>
+
+          <p>
+            This records your request only. It will not
+            immediately delete your account or its data.
+          </p>
+
+          <div class="confirmation-actions">
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="closeDeletionConfirmation()"
+            >
+              Keep Account
+            </button>
+
+            <button
+              type="button"
+              class="danger-button"
+              [disabled]="deletionBusy()"
+              (click)="requestDeletion()"
+            >
+              {{ deletionBusy() ? 'Submitting...' : 'Submit Request' }}
+            </button>
+          </div>
+        </div>
+
+      } @else {
+
+        <button
+          type="button"
+          class="danger-button"
+          (click)="openDeletionConfirmation()"
+        >
+          <span class="material-icons">delete_outline</span>
+          Request Account Deletion
+        </button>
+
+      }
+    </div>
+
+  } @else {
+
+    <div class="loading-state">
+      <p>Privacy settings are unavailable.</p>
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="load()"
+      >
+        Try Again
+      </button>
+    </div>
+
+  }
+
+</section>

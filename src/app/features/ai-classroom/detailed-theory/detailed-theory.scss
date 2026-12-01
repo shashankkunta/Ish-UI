@@ -1,0 +1,579 @@
+$primary: #03085f;
+$border: #e2e8f0;
+:host { display: block; color: #0f172a; }
+* { box-sizing: border-box; }
+.theory-panel { position: fixed; z-index: 1200; top: 24px; right: 24px; width: min(720px, calc(100vw - 48px)); height: calc(100dvh - 48px); display: flex; flex-direction: column; background: white; border: 1px solid $border; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 80px #0f172a33; &.expanded { width: min(1100px, calc(100vw - 48px)); } }
+.panel-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px; background: $primary; color: white; }
+.heading, .header-actions, .metadata, .metadata span, button, h4 { display: flex; align-items: center; gap: 8px; }
+h2, h3, h4 { margin: 0; } h2 { font-size: 20px; } h3 { font-size: 20px; line-height: 1.4; } h4 { font-size: 16px; line-height: 1.5; }
+.eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1px; } .panel-header .eyebrow { color: #c7d2fe; }
+button { justify-content: center; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent; border-radius: 9px; padding: 10px 14px; background: white; color: $primary; &:focus-visible { outline: 3px solid #818cf8; outline-offset: 2px; } &:hover { background: #eef2ff; } }
+mat-icon { flex-shrink: 0; } .header-actions button { padding: 6px; background: #ffffff18; color: white; &:hover { background: #ffffff33; } }
+.lesson-heading { padding: 20px 24px 14px; } .metadata { flex-wrap: wrap; margin-top: 10px; color: #64748b; font-size: 12px; gap: 16px; } .metadata mat-icon { font-size: 17px; width: 17px; height: 17px; }
+.tabs { display: flex; gap: 4px; padding: 0 20px 10px; border-bottom: 1px solid $border; overflow-x: auto; button { flex: 1; white-space: nowrap; &.active { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; } mat-icon { font-size: 18px; width: 18px; height: 18px; } } }
+.reading-area { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 24px; }
+article { padding: 0 0 22px; margin-bottom: 22px; border-bottom: 1px solid $border; &:last-child { margin-bottom: 0; } .eyebrow { color: #64748b; } }
+p, li { font-size: 15px; line-height: 1.85; color: #334155; overflow-wrap: anywhere; white-space: pre-wrap; } p { margin: 10px 0 0; } li { margin-bottom: 8px; } ul { padding-left: 22px; }
+.analogy, .mistakes, .answer { padding: 16px; border-radius: 12px; background: #eef2ff; border: 1px solid #c7d2fe; } .mistakes { background: #fffbeb; border-color: #fde68a; }
+.code-block { margin-top: 16px; background: #111827; color: #e2e8f0; border-radius: 12px; overflow: hidden; } .code-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #1e293b; font-size: 12px; button { background: transparent; color: white; padding: 5px; } } pre { margin: 0; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
+footer { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 24px; border-top: 1px solid $border; } .primary { background: $primary; color: white; &:hover { background: #3730a3; } } .secondary { border-color: #c7d2fe; } article > .secondary { margin-top: 12px; }
+.state-panel { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 16px; overflow: auto; } .spinner { width: 36px; height: 36px; border: 3px solid #e0e7ff; border-top-color: $primary; border-radius: 50%; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) { .theory-panel, .theory-panel.expanded { inset: 0; width: 100%; height: 100dvh; border-radius: 0; } .panel-header, .lesson-heading, .reading-area, footer { padding: 16px; } .tabs { padding-inline: 10px; button { padding: 9px; mat-icon { display: none; } } } footer button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+// =====================================================
+// SAVE FEEDBACK
+// =====================================================
+
+.theory-save-success,
+.theory-save-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 12px 20px;
+  padding: 12px 14px;
+
+  border: 1px solid;
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  mat-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+.theory-save-success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.theory-save-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+// =====================================================
+// ORIGINAL CLASSROOM INTERRUPTION
+// =====================================================
+
+.classroom-interruption-banner {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 12px;
+  padding: 12px 20px;
+
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+
+  color: #92400e;
+
+  mat-icon {
+    color: #d97706;
+  }
+
+  strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+// =====================================================
+// INTERACTIVE THEORY TEACHING CARD
+// =====================================================
+
+.theory-teaching-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  margin-bottom: 28px;
+  padding: 18px;
+
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+
+  background: #f8f9ff;
+}
+
+// =====================================================
+// TEACHER HEADER
+// =====================================================
+
+.theory-teacher-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.theory-teacher-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+
+  background: #e0e7ff;
+  color: $primary;
+
+  mat-icon {
+    width: 28px;
+    height: 28px;
+
+    font-size: 28px;
+  }
+
+  &.is-speaking {
+    animation: theory-avatar-pulse 2s infinite;
+  }
+}
+
+.theory-teacher-identity {
+  flex: 1;
+
+  min-width: 120px;
+
+  h4 {
+    margin: 0 0 4px;
+
+    color: $primary;
+
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  span {
+    color: #64748b;
+
+    font-size: 11px;
+  }
+}
+
+// =====================================================
+// PLAYBACK STATUS
+// =====================================================
+
+.theory-playback-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+  padding: 6px 9px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+
+    font-size: 16px;
+  }
+
+  &.is-teaching {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4338ca;
+  }
+
+  &.is-paused {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+  }
+
+  &.is-completed {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+  }
+}
+
+// =====================================================
+// TEACHING PROGRESS
+// =====================================================
+
+.theory-teaching-progress {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.theory-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #64748b;
+
+  font-size: 11px;
+
+  strong {
+    color: $primary;
+
+    font-weight: 700;
+  }
+}
+
+.theory-progress-track {
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #e0e7ff;
+}
+
+.theory-progress-fill {
+  height: 100%;
+
+  border-radius: 20px;
+
+  background: #4f46e5;
+
+  transition: width 250ms ease;
+}
+
+// =====================================================
+// LIVE CAPTIONS
+// =====================================================
+
+.theory-caption-panel {
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+.theory-caption-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  padding: 10px 14px;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  background: #f8fafc;
+  color: #475569;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+
+    color: #6366f1;
+
+    font-size: 18px;
+  }
+}
+
+.theory-caption-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 110px;
+  padding: 18px;
+
+  .active-theory-sentence {
+    margin: 0;
+
+    color: #1e293b;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.85;
+  }
+
+  .theory-caption-placeholder {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+// =====================================================
+// AUDIO WAVE ANIMATION
+// =====================================================
+
+.theory-audio-wave {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  height: 20px;
+  margin-left: auto;
+
+  span {
+    width: 3px;
+    height: 8px;
+
+    border-radius: 4px;
+
+    background: #6366f1;
+
+    animation: theory-wave 1s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 100ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 200ms;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 300ms;
+    }
+
+    &:nth-child(5) {
+      animation-delay: 400ms;
+    }
+  }
+}
+
+@keyframes theory-wave {
+
+  0%, 100% {
+    transform: scaleY(0.6);
+  }
+
+  50% {
+    transform: scaleY(1.8);
+  }
+}
+
+@keyframes theory-avatar-pulse {
+
+  0%, 100% {
+    box-shadow: 0 0 0 0 #6366f100;
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px #6366f120;
+  }
+}
+
+// =====================================================
+// COMPLETION MESSAGE
+// =====================================================
+
+.theory-completed-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  text-align: center;
+
+  mat-icon {
+    width: 30px;
+    height: 30px;
+
+    color: #16a34a;
+
+    font-size: 30px;
+  }
+
+  strong {
+    color: #166534;
+
+    font-size: 14px;
+  }
+
+  p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+// =====================================================
+// PLAYBACK CONTROLS
+// =====================================================
+
+.theory-playback-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  button {
+    min-height: 38px;
+
+    font-size: 12px;
+
+    mat-icon {
+      width: 19px;
+      height: 19px;
+
+      font-size: 19px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+
+      cursor: not-allowed;
+    }
+  }
+}
+
+// =====================================================
+// PLAYBACK FEEDBACK
+// =====================================================
+
+.theory-playback-error,
+.theory-teaching-unavailable {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+
+    font-size: 18px;
+  }
+}
+
+.theory-playback-error {
+  border: 1px solid #fecaca;
+
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.theory-teaching-unavailable {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+// =====================================================
+// FOOTER
+// =====================================================
+
+.theory-footer {
+  flex-shrink: 0;
+
+  .return-classroom-button {
+    margin-left: auto;
+  }
+}
+
+// =====================================================
+// RESPONSIVE
+// =====================================================
+
+@media (max-width: 600px) {
+
+  .theory-teaching-card {
+    padding: 12px;
+
+    gap: 14px;
+  }
+
+  .theory-playback-status {
+    margin-left: 60px;
+  }
+
+  .theory-caption-content {
+    min-height: 100px;
+
+    padding: 14px;
+
+    .active-theory-sentence {
+      font-size: 14px;
+    }
+  }
+
+  .theory-playback-controls {
+
+    button {
+      flex: 1;
+    }
+  }
+
+  .theory-footer {
+
+    .return-classroom-button {
+      margin-left: 0;
+    }
+  }
+}
+
+// =====================================================
+// REDUCED MOTION
+// =====================================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .theory-teacher-avatar.is-speaking,
+  .theory-audio-wave span {
+    animation: none;
+  }
+
+  .theory-progress-fill {
+    transition: none;
+  }
+}

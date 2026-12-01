@@ -1,0 +1,427 @@
+
+:host {
+  display: block;
+}
+
+.mastery-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+/* ===================================== */
+/* HEADER */
+/* ===================================== */
+
+.mastery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 8px 0;
+    color: #0f172a;
+    font-size: 32px;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.6;
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: #4f46e5;
+  letter-spacing: 1px;
+}
+
+/* ===================================== */
+/* MASTERY GRID */
+/* ===================================== */
+
+.mastery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mastery-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-sizing: border-box;
+
+  h2 {
+    margin: 20px 0;
+    color: #0f172a;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+}
+
+/* ===================================== */
+/* SUBJECT AND LEVEL */
+/* ===================================== */
+
+.card-top,
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.subject {
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+
+  &.mastered {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &.developing {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &.needs-practice {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+/* ===================================== */
+/* ACCURACY */
+/* ===================================== */
+
+.score-row {
+  strong {
+    font-size: 32px;
+    color: #0f172a;
+  }
+
+  span {
+    color: #64748b;
+    font-size: 13px;
+  }
+}
+
+/* ===================================== */
+/* PROGRESS BAR */
+/* ===================================== */
+
+.progress-track {
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #4f46e5;
+  transition: width 250ms ease;
+}
+
+/* ===================================== */
+/* MASTERY DETAILS */
+/* ===================================== */
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.positive {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.negative {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+/* ===================================== */
+/* EMPTY AND ERROR STATES */
+/* ===================================== */
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+
+  h2 {
+    color: #0f172a;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: #4338ca;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+  }
+}
+
+/* ===================================== */
+/* SHIMMER SKELETON BASE */
+/* ===================================== */
+
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 7px;
+
+  background-color: #e8edf5;
+
+  background-image: linear-gradient(
+    90deg,
+    #e8edf5 0%,
+    #f8fafc 45%,
+    #e8edf5 90%
+  );
+
+  background-size: 200% 100%;
+
+  animation: masteryShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes masteryShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===================================== */
+/* SKELETON CARD */
+/* ===================================== */
+
+.skeleton-mastery-card {
+  min-height: 290px;
+}
+
+/* ===================================== */
+/* SUBJECT AND LEVEL SKELETON */
+/* ===================================== */
+
+.skeleton-subject {
+  width: 110px;
+  max-width: 55%;
+  height: 14px;
+}
+
+.skeleton-level {
+  width: 115px;
+  max-width: 40%;
+  height: 27px;
+  border-radius: 999px;
+}
+
+/* ===================================== */
+/* TOPIC TITLE SKELETON */
+/* ===================================== */
+
+.skeleton-topic-title {
+  width: 70%;
+  height: 25px;
+  margin: 22px 0;
+}
+
+/* ===================================== */
+/* ACCURACY SKELETON */
+/* ===================================== */
+
+.skeleton-score-value {
+  width: 80px;
+  height: 36px;
+}
+
+.skeleton-score-label {
+  width: 110px;
+  max-width: 40%;
+  height: 14px;
+}
+
+/* ===================================== */
+/* PROGRESS BAR SKELETON */
+/* ===================================== */
+
+.skeleton-progress-track {
+  width: 100%;
+  height: 10px;
+  margin-top: 14px;
+  border-radius: 999px;
+}
+
+/* ===================================== */
+/* DESCRIPTION SKELETON */
+/* ===================================== */
+
+.skeleton-detail-line {
+  width: 95%;
+  height: 14px;
+}
+
+.skeleton-detail-line-short {
+  width: 70%;
+  height: 14px;
+}
+
+/* ===================================== */
+/* PRACTICE ACTION SKELETON */
+/* ===================================== */
+
+.skeleton-practice-link {
+  width: 175px;
+  max-width: 80%;
+  height: 16px;
+  margin-top: auto;
+  border-radius: 5px;
+}
+
+/* ===================================== */
+/* RESPONSIVE */
+/* ===================================== */
+
+@media (max-width: 700px) {
+  .mastery-page {
+    padding: 16px;
+  }
+
+  .mastery-header {
+    flex-direction: column;
+  }
+
+  .mastery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mastery-card {
+    padding: 20px;
+  }
+
+  .mastery-header h1 {
+    font-size: 28px;
+  }
+}
+
+/* ===================================== */
+/* REDUCED MOTION */
+/* ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: #e8edf5;
+  }
+
+  .progress-fill {
+    transition: none;
+  }
+}
+
+.common-button {
+     display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  color: #03085f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid black;
+  border-radius: 8px;
+  background-color: white;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: #4f46e5;
+    background-color: #eef2ff;
+    border-color: #4f46e5;
+    cursor: pointer;
+  }
+}
+
+.common-button-p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px;
+  margin-top: 10px;
+  color: #03085f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid black;
+  border-radius: 8px;
+  background-color: white;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: #4f46e5;
+    background-color: #eef2ff;
+    border-color: #4f46e5;
+    cursor: pointer;
+  }
+}

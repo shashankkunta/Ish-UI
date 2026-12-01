@@ -1,0 +1,34 @@
+
+<section class="monaco-workspace">
+  <header class="editor-toolbar">
+    <div class="file-info">
+      <span class="material-icons">code</span>
+      <span>Code Editor</span>
+      <span class="language-label">{{ language() }}</span>
+    </div>
+
+    <div class="editor-mode">
+      @if (editable()) {
+        <span class="mode-indicator practice"></span>
+        Practice Mode
+      } @else {
+        <span class="mode-indicator teaching"></span>
+        Teaching Mode
+      }
+    </div>
+  </header>
+
+  <div
+    #editorHost
+    class="editor-host"
+    aria-label="Programming lesson code editor"
+  ></div>
+
+  <footer class="editor-footer">
+    <span>
+      {{ editable()
+        ? 'You can edit this code'
+        : 'AI teacher demonstration — read only' }}
+    </span>
+  </footer>
+</section>

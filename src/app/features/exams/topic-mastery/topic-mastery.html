@@ -1,0 +1,300 @@
+
+<section class="mastery-page">
+
+  <!-- ===================================== -->
+  <!-- HEADER -->
+  <!-- ===================================== -->
+
+  <header class="mastery-header">
+
+    <div>
+
+      <span class="eyebrow">
+        Ish · LEARNING INTELLIGENCE
+      </span>
+
+      <h1>Topic Mastery</h1>
+
+      <p>
+        Understand your strengths and discover
+        which topics need more practice.
+      </p>
+
+    </div>
+
+    <app-back-button fallbackUrl="/exams" />
+
+  </header>
+
+
+  <!-- ===================================== -->
+  <!-- LOADING SKELETON -->
+  <!-- ===================================== -->
+
+  @if (loading()) {
+
+    <div
+      class="mastery-grid"
+      role="status"
+      aria-label="Analyzing your topic mastery"
+      aria-busy="true"
+    >
+
+      @for (item of [1, 2, 3, 4]; track item) {
+
+        <article
+          class="mastery-card skeleton-mastery-card"
+          aria-hidden="true"
+        >
+
+          <!-- SUBJECT AND MASTERY LEVEL -->
+
+          <div class="card-top">
+
+            <div
+              class="skeleton skeleton-subject"
+            ></div>
+
+            <div
+              class="skeleton skeleton-level"
+            ></div>
+
+          </div>
+
+
+          <!-- TOPIC TITLE -->
+
+          <div
+            class="skeleton skeleton-topic-title"
+          ></div>
+
+
+          <!-- ACCURACY -->
+
+          <div class="score-row">
+
+            <div
+              class="skeleton skeleton-score-value"
+            ></div>
+
+            <div
+              class="skeleton skeleton-score-label"
+            ></div>
+
+          </div>
+
+
+          <!-- PROGRESS BAR -->
+
+          <div
+            class="skeleton skeleton-progress-track"
+          ></div>
+
+
+          <!-- DESCRIPTION -->
+
+          <div class="details">
+
+            <div
+              class="skeleton skeleton-detail-line"
+            ></div>
+
+            <div
+              class="skeleton skeleton-detail-line-short"
+            ></div>
+
+          </div>
+
+
+          <!-- PRACTICE ACTION -->
+
+          <div
+            class="skeleton skeleton-practice-link"
+          ></div>
+
+        </article>
+
+      }
+
+    </div>
+
+  } @else if (error()) {
+
+    <!-- ===================================== -->
+    <!-- ERROR STATE -->
+    <!-- ===================================== -->
+
+    <div class="empty-state" role="alert">
+
+      <h2>
+        Unable to load topic mastery
+      </h2>
+
+      <p>
+        {{ error() }}
+      </p>
+
+      <button
+        type="button"
+        class="common-button"
+        (click)="masteryService.loadMastery()"
+      >
+        Try Again
+      </button>
+
+    </div>
+
+  } @else if (topics().length > 0) {
+
+    <!-- ===================================== -->
+    <!-- ACTUAL MASTERY CARDS -->
+    <!-- ===================================== -->
+
+    <div class="mastery-grid">
+
+      @for (
+        topic of topics();
+        track topic.key
+      ) {
+
+        <article class="mastery-card">
+
+          <!-- SUBJECT AND LEVEL -->
+
+          <div class="card-top">
+
+            <span class="subject">
+              {{ topic.subject }}
+            </span>
+
+            <span
+              class="level"
+              [class.mastered]="topic.level === 'mastered'"
+              [class.developing]="topic.level === 'developing'"
+              [class.needs-practice]="topic.level === 'needs-practice'"
+            >
+              {{ getLevelLabel(topic.level) }}
+            </span>
+
+          </div>
+
+
+          <!-- TOPIC TITLE -->
+
+          <h2>
+            {{ topic.topic }}
+          </h2>
+
+
+          <!-- TOPIC ACCURACY -->
+
+          <div class="score-row">
+
+            <strong>
+              {{ topic.score }}%
+            </strong>
+
+            <span>
+              Topic Accuracy
+            </span>
+
+          </div>
+
+
+          <!-- PROGRESS BAR -->
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            [attr.aria-label]="topic.topic + ' accuracy'"
+            [attr.aria-valuenow]="topic.score"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+
+            <div
+              class="progress-fill"
+              [style.width.%]="topic.score"
+            ></div>
+
+          </div>
+
+
+          <!-- MASTERY EXPLANATION -->
+
+          <div class="details">
+
+            @if (topic.level === 'mastered') {
+
+              <span>
+                🏆 Strong performance.
+                Continue practicing to retain
+                your understanding.
+              </span>
+
+            } @else if (topic.level === 'developing') {
+
+              <span>
+                📘 You're making progress.
+                Review mistakes and practice again.
+              </span>
+
+            } @else {
+
+              <span>
+                🎯 This topic needs attention.
+                Review the concepts before
+                your next practice quiz.
+              </span>
+
+            }
+
+          </div>
+
+
+          <!-- PRACTICE ACTION -->
+
+          <a
+            [routerLink]="['/exams/create']"
+            [queryParams]="{
+              subjectId: topic.subjectId
+            }"
+            class="common-button-p"
+          >
+            Practice or Take exam again 
+            <mat-icon>arrow_right</mat-icon>
+          </a>
+
+        </article>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- ===================================== -->
+    <!-- EMPTY STATE -->
+    <!-- ===================================== -->
+
+    <div class="empty-state">
+
+      <h2>No mastery data yet</h2>
+
+      <p>
+        Complete a personalized AI assessment
+        to begin tracking your topic mastery.
+      </p>
+
+      <a
+        routerLink="/exams/create"
+        class="common-button"
+      >
+        Create Your First AI Exam →
+      </a>
+
+    </div>
+
+  }
+
+</section>

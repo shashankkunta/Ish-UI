@@ -1,0 +1,274 @@
+
+<div class="login-page">
+
+  <div class="login-container">
+
+    <!-- BRANDING -->
+
+    <div class="brand-section">
+
+      <div class="Top-banner">
+        <span class="brand-icon" aria-hidden="true">
+  <mat-icon>forum</mat-icon>
+</span>
+
+        <span class="brand-name">
+  Mentora <span class="brand-ai">AI</span>
+</span>
+      
+
+      <p>
+        Your personal AI-powered learning companion
+      </p>
+      </div>
+
+    </div>
+
+
+    <!-- LOGIN CARD -->
+
+    <section
+      class="login-card"
+      aria-labelledby="login-title"
+    >
+
+      <div class="card-header">
+
+        <h2 id="login-title">
+          Welcome back!
+        </h2>
+
+        <p>
+          Sign in to continue your learning journey.
+        </p>
+
+      </div>
+
+
+      <!-- REGISTRATION SUCCESS -->
+
+      @if (registrationSuccess()) {
+
+        <div
+          class="success-message"
+          role="status"
+        >
+          Account created successfully!
+          Please log in to continue.
+        </div>
+
+      }
+
+
+      <!-- LOGIN FORM -->
+
+      <form
+        #loginForm="ngForm"
+        (ngSubmit)="onLogin(loginForm)"
+      >
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+          <label for="email">
+            Email address
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            [(ngModel)]="email"
+            #emailControl="ngModel"
+            required
+            email
+            [disabled]="loading() || googleLoading()"
+            [attr.aria-invalid]="emailControl.invalid && emailControl.touched"
+          />
+
+          @if (
+            emailControl.invalid &&
+            emailControl.touched
+          ) {
+
+            <span class="field-error">
+
+              @if (emailControl.errors?.['required']) {
+                Email is required.
+              } @else {
+                Enter a valid email address.
+              }
+
+            </span>
+
+          }
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+          <div class="label-row">
+
+            <label for="password">
+              Password
+            </label>
+
+            <a routerLink="/forgot-password">
+              Forgot password?
+            </a>
+
+          </div>
+
+
+          <div class="password-wrapper">
+
+            <input
+              id="password"
+              name="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [(ngModel)]="password"
+              #passwordControl="ngModel"
+              required
+              [disabled]="loading() || googleLoading()"
+              [attr.aria-invalid]="passwordControl.invalid && passwordControl.touched"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [disabled]="loading() || googleLoading()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword() ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+
+          @if (
+            passwordControl.invalid &&
+            passwordControl.touched
+          ) {
+
+            <span class="field-error">
+              Password is required.
+            </span>
+
+          }
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        @if (errorMessage()) {
+
+          <div
+            class="error-alert"
+            role="alert"
+          >
+            {{ errorMessage() }}
+          </div>
+
+        }
+
+
+        <!-- SUBMIT -->
+
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="loading() || googleLoading()"
+        >
+
+          @if (loading()) {
+            Signing in...
+          } @else {
+            Sign In
+          }
+
+        </button>
+
+      </form>
+
+
+      <!-- DIVIDER -->
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+
+      <!-- GOOGLE SIGN-IN -->
+
+      <div
+        class="google-login-section"
+        [attr.aria-busy]="googleLoading()"
+      >
+
+        @if (googleLoading()) {
+
+          <p
+            class="google-status"
+            role="status"
+          >
+            Signing in with Google...
+          </p>
+
+        }
+
+        <div
+          #googleButton
+          class="google-button-container"
+          [class.google-button-disabled]="loading() || googleLoading()"
+        ></div>
+
+        @if (!googleReady()) {
+
+          <p class="google-help-text">
+            Loading Google Sign-In...
+          </p>
+
+        }
+
+      </div>
+
+
+      <!-- REGISTRATION -->
+
+      <div class="signup-section">
+
+        <p>
+          Don't have an account?
+          <a routerLink="/register">
+            Create Account
+          </a>
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <div class="login-footer">
+
+      <p>
+        © 2026 Tutor AI. Learn smarter every day.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

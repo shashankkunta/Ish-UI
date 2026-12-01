@@ -1,0 +1,584 @@
+
+<section class="learning-path-page">
+
+  <!-- ===================================== -->
+  <!-- PAGE HEADER -->
+  <!-- ===================================== -->
+
+  <header class="page-header">
+
+    <div class="header-content">
+
+      <span class="eyebrow">
+        Ish AI · PERSONALIZED LEARNING
+      </span>
+
+      <h1>My Learning Path</h1>
+
+      <p>
+        Your personalized study plan based on
+        exam performance and topic mastery.
+      </p>
+
+    </div>
+
+    <!-- HEADER ACTIONS -->
+
+    <div class="header-actions">
+
+      <a
+        routerLink="/learning-path/create"
+        class="header-action-button create-ai-button"
+      >
+        <span aria-hidden="true"></span>
+        <span>Create Learning Path with Ish</span>
+      </a>
+
+      <a
+        routerLink="/learning-path/upload"
+        class="header-action-button create-ai-button"
+      >
+        <span>Upload Study Material</span>
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- ===================================== -->
+  <!-- CREATED COURSES -->
+  <!-- ===================================== -->
+
+  @if (customCourseService.loading()) {
+
+    <!-- CREATED COURSES SKELETON -->
+
+    <section
+      class="created-courses-section"
+      role="status"
+      aria-label="Loading your created learning paths"
+      aria-busy="true"
+    >
+
+      <div class="created-section-heading">
+
+        <div
+          class="skeleton skeleton-section-title"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="skeleton skeleton-section-subtitle"
+          aria-hidden="true"
+        ></div>
+
+      </div>
+
+      <div class="created-course-grid">
+
+        @for (item of [1, 2]; track item) {
+
+          <article
+            class="created-course-card skeleton-course-card"
+            aria-hidden="true"
+          >
+
+            <div
+              class="skeleton skeleton-course-type"
+            ></div>
+
+            <div
+              class="skeleton skeleton-course-title"
+            ></div>
+
+            <div
+              class="skeleton skeleton-course-description"
+            ></div>
+
+            <div
+              class="skeleton skeleton-course-progress"
+            ></div>
+
+            <div class="course-footer">
+
+              <div
+                class="skeleton skeleton-course-percentage"
+              ></div>
+
+              <div
+                class="skeleton skeleton-course-link"
+              ></div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </section>
+
+  } @else if (customCourseService.error()) {
+
+    <!-- CREATED COURSES ERROR -->
+
+    <div
+      class="learning-path-error"
+      role="alert"
+    >
+
+      <span aria-hidden="true">⚠️</span>
+
+      <div>
+
+        <strong>
+          Unable to load your created courses
+        </strong>
+
+        <p>
+          {{ customCourseService.error() }}
+        </p>
+
+      </div>
+
+    </div>
+
+  } @else if (createdCourses().length > 0) {
+
+    <!-- ACTUAL CREATED COURSES -->
+
+    <section class="created-courses-section">
+
+      <div class="created-section-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            YOUR PERSONAL LEARNING GOALS
+          </span>
+
+          <h2>My Created Courses</h2>
+
+          <p>
+            Continue the personalized learning paths
+            you've created with Ish.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="created-course-grid">
+
+        @for (
+          course of createdCourses();
+          track course.id
+        ) {
+
+          <article class="created-course-card">
+
+            <span class="course-type">
+              PERSONAL LEARNING GOAL
+            </span>
+
+            <h3>
+              {{ course.title }}
+            </h3>
+
+            <p>
+              {{ course.durationWeeks }} weeks ·
+              {{ course.hoursPerDay }} hours/day ·
+              {{ course.level }}
+            </p>
+
+            <div class="course-progress-heading">
+
+              <span>Course Progress</span>
+
+              <strong>
+                {{ customCourseService.getProgress(course) }}%
+              </strong>
+
+            </div>
+
+            <div
+              class="course-progress"
+              role="progressbar"
+              [attr.aria-label]="course.title + ' progress'"
+              [attr.aria-valuenow]="customCourseService.getProgress(course)"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+
+              <div
+                [style.width.%]="customCourseService.getProgress(course)"
+              ></div>
+
+            </div>
+
+            <div class="course-footer">
+
+              <span>
+                {{ customCourseService.getProgress(course) }}%
+                complete
+              </span>
+
+              <a
+                class="back-link"
+                [routerLink]="[
+                  '/learning-path/course',
+                  course.id
+                ]"
+              >
+                Continue Learning
+                <span aria-hidden="true">→</span>
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+
+  <!-- ===================================== -->
+  <!-- LEARNING PATH PROGRESS AND STEPS -->
+  <!-- ===================================== -->
+
+  @if (initializing()) {
+
+    <!-- ===================================== -->
+    <!-- PROGRESS CARD SKELETON -->
+    <!-- ===================================== -->
+
+    <section
+      class="progress-card"
+      role="status"
+      aria-label="Loading learning path progress"
+      aria-busy="true"
+    >
+
+      <div
+        class="progress-heading"
+        aria-hidden="true"
+      >
+
+        <div class="skeleton-progress-heading">
+
+          <div
+            class="skeleton skeleton-path-progress-title"
+          ></div>
+
+          <div
+            class="skeleton skeleton-path-progress-subtitle"
+          ></div>
+
+        </div>
+
+        <div
+          class="skeleton skeleton-path-progress-percent"
+        ></div>
+
+      </div>
+
+      <div
+        class="skeleton skeleton-path-progress-track"
+        aria-hidden="true"
+      ></div>
+
+    </section>
+
+
+    <!-- ===================================== -->
+    <!-- RECOMMENDED STEPS SKELETON -->
+    <!-- ===================================== -->
+
+    <div
+      class="path-list"
+      role="status"
+      aria-label="Loading recommended learning steps"
+      aria-busy="true"
+    >
+
+      @for (item of [1, 2, 3]; track item) {
+
+        <article
+          class="path-card skeleton-path-card"
+          aria-hidden="true"
+        >
+
+          <!-- STEP NUMBER SKELETON -->
+
+          <div
+            class="skeleton skeleton-step-number"
+          ></div>
+
+
+          <!-- STEP CONTENT SKELETON -->
+
+          <div class="step-content">
+
+            <div class="step-meta">
+
+              <div
+                class="skeleton skeleton-step-subject"
+              ></div>
+
+              <div
+                class="skeleton skeleton-step-status"
+              ></div>
+
+            </div>
+
+
+            <div class="step-title">
+
+              <div
+                class="skeleton skeleton-step-icon"
+                aria-hidden="true"
+              ></div>
+
+              <div
+                class="skeleton skeleton-step-title"
+              ></div>
+
+            </div>
+
+
+            <div
+              class="skeleton skeleton-step-description"
+            ></div>
+
+            <div
+              class="skeleton skeleton-step-description-short"
+            ></div>
+
+
+            <div
+              class="skeleton skeleton-step-button"
+            ></div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- ===================================== -->
+    <!-- ACTUAL LEARNING PATH PROGRESS -->
+    <!-- ===================================== -->
+
+    <section class="progress-card">
+
+      <div class="progress-heading">
+
+        <div>
+
+          <h2>
+            My Learning Path Progress
+          </h2>
+
+          <p>
+            {{ completedCourseLessons() }} of
+            {{ totalCourseLessons() }} lessons completed
+          </p>
+
+        </div>
+
+        <strong>
+          {{ courseProgressPercentage() }}%
+        </strong>
+
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Overall learning path progress"
+        [attr.aria-valuenow]="courseProgressPercentage()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+
+        <div
+          class="progress-fill"
+          [style.width.%]="courseProgressPercentage()"
+        ></div>
+
+      </div>
+
+      @if (initializing()) {
+
+        <p class="progress-helper">
+          Loading your saved learning progress...
+        </p>
+
+      } @else if (initializationError()) {
+
+        <p class="progress-helper" role="alert">
+          {{ initializationError() }}
+        </p>
+
+      } @else if (totalCourseLessons() === 0) {
+
+        <p class="progress-helper">
+          Create a learning path to start tracking
+          your progress.
+        </p>
+
+      }
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- RECOMMENDED LEARNING STEPS -->
+    <!-- ===================================== -->
+
+    @if (steps().length > 0) {
+
+      <div class="path-list">
+
+        @for (
+          step of steps();
+          track step.id;
+          let index = $index
+        ) {
+
+          <article
+            class="path-card"
+            [class.completed]="step.status === 'completed'"
+          >
+
+            <!-- STEP NUMBER -->
+
+            <div class="step-number">
+              {{ index + 1 }}
+            </div>
+
+
+            <!-- STEP CONTENT -->
+
+            <div class="step-content">
+
+              <div class="step-meta">
+
+                <span class="subject">
+                  {{ step.subject }}
+                </span>
+
+                <span
+                  class="status"
+                  [class.done]="step.status === 'completed'"
+                >
+
+                  @if (step.status === 'completed') {
+
+                    ✓ Mastery achieved
+
+                  } @else if (step.status === 'recommended') {
+
+                    Recommended
+
+                  } @else {
+
+                    Next step
+
+                  }
+
+                </span>
+
+              </div>
+
+
+              <div class="step-title">
+
+                <span
+                  class="step-icon"
+                  aria-hidden="true"
+                >
+                  {{ getActionIcon(step.action) }}
+                </span>
+
+                <h2>
+                  {{ step.title }}
+                </h2>
+
+              </div>
+
+              <p>
+                {{ step.description }}
+              </p>
+
+              <a
+                [routerLink]="step.route"
+                class="action-button"
+              >
+                {{ getActionLabel(step.action) }}
+
+                <span aria-hidden="true">
+                  →
+                </span>
+
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <!-- ===================================== -->
+      <!-- EMPTY RECOMMENDATIONS -->
+      <!-- ===================================== -->
+
+      <div class="empty-state">
+
+        <div
+          class="empty-icon"
+          aria-hidden="true"
+        >
+          🎓
+        </div>
+
+        <h2>
+          Let's build your learning path
+        </h2>
+
+        <p>
+          Complete a chapter exam to help Ish
+          identify your learning priorities.
+        </p>
+
+        <a
+          routerLink="/exams"
+          class="action-button"
+        >
+          Explore Exams
+          <mat-icon>arrow_right</mat-icon>
+        </a>
+
+      </div>
+
+    }
+
+  }
+
+</section>

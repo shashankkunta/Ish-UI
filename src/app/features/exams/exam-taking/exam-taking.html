@@ -1,0 +1,385 @@
+
+<section class="exam-taking-page">
+
+  <!-- LOADING STATE -->
+  @if (loading()) {
+
+    <div class="empty-state">
+      <h2>Loading your exam...</h2>
+      <p>
+        Please wait while questions are retrieved.
+      </p>
+    </div>
+
+  } @else if (exam(); as currentExam) {
+
+    <!-- EXAM HEADER -->
+    <header class="exam-header">
+
+      <div>
+        <app-back-button fallbackUrl="/exams" />
+
+        <span class="eyebrow">
+          {{ currentExam.subject }} ·
+          {{
+            isBackendExam
+              ? 'Ish Generated Assessment'
+              : (
+                  currentExam.type === 'chapter'
+                    ? 'Chapter Quiz'
+                    : 'Subject Exam'
+                )
+          }}
+        </span>
+
+        <h1>{{ currentExam.title }}</h1>
+      </div>
+
+      <!-- TIMER -->
+      <div
+        class="exam-timer"
+        [class.time-low]="isTimeLow()"
+        role="timer"
+        [attr.aria-label]="
+          formattedTime() + ' remaining'
+        "
+      >
+        <span>⏱ Time Remaining</span>
+        <strong>{{ formattedTime() }}</strong>
+      </div>
+
+    </header>
+
+    <!-- ERROR MESSAGE -->
+    @if (error()) {
+      <p class="warning-text" role="alert">
+        {{ error() }}
+      </p>
+    }
+
+    <div class="exam-layout">
+
+      <!-- MAIN QUESTION PANEL -->
+      <main class="question-panel">
+
+        <div class="question-top">
+
+          <span class="question-counter">
+            Question {{ currentQuestionIndex() + 1 }}
+            of {{ totalQuestions() }}
+          </span>
+
+          <span class="answered-count">
+            {{ answeredCount() }} answered
+          </span>
+
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="progressPercentage()"
+          ></div>
+        </div>
+
+        <!-- CURRENT QUESTION -->
+        @if (currentQuestion(); as question) {
+
+          <div class="question-content">
+
+            <span class="difficulty">
+              {{ question.difficulty }} difficulty
+            </span>
+
+            <h2>{{ question.question }}</h2>
+
+            <p class="question-instruction">
+              Select one correct answer.
+            </p>
+
+            <!-- ANSWER OPTIONS -->
+            <div class="answer-options">
+
+              @for (
+                option of question.options;
+                track $index
+              ) {
+
+                <button
+                  type="button"
+                  class="answer-option"
+                  [disabled]="locked()"
+                  [class.selected]="
+                    isSelected(question.id, $index)
+                  "
+                  [attr.aria-pressed]="
+                    isSelected(question.id, $index)
+                  "
+                  (click)="
+                    selectAnswer(question.id, $index)
+                  "
+                >
+
+                  <span class="option-letter">
+                    {{ ['A', 'B', 'C', 'D', 'E', 'F'][$index] }}
+                  </span>
+
+                  <span>{{ option }}</span>
+
+                  @if (
+                    isSelected(question.id, $index)
+                  ) {
+                    <span class="selected-icon">
+                      ✓
+                    </span>
+                  }
+
+                </button>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+        <!-- QUESTION NAVIGATION -->
+        <div class="question-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="
+              locked() ||
+              currentQuestionIndex() === 0
+            "
+            (click)="previousQuestion()"
+          >
+            ← Previous
+          </button>
+
+          @if (
+            currentQuestionIndex() < totalQuestions() - 1
+          ) {
+
+            <button
+              type="button"
+              class="primary-button"
+              [disabled]="locked()"
+              (click)="nextQuestion()"
+            >
+              Next Question →
+            </button>
+
+          } @else {
+
+            <button
+              type="button"
+              class="primary-button"
+              [disabled]="locked()"
+              (click)="requestSubmit()"
+            >
+              Submit Exam
+            </button>
+
+          }
+
+        </div>
+
+      </main>
+
+      <!-- QUESTION NAVIGATOR SIDEBAR -->
+      <aside class="exam-sidebar">
+
+        <h3>Question Navigator</h3>
+
+        <p>
+          Jump between questions and review
+          your answers before submitting.
+        </p>
+
+        <div class="question-grid">
+
+          @for (
+            question of currentExam.questions;
+            track question.id
+          ) {
+
+            <button
+              type="button"
+              class="question-number"
+              [disabled]="locked()"
+              [class.current]="
+                currentQuestionIndex() === $index
+              "
+              [class.answered]="
+                isAnswered(question.id)
+              "
+              [attr.aria-label]="
+                'Question ' + ($index + 1) +
+                (
+                  isAnswered(question.id)
+                    ? ', answered'
+                    : ', unanswered'
+                )
+              "
+              (click)="goToQuestion($index)"
+            >
+              {{ $index + 1 }}
+            </button>
+
+          }
+
+        </div>
+
+        <!-- LEGEND -->
+        <div class="navigator-legend">
+          <span>● Answered</span>
+          <span>○ Not answered</span>
+        </div>
+
+        <!-- EXAM SUMMARY -->
+        <div class="exam-summary">
+
+          <div>
+            <span>Total Questions</span>
+            <strong>{{ totalQuestions() }}</strong>
+          </div>
+
+          <div>
+            <span>Answered</span>
+            <strong>{{ answeredCount() }}</strong>
+          </div>
+
+          <div>
+            <span>Remaining</span>
+            <strong>
+              {{
+                totalQuestions() - answeredCount()
+              }}
+            </strong>
+          </div>
+
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button
+          type="button"
+          class="submit-button"
+          [disabled]="locked()"
+          (click)="requestSubmit()"
+        >
+          {{
+            submitting()
+              ? 'Submitting...'
+              : 'Submit Exam'
+          }}
+        </button>
+
+      </aside>
+
+    </div>
+
+    <!-- SUBMISSION CONFIRMATION MODAL -->
+    @if (showSubmitConfirmation()) {
+
+      <div
+        class="modal-backdrop"
+        role="presentation"
+      >
+
+        <div
+          class="confirmation-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="submit-title"
+        >
+
+          <h2 id="submit-title">
+            Submit your exam?
+          </h2>
+
+          <p>
+            You have answered
+            <strong>{{ answeredCount() }}</strong>
+            out of
+            <strong>{{ totalQuestions() }}</strong>
+            questions.
+          </p>
+
+          @if (
+            answeredCount() < totalQuestions()
+          ) {
+
+            <p class="warning-text">
+              ⚠️
+              {{
+                totalQuestions() - answeredCount()
+              }}
+              questions are unanswered.
+            </p>
+
+          }
+
+          <p>
+            Once submitted, you cannot change
+            your answers for this attempt.
+          </p>
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              [disabled]="submitting()"
+              (click)="cancelSubmit()"
+            >
+              Continue Exam
+            </button>
+
+            <button
+              type="button"
+              class="primary-button"
+              [disabled]="submitting()"
+              (click)="submitExam()"
+            >
+              {{
+                submitting()
+                  ? 'Submitting...'
+                  : 'Confirm Submit'
+              }}
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  } @else {
+
+    <!-- EXAM NOT AVAILABLE -->
+    <div class="empty-state">
+
+      <h2>Exam not available</h2>
+
+      <p>
+        {{
+          error() ||
+          'This exam could not be found.'
+        }}
+      </p>
+
+      <a routerLink="/exams">
+        Return to Exams
+      </a>
+
+    </div>
+
+  }
+
+</section>

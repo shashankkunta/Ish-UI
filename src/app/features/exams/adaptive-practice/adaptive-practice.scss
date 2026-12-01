@@ -1,0 +1,475 @@
+
+:host {
+  display: block;
+}
+
+.adaptive-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+  color: #0f172a;
+}
+
+/* ===================================== */
+/* HEADER */
+/* ===================================== */
+
+.adaptive-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 8px 0;
+    color: #0f172a;
+    font-size: 32px;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.6;
+  }
+}
+
+.eyebrow {
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ===================================== */
+/* PRACTICE SUMMARY */
+/* ===================================== */
+
+.practice-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-sizing: border-box;
+
+  span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  strong {
+    display: block;
+    margin-top: 12px;
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 800;
+  }
+}
+
+/* ===================================== */
+/* RECOMMENDED PRACTICE */
+/* ===================================== */
+
+.practice-section-title {
+  margin: 0 0 20px;
+  color: #0f172a;
+  font-size: 23px;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.practice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-sizing: border-box;
+
+  h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 21px;
+  }
+
+  p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  button {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: #4338ca;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #a5b4fc;
+      outline-offset: 3px;
+    }
+  }
+}
+
+.practice-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.topic-icon {
+  font-size: 28px;
+}
+
+.accuracy {
+  color: #b45309;
+  background: #fef3c7;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.subject {
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.practice-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ===================================== */
+/* PRACTICE PROGRESS */
+/* ===================================== */
+
+.adaptive-progress {
+  margin-top: 36px;
+
+  > h2 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 23px;
+  }
+
+  > p {
+    margin: 0 0 22px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  .practice-card .practice-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 4px 0 0;
+  }
+
+  .practice-card .summary-card {
+    padding: 14px;
+
+    strong {
+      font-size: 21px;
+    }
+  }
+}
+
+/* ===================================== */
+/* EMPTY AND ERROR STATES */
+/* ===================================== */
+
+.empty-state {
+  padding: 60px 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  text-align: center;
+
+  h2 {
+    color: #0f172a;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.6;
+  }
+}
+
+.retry-button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: #4338ca;
+  }
+}
+
+/* ===================================== */
+/* SKELETON BASE */
+/* ===================================== */
+
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 7px;
+
+  background-color: #e8edf5;
+
+  background-image: linear-gradient(
+    90deg,
+    #e8edf5 0%,
+    #f8fafc 45%,
+    #e8edf5 90%
+  );
+
+  background-size: 200% 100%;
+  animation: adaptiveShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes adaptiveShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===================================== */
+/* SUMMARY SKELETON */
+/* ===================================== */
+
+.skeleton-summary-card {
+  min-height: 112px;
+}
+
+.skeleton-summary-label {
+  width: 80%;
+  max-width: 180px;
+  height: 14px;
+}
+
+.skeleton-summary-value {
+  width: 75px;
+  height: 34px;
+  margin-top: 18px;
+}
+
+/* ===================================== */
+/* SECTION HEADING SKELETON */
+/* ===================================== */
+
+.skeleton-section-heading {
+  width: 235px;
+  max-width: 80%;
+  height: 25px;
+  margin-bottom: 20px;
+}
+
+/* ===================================== */
+/* PRACTICE CARD SKELETON */
+/* ===================================== */
+
+.skeleton-practice-card {
+  min-height: 320px;
+}
+
+.skeleton-topic-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.skeleton-accuracy {
+  width: 165px;
+  max-width: 65%;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.skeleton-subject {
+  width: 105px;
+  height: 13px;
+}
+
+.skeleton-topic-title {
+  width: 70%;
+  height: 25px;
+}
+
+.skeleton-description {
+  width: 95%;
+  height: 14px;
+}
+
+.skeleton-description-short {
+  width: 65%;
+  height: 14px;
+}
+
+.skeleton-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.skeleton-detail {
+  width: 130px;
+  max-width: 100%;
+  height: 14px;
+}
+
+.skeleton-practice-button {
+  width: 170px;
+  max-width: 100%;
+  height: 43px;
+  margin-top: auto;
+  border-radius: 10px;
+}
+
+/* ===================================== */
+/* PROGRESS CARD SKELETON */
+/* ===================================== */
+
+.skeleton-progress-card {
+  min-height: 285px;
+}
+
+.skeleton-mini-card {
+  min-height: 82px;
+  padding: 14px;
+}
+
+.skeleton-mini-label {
+  width: 75%;
+  height: 12px;
+}
+
+.skeleton-mini-value {
+  width: 65%;
+  height: 24px;
+  margin-top: 12px;
+}
+
+/* ===================================== */
+/* RESPONSIVE */
+/* ===================================== */
+
+@media (max-width: 1000px) {
+  .practice-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .adaptive-page {
+    padding: 16px;
+  }
+
+  .adaptive-header {
+    flex-direction: column;
+  }
+
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-card {
+    padding: 20px;
+  }
+
+  .adaptive-progress .practice-card .practice-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .practice-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .adaptive-progress .practice-card .practice-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* ===================================== */
+/* ACCESSIBILITY */
+/* ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: #e8edf5;
+  }
+}
+
+.common-button {
+     display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  color: #03085f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid black;
+  border-radius: 8px;
+  background-color: white;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: #4f46e5;
+    background-color: #eef2ff;
+    border-color: #4f46e5;
+    cursor: pointer;
+  }
+}

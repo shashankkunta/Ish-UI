@@ -2,13 +2,18 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "97f80709-26c1-4e08-8e2b-365db6d3a351"
   },
   "newProjectRoot": "projects",
   "projects": {
     "tutor-ui": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+  "@schematics/angular:component": {
+    "style": "scss"
+  }
+},
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -25,23 +30,51 @@
               }
             ],
             "styles": [
-              "src/styles.css"
-            ]
+              "src/styles.scss",
+              "node_modules/monaco-editor/min/vs/editor/editor.main.css",
+               "node_modules/prismjs/themes/prism-tomorrow.css"
+            ],
+            "loader": {
+  ".ttf": "file"
+}, 
+
+"scripts": [
+  "node_modules/prismjs/prism.js",
+
+  "node_modules/prismjs/components/prism-java.min.js",
+  "node_modules/prismjs/components/prism-python.min.js",
+  "node_modules/prismjs/components/prism-typescript.min.js",
+  "node_modules/prismjs/components/prism-sql.min.js",
+
+  "node_modules/prismjs/components/prism-scss.min.js",
+  "node_modules/prismjs/components/prism-json.min.js",
+  "node_modules/prismjs/components/prism-bash.min.js",
+  "node_modules/prismjs/components/prism-yaml.min.js",
+
+  "node_modules/prismjs/components/prism-c.min.js",
+  "node_modules/prismjs/components/prism-cpp.min.js",
+  "node_modules/prismjs/components/prism-csharp.min.js",
+
+  "node_modules/prismjs/components/prism-go.min.js",
+  "node_modules/prismjs/components/prism-rust.min.js",
+  "node_modules/prismjs/components/prism-kotlin.min.js"
+]
+
           },
           "configurations": {
             "production": {
               "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
-                }
-              ],
+  {
+    "type": "initial",
+    "maximumWarning": "1MB",
+    "maximumError": "2MB"
+  },
+  {
+    "type": "anyComponentStyle",
+    "maximumWarning": "50kB",
+    "maximumError": "75kB"
+  }
+],
               "outputHashing": "all"
             },
             "development": {
@@ -53,17 +86,20 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "tutor-ui:build:production"
-            },
-            "development": {
-              "buildTarget": "tutor-ui:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
+  "builder": "@angular/build:dev-server",
+  "options": {
+    "proxyConfig": "proxy.conf.json"
+  },
+  "configurations": {
+    "production": {
+      "buildTarget": "tutor-ui:build:production"
+    },
+    "development": {
+      "buildTarget": "tutor-ui:build:development"
+    }
+  },
+  "defaultConfiguration": "development"
+},
         "test": {
           "builder": "@angular/build:unit-test"
         }

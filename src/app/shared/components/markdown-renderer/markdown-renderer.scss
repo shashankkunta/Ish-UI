@@ -1,0 +1,1504 @@
+
+:host {
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  --markdown-text: #1f2937;
+  --markdown-heading: #111827;
+  --markdown-muted: #6b7280;
+  --markdown-border: #e5e7eb;
+  --markdown-surface: #f7f8fa;
+  --markdown-primary: #635bdb;
+
+}
+
+.markdown-renderer {
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--markdown-text);
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.8;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+// ==========================================
+// GENERATED MARKDOWN CONTENT
+// ==========================================
+
+:host ::ng-deep .markdown-renderer {
+
+  markdown {
+
+    display: block;
+
+    min-width: 0;
+
+  }
+
+
+  // ========================================
+  // PARAGRAPHS
+  // ========================================
+
+  p {
+
+    margin: 0 0 16px;
+
+    line-height: 1.8;
+
+  }
+
+
+  // ========================================
+  // HEADINGS
+  // ========================================
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+
+    margin: 24px 0 12px;
+
+    color: var(--markdown-heading);
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.02em;
+
+  }
+
+
+  h1 {
+
+    font-size: 26px;
+
+  }
+
+
+  h2 {
+
+    font-size: 22px;
+
+  }
+
+
+  h3 {
+
+    font-size: 19px;
+
+  }
+
+
+  h4 {
+
+    font-size: 17px;
+
+  }
+
+
+  h5,
+  h6 {
+
+    font-size: 15px;
+
+  }
+
+
+  // ========================================
+  // BOLD AND ITALIC TEXT
+  // ========================================
+
+  strong,
+  b {
+
+    font-weight: 650;
+
+    color: var(--markdown-heading);
+
+  }
+
+
+  em,
+  i {
+
+    font-style: italic;
+
+  }
+
+
+  del {
+
+    text-decoration: line-through;
+
+    color: var(--markdown-muted);
+
+  }
+
+
+  // ========================================
+  // UNORDERED AND ORDERED LISTS
+  // ========================================
+
+  ul,
+  ol {
+
+    margin: 12px 0 18px;
+
+    padding-left: 26px;
+
+  }
+
+
+  ul {
+
+    list-style-type: disc;
+
+  }
+
+
+  ol {
+
+    list-style-type: decimal;
+
+  }
+
+
+  li {
+
+    margin: 6px 0;
+
+    padding-left: 3px;
+
+    line-height: 1.75;
+
+  }
+
+
+  li::marker {
+
+    color: var(--markdown-muted);
+
+  }
+
+
+  li > p {
+
+    margin: 4px 0;
+
+  }
+
+
+  li > ul,
+  li > ol {
+
+    margin: 6px 0;
+
+  }
+
+
+  ul ul {
+
+    list-style-type: circle;
+
+  }
+
+
+  ul ul ul {
+
+    list-style-type: square;
+
+  }
+
+
+  // ========================================
+  // INLINE CODE
+  // ========================================
+
+  :not(pre) > code {
+
+    padding: 2px 6px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 5px;
+
+    background: #f3f4f6;
+
+    color: #374151;
+
+    font-family:
+      'SFMono-Regular',
+      Consolas,
+      'Liberation Mono',
+      Menlo,
+      monospace;
+
+    font-size: 0.88em;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+  }
+
+
+  // ========================================
+  // CODE BLOCKS
+  // ========================================
+
+  pre {
+
+    display: block;
+
+    max-width: 100%;
+
+    margin: 16px 0 22px;
+
+    padding: 18px 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #293548;
+
+    border-radius: 12px;
+
+    background: #111827;
+
+    color: #e5e7eb;
+
+    font-family:
+      'SFMono-Regular',
+      Consolas,
+      'Liberation Mono',
+      Menlo,
+      monospace;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    white-space: pre;
+
+    overflow-x: auto;
+
+    overflow-wrap: normal;
+
+    word-break: normal;
+
+    tab-size: 4;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #4b5563 transparent;
+
+  }
+
+
+  pre code {
+
+    display: block;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-family: inherit;
+
+    font-size: inherit;
+
+    font-weight: 400;
+
+    line-height: inherit;
+
+    white-space: pre;
+
+    overflow-wrap: normal;
+
+    word-break: normal;
+
+  }
+
+
+  // ========================================
+  // CODE BLOCK SCROLLBAR
+  // ========================================
+
+  pre::-webkit-scrollbar {
+
+    height: 7px;
+
+  }
+
+
+  pre::-webkit-scrollbar-thumb {
+
+    background: #4b5563;
+
+    border-radius: 8px;
+
+  }
+
+
+  pre::-webkit-scrollbar-track {
+
+    background: transparent;
+
+  }
+
+
+  // ========================================
+  // TABLES
+  // ========================================
+
+  table {
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 18px 0 22px;
+
+    border-collapse: collapse;
+
+    border-spacing: 0;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+
+  }
+
+
+  thead {
+
+    background: var(--markdown-surface);
+
+  }
+
+
+  th,
+  td {
+
+    min-width: 100px;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--markdown-border);
+
+    text-align: left;
+
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+
+  }
+
+
+  th {
+
+    color: var(--markdown-heading);
+
+    font-weight: 650;
+
+  }
+
+
+  td {
+
+    color: var(--markdown-text);
+
+  }
+
+
+  tbody tr:nth-child(even) {
+
+    background: #fafbfc;
+
+  }
+
+
+  // ========================================
+  // BLOCKQUOTES
+  // ========================================
+
+  blockquote {
+
+    margin: 18px 0;
+
+    padding: 12px 18px;
+
+    border-left: 4px solid #c7c4f5;
+
+    border-radius: 0 8px 8px 0;
+
+    background: #f8f8fc;
+
+    color: #4b5563;
+
+  }
+
+
+  blockquote p {
+
+    margin: 0 0 8px;
+
+  }
+
+
+  blockquote > :last-child {
+
+    margin-bottom: 0;
+
+  }
+
+
+  // ========================================
+  // HORIZONTAL DIVIDERS
+  // ========================================
+
+  hr {
+
+    height: 1px;
+
+    margin: 26px 0;
+
+    border: none;
+
+    background: var(--markdown-border);
+
+  }
+
+
+  // ========================================
+  // LINKS
+  // ========================================
+
+  a {
+
+    color: var(--markdown-primary);
+
+    font-weight: 500;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.15s ease;
+
+  }
+
+
+  a:hover {
+
+    color: #4338ca;
+
+  }
+
+
+  a:focus-visible {
+
+    outline: 2px solid var(--markdown-primary);
+
+    outline-offset: 3px;
+
+    border-radius: 2px;
+
+  }
+
+
+  // ========================================
+  // IMAGES
+  // ========================================
+
+  img {
+
+    display: block;
+
+    max-width: 100%;
+
+    height: auto;
+
+    margin: 16px 0;
+
+    border-radius: 10px;
+
+  }
+
+
+  // ========================================
+  // TASK LIST CHECKBOXES
+  // ========================================
+
+  input[type='checkbox'] {
+
+    margin-right: 8px;
+
+    accent-color: var(--markdown-primary);
+
+    vertical-align: middle;
+
+  }
+
+
+  // ========================================
+  // FIRST AND LAST ELEMENT SPACING
+  // ========================================
+
+  markdown > :first-child {
+
+    margin-top: 0;
+
+  }
+
+
+  markdown > :last-child {
+
+    margin-bottom: 0;
+
+  }
+
+}
+
+
+// ==========================================
+// TABLET RESPONSIVE STYLES
+// ==========================================
+
+@media (max-width: 900px) {
+
+  .markdown-renderer {
+
+    font-size: 14.5px;
+
+  }
+
+
+  :host ::ng-deep .markdown-renderer {
+
+    h1 {
+
+      font-size: 24px;
+
+    }
+
+
+    h2 {
+
+      font-size: 21px;
+
+    }
+
+
+    h3 {
+
+      font-size: 18px;
+
+    }
+
+
+    pre {
+
+      padding: 16px;
+
+      font-size: 12.5px;
+
+    }
+
+  }
+
+}
+
+
+// ==========================================
+// MOBILE RESPONSIVE STYLES
+// ==========================================
+
+@media (max-width: 600px) {
+
+  .markdown-renderer {
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+  }
+
+
+  :host ::ng-deep .markdown-renderer {
+
+    p {
+
+      margin-bottom: 14px;
+
+      line-height: 1.75;
+
+    }
+
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+
+      margin-top: 20px;
+
+      margin-bottom: 10px;
+
+    }
+
+
+    h1 {
+
+      font-size: 22px;
+
+    }
+
+
+    h2 {
+
+      font-size: 20px;
+
+    }
+
+
+    h3 {
+
+      font-size: 17px;
+
+    }
+
+
+    h4 {
+
+      font-size: 16px;
+
+    }
+
+
+    ul,
+    ol {
+
+      padding-left: 22px;
+
+    }
+
+
+    li {
+
+      margin: 5px 0;
+
+    }
+
+
+    pre {
+
+      margin: 14px 0 18px;
+
+      padding: 14px;
+
+      border-radius: 9px;
+
+      font-size: 12px;
+
+    }
+
+
+    table {
+
+      font-size: 12px;
+
+    }
+
+
+    th,
+    td {
+
+      min-width: 85px;
+
+      padding: 9px 12px;
+
+    }
+
+
+    blockquote {
+
+      padding: 10px 14px;
+
+    }
+
+
+    hr {
+
+      margin: 20px 0;
+
+    }
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host ::ng-deep .markdown-renderer {
+    a {
+      transition: none;
+    }
+  }
+}
+
+// ==========================================
+// ADVANCED CODE BLOCK THEME
+// ==========================================
+
+:host {
+
+  --ish-code-background: #111827;
+  --ish-code-header-background: #1f2937;
+
+  --ish-code-border: #303b4c;
+
+  --ish-code-text: #e5e7eb;
+  --ish-code-muted: #9ca3af;
+
+  --ish-code-button-hover: #374151;
+
+  --ish-code-success: #4ade80;
+  --ish-code-error: #f87171;
+
+}
+
+
+// ==========================================
+// ENHANCED CODE BLOCKS
+// ==========================================
+
+:host ::ng-deep .markdown-renderer {
+
+  // ========================================
+  // CODE BLOCK WRAPPER
+  // ========================================
+
+  .ish-code-wrapper {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 18px 0 22px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--ish-code-border);
+
+    border-radius: 12px;
+
+    background: var(--ish-code-background);
+
+    overflow: hidden;
+
+  }
+
+
+  // ========================================
+  // CODE BLOCK HEADER
+  // ========================================
+
+  .ish-code-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 8px 14px;
+
+    box-sizing: border-box;
+
+    border-bottom:
+      1px solid var(--ish-code-border);
+
+    background:
+      var(--ish-code-header-background);
+
+    color: var(--ish-code-text);
+
+    user-select: none;
+
+  }
+
+
+  // ========================================
+  // PROGRAMMING LANGUAGE LABEL
+  // ========================================
+
+  .ish-code-language {
+
+    display: block;
+
+    flex: 1;
+
+    min-width: 0;
+
+    color: var(--ish-code-muted);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.015em;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+  }
+
+
+  // ========================================
+  // COPY CODE BUTTON
+  // ========================================
+
+  .ish-code-copy-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 7px;
+
+    min-height: 30px;
+
+    min-width: 100px;
+
+    padding: 6px 10px;
+
+    border: 1px solid transparent;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--ish-code-text);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+
+  }
+
+
+  .ish-code-copy-button:hover:not(:disabled) {
+
+    background:
+      var(--ish-code-button-hover);
+
+    color: #ffffff;
+
+  }
+
+
+  .ish-code-copy-button:active:not(:disabled) {
+
+    background: #4b5563;
+
+  }
+
+
+  .ish-code-copy-button:focus-visible {
+
+    outline: 2px solid #a5b4fc;
+
+    outline-offset: 2px;
+
+  }
+
+
+  .ish-code-copy-button:disabled {
+
+    cursor: wait;
+
+    opacity: 0.65;
+
+  }
+
+
+  // ========================================
+  // COPY ICON
+  // ========================================
+
+  .ish-code-copy-button::before {
+
+    content: '';
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 15px;
+    height: 15px;
+
+    background-color: currentColor;
+
+    mask-image: url(
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E"
+    );
+
+    mask-repeat: no-repeat;
+
+    mask-position: center;
+
+    mask-size: contain;
+
+  }
+
+
+  // ========================================
+  // COPY BUTTON TEXT
+  // ========================================
+
+  .ish-code-copy-text {
+
+    display: inline-block;
+
+    line-height: 1.4;
+
+  }
+
+
+  // ========================================
+  // COPYING STATE
+  // ========================================
+
+  .ish-code-copy-button.is-copying {
+
+    color: var(--ish-code-muted);
+
+  }
+
+
+  // ========================================
+  // COPY SUCCESS STATE
+  // ========================================
+
+  .ish-code-copy-button.is-copied {
+
+    color: var(--ish-code-success);
+
+  }
+
+
+  .ish-code-copy-button.is-copied::before {
+
+    mask-image: url(
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E"
+    );
+
+  }
+
+
+  .ish-code-copy-button.is-copied:hover {
+
+    color: var(--ish-code-success);
+
+    background: rgba(74, 222, 128, 0.08);
+
+  }
+
+
+  // ========================================
+  // COPY ERROR STATE
+  // ========================================
+
+  .ish-code-copy-button.is-copy-error {
+
+    color: var(--ish-code-error);
+
+  }
+
+
+  .ish-code-copy-button.is-copy-error::before {
+
+    mask-image: url(
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E"
+    );
+
+  }
+
+
+  .ish-code-copy-button.is-copy-error:hover {
+
+    color: var(--ish-code-error);
+
+    background: rgba(248, 113, 113, 0.08);
+
+  }
+
+
+  // ========================================
+  // ENHANCED CODE CONTENT
+  // ========================================
+
+  .ish-code-wrapper > pre.ish-code-block {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 18px 20px;
+
+    box-sizing: border-box;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: var(--ish-code-background);
+
+    color: var(--ish-code-text);
+
+    font-family:
+      'SFMono-Regular',
+      Consolas,
+      'Liberation Mono',
+      Menlo,
+      monospace;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.75;
+
+    text-align: left;
+
+    text-shadow: none;
+
+    white-space: pre;
+
+    word-spacing: normal;
+
+    word-break: normal;
+
+    overflow-wrap: normal;
+
+    overflow-x: auto;
+
+    tab-size: 4;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #4b5563 transparent;
+
+  }
+
+
+  .ish-code-wrapper > pre.ish-code-block > code {
+
+    display: block;
+
+    min-width: max-content;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-family: inherit;
+
+    font-size: inherit;
+
+    font-weight: inherit;
+
+    line-height: inherit;
+
+    text-shadow: none;
+
+    white-space: pre;
+
+    word-break: normal;
+
+    overflow-wrap: normal;
+
+  }
+
+
+  // ========================================
+  // CODE SCROLLBAR
+  // ========================================
+
+  .ish-code-block::-webkit-scrollbar {
+
+    height: 7px;
+
+  }
+
+
+  .ish-code-block::-webkit-scrollbar-track {
+
+    background: transparent;
+
+  }
+
+
+  .ish-code-block::-webkit-scrollbar-thumb {
+
+    background: #4b5563;
+
+    border-radius: 8px;
+
+  }
+
+
+  .ish-code-block::-webkit-scrollbar-thumb:hover {
+
+    background: #6b7280;
+
+  }
+
+
+  // ========================================
+  // CODE TEXT SELECTION
+  // ========================================
+
+  .ish-code-block ::selection {
+
+    background: #374f78;
+
+    color: #ffffff;
+
+  }
+
+
+  // ========================================
+  // PRISM SYNTAX HIGHLIGHTING
+  // ========================================
+
+  .ish-code-block {
+
+    .token.comment,
+    .token.prolog,
+    .token.doctype,
+    .token.cdata {
+
+      color: #94a3b8;
+
+      font-style: italic;
+
+    }
+
+
+    .token.punctuation {
+
+      color: #cbd5e1;
+
+    }
+
+
+    .token.keyword,
+    .token.atrule,
+    .token.selector {
+
+      color: #c4a7e7;
+
+    }
+
+
+    .token.string,
+    .token.char,
+    .token.attr-value,
+    .token.regex,
+    .token.inserted {
+
+      color: #86d9a1;
+
+    }
+
+
+    .token.number,
+    .token.boolean,
+    .token.constant,
+    .token.symbol {
+
+      color: #f8c555;
+
+    }
+
+
+    .token.function,
+    .token.function-variable {
+
+      color: #f2d38a;
+
+    }
+
+
+    .token.class-name,
+    .token.builtin,
+    .token.namespace {
+
+      color: #67cdcc;
+
+    }
+
+
+    .token.operator,
+    .token.entity,
+    .token.url {
+
+      color: #89ddff;
+
+      background: transparent;
+
+    }
+
+
+    .token.property,
+    .token.tag,
+    .token.deleted {
+
+      color: #f28b9d;
+
+    }
+
+
+    .token.attr-name,
+    .token.variable,
+    .token.parameter {
+
+      color: #e5c07b;
+
+    }
+
+
+    .token.important,
+    .token.bold {
+
+      font-weight: 600;
+
+    }
+
+
+    .token.italic {
+
+      font-style: italic;
+
+    }
+
+  }
+
+
+  // ========================================
+  // FIRST AND LAST CODE BLOCK SPACING
+  // ========================================
+
+  markdown > .ish-code-wrapper:first-child {
+
+    margin-top: 0;
+
+  }
+
+
+  markdown > .ish-code-wrapper:last-child {
+
+    margin-bottom: 0;
+
+  }
+
+}
+
+
+// ==========================================
+// TABLET RESPONSIVE CODE BLOCKS
+// ==========================================
+
+@media (max-width: 900px) {
+
+  :host ::ng-deep .markdown-renderer {
+
+    .ish-code-wrapper {
+
+      margin: 16px 0 20px;
+
+    }
+
+
+    .ish-code-wrapper > pre.ish-code-block {
+
+      padding: 16px;
+
+      font-size: 12.5px;
+
+    }
+
+  }
+
+}
+
+
+// ==========================================
+// MOBILE RESPONSIVE CODE BLOCKS
+// ==========================================
+
+@media (max-width: 600px) {
+
+  :host ::ng-deep .markdown-renderer {
+
+    .ish-code-wrapper {
+
+      margin: 14px 0 18px;
+
+      border-radius: 9px;
+
+    }
+
+
+    .ish-code-header {
+
+      min-height: 42px;
+
+      padding: 6px 10px;
+
+      gap: 8px;
+
+    }
+
+
+    .ish-code-language {
+
+      font-size: 11px;
+
+    }
+
+
+    .ish-code-copy-button {
+
+      min-width: 90px;
+
+      min-height: 32px;
+
+      padding: 6px 8px;
+
+      font-size: 11px;
+
+    }
+
+
+    .ish-code-copy-button::before {
+
+      width: 14px;
+      height: 14px;
+
+    }
+
+
+    .ish-code-wrapper > pre.ish-code-block {
+
+      padding: 14px;
+
+      font-size: 12px;
+
+      line-height: 1.65;
+
+    }
+
+  }
+
+}
+
+
+// ==========================================
+// REDUCED MOTION ACCESSIBILITY
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host ::ng-deep .markdown-renderer {
+
+    .ish-code-copy-button {
+
+      transition: none;
+
+    }
+
+  }
+
+}
+
+.markdown-renderer.is-streaming {
+
+  min-height: 1em;
+
+}

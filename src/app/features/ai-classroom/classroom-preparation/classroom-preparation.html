@@ -1,0 +1,502 @@
+<section
+  class="preparation-page"
+  aria-labelledby="preparation-title"
+>
+  <div class="preparation-card">
+
+    <!-- ====================================== -->
+    <!-- HEADER -->
+    <!-- ====================================== -->
+
+    <div class="preparation-header">
+
+      <div
+        class="teacher-orb"
+        [class.teacher-orb-ready]="isReady()"
+        [class.teacher-orb-error]="hasError()"
+      >
+
+        @if (!isReady() && !hasError()) {
+          <div class="orb-ring"></div>
+          <div class="orb-ring orb-ring-secondary"></div>
+        }
+
+        <div class="teacher-icon">
+
+          <mat-icon>
+            {{
+              isReady()
+                ? 'check_circle'
+                : hasError()
+                  ? 'error_outline'
+                  : 'school'
+            }}
+          </mat-icon>
+
+        </div>
+
+      </div>
+
+      <div class="preparation-eyebrow">
+        <span class="eyebrow-dot"></span>
+        ISH AI CLASSROOM
+      </div>
+
+      <h1 id="preparation-title">
+        {{ statusTitle() }}
+      </h1>
+
+      @if (lessonTitle()) {
+
+        <div class="lesson-title">
+          {{ lessonTitle() }}
+        </div>
+
+      }
+
+      <p
+        class="preparation-description"
+        aria-live="polite"
+      >
+        {{ statusMessage() }}
+      </p>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- GENERATION PROGRESS -->
+    <!-- ====================================== -->
+
+    <div class="progress-section">
+
+      <div class="progress-header">
+
+        <div class="progress-value">
+
+          {{ progressPercentage() }}
+
+          <span>%</span>
+
+        </div>
+
+        <div class="progress-label">
+
+          @if (totalSections() > 0) {
+
+            {{ completedSections() }}
+            of
+            {{ totalSections() }}
+            sections prepared
+
+          } @else {
+
+            Preparing lesson plan
+
+          }
+
+        </div>
+
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Classroom preparation progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="progressPercentage()"
+      >
+
+        <div
+          class="progress-fill"
+          [class.progress-fill-ready]="isReady()"
+          [class.progress-fill-error]="hasError()"
+          [style.width.%]="progressPercentage()"
+        ></div>
+
+        @if (
+          isPlanning() &&
+          !hasError() &&
+          !isReady() &&
+          progressPercentage() === 0
+        ) {
+
+          <div class="progress-indeterminate"></div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- SECTION STATISTICS -->
+    <!-- ====================================== -->
+
+    @if (totalSections() > 0) {
+
+      <div class="section-statistics">
+
+        <div class="stat-card completed-stat">
+
+          <div class="stat-icon">
+            <mat-icon>check_circle_outline</mat-icon>
+          </div>
+
+          <strong>{{ completedSections() }}</strong>
+
+          <span>Completed</span>
+
+        </div>
+
+        <div class="stat-card generating-stat">
+
+          <div class="stat-icon">
+            <mat-icon>auto_awesome</mat-icon>
+          </div>
+
+          <strong>{{ generatingSections() }}</strong>
+
+          <span>Generating</span>
+
+        </div>
+
+        <div class="stat-card pending-stat">
+
+          <div class="stat-icon">
+            <mat-icon>schedule</mat-icon>
+          </div>
+
+          <strong>{{ pendingSections() }}</strong>
+
+          <span>Pending</span>
+
+        </div>
+
+        @if (failedSections() > 0) {
+
+          <div class="stat-card failed-stat">
+
+            <div class="stat-icon">
+              <mat-icon>error_outline</mat-icon>
+            </div>
+
+            <strong>{{ failedSections() }}</strong>
+
+            <span>Interrupted</span>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+    <!-- ====================================== -->
+    <!-- PREPARATION MILESTONES -->
+    <!-- ====================================== -->
+
+    <div class="milestone-section">
+
+      <h2>Classroom preparation</h2>
+
+      <!-- Lesson planning -->
+
+      <div
+        class="milestone"
+        [class.milestone-complete]="planPrepared()"
+        [class.milestone-active]="
+          isPlanning() &&
+          !planPrepared() &&
+          !hasError()
+        "
+      >
+
+        <div class="milestone-icon">
+
+          <mat-icon>
+            {{
+              planPrepared()
+                ? 'check'
+                : 'description'
+            }}
+          </mat-icon>
+
+        </div>
+
+        <div class="milestone-content">
+
+          <strong>Educational lesson plan</strong>
+
+          <span>
+            Organizing concepts, objectives and prerequisites
+          </span>
+
+        </div>
+
+        @if (planPrepared()) {
+
+          <span class="milestone-status done">
+            Done
+          </span>
+
+        } @else if (isPlanning() && !hasError()) {
+
+          <span class="small-spinner"></span>
+
+        }
+
+      </div>
+
+      <!-- Teaching content -->
+
+      <div
+        class="milestone"
+        [class.milestone-complete]="contentPrepared()"
+        [class.milestone-active]="
+          isGenerating() && !hasError()
+        "
+      >
+
+        <div class="milestone-icon">
+
+          <mat-icon>
+            {{
+              contentPrepared()
+                ? 'check'
+                : 'menu_book'
+            }}
+          </mat-icon>
+
+        </div>
+
+        <div class="milestone-content">
+
+          <strong>Comprehensive teaching content</strong>
+
+          <span>
+            Preparing theory, examples and visual demonstrations
+          </span>
+
+        </div>
+
+        @if (contentPrepared()) {
+
+          <span class="milestone-status done">
+            Done
+          </span>
+
+        } @else if (isGenerating() && !hasError()) {
+
+          <span class="small-spinner"></span>
+
+        }
+
+      </div>
+
+      <!-- Validation and publication -->
+
+      <div
+        class="milestone"
+        [class.milestone-complete]="isReady()"
+        [class.milestone-active]="
+          isPublishing() && !hasError()
+        "
+      >
+
+        <div class="milestone-icon">
+
+          <mat-icon>
+            {{
+              isReady()
+                ? 'check'
+                : 'verified'
+            }}
+          </mat-icon>
+
+        </div>
+
+        <div class="milestone-content">
+
+          <strong>Classroom validation</strong>
+
+          <span>
+            Checking generated content and publishing the lesson
+          </span>
+
+        </div>
+
+        @if (isReady()) {
+
+          <span class="milestone-status done">
+            Done
+          </span>
+
+        } @else if (isPublishing() && !hasError()) {
+
+          <span class="small-spinner"></span>
+
+        }
+
+      </div>
+
+      <!-- Ready -->
+
+      <div
+        class="milestone"
+        [class.milestone-complete]="isReady()"
+      >
+
+        <div class="milestone-icon">
+
+          <mat-icon>
+            {{
+              isReady()
+                ? 'check'
+                : 'school'
+            }}
+          </mat-icon>
+
+        </div>
+
+        <div class="milestone-content">
+
+          <strong>Ready to start learning</strong>
+
+          <span>
+            Opening your interactive AI classroom
+          </span>
+
+        </div>
+
+        @if (isReady()) {
+
+          <span class="milestone-status done">
+            Done
+          </span>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ERROR AND RETRY -->
+    <!-- ====================================== -->
+
+    @if (hasError()) {
+
+      <div
+        class="feedback-panel error-panel"
+        role="alert"
+      >
+
+        <mat-icon>error_outline</mat-icon>
+
+        <div class="feedback-content">
+
+          <strong>
+            Classroom preparation interrupted
+          </strong>
+
+          <p>{{ statusMessage() }}</p>
+
+          @if (completedSections() > 0) {
+
+            <p>
+              Your completed teaching sections have
+              been saved.
+            </p>
+
+          }
+
+        </div>
+
+      </div>
+
+      @if (canRetry()) {
+
+        <button
+          type="button"
+          class="retry-button"
+          [disabled]="loading()"
+          (click)="retry()"
+        >
+
+          <mat-icon>refresh</mat-icon>
+
+          Retry preparation
+
+        </button>
+
+      } @else if (!loading()) {
+
+        <p class="recovery-message">
+          Follow the message above before trying again.
+        </p>
+
+      }
+
+    } @else if (isReady()) {
+
+      <!-- ==================================== -->
+      <!-- SUCCESS -->
+      <!-- ==================================== -->
+
+      <div
+        class="feedback-panel success-panel"
+        role="status"
+      >
+
+        <mat-icon>check_circle</mat-icon>
+
+        <div class="feedback-content">
+
+          <strong>Your classroom is ready!</strong>
+
+          <p>
+            Ish is opening your personalized lesson.
+          </p>
+
+        </div>
+
+      </div>
+
+    } @else {
+
+      <!-- ==================================== -->
+      <!-- BACKGROUND GENERATION INFORMATION -->
+      <!-- ==================================== -->
+
+      <div class="feedback-panel information-panel">
+
+        <mat-icon>info_outline</mat-icon>
+
+        <div class="feedback-content">
+
+          <strong>Take your time</strong>
+
+          <p>
+            You can leave this page and return later.
+            Ish will continue preparing your classroom
+            while the backend is running.
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+    <div class="preparation-footer">
+
+      <mat-icon>auto_awesome</mat-icon>
+
+      <span>Personalized learning powered by Ish</span>
+
+    </div>
+
+  </div>
+</section>

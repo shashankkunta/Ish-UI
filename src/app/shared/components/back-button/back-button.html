@@ -1,0 +1,21 @@
+<button
+  type="button"
+  class="back-button"
+  [disabled]="disabled() || navigating()"
+  [attr.aria-label]="label()"
+  [attr.aria-busy]="navigating()"
+  (click)="goBack()"
+>
+  <mat-icon aria-hidden="true">
+    {{ icon() }}
+  </mat-icon>
+
+  <span>{{ label() }}</span>
+
+</button>
+
+@if (navigationError()) {
+  <span class="navigation-error" role="alert">
+    Unable to navigate back. Please try again.
+  </span>
+}

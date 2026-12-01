@@ -1,0 +1,297 @@
+
+<section class="notification-settings">
+
+  <header class="settings-header">
+    <div class="heading-icon">
+      <span class="material-icons">notifications_active</span>
+    </div>
+
+    <div>
+      <h2>Notification Settings</h2>
+      <p>Choose how and when Tutor AI contacts you.</p>
+    </div>
+  </header>
+
+  
+@if (loading()) {
+
+  <div
+    class="notification-skeleton"
+    role="status"
+    aria-label="Loading notification preferences"
+    aria-busy="true"
+  >
+
+    <!-- NOTIFICATION CHANNELS -->
+    <div class="settings-section" aria-hidden="true">
+
+      <div class="notification-skeleton-heading">
+        <div class="notification-skeleton-block skeleton-section-title"></div>
+        <div class="notification-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      @for (item of [1, 2]; track item) {
+
+        <div class="skeleton-toggle-row">
+
+          <div class="skeleton-toggle-copy">
+            <div class="notification-skeleton-block skeleton-toggle-title"></div>
+            <div class="notification-skeleton-block skeleton-toggle-description"></div>
+          </div>
+
+          <div class="notification-skeleton-block skeleton-checkbox"></div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- LEARNING NOTIFICATIONS -->
+    <div class="settings-section" aria-hidden="true">
+
+      <div class="notification-skeleton-heading">
+        <div class="notification-skeleton-block skeleton-section-title"></div>
+        <div class="notification-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      @for (item of [1, 2, 3]; track item) {
+
+        <div class="skeleton-toggle-row">
+
+          <div class="skeleton-toggle-copy">
+            <div class="notification-skeleton-block skeleton-toggle-title"></div>
+            <div class="notification-skeleton-block skeleton-toggle-description"></div>
+          </div>
+
+          <div class="notification-skeleton-block skeleton-checkbox"></div>
+
+        </div>
+
+      }
+
+      <div class="notification-skeleton-block skeleton-availability-note"></div>
+
+    </div>
+
+    <!-- STUDY REMINDER SCHEDULE -->
+    <div class="settings-section" aria-hidden="true">
+
+      <div class="notification-skeleton-heading">
+        <div class="notification-skeleton-block skeleton-section-title"></div>
+        <div class="notification-skeleton-block skeleton-section-description"></div>
+      </div>
+
+      <!-- REMINDER TIME AND TIME ZONE -->
+      <div class="form-grid">
+
+        @for (item of [1, 2]; track item) {
+
+          <div class="skeleton-form-group">
+
+            <div class="notification-skeleton-block skeleton-field-label"></div>
+
+            <div class="notification-skeleton-block skeleton-field-input"></div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- PREFERRED REMINDER DAYS -->
+      <div class="skeleton-days-section">
+
+        <div class="notification-skeleton-block skeleton-days-label"></div>
+
+        <div class="days-grid">
+
+          @for (day of [1, 2, 3, 4, 5, 6, 7]; track day) {
+
+            <div class="notification-skeleton-block skeleton-day"></div>
+
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SAVE BUTTON -->
+    <div class="form-actions skeleton-form-actions" aria-hidden="true">
+
+      <div class="notification-skeleton-block skeleton-save-button"></div>
+
+    </div>
+
+  </div>
+
+} @else if (preferences; as settings) {
+
+
+    @if (error()) {
+      <div class="alert error" role="alert">{{ error() }}</div>
+    }
+
+    @if (success()) {
+      <div class="alert success" role="status">{{ success() }}</div>
+    }
+
+    <form #notificationForm="ngForm" (ngSubmit)="save()">
+
+      <div class="settings-section">
+        <h3>Notification Channels</h3>
+        <p class="section-description">
+          Control which communication methods Tutor AI may use.
+        </p>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Email Notifications</strong>
+            <p>Allow Tutor AI to send notifications to your account email.</p>
+          </div>
+          <input
+            type="checkbox"
+            name="emailEnabled"
+            [(ngModel)]="settings.emailEnabled"
+            aria-label="Enable email notifications"
+          />
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Browser Push Notifications</strong>
+            <p>Available after browser push delivery is configured.</p>
+          </div>
+          <input
+            type="checkbox"
+            disabled
+            aria-label="Browser push notifications unavailable"
+          />
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Learning Notifications</h3>
+        <p class="section-description">
+          Choose the learning updates you want to receive.
+        </p>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Study Reminders</strong>
+            <p>Receive scheduled reminders to continue studying.</p>
+          </div>
+          <input
+            type="checkbox"
+            name="studyReminders"
+            [(ngModel)]="settings.studyReminders"
+            aria-label="Enable study reminders"
+          />
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Exam Reminders</strong>
+            <p>Save your preference for upcoming exam alerts.</p>
+          </div>
+          <input
+            type="checkbox"
+            name="examReminders"
+            [(ngModel)]="settings.examReminders"
+            aria-label="Enable exam reminders"
+          />
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Learning Progress Updates</strong>
+            <p>Save your preference for learning milestone updates.</p>
+          </div>
+          <input
+            type="checkbox"
+            name="progressUpdates"
+            [(ngModel)]="settings.progressUpdates"
+            aria-label="Enable progress updates"
+          />
+        </div>
+
+        <p class="availability-note">
+          Exam and progress notification delivery will be connected
+          when the exam and progress event systems are implemented.
+        </p>
+      </div>
+
+      <div class="settings-section">
+        <h3>Study Reminder Schedule</h3>
+        <p class="section-description">
+          Choose when your study reminder emails should arrive.
+        </p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reminderTime">Reminder Time</label>
+            <input
+              id="reminderTime"
+              type="time"
+              name="reminderTime"
+              [(ngModel)]="settings.reminderTime"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="timeZone">Time Zone</label>
+            <select
+              id="timeZone"
+              name="timeZone"
+              [(ngModel)]="settings.timeZone"
+              required
+            >
+              @for (zone of timeZones; track zone.value) {
+                <option [value]="zone.value">{{ zone.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Reminder Days</label>
+
+          <div class="days-grid">
+            @for (day of days; track day.value) {
+              <button
+                type="button"
+                class="day-button"
+                [class.selected]="hasDay(day.value)"
+                [attr.aria-pressed]="hasDay(day.value)"
+                (click)="toggleDay(day.value)"
+              >
+                {{ day.label }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="saving() || notificationForm.invalid"
+        >
+          <span class="material-icons">save</span>
+          {{ saving() ? 'Saving...' : 'Save Notification Settings' }}
+        </button>
+      </div>
+    </form>
+
+  } @else {
+    <div class="loading-state">
+      <p>Notification preferences are unavailable.</p>
+      <button type="button" (click)="load()">Try Again</button>
+    </div>
+  }
+
+</section>

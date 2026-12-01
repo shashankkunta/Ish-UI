@@ -1,0 +1,1129 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+
+// ============================================
+// DESIGN VARIABLES
+// ============================================
+
+$primary: #03085f;
+$accent: #4f46e5;
+$accent-light: #eef2ff;
+
+$text: #0f172a;
+$muted: #64748b;
+$border: #e2e8f0;
+$surface: #f8fafc;
+
+$editor-bg: #1e1e1e;
+$editor-panel: #252526;
+$editor-border: #383838;
+
+
+// ============================================
+// MAIN VISUAL CARD
+// ============================================
+
+.visual-card {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid $border;
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.visual-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  margin-bottom: 16px;
+}
+
+.visual-heading-content {
+  min-width: 0;
+
+  .eyebrow {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: $accent;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+  }
+
+  h3 {
+    margin: 0;
+
+    color: $text;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+.visual-tag {
+  flex-shrink: 0;
+
+  padding: 6px 11px;
+
+  background: $accent-light;
+  color: $accent;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.visual-description {
+  margin: 0 0 16px;
+
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.75;
+
+  overflow-wrap: anywhere;
+}
+
+.visual-workspace {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+
+// ============================================
+// DIAGRAM WORKSPACE
+// ============================================
+
+.diagram-workspace {
+  display: block;
+
+  max-height: 540px;
+  padding: 16px 0;
+
+  overflow: auto;
+
+  background-color: #ffffff;
+
+  background-image:
+    radial-gradient(
+      #e2e8f0 0.8px,
+      transparent 0.8px
+    );
+
+  background-size: 18px 18px;
+
+  scroll-behavior: smooth;
+}
+
+.connected-diagram {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+}
+
+.diagram-connection {
+  fill: none;
+
+  stroke: #94a3b8;
+  stroke-width: 2.2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition:
+    stroke 180ms ease,
+    stroke-width 180ms ease;
+
+  &.active {
+    stroke: $accent;
+    stroke-width: 3.5;
+  }
+}
+
+.connection-label {
+  fill: #475569;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.diagram-node {
+
+  .node-shape {
+    fill: #ffffff;
+    stroke: #94a3b8;
+    stroke-width: 2;
+
+    transition:
+      fill 200ms ease,
+      stroke 200ms ease,
+      stroke-width 200ms ease;
+  }
+
+  .node-label {
+    fill: $text;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    pointer-events: none;
+  }
+
+  &.active {
+
+    .node-shape {
+      fill: #e0e7ff;
+      stroke: $accent;
+      stroke-width: 3.5;
+    }
+
+    .node-label {
+      fill: $primary;
+      font-weight: 800;
+    }
+  }
+}
+
+
+// ============================================
+// CODE STUDIO
+// ============================================
+
+.code-studio {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  background: $editor-bg;
+  border: 1px solid $editor-border;
+  border-radius: 10px;
+
+  color: #d4d4d4;
+}
+
+.studio-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  padding: 11px 13px;
+
+  background: #181818;
+  border-bottom: 1px solid $editor-border;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window-dot {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  &.red {
+    background: #ff5f57;
+  }
+
+  &.yellow {
+    background: #febc2e;
+  }
+
+  &.green {
+    background: #28c840;
+  }
+}
+
+.studio-title {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.studio-mode {
+  color: #94a3b8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.editor-tabs {
+  display: flex;
+  align-items: stretch;
+
+  background: $editor-panel;
+  border-bottom: 1px solid $editor-border;
+}
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 100px;
+  max-width: 100%;
+
+  padding: 10px 15px;
+
+  font-size: 12px;
+  color: #cccccc;
+
+  border-right: 1px solid $editor-border;
+
+  .material-icons {
+    color: #75beff;
+    font-size: 17px;
+  }
+
+  &.active {
+    background: $editor-bg;
+    border-top: 2px solid #007acc;
+  }
+}
+
+.code-workspace {
+  min-width: 0;
+  max-height: 480px;
+
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  scroll-behavior: smooth;
+}
+
+.lesson-code {
+  min-width: max-content;
+
+  padding: 12px 0;
+
+  font-family:
+    'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.code-line {
+  display: flex;
+  align-items: flex-start;
+
+  min-height: 25px;
+
+  border-left: 3px solid transparent;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+
+  &.active {
+    background: rgba(38, 79, 120, 0.7);
+    border-left-color: #60a5fa;
+
+    .line-number {
+      color: #ffffff;
+    }
+  }
+}
+
+.line-number {
+  flex-shrink: 0;
+
+  width: 45px;
+
+  padding-right: 12px;
+
+  box-sizing: border-box;
+
+  color: #858585;
+  text-align: right;
+
+  font-size: 12px;
+  user-select: none;
+}
+
+.line-content {
+  display: block;
+
+  min-width: 0;
+  padding-right: 20px;
+
+  white-space: pre;
+}
+
+.token-plain {
+  color: #d4d4d4;
+}
+
+.token-keyword {
+  color: #569cd6;
+}
+
+.token-string {
+  color: #ce9178;
+}
+
+.token-number {
+  color: #b5cea8;
+}
+
+.token-comment {
+  color: #6a9955;
+}
+
+
+// ============================================
+// VARIABLE WATCH
+// ============================================
+
+.variable-panel {
+  padding: 14px;
+
+  background: $editor-panel;
+  border-top: 1px solid $editor-border;
+}
+
+.studio-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: #cbd5e1;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+
+  .material-icons {
+    font-size: 16px;
+    color: #94a3b8;
+  }
+}
+
+.variable-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(100px, 1fr));
+
+  gap: 10px;
+}
+
+.variable-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 12px;
+
+  background: #1e1e1e;
+  border: 1px solid #3c3c3c;
+  border-radius: 7px;
+
+  .variable-name {
+    color: #9cdcfe;
+    font-family: monospace;
+    font-size: 12px;
+  }
+
+  strong {
+    color: #b5cea8;
+    font-family: monospace;
+    font-size: 18px;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+
+// ============================================
+// TERMINAL
+// ============================================
+
+.terminal-panel {
+  padding: 14px;
+
+  background: #181818;
+  border-top: 1px solid $editor-border;
+}
+
+.terminal-output {
+  margin: 0 0 10px;
+
+  color: #b5cea8;
+
+  font-family:
+    'SFMono-Regular',
+    Consolas,
+    monospace;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-note {
+  color: #858585;
+  font-size: 10px;
+}
+
+.editor-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  padding: 6px 12px;
+
+  background: #007acc;
+  color: #ffffff;
+
+  font-size: 10px;
+}
+
+.editor-status-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+// ============================================
+// EQUATION WORKSPACE
+// ============================================
+
+.equation-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+  padding: 20px;
+}
+
+.equation-step {
+  width: 100%;
+  max-width: 520px;
+
+  padding: 18px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  text-align: center;
+
+  &.active {
+    border-color: #818cf8;
+    background: #f5f7ff;
+
+    box-shadow:
+      0 0 0 2px rgba(99, 102, 241, 0.08);
+  }
+}
+
+.equation-step-number {
+  color: $muted;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.equation-expression {
+  margin: 12px 0;
+
+  color: $primary;
+
+  font-family:
+    'Cambria Math',
+    'Times New Roman',
+    serif;
+
+  font-size: 27px;
+  font-weight: 600;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.equation-explanation {
+  margin: 0;
+
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.equation-arrow {
+  color: #94a3b8;
+  font-size: 20px;
+}
+
+
+// ============================================
+// GRAPH WORKSPACE
+// ============================================
+
+.graph-workspace,
+.chart-workspace {
+  padding: 12px;
+  background: #ffffff;
+}
+
+.graph-expression {
+  margin: 10px 0;
+
+  color: $primary;
+
+  font-family:
+    'Cambria Math',
+    'Times New Roman',
+    serif;
+
+  font-size: 25px;
+  font-weight: 600;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.educational-graph,
+.educational-chart {
+  display: block;
+
+  width: 100%;
+  min-width: 300px;
+  height: auto;
+}
+
+.graph-grid-line {
+  stroke: #e2e8f0;
+  stroke-width: 1;
+}
+
+.graph-axis {
+  stroke: #64748b;
+  stroke-width: 1.6;
+}
+
+.graph-tick {
+  fill: #64748b;
+  font-size: 11px;
+}
+
+.graph-axis-label {
+  fill: $text;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.graph-curve {
+  fill: none;
+
+  stroke: $accent;
+  stroke-width: 3;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.graph-point {
+  fill: $accent;
+}
+
+.graph-point-label {
+  fill: $text;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.graph-guide {
+  stroke: #818cf8;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.active-graph-point {
+  fill: #f59e0b;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.graph-point-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 12px;
+
+  background: $accent-light;
+  border-radius: 8px;
+
+  span {
+    color: $muted;
+    font-size: 12px;
+  }
+
+  strong {
+    color: $primary;
+    font-size: 15px;
+  }
+}
+
+
+// ============================================
+// TABLE WORKSPACE
+// ============================================
+
+.table-workspace {
+  background: #ffffff;
+  max-height: 480px;
+}
+
+.educational-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 13px;
+
+  th {
+    position: sticky;
+    top: 0;
+
+    padding: 13px 16px;
+
+    background: $primary;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 16px;
+
+    color: #334155;
+    border-bottom: 1px solid $border;
+
+    overflow-wrap: anywhere;
+  }
+
+  tbody {
+
+    tr:nth-child(even) {
+      background: $surface;
+    }
+
+    tr.active {
+      background: #e0e7ff;
+
+      td {
+        color: $primary;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.table-footer {
+  padding: 10px 14px;
+
+  background: $surface;
+  color: $muted;
+
+  font-size: 11px;
+}
+
+
+// ============================================
+// CHART WORKSPACE
+// ============================================
+
+.chart-bar {
+  fill: #818cf8;
+
+  transition:
+    fill 180ms ease,
+    opacity 180ms ease;
+
+  &.active {
+    fill: $primary;
+  }
+}
+
+.chart-line-point {
+  fill: $accent;
+  stroke: #ffffff;
+  stroke-width: 2;
+
+  &.active {
+    fill: #f59e0b;
+    stroke: $primary;
+  }
+}
+
+.chart-value {
+  fill: $text;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chart-label {
+  fill: $muted;
+  font-size: 10px;
+}
+
+.chart-legend {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(120px, 1fr));
+
+  gap: 8px;
+}
+
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  padding: 9px;
+
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 7px;
+
+  font-size: 11px;
+
+  span {
+    color: $muted;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    color: $primary;
+  }
+
+  &.active {
+    background: $accent-light;
+    border-color: #818cf8;
+  }
+}
+
+
+// ============================================
+// TIMELINE
+// ============================================
+
+.timeline-workspace {
+  padding: 22px;
+}
+
+.timeline-item {
+  position: relative;
+
+  padding: 0 0 24px 30px;
+
+  border-left: 2px solid #cbd5e1;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+
+  &.active {
+
+    .timeline-marker {
+      background: $accent;
+      border-color: $accent;
+    }
+
+    .timeline-content {
+      background: $accent-light;
+      border-color: #818cf8;
+    }
+  }
+}
+
+.timeline-marker {
+  position: absolute;
+
+  top: 16px;
+  left: -8px;
+
+  width: 14px;
+  height: 14px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 3px solid #94a3b8;
+  border-radius: 50%;
+}
+
+.timeline-content {
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid $border;
+  border-radius: 9px;
+
+  h4 {
+    margin: 5px 0 0;
+
+    color: $text;
+    font-size: 15px;
+  }
+
+  p {
+    margin: 8px 0 0;
+
+    color: $muted;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+.timeline-date {
+  color: $accent;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+// ============================================
+// IMAGES
+// ============================================
+
+.image-workspace {
+  padding: 12px;
+  background: #ffffff;
+}
+
+.visual-image {
+  display: block;
+
+  width: 100%;
+  max-height: 500px;
+
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+
+// ============================================
+// CURRENT TEACHER NARRATION
+// ============================================
+
+.visual-narration {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+
+  background: #f5f7ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+
+  .narration-icon {
+    flex-shrink: 0;
+
+    color: $accent;
+    font-size: 21px;
+  }
+
+  .narration-label {
+    color: $accent;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  p {
+    margin: 5px 0 0;
+
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+
+// ============================================
+// EMPTY STATES
+// ============================================
+
+.visual-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 150px;
+  padding: 24px;
+
+  color: $muted;
+
+  font-size: 13px;
+  text-align: center;
+
+  .material-icons {
+    color: #94a3b8;
+    font-size: 34px;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.7;
+  }
+}
+
+
+// ============================================
+// RESPONSIVE
+// ============================================
+
+@media (max-width: 600px) {
+
+  .visual-card {
+    padding: 10px;
+  }
+
+  .visual-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .visual-heading-content h3 {
+    font-size: 16px;
+  }
+
+  .visual-description {
+    font-size: 13px;
+  }
+
+  .diagram-workspace {
+    max-height: 400px;
+  }
+
+  .connected-diagram {
+    min-width: 360px;
+  }
+
+  .studio-mode {
+    display: none;
+  }
+
+  .studio-title {
+    font-size: 11px;
+  }
+
+  .lesson-code {
+    font-size: 12px;
+  }
+
+  .line-number {
+    width: 34px;
+    padding-right: 8px;
+  }
+
+  .code-workspace {
+    max-height: 360px;
+  }
+
+  .equation-workspace {
+    padding: 12px;
+  }
+
+  .equation-expression {
+    font-size: 22px;
+  }
+
+  .graph-workspace,
+  .chart-workspace {
+    padding: 6px;
+  }
+
+  .editor-status-right {
+    gap: 8px;
+  }
+
+  .visual-narration {
+    padding: 11px;
+  }
+
+  .educational-table {
+    th,
+    td {
+      padding: 10px 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

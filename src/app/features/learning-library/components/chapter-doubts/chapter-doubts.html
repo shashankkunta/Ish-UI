@@ -1,0 +1,267 @@
+
+<section class="chapter-panel">
+
+  <div class="panel-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Ish LEARNING ASSISTANT
+      </div>
+
+      <h3>Doubts & Ish Answers</h3>
+
+      <p>
+        Ask questions, revisit Ish Classroom discussions,
+        and keep learning.
+      </p>
+    </div>
+
+    <span class="question-total">
+      {{ totalQuestions() }} questions
+    </span>
+  </div>
+
+  <!-- SUMMARY -->
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <span class="summary-label">Total Questions</span>
+      <strong>{{ totalQuestions() }}</strong>
+      <span class="summary-hint">All your doubts</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="summary-label">AI Classroom</span>
+      <strong>{{ classroomCount() }}</strong>
+      <span class="summary-hint">Asked during lessons</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="summary-label">Learning Library</span>
+      <strong>{{ libraryCount() }}</strong>
+      <span class="summary-hint">Asked from this chapter</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="summary-label">Answered</span>
+      <strong>{{ answeredCount() }}</strong>
+      <span class="summary-hint">Ish explanations saved</span>
+    </div>
+
+  </div>
+
+  <!-- ASK AI -->
+
+  <form class="editor" (ngSubmit)="askQuestion()">
+
+    <div class="editor-heading">
+      <div class="ai-icon">✦</div>
+
+      <div>
+        <h4>Ask Ish</h4>
+        <p>
+          Need help understanding something in this chapter?
+          Ask your question below.
+        </p>
+      </div>
+    </div>
+
+    <textarea
+      name="question"
+      [(ngModel)]="question"
+      placeholder="Example: Can you explain this concept with a real-world example?"
+      aria-label="Ask Ish a question"
+      rows="4"
+      maxlength="4000"
+      [disabled]="asking() || loading()"
+      required
+    ></textarea>
+
+    <div class="form-actions">
+      <span class="character-count">
+        {{ question.length }} / 4000
+      </span>
+
+      <button
+        type="submit"
+        class="ask-button"
+        [disabled]="!question.trim() || asking() || loading()"
+      >
+        @if (asking()) {
+          <span class="spinner"></span>
+          Ish is thinking...
+        } @else {
+          Ask Ish
+        }
+      </button>
+    </div>
+
+    @if (asking()) {
+      <div class="thinking-message" role="status">
+        <span class="spinner"></span>
+        Generating your explanation. This may take a moment
+        while Ollama processes your question.
+      </div>
+    }
+
+  </form>
+
+  <!-- FEEDBACK -->
+
+  @if (error()) {
+    <div class="feedback error" role="alert">
+      <span>{{ error() }}</span>
+
+      @if (!loading() && !asking()) {
+        <button
+          type="button"
+          class="feedback-action"
+          (click)="loadQuestions()"
+        >
+          Refresh
+        </button>
+      }
+    </div>
+  }
+
+  @if (success()) {
+    <div class="feedback success" role="status">
+      ✓ {{ success() }}
+    </div>
+  }
+
+  <!-- HISTORY -->
+
+  <div class="history-heading">
+    <div>
+      <h4>Question History</h4>
+      <p>
+        Questions from Ish Classroom and Learning Library,
+        newest first.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadQuestions()"
+      [disabled]="loading() || asking()"
+    >
+     <mat-icon [class.spinning]="loading()">refresh</mat-icon>
+  <span>Refresh</span>
+    </button>
+  </div>
+
+  @if (loading()) {
+
+    <div class="loading-state" role="status">
+      <span class="spinner"></span>
+      Loading your questions...
+    </div>
+
+  } @else {
+
+    <div class="items">
+
+      @for (item of questions(); track item.id) {
+
+        <article class="item-card">
+
+          <div class="item-meta">
+
+            @if (item.questionSource === 'CLASSROOM') {
+              <span class="source-badge classroom">
+                Ish Classroom
+              </span>
+            } @else {
+              <span class="source-badge library">
+                Learning Library
+              </span>
+            }
+
+            @if (item.lessonId !== null) {
+              <span class="lesson-label">
+                Lesson {{ item.lessonId }}
+              </span>
+            }
+
+            <span class="question-date">
+              {{ formatDate(item.createdAt) }}
+            </span>
+
+          </div>
+
+          <h4 class="question-text">
+            {{ item.questionText }}
+          </h4>
+
+          @if (item.answerText?.trim()) {
+
+            <div class="answer-actions">
+              <span class="answered-status">
+                ✓ Answered by Ish
+              </span>
+
+              
+<button
+  type="button"
+  class="toggle-button"
+  (click)="toggleAnswer(item.id)"
+  [attr.aria-expanded]="isExpanded(item.id)"
+>
+  <span>
+    {{ isExpanded(item.id) ? 'Hide Answer' : 'View Answer' }}
+  </span>
+
+  <mat-icon>
+    {{ isExpanded(item.id) ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+  </mat-icon>
+</button>
+
+            </div>
+
+            @if (isExpanded(item.id)) {
+              <div class="answer-box">
+                <div class="answer-heading">
+                  <span class="ai-icon small">✦</span>
+                  <strong>Ish Explanation</strong>
+                </div>
+
+                <div class="answer-content">
+                  {{ item.answerText }}
+                </div>
+              </div>
+            }
+
+          } @else {
+
+            <p class="unanswered">
+              No Ish answer was saved for this question.
+            </p>
+
+          }
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-state">
+          <div class="empty-icon">?</div>
+
+          <h4>No questions yet</h4>
+
+          <p>
+            Ask Ish your first question above,
+            or ask questions while attending AI Classroom.
+            Your question history will appear here.
+          </p>
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</section>

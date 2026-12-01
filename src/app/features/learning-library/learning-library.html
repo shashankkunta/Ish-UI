@@ -1,0 +1,788 @@
+
+<section class="learning-library">
+  <header class="library-header">
+    <div class="header-content">
+      <h1>Learning Library</h1>
+      <p>
+        Explore learning paths, continue your classes,
+        and access your notes, doubts, and study timeline.
+      </p>
+    </div>
+    <span class="preview-badge">Your Learning Space</span>
+  </header>
+
+  @if (loading()) {
+    <div
+      class="library-summary"
+      role="status"
+      aria-label="Loading learning summary"
+      aria-busy="true"
+    >
+      @for (item of [1, 2, 3]; track item) {
+        <div
+          class="summary-card skeleton-summary-card"
+          aria-hidden="true"
+        >
+          <div class="skeleton skeleton-summary-label"></div>
+          <div class="skeleton skeleton-summary-value"></div>
+        </div>
+      }
+    </div>
+  } @else if (!errorMessage()) {
+    <div class="library-summary">
+      <div class="summary-card">
+        <span>Subjects Studied</span>
+        <strong>{{ enrolledSubjectCount() }}</strong>
+      </div>
+      <div class="summary-card">
+        <span>Classes Started</span>
+        <strong>{{ totalClasses() }}</strong>
+      </div>
+      <div class="summary-card">
+        <span>Classes Completed</span>
+        <strong>{{ completedClasses() }}</strong>
+      </div>
+    </div>
+  }
+
+  @if (!loading() && errorMessage()) {
+    <div class="library-error" role="alert">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="loadLibrary()">
+        Try Again
+      </button>
+    </div>
+  }
+
+  <div
+    class="library-view-switch"
+    role="group"
+    aria-label="Choose learning library view"
+  >
+    <button
+      type="button"
+      class="nav-button"
+      [class.active]="libraryView() === 'all'"
+      [attr.aria-pressed]="libraryView() === 'all'"
+      (click)="setLibraryView('all')"
+    >
+      All Learning Paths
+    </button>
+
+    <button
+      type="button"
+      class="nav-button"
+      [class.active]="libraryView() === 'started'"
+      [attr.aria-pressed]="libraryView() === 'started'"
+      (click)="setLibraryView('started')"
+    >
+      My Learning
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div
+      class="library-layout library-skeleton-layout"
+      role="status"
+      aria-label="Loading learning library"
+      aria-busy="true"
+    >
+      <aside class="library-sidebar" aria-hidden="true">
+        <div class="sidebar-heading">
+          <div class="skeleton skeleton-sidebar-title"></div>
+          <div class="skeleton skeleton-sidebar-count"></div>
+        </div>
+
+        <div class="skeleton skeleton-search"></div>
+
+        <div class="skeleton-subject-list">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="skeleton-subject">
+              <div class="skeleton skeleton-subject-icon"></div>
+              <div class="skeleton skeleton-subject-name"></div>
+            </div>
+          }
+        </div>
+      </aside>
+
+      <div class="library-content" aria-hidden="true">
+        <div class="skeleton skeleton-breadcrumb"></div>
+
+        <div class="skeleton-chapter-heading">
+          <div class="skeleton skeleton-chapter-title"></div>
+          <div class="skeleton skeleton-chapter-subtitle"></div>
+        </div>
+
+        <div class="skeleton-tabs">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="skeleton skeleton-tab"></div>
+          }
+        </div>
+
+        <div class="chat-list">
+          @for (item of [1, 2, 3]; track item) {
+            <article class="chat-card skeleton-chat-card">
+              <div class="skeleton skeleton-chat-icon"></div>
+              <div class="skeleton-chat-body">
+                <div class="skeleton skeleton-chat-title"></div>
+                <div class="skeleton skeleton-chat-subtitle"></div>
+                <div class="skeleton skeleton-chat-progress-bar"></div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  } @else if (!errorMessage()) {
+    <div class="library-layout">
+      <aside class="library-sidebar">
+        <div class="sidebar-heading">
+          <h2>
+            {{ isMyLearning() ? 'My Learning' : 'All Subjects' }}
+          </h2>
+          <span>
+            {{
+              visibleSubjects().length +
+              (isMyLearning() ? customCourses().length : 0)
+            }}
+          </span>
+        </div>
+
+        <input
+          #searchInput
+          class="search-input"
+          type="search"
+          placeholder="Search subjects or classes..."
+          aria-label="Search your learning library"
+          [value]="searchQuery()"
+          (input)="updateSearch(searchInput.value)"
+        />
+
+        <nav aria-label="Learning path and chapter navigation">
+
+          <!-- AI-GENERATED COURSES -->
+          @if (isMyLearning()) {
+            @if (filteredCustomCourses().length > 0) {
+              <div class="custom-course-section">
+                <h3>My Learning Paths</h3>
+
+                @for (course of filteredCustomCourses(); track course.id) {
+                  <div class="subject-group">
+                    <button
+                      type="button"
+                      class="subject-button"
+                      [class.active]="selectedCustomCourseId() === course.id"
+                      [attr.aria-expanded]="selectedCustomCourseId() === course.id"
+                      (click)="selectCustomCourse(course.id)"
+                    >
+                      <span aria-hidden="true">🎓</span>
+                      <span class="custom-course-name">
+                        <span>{{ course.title }}</span>
+                        <span class="library-course-status"
+                          [class.status-active]="course.status === 'active'"
+                          [class.status-paused]="course.status === 'paused'"
+                          [class.status-completed]="course.status === 'completed'">
+                          <mat-icon aria-hidden="true">{{ course.status === 'paused' ? 'pause_circle' : course.status === 'completed' ? 'check_circle' : course.status === 'active' ? 'play_circle' : 'info_outline' }}</mat-icon>
+                          {{ course.status }}
+                        </span>
+                      </span>
+                      <span
+                        class="subject-chevron"
+                        aria-hidden="true"
+                      >
+                        {{
+                          selectedCustomCourseId() === course.id
+                            ? '▾'
+                            : '▸'
+                        }}
+                      </span>
+                    </button>
+
+                    @if (selectedCustomCourseId() === course.id) {
+                      <div class="chapter-list">
+                        @for (module of course.modules; track module.id) {
+                          <button
+                            type="button"
+                            class="chapter-button"
+                            [class.active]="selectedCustomModuleId() === module.id"
+                            [attr.aria-expanded]="selectedCustomModuleId() === module.id"
+                            (click)="selectCustomModule(module.id)"
+                          >
+                            <span aria-hidden="true">📖</span>
+                            <span>{{ module.title }}</span>
+                          </button>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          }
+
+          <!-- REGULAR SUBJECTS -->
+          @for (subject of filteredSubjects(); track subject.id) {
+            <div class="subject-group">
+              <button
+                type="button"
+                class="subject-button"
+                [class.active]="selectedSubjectId() === subject.id"
+                [attr.aria-expanded]="selectedSubjectId() === subject.id"
+                (click)="selectSubject(subject)"
+              >
+                <span aria-hidden="true">{{ subject.icon }}</span>
+                <span>{{ subject.name }}</span>
+                <span
+                  class="subject-chevron"
+                  aria-hidden="true"
+                >
+                  {{
+                    selectedSubjectId() === subject.id
+                      ? '▾'
+                      : '▸'
+                  }}
+                </span>
+              </button>
+
+              @if (selectedSubjectId() === subject.id) {
+                <div class="chapter-list">
+                  @for (chapter of subject.chapters; track chapter.id) {
+                    <button
+                      type="button"
+                      class="chapter-button"
+                      [class.active]="selectedChapterId() === chapter.id"
+                      [attr.aria-expanded]="selectedChapterId() === chapter.id"
+                      (click)="selectChapter(subject.id, chapter.id)"
+                    >
+                      <span aria-hidden="true">📖</span>
+                      <span>{{ chapter.title }}</span>
+                    </button>
+                  } @empty {
+                    <p class="empty-search">
+                      No chapters available.
+                    </p>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (
+            filteredSubjects().length === 0 &&
+            (!isMyLearning() || filteredCustomCourses().length === 0)
+          ) {
+            <p class="empty-search">
+              {{
+                searchQuery()
+                  ? 'No matching subjects or classes found.'
+                  : 'No learning paths available here.'
+              }}
+            </p>
+          }
+        </nav>
+      </aside>
+
+      <main class="library-content">
+
+        <!-- AI-GENERATED MODULE -->
+        @if (selectedCustomModule(); as module) {
+  @if (selectedCustomCourseVisible()) {
+    <div class="breadcrumb">
+
+      {{ selectedCustomCourse()?.title }} /
+      {{ module.title }}
+
+      @if (selectedCustomCourse(); as course) {
+        <app-back-button fallbackUrl="/exams" />
+      }
+    </div>
+
+            <div class="chapter-header">
+              <div>
+                <h2>{{ module.title }}</h2>
+                <p>
+                  {{ module.lessons.length }} available classes
+                </p>
+              </div>
+            </div>
+
+            @if (selectedCustomCourse(); as course) {
+              @if (course.status === 'paused') {
+                <div class="paused-course-notice" role="status">
+                  <mat-icon aria-hidden="true">pause_circle</mat-icon>
+                  <div><strong>Learning schedule currently paused</strong>
+                    <p>Explore Full Course to resume your schedule. Your progress and learning materials remain available.</p>
+                  </div>
+                </div>
+              }
+            }
+
+            <!-- FOUR TABS FOR AI-GENERATED MODULES -->
+            @if (showStudyTabs()) {
+              <div
+                class="chapter-tabs"
+                role="tablist"
+                aria-label="Module sections"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="activeTab() === 'classes'"
+                  [class.active-tab]="activeTab() === 'classes'"
+                  (click)="selectTab('classes')"
+                >
+                  Classes
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="activeTab() === 'notes'"
+                  [class.active-tab]="activeTab() === 'notes'"
+                  (click)="selectTab('notes')"
+                >
+                  Notes
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="activeTab() === 'doubts'"
+                  [class.active-tab]="activeTab() === 'doubts'"
+                  (click)="selectTab('doubts')"
+                >
+                  Doubts
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="activeTab() === 'timeline'"
+                  [class.active-tab]="activeTab() === 'timeline'"
+                  (click)="selectTab('timeline')"
+                >
+                  Timeline
+                </button>
+              </div>
+            }
+
+            <!-- AI MODULE TAB CONTENT -->
+            @if (showStudyTabs() && activeTab() === 'notes') {
+              @if (module.classroomChapterId != null) {
+                <div class="tab-content">
+                  <app-chapter-notes
+                    [chapterId]="module.classroomChapterId"
+                  />
+                </div>
+              } @else {
+                <div class="empty-state">
+                  <h3>Notes are not ready yet</h3>
+                  <p>
+                    Start a class in this module to initialize
+                    its study records.
+                  </p>
+                </div>
+              }
+
+            } @else if (showStudyTabs() && activeTab() === 'doubts') {
+              @if (module.classroomChapterId != null) {
+                <div class="tab-content">
+                  <app-chapter-doubts
+                    [chapterId]="module.classroomChapterId"
+                  />
+                </div>
+              } @else {
+                <div class="empty-state">
+                  <h3>Doubts are not ready yet</h3>
+                  <p>
+                    Start a class in this module to initialize
+                    its study records.
+                  </p>
+                </div>
+              }
+
+            } @else if (showStudyTabs() && activeTab() === 'timeline') {
+              @if (module.classroomChapterId != null) {
+                <div class="tab-content">
+                  <app-chapter-timeline
+                    [chapterId]="module.classroomChapterId"
+                  />
+                </div>
+              } @else {
+                <div class="empty-state">
+                  <h3>Timeline is not ready yet</h3>
+                  <p>
+                    Start a class in this module to initialize
+                    its study records.
+                  </p>
+                </div>
+              }
+
+            } @else {
+              <!-- AI MODULE CLASSES -->
+              <div class="chat-list">
+                @for (lesson of module.lessons; track lesson.id) {
+                  <article class="chat-card">
+                    <div
+                      class="chat-icon"
+                      aria-hidden="true"
+                    >
+                      📖
+                    </div>
+
+                    <div class="chat-details">
+                      <h3>{{ lesson.title }}</h3>
+
+                      <div class="class-actions">
+                        <button
+                          type="button"
+                          class="start-class-button"
+                          [disabled]="startingLessonId() !== null"
+                          (click)="startCustomLesson(module, lesson)"
+                        >
+                          @if (startingLessonId() === lesson.id) {
+                            ⏳ Preparing...
+                          } @else if (
+                            lesson.classroomLessonId !== null &&
+                            isLessonCompleted(lesson.classroomLessonId)
+                          ) {
+                            ↻ Review Lesson
+                          } @else if (
+                            lesson.classroomLessonId !== null &&
+                            hasStartedLesson(lesson.classroomLessonId)
+                          ) {
+                            ▶ Continue Learning
+                          } @else {
+                            ▶ Start Learning
+                          }
+                        </button>
+                      </div>
+
+                      @if (lessonStartError()) {
+                        <p
+                          class="enrollment-error"
+                          role="alert"
+                        >
+                          {{ lessonStartError() }}
+                        </p>
+                      }
+                    </div>
+
+                    <span
+                      class="chat-status"
+                      [class.status-completed]="
+                        lesson.classroomLessonId !== null &&
+                        isLessonCompleted(lesson.classroomLessonId)
+                      "
+                      [class.status-progress]="
+                        lesson.classroomLessonId !== null &&
+                        hasStartedLesson(lesson.classroomLessonId) &&
+                        !isLessonCompleted(lesson.classroomLessonId)
+                      "
+                      [class.status-not-started]="
+                        lesson.classroomLessonId === null ||
+                        !hasStartedLesson(lesson.classroomLessonId)
+                      "
+                    >
+                      {{
+                        lesson.classroomLessonId !== null &&
+                        isLessonCompleted(lesson.classroomLessonId)
+                          ? 'Completed'
+                          : lesson.classroomLessonId !== null &&
+                            hasStartedLesson(lesson.classroomLessonId)
+                            ? 'In progress'
+                            : 'Not started'
+                      }}
+                    </span>
+                  </article>
+                } @empty {
+                  <div class="empty-state">
+                    <h3>No classes in this module</h3>
+                  </div>
+                }
+              </div>
+            }
+          }
+
+        <!-- REGULAR CHAPTER -->
+        } @else if (selectedCustomCourseVisible() && selectedCustomCourse(); as course) {
+          <div class="breadcrumb">
+            <span>{{ course.title }}</span>
+            <a class="back-link" [routerLink]="['/learning-path/course', course.id]">
+              Explore Full Course <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+            </a>
+          </div>
+          @if (course.status === 'paused') {
+                <div class="paused-course-notice" role="status">
+                  <mat-icon aria-hidden="true">pause_circle</mat-icon>
+                  <div><strong>Learning schedule currently paused</strong>
+                    <p>Explore Full Course to resume your schedule. Your progress and learning materials remain available.</p>
+                  </div>
+                </div>
+              }
+          <div class="empty-state"><h3>Select a module</h3><p>Choose a module in the sidebar to view classes and study materials.</p></div>
+        } @else if (selectedChapter(); as chapter) {
+          <div class="breadcrumb">
+            {{ selectedSubject()?.name }} /
+            {{ chapter.title }}
+          </div>
+
+          <div class="chapter-header">
+            <div>
+              <h2>{{ chapter.title }}</h2>
+              <p>
+                {{ chapter.chats.length }} available classes
+              </p>
+
+              @if (!isMyLearning()) {
+                @if (selectedSubject(); as subject) {
+                  <div class="enrollment-actions">
+                    @if (isEnrolled(subject.id)) {
+                      <button
+                        type="button"
+                        class="start-class-button enrolled-button"
+                        (click)="setLibraryView('started')"
+                      >
+                        ✓ Go to My Learning
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="start-class-button"
+                        [disabled]="enrollmentLoading()"
+                        (click)="addToMyLearning(subject.id)"
+                      >
+                        Add to My Learning
+                      </button>
+                    }
+                  </div>
+                }
+              } @else {
+                @if (selectedSubject(); as subject) {
+                  @if (isEnrolled(subject.id)) {
+                    <button
+                      type="button"
+                      class="drop-learning-button"
+                      [disabled]="enrollmentLoading()"
+                      (click)="dropLearningPath(subject.id)"
+                    >
+                      Remove from My Learning
+                    </button>
+                  }
+                }
+              }
+
+              @if (enrollmentError()) {
+                <p
+                  class="enrollment-error"
+                  role="alert"
+                >
+                  {{ enrollmentError() }}
+                </p>
+              }
+            </div>
+          </div>
+
+          <!-- REGULAR CHAPTER TABS -->
+          @if (isMyLearning()) {
+            <div
+              class="chapter-tabs"
+              role="tablist"
+              aria-label="Chapter sections"
+            >
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activeTab() === 'classes'"
+                [class.active-tab]="activeTab() === 'classes'"
+                (click)="selectTab('classes')"
+              >
+                Classes
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activeTab() === 'notes'"
+                [class.active-tab]="activeTab() === 'notes'"
+                (click)="selectTab('notes')"
+              >
+                Notes
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activeTab() === 'doubts'"
+                [class.active-tab]="activeTab() === 'doubts'"
+                (click)="selectTab('doubts')"
+              >
+                Doubts
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="activeTab() === 'timeline'"
+                [class.active-tab]="activeTab() === 'timeline'"
+                (click)="selectTab('timeline')"
+              >
+                Timeline
+              </button>
+            </div>
+          }
+
+          @if (isMyLearning() && activeTab() === 'notes') {
+            <div class="tab-content">
+              <app-chapter-notes
+                [chapterId]="chapter.id"
+              />
+            </div>
+
+          } @else if (isMyLearning() && activeTab() === 'doubts') {
+            <div class="tab-content">
+              <app-chapter-doubts
+                [chapterId]="chapter.id"
+              />
+            </div>
+
+          } @else if (isMyLearning() && activeTab() === 'timeline') {
+            <div class="tab-content">
+              <app-chapter-timeline
+                [chapterId]="chapter.id"
+              />
+            </div>
+
+          } @else {
+            <!-- REGULAR CHAPTER CLASSES -->
+            <div class="chat-list">
+              @for (chat of chapter.chats; track chat.id) {
+                @let classProgress = getClassProgress(chat.id);
+                @let lessonStarted = hasStartedLesson(chat.id);
+                @let lessonCompleted = isLessonCompleted(chat.id);
+
+                <article class="chat-card">
+                  <div
+                    class="chat-icon"
+                    aria-hidden="true"
+                  >
+                    📖
+                  </div>
+
+                  <div class="chat-details">
+                    <h3>{{ chat.title }}</h3>
+                    <p>
+                      Last activity: {{ chat.lastActivity }}
+                    </p>
+
+                    <div class="progress-row">
+                      <div
+                        class="progress-track"
+                        role="progressbar"
+                        [attr.aria-label]="chat.title + ' progress'"
+                        [attr.aria-valuenow]="classProgress"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="progress-fill"
+                          [style.width.%]="classProgress"
+                        ></div>
+                      </div>
+
+                      <span>{{ classProgress }}%</span>
+                    </div>
+
+                    <div class="class-actions">
+                      <a
+                        [routerLink]="['/classroom', chat.id]"
+                        class="start-class-button"
+                        [attr.aria-label]="
+                          getLessonActionLabel(chat.id) +
+                          ': ' +
+                          chat.title
+                        "
+                      >
+                        {{ getLessonActionLabel(chat.id) }} →
+                      </a>
+                    </div>
+                  </div>
+
+                  <span
+                    class="chat-status"
+                    [class.status-completed]="lessonCompleted"
+                    [class.status-progress]="
+                      lessonStarted && !lessonCompleted
+                    "
+                    [class.status-not-started]="!lessonStarted"
+                  >
+                    {{
+                      lessonCompleted
+                        ? 'Completed'
+                        : lessonStarted
+                          ? 'In progress'
+                          : 'Not started'
+                    }}
+                  </span>
+                </article>
+              } @empty {
+                <div class="empty-state">
+                  <h3>No classes in this chapter</h3>
+                  <p>
+                    This chapter does not have any
+                    available lessons yet.
+                  </p>
+                </div>
+              }
+            </div>
+          }
+
+        } @else {
+          <!-- EMPTY STATE -->
+          <div class="empty-state">
+            @if (
+              searchQuery() &&
+              filteredSubjects().length === 0 &&
+              (!isMyLearning() || filteredCustomCourses().length === 0)
+            ) {
+              <h3>No matching learning paths</h3>
+              <p>Try another search term.</p>
+
+            } @else if (
+              isMyLearning() &&
+              visibleSubjects().length === 0 &&
+              customCourses().length === 0
+            ) {
+              <h3>No learning paths added yet</h3>
+              <p>
+                Explore the available learning paths
+                to begin your journey.
+              </p>
+              <button
+                type="button"
+                class="start-class-button"
+                (click)="setLibraryView('all')"
+              >
+                Explore All Learning Paths →
+              </button>
+
+            } @else {
+              <h3>
+                Select a
+                {{
+                  isMyLearning()
+                    ? 'module or chapter'
+                    : 'chapter'
+                }}
+              </h3>
+              <p>
+                Choose a learning path in the sidebar
+                to view its classes and study materials.
+              </p>
+            }
+          </div>
+        }
+      </main>
+    </div>
+  }
+</section>

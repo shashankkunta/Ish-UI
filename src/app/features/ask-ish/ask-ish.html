@@ -1,0 +1,1390 @@
+<div class="ask-ish-layout">
+
+  <!-- MOBILE SIDEBAR OVERLAY -->
+
+  @if (sidebarOpen()) {
+    <button
+      type="button"
+      class="sidebar-overlay"
+      aria-label="Close sidebar"
+      (click)="sidebarOpen.set(false)">
+    </button>
+  }
+
+
+  <!-- ========================================
+       CONVERSATION SIDEBAR
+       ======================================== -->
+
+  <aside
+    class="chat-sidebar"
+    [class.sidebar-open]="sidebarOpen()"
+    [class.sidebar-collapsed]="sidebarCollapsed()">
+
+    <div class="sidebar-header">
+
+      <div class="sidebar-brand">
+
+        <div class="brand-icon">
+          ✦
+        </div>
+
+        <div class="brand-text">
+          <h2>Ask Ish</h2>
+          <span>Your AI professor</span>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="icon-button sidebar-close"
+        aria-label="Close sidebar"
+        (click)="sidebarOpen.set(false)">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8">
+
+          <path d="M18 6 6 18M6 6l12 12"/>
+
+        </svg>
+
+      </button>
+
+    </div>
+
+
+    <!-- NEW CHAT -->
+
+    <button
+      type="button"
+      class="new-chat-button"
+      aria-label="New chat" title="New chat"
+      [disabled]="
+        busy() ||
+        !!pending() ||
+        !sessionAvailable()
+      "
+      (click)="newChat()">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8">
+
+        <path d="M12 5v14M5 12h14"/>
+
+      </svg>
+
+      <span>New chat</span>
+
+    </button>
+
+
+    <div class="collapsed-sidebar-actions">
+      <button type="button" class="icon-button" aria-label="Expand sidebar to search chats"
+        title="Search chats" (click)="sidebarCollapsed.set(false)">
+        <mat-icon aria-hidden="true">search</mat-icon>
+      </button>
+      <button type="button" class="icon-button" aria-label="Expand conversation history"
+        title="Conversations" (click)="sidebarCollapsed.set(false)">
+        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
+      </button>
+    </div>
+
+    <!-- SEARCH CONVERSATIONS -->
+    <form class="chat-search-form" role="search"
+      (submit)="$event.preventDefault(); loadList()">
+      <input #searchInput type="text" class="chat-search"
+        placeholder="Search chats..." aria-label="Search conversations"
+        maxlength="200" [value]="search()"
+        [disabled]="!sessionAvailable()"
+        (input)="updateSearch(searchInput.value)"
+        (keydown.escape)="clearSearch()">
+      @if (search()) {
+        <button type="button" class="search-icon-button"
+          aria-label="Clear search" title="Clear search"
+          [disabled]="!sessionAvailable()"
+          (click)="clearSearch(); searchInput.focus()">
+          <mat-icon aria-hidden="true">close</mat-icon>
+        </button>
+      }
+      <button type="submit" class="search-icon-button"
+        aria-label="Search conversations" title="Search conversations"
+        [disabled]="!sessionAvailable()">
+        <mat-icon aria-hidden="true">search</mat-icon>
+      </button>
+    </form>
+
+
+    <!-- CONVERSATION FILTERS -->
+
+    <div class="chat-tools">
+
+      <button
+        type="button"
+        [class.active]="filter() === 'ACTIVE'"
+        [attr.aria-pressed]="filter() === 'ACTIVE'"
+        [disabled]="!sessionAvailable()"
+        (click)="setFilter('ACTIVE')">
+
+        Chats
+
+      </button>
+
+      <button
+        type="button"
+        [class.active]="filter() === 'ARCHIVED'"
+        [attr.aria-pressed]="filter() === 'ARCHIVED'"
+        [disabled]="!sessionAvailable()"
+        (click)="setFilter('ARCHIVED')">
+
+        Archived
+
+      </button>
+
+    </div>
+
+
+    <!-- SAVED CONVERSATIONS -->
+
+    <div class="sidebar-conversations">
+
+      <div class="sidebar-section-title">
+
+        @if (filter() === 'ARCHIVED') {
+          Archived conversations
+        } @else {
+          Conversations
+        }
+
+      </div>
+
+
+      @if (loadingList() && !conversations().length) {
+
+        <div
+          class="empty-conversations"
+          role="status">
+
+          <p>Loading conversations...</p>
+
+        </div>
+
+      } @else {
+
+        @for (
+          conversation of conversations();
+          track conversation.id
+        ) {
+
+          <button
+            type="button"
+            class="conversation-item"
+            [class.active]="
+              active()?.id === conversation.id
+            "
+            [attr.aria-current]="
+              active()?.id === conversation.id
+                ? 'true'
+                : null
+            "
+            [title]="conversation.title"
+            [disabled]="
+              busy() ||
+              !!pending() ||
+              !sessionAvailable()
+            "
+            (click)="selectChat(conversation)">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6">
+
+              <path
+                d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                   8.5 8.5 0 0 1-7.6 4.7
+                   8.4 8.4 0 0 1-3.8-.9L3 21
+                   l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                   8.5 8.5 0 0 1 4.7-7.6
+                   8.4 8.4 0 0 1 3.8-.9h.5
+                   a8.5 8.5 0 0 1 8 8z"/>
+
+            </svg>
+
+            <span class="conversation-title">
+
+              {{ conversation.title }}
+
+            </span>
+
+          </button>
+
+        } @empty {
+
+          <div class="empty-conversations">
+
+            @if (search()) {
+
+              <p>No matching conversations</p>
+
+              <span>
+                Try searching for another title.
+              </span>
+
+            } @else if (filter() === 'ARCHIVED') {
+
+              <p>No archived conversations</p>
+
+            } @else {
+
+              <p>No conversations to display</p>
+
+              <span>
+                Start a conversation with Ish.
+              </span>
+
+            }
+
+          </div>
+
+        }
+
+      }
+
+
+      <!-- LOAD MORE CONVERSATIONS -->
+
+      @if (hasMore()) {
+
+        <button
+          type="button"
+          class="history-button"
+          [disabled]="loadingList()"
+          (click)="loadList(true)">
+
+          {{ loadingList() ? 'Loading...' : 'Load more' }}
+
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- SIDEBAR FOOTER -->
+
+    <div class="sidebar-footer">
+
+      <div class="sidebar-info">
+
+        <div class="sidebar-info-icon">
+          ✦
+        </div>
+
+        <div>
+
+          <strong>Learn with Ish</strong>
+
+          <p>
+            Explore. Understand. Grow.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <button type="button" class="sidebar-collapse-toggle"
+      [attr.aria-expanded]="!sidebarCollapsed()"
+      [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      [title]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      (click)="sidebarCollapsed.update(value => !value)">
+      <mat-icon aria-hidden="true">keyboard_double_arrow_left</mat-icon>
+      <span>Collapse sidebar</span>
+    </button>
+
+  </aside>
+
+
+  <!-- ========================================
+       MAIN CHAT AREA
+       ======================================== -->
+
+  <main class="chat-main">
+
+
+    <!-- CHAT HEADER -->
+
+    <header class="chat-header">
+
+      <div class="chat-header-left">
+
+        <button
+          type="button"
+          class="icon-button mobile-menu-button"
+          aria-label="Open sidebar"
+          [attr.aria-expanded]="sidebarOpen()"
+          (click)="sidebarOpen.set(!sidebarOpen())">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <rect
+              x="3"
+              y="4"
+              width="18"
+              height="16"
+              rx="2"/>
+
+            <path d="M9 4v16"/>
+
+          </svg>
+
+        </button>
+
+
+        <div class="chat-header-title">
+
+          <h1 [title]="active()?.title ?? 'Ask Ish'">
+
+            {{ active()?.title ?? 'Ask Ish' }}
+
+          </h1>
+
+          <span>
+
+            @if (active()?.status === 'ARCHIVED') {
+              Archived conversation
+            } @else {
+              Your personal AI
+            }
+
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- CONVERSATION ACTIONS -->
+
+      <div class="chat-header-actions">
+
+        @if (active()) {
+
+          <div class="chat-tools">
+
+  <button
+    type="button"
+    class="Small-buttons"
+    [disabled]="busy() || !!pending()"
+    (click)="startRename()">
+
+    Rename
+
+  </button>
+
+  <button
+    type="button"
+    class="Small-buttons"
+    [disabled]="
+      busy() ||
+      !!pending() ||
+      blocked()
+    "
+    (click)="archive()">
+
+    {{
+      active()?.status === 'ARCHIVED'
+        ? 'Restore'
+        : 'Archive'
+    }}
+
+  </button>
+
+  <button
+    type="button"
+    class="clear-chat-button Small-buttons"
+    [disabled]="
+      busy() ||
+      !!pending() ||
+      blocked()
+    "
+    (click)="startDelete()">
+
+    Delete
+
+  </button>
+
+</div>
+
+        }
+
+      </div>
+
+    </header>
+
+    <div
+      #messagesContainer
+      class="messages-container"
+      role="region"
+      aria-label="Chat conversation"
+      [attr.aria-busy]="busy()">
+
+
+      <!-- SESSION UNAVAILABLE -->
+
+      @if (!sessionAvailable()) {
+
+        <div class="conversation-state">
+
+          <h3>Conversation unavailable</h3>
+
+          <p>
+            Please sign in to continue learning with Ish.
+          </p>
+
+        </div>
+
+      } @else if (!ready() && busy()) {
+
+
+        <!-- LOADING CONVERSATION -->
+
+        <div
+          class="conversation-state"
+          role="status">
+
+          <span
+            class="conversation-spinner"
+            aria-hidden="true">
+          </span>
+
+          <h3>Loading your conversation</h3>
+
+          <p>
+            Ish is getting your previous messages ready.
+          </p>
+
+        </div>
+
+      } @else if (!ready()) {
+
+
+        <!-- HISTORY RECOVERY -->
+
+        <div class="conversation-state">
+
+          <div
+            class="conversation-state-icon"
+            aria-hidden="true">
+            ✦
+          </div>
+
+          <h3>Unable to load your conversation</h3>
+
+          <p>
+            Reload your saved messages to continue.
+          </p>
+
+          <button
+            type="button"
+            class="conversation-retry-button"
+            [disabled]="busy()"
+            (click)="reload()">
+
+            Retry
+
+          </button>
+
+        </div>
+
+      } @else if (!messages().length && !pending()) {
+
+
+        <!-- ====================================
+             WELCOME SCREEN
+             ==================================== -->
+
+        <section class="welcome-screen">
+
+          <div class="welcome-content">
+
+            <div class="welcome-avatar">
+              ✦
+            </div>
+
+            <div class="welcome-greeting">
+              Meet your Personal AI Ish 
+            </div>
+
+            <h2>
+              What would you like to learn today?
+            </h2>
+
+            <p class="welcome-description">
+
+              I'm Ish, your personal AI professor.
+              Ask questions, explore new subjects,
+              develop skills, and learn at your own pace.
+
+            </p>
+
+
+            <!-- SUGGESTED QUESTIONS -->
+
+            <div class="suggestion-grid">
+
+              @for (
+                suggestion of suggestions;
+                track suggestion.title
+              ) {
+
+                <button
+                  type="button"
+                  class="suggestion-card"
+                  [disabled]="
+                    busy() ||
+                    !!pending() ||
+                    !sessionAvailable() ||
+                    active()?.status === 'ARCHIVED'
+                  "
+                  (click)="selectSuggestion(suggestion.prompt)">
+
+                  <div class="suggestion-icon">
+
+                    {{ suggestion.icon }}
+
+                  </div>
+
+                  <div class="suggestion-content">
+
+                    <h3>
+                      {{ suggestion.title }}
+                    </h3>
+
+                    <p>
+                      {{ suggestion.description }}
+                    </p>
+
+                  </div>
+
+                  <span
+                    class="suggestion-arrow"
+                    aria-hidden="true">
+
+                    ↗
+
+                  </span>
+
+                </button>
+
+              }
+
+            </div>
+
+          </div>
+
+        </section>
+
+      } @else {
+
+
+        <!-- ====================================
+             ACTIVE CONVERSATION
+             ==================================== -->
+
+        <div class="conversation-content">
+
+
+          <!-- OLDER MESSAGES -->
+
+          @if (cursor()) {
+
+            <button
+              type="button"
+              class="history-button"
+              [disabled]="busy() || !!pending()"
+              (click)="older()">
+
+              Load older messages
+
+            </button>
+
+          }
+
+
+          <!-- SAVED MESSAGES -->
+
+          <div
+            role="log"
+            aria-label="Conversation messages"
+            aria-live="polite"
+            aria-relevant="additions">
+
+            @for (
+              message of messages();
+              track message.id
+            ) {
+
+              @if (message.role === 'user') {
+
+
+                <!-- STUDENT MESSAGE -->
+
+                <article class="message-row user-row">
+
+                  <div class="user-message">
+
+                    <div class="message-text">
+
+                      {{ message.content }}
+
+                    </div>
+
+                  </div>
+
+                </article>
+
+              } @else {
+
+
+                <!-- ISH RESPONSE -->
+
+                <article class="message-row assistant-row">
+
+                  <div
+                    class="assistant-avatar"
+                    aria-hidden="true">
+
+                    ✦
+
+                  </div>
+
+                  <div class="assistant-message">
+
+                    <div class="assistant-name">
+                      Ish
+                    </div>
+
+
+                    <!-- MARKDOWN RESPONSE -->
+
+                    @if (message.content) {
+
+                      <div class="message-text">
+
+                        <app-markdown-renderer
+  [content]="message.content"
+  [streaming]="message.status === 'STREAMING'">
+</app-markdown-renderer>
+
+@if (message.status === 'STREAMING' && responding()) {
+
+  <span
+    class="streaming-cursor"
+    aria-hidden="true">
+  </span>
+
+}
+
+                      </div>
+
+                    }
+
+
+                    <!-- MESSAGE STATUS -->
+
+                    @switch (message.status) {
+
+                      @case ('PENDING') {
+
+                        <p class="message-status">
+                          Waiting for Ish's response...
+                        </p>
+
+                      }
+
+                      @case ('STREAMING') {
+
+                        <p class="message-status">
+                          Response generation in progress...
+                        </p>
+
+                      }
+
+                      @case ('FAILED') {
+
+                        <p class="message-status">
+                          Response generation failed.
+                        </p>
+
+                      }
+
+                      @case ('STOPPED') {
+
+                        <p class="message-status">
+                          Response stopped.
+                        </p>
+
+                      }
+
+                    }
+
+
+                    @if (actionsFor(message); as actions) {
+                      @if (actions.length) {
+                        <div class="ish-navigation-actions" aria-label="Suggested navigation">
+                          @for (action of actions; track action.target) {
+                            <button type="button" class="ish-navigation-action"
+                              [disabled]="navigating() || busy() || !!pending() || blocked() || !sessionAvailable() || !ready() || !!conversationModal()"
+                              (click)="openAction(message, action)">
+                              <span>{{ action.label }}</span>
+                              <span aria-hidden="true">→</span>
+                            </button>
+                          }
+                        </div>
+                      }
+                    }
+
+                    <!-- RESPONSE ACTIONS -->
+
+                    @if (message.content) {
+
+                      <div class="message-actions">
+
+                        <button
+                          type="button"
+                          class="message-action-button"
+                          [class.copied]="
+                            copied() === message.id
+                          "
+                          [attr.aria-label]="
+                            copied() === message.id
+                              ? 'Response copied'
+                              : 'Copy response'
+                          "
+                          (click)="copyMessage(message)">
+
+                          @if (copied() === message.id) {
+
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8">
+
+                              <path d="m5 12 4 4L19 6"/>
+
+                            </svg>
+
+                            <span>Copied</span>
+
+                          } @else {
+
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7">
+
+                              <rect
+                                x="8"
+                                y="8"
+                                width="12"
+                                height="12"
+                                rx="2"/>
+
+                              <path
+                                d="M16 8V6a2 2 0 0 0-2-2H6
+                                   a2 2 0 0 0-2 2v8
+                                   a2 2 0 0 0 2 2h2"/>
+
+                            </svg>
+
+                            <span>Copy</span>
+
+                          }
+
+                        </button>
+
+                      </div>
+
+                    }
+
+                  </div>
+
+                </article>
+
+              }
+
+            }
+
+
+            <!-- PENDING STUDENT MESSAGE -->
+
+            @if (pending(); as request) {
+
+              <article class="message-row user-row">
+
+                <div class="user-message">
+
+                  <div class="message-text">
+
+                    {{ request.message }}
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            }
+
+
+            <!-- ISH THINKING INDICATOR -->
+
+            @if (responding() && !blocked()) {
+
+              <article
+                class="message-row assistant-row thinking-row"
+                role="status">
+
+                <div
+                  class="assistant-avatar"
+                  aria-hidden="true">
+
+                  ✦
+
+                </div>
+
+                <div class="assistant-message">
+
+                  <div class="assistant-name">
+                    Ish
+                  </div>
+
+                  <div class="thinking-indicator">
+
+                    <div
+                      class="thinking-dots"
+                      aria-hidden="true">
+
+                      <span></span>
+                      <span></span>
+                      <span></span>
+
+                    </div>
+
+                    <span class="thinking-text">
+
+                      Thinking...
+
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- ========================================
+         MESSAGE COMPOSER
+         ======================================== -->
+
+    <footer class="composer-section">
+
+      <div class="composer-wrapper">
+
+
+        <!-- REQUEST RECOVERY -->
+
+        @if (pending() && !busy()) {
+
+          <div
+            class="conversation-recovery"
+            role="status">
+
+            <div class="conversation-recovery-content">
+
+              <strong>
+                Message synchronization required
+              </strong>
+
+              <p>
+
+                Your message may already have been saved.
+                Retry using the original request to avoid
+                creating a duplicate conversation.
+
+              </p>
+              <button
+  type="button"
+  [disabled]="busy()"
+  (click)="discardPending()">
+
+  Return to draft
+
+</button>
+
+            </div>
+
+            <button
+              type="button"
+              class="conversation-retry-button"
+              [disabled]="!sessionAvailable()"
+              (click)="retrySend()">
+
+              Retry message
+
+            </button>
+
+          </div>
+
+        }
+
+
+        <!-- GENERATION RECOVERY -->
+
+        @if (blocked() && !busy() && !pending()) {
+
+          <div
+            class="conversation-recovery"
+            role="status">
+
+            <div class="conversation-recovery-content">
+
+              <strong>
+                Response generation in progress
+              </strong>
+
+              <p>
+                Reload the conversation to check its status.
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="conversation-retry-button"
+              (click)="reload()">
+
+              Refresh
+
+            </button>
+
+          </div>
+
+        }
+
+
+        <!-- ERROR MESSAGE -->
+
+        @if (error(); as errorMessage) {
+
+          <div
+            class="chat-error"
+            role="alert">
+
+            <div class="error-content">
+
+              <span
+                class="error-icon"
+                aria-hidden="true">
+
+                !
+
+              </span>
+
+              <span>
+
+                {{ errorMessage }}
+
+              </span>
+
+            </div>
+
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="Dismiss error"
+              (click)="error.set('')">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8">
+
+                <path d="M18 6 6 18M6 6l12 12"/>
+
+              </svg>
+
+            </button>
+
+          </div>
+
+        }
+
+
+        <!-- ARCHIVED CONVERSATION NOTICE -->
+
+        @if (active()?.status === 'ARCHIVED') {
+
+          <div class="conversation-recovery">
+
+            <div class="conversation-recovery-content">
+
+              <strong>
+                This conversation is archived
+              </strong>
+
+              <p>
+                Restore this conversation to send new messages.
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="conversation-retry-button"
+              [disabled]="busy() || !!pending() || blocked()"
+              (click)="archive()">
+
+              Restore
+
+            </button>
+
+          </div>
+
+        } @else {
+
+
+          <!-- MESSAGE INPUT -->
+
+          <form
+            class="message-composer"
+            [class.composer-responding]="responding()"
+            (submit)="$event.preventDefault(); sendMessage()">
+
+            <textarea
+              #messageInput
+              class="message-input"
+              rows="1"
+              aria-label="Message Ish"
+              [placeholder]="
+                !sessionAvailable()
+                  ? 'Sign in to continue...'
+                  : !ready()
+                    ? 'Reload your conversation...'
+                    : pending() || blocked()
+                      ? 'Waiting for your response...'
+                      : 'Ask Ish anything you want to learn...'
+              "
+              [value]="draft()"
+              [attr.maxlength]="maxMessageLength"
+              [disabled]="
+                !sessionAvailable() ||
+                !ready() ||
+                busy() ||
+                !!pending() ||
+                blocked()
+              "
+              (input)="updateDraft($event)"
+              (keydown)="handleInputKeydown($event)">
+            </textarea>
+
+
+            <!-- COMPOSER TOOLBAR -->
+
+            <div class="composer-toolbar">
+
+              <div class="composer-left">
+
+                <div class="composer-teacher-label">
+
+                  <span class="teacher-label-icon">
+                    ✦
+                  </span>
+
+                  <span>Ish AI</span>
+
+                </div>
+
+              </div>
+
+
+              <div class="composer-right">
+
+                <span
+                  class="character-count"
+                  [class.character-limit]="
+                    draft().length >= maxMessageLength
+                  ">
+
+                  {{ draft().length }}
+                  /
+                  {{ maxMessageLength }}
+
+                </span>
+
+
+                <!-- SEND BUTTON -->
+
+@if (responding()) {
+
+  <button
+    type="button"
+    class="stop-generation-button"
+    title="Stop generating"
+    aria-label="Stop generating"
+    [disabled]="stopping() || !active() || !blocked()"
+    (click)="stopGenerating()">
+
+    <span class="stop-generation-icon"></span>
+
+  </button>
+
+} @else {
+
+  <button
+    type="submit"
+    class="send-button"
+    title="Send message"
+    aria-label="Send message"
+    [disabled]="!canSend()">
+
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+
+    </svg>
+
+  </button>
+
+}
+
+              </div>
+
+            </div>
+
+          </form>
+
+        }
+
+
+        <!-- COMPOSER FOOTER -->
+
+        <div class="composer-footer">
+
+          <span class="keyboard-hint">
+
+            Enter to send · Shift + Enter for new line
+
+          </span>
+
+          <p>
+
+            Ish can make mistakes.
+            Verify important information as you learn.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </main>
+
+
+@if (conversationModal(); as modal) {
+
+  <div
+    class="conversation-modal-backdrop"
+    (click)="closeConversationModal()"
+    (keydown.escape)="closeConversationModal()">
+
+    <section
+      class="conversation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="conversation-modal-title"
+      (click)="$event.stopPropagation()">
+
+
+      <header class="conversation-modal-header">
+
+        <h2 id="conversation-modal-title">
+
+          {{
+            modal === 'rename'
+              ? 'Rename conversation'
+              : 'Delete conversation?'
+          }}
+
+        </h2>
+
+        <button
+          type="button"
+          class="conversation-modal-close"
+          aria-label="Close dialog"
+          [disabled]="busy()"
+          (click)="closeConversationModal()">
+
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path d="M18 6 6 18M6 6l12 12"/>
+
+          </svg>
+
+        </button>
+
+      </header>
+      <hr class="draw-line">
+
+      <form
+        (submit)="
+          $event.preventDefault();
+          confirmConversationModal()
+        ">
+
+        <div class="conversation-modal-body">
+
+          @if (modal === 'rename') {
+
+            <label for="modal-conversation-title">
+
+              Conversation name :
+
+            </label>
+
+            <input
+              #modalTitleInput
+              id="modal-conversation-title"
+              type="text"
+              class="conversation-modal-input"
+              maxlength="200"
+              autocomplete="off"
+              [value]="titleDraft()"
+              [disabled]="busy()"
+              (input)="titleDraft.set(modalTitleInput.value)">
+
+          } @else {
+
+            <p>
+
+              Are you sure you want to delete
+
+              <strong>{{ active()?.title }}</strong>?
+
+            </p>
+
+            <p class="conversation-modal-description">
+
+              This conversation will no longer be
+              available in your chat history.
+
+            </p>
+
+          }
+
+          @if (error()) {
+
+            <p
+              class="conversation-modal-error"
+              role="alert">
+
+              {{ error() }}
+
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- MODAL ACTIONS -->
+
+        <footer class="conversation-modal-actions">
+
+          <button
+            type="button"
+            class="modal-cancel-button"
+            [disabled]="busy()"
+            (click)="closeConversationModal()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="modal-confirm-button"
+            [class.modal-danger-button]="modal === 'delete'"
+            [disabled]="
+              busy() ||
+              (modal === 'rename' && !titleDraft().trim())
+            ">
+
+            @if (busy()) {
+
+              {{ modal === 'rename' ? 'Saving...' : 'Deleting...' }}
+
+            } @else {
+
+              {{ modal === 'rename' ? 'Save changes' : 'Delete' }}
+
+            }
+
+          </button>
+
+        </footer>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}
+
+</div>

@@ -1,0 +1,16 @@
+
+<div
+  #markdownContainer
+  class="markdown-renderer"
+  [class.is-streaming]="streaming()">
+
+  @if (renderedContent()) {
+
+    <markdown
+      [data]="renderedContent()"
+      (ready)="onMarkdownReady()">
+    </markdown>
+
+  }
+
+</div>

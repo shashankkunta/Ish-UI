@@ -1,0 +1,560 @@
+:host {
+
+  display: block;
+
+  --dialog-primary: rgba(3, 8, 95, 0.97);
+
+  --dialog-primary-hover: #4338ca;
+
+  --dialog-text: rgba(3, 8, 95, 0.97);
+
+  --dialog-secondary: #64748b;
+
+  --dialog-border: #e2e8f0;
+
+  --dialog-warning: #b45309;
+
+  --dialog-danger: #b91c1c;
+
+}
+
+
+// ==========================================
+// DIALOG CONTAINER
+// ==========================================
+
+.session-dialog {
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  color: var(--dialog-text);
+
+}
+
+
+// ==========================================
+// BRAND HEADER
+// ==========================================
+
+.dialog-brand {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 24px;
+
+  color: var(--dialog-secondary);
+
+  .brand-name {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+  }
+
+  mat-icon {
+
+    width: 20px;
+
+    height: 20px;
+
+    font-size: 20px;
+
+  }
+
+}
+
+
+// ==========================================
+// STATUS ICON
+// ==========================================
+
+.status-icon {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 68px;
+
+  height: 68px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  background: #fff4df;
+
+  color: var(--dialog-warning);
+
+  mat-icon {
+
+    width: 34px;
+
+    height: 34px;
+
+    font-size: 34px;
+
+  }
+
+  &--error {
+
+    background: #fef2f2;
+
+    color: var(--dialog-danger);
+
+  }
+
+}
+
+
+// ==========================================
+// DIALOG TITLE
+// ==========================================
+
+.dialog-title {
+
+  margin: 0 0 12px;
+
+  padding: 0;
+
+  color: var(--dialog-text);
+
+  font-size: 23px;
+
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  letter-spacing: -0.5px;
+
+  text-align: center;
+
+}
+
+
+// ==========================================
+// DIALOG CONTENT
+// ==========================================
+
+.dialog-content {
+
+  margin: 0;
+
+  padding: 0;
+
+  color: var(--dialog-secondary);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+}
+
+.dialog-description {
+
+  margin: 0;
+
+  text-align: center;
+
+}
+
+
+// ==========================================
+// COUNTDOWN SECTION
+// ==========================================
+
+.countdown-section {
+
+  margin: 26px 0;
+
+  text-align: center;
+
+}
+
+.countdown-label {
+
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--dialog-secondary);
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+}
+
+.countdown-value {
+
+  color: var(--dialog-warning);
+
+  font-size: 42px;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  letter-spacing: 1px;
+
+  font-variant-numeric: tabular-nums;
+
+  &--urgent {
+
+    color: var(--dialog-danger);
+
+  }
+
+}
+
+
+// ==========================================
+// COUNTDOWN PROGRESS BAR
+// ==========================================
+
+.countdown-track {
+
+  width: 100%;
+
+  height: 6px;
+
+  margin-top: 16px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #f1f5f9;
+
+}
+
+.countdown-fill {
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #d97706;
+
+  transition: width 300ms linear;
+
+  &--urgent {
+
+    background: #dc2626;
+
+  }
+
+}
+
+
+// ==========================================
+// SESSION NOTICE
+// ==========================================
+
+.session-notice {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin: 16px 0;
+
+  padding: 12px;
+
+  border: 1px solid #fde68a;
+
+  border-radius: 10px;
+
+  background: #fffbeb;
+
+  color: #92400e;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  mat-icon {
+
+    flex-shrink: 0;
+
+    width: 18px;
+
+    height: 18px;
+
+    font-size: 18px;
+
+  }
+
+}
+
+
+// ==========================================
+// ERROR MESSAGE
+// ==========================================
+
+.error-message {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin: 16px 0;
+
+  padding: 12px;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 10px;
+
+  background: #fef2f2;
+
+  color: var(--dialog-danger);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  mat-icon {
+
+    flex-shrink: 0;
+
+    width: 20px;
+
+    height: 20px;
+
+    font-size: 20px;
+
+  }
+
+}
+
+
+// ==========================================
+// DIALOG ACTIONS
+// ==========================================
+
+.dialog-actions {
+
+  display: flex;
+
+  flex-wrap: nowrap;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 24px 0 0;
+
+  padding: 0;
+
+  min-height: auto;
+
+  button {
+
+    flex: 1;
+
+    min-width: 0;
+
+    min-height: 46px;
+
+    margin: 0;
+
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: normal;
+
+    mat-spinner {
+
+      display: inline-block;
+
+      margin-right: 6px;
+
+      vertical-align: middle;
+
+    }
+
+    &:disabled {
+
+      cursor: not-allowed;
+
+      opacity: 0.6;
+
+    }
+
+    &:focus-visible {
+
+      outline: 3px solid #a5b4fc;
+
+      outline-offset: 3px;
+
+    }
+
+  }
+
+}
+
+
+// ==========================================
+// SIGN OUT BUTTON
+// ==========================================
+
+.sign-out-button {
+
+  border-color: var(--dialog-border);
+
+  color: #475569;
+
+  &:hover:not(:disabled) {
+
+    background: #f8fafc;
+
+  }
+
+}
+
+
+// ==========================================
+// PRIMARY ACTION BUTTON
+// ==========================================
+
+.primary-button {
+
+  &:not(:disabled) {
+
+    background: var(--dialog-primary);
+
+    color: #ffffff;
+
+  }
+
+  &:hover:not(:disabled) {
+
+    background: var(--dialog-primary-hover);
+
+  }
+
+}
+
+
+// ==========================================
+// SECURITY FOOTER
+// ==========================================
+
+.dialog-footer {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  margin-top: 22px;
+
+  color: var(--dialog-secondary);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+  mat-icon {
+
+    flex-shrink: 0;
+
+    width: 14px;
+
+    height: 14px;
+
+    font-size: 14px;
+
+  }
+
+}
+
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+
+@media (max-width: 480px) {
+
+  .session-dialog {
+
+    padding: 22px;
+
+  }
+
+  .dialog-title {
+
+    font-size: 20px;
+
+  }
+
+  .countdown-value {
+
+    font-size: 36px;
+
+  }
+
+  .dialog-actions {
+
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+
+    button {
+
+      flex: auto;
+
+      width: 100%;
+
+    }
+
+  }
+
+}
+
+
+// ==========================================
+// REDUCED MOTION ACCESSIBILITY
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .countdown-fill {
+
+    transition: none;
+
+  }
+
+}

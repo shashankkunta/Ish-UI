@@ -1,0 +1,1884 @@
+<section
+  class="adaptive-stage"
+  [class.practice-stage]="activeWorkspace() === 'PRACTICE'">
+
+  <!-- ======================================== -->
+  <!-- WORKSPACE NAVIGATION -->
+  <!-- ======================================== -->
+
+  <nav
+  class="workspace-navigation"
+  aria-label="Teaching workspaces">
+
+  @for (option of workspaceOptions(); track option.mode) {
+
+    @if (option.available) {
+
+      <button
+        type="button"
+        class="workspace-tab"
+        [class.active]="selectedWorkspace() === option.mode"
+        [class.follow-tab]="option.mode === 'AUTO'"
+        [attr.aria-pressed]="selectedWorkspace() === option.mode"
+        [attr.title]="option.label"
+        (click)="selectWorkspace(option.mode)">
+
+        <mat-icon aria-hidden="true">
+          {{ option.icon }}
+        </mat-icon>
+
+        <span>{{ option.label }}</span>
+
+      </button>
+
+    }
+
+  }
+
+</nav>
+
+  <!-- ======================================== -->
+  <!-- WORKSPACE CONTENT -->
+  <!-- ======================================== -->
+
+  <div class="stage-content">
+
+    @switch (activeWorkspace()) {
+
+      <!-- ==================================== -->
+      <!-- ISH CODE STUDIO -->
+      <!-- ==================================== -->
+
+      @case ('CODE_STUDIO') {
+
+        <div class="code-studio-container">
+
+          @if (hasCodeVisual()) {
+
+            <!--
+              AI-generated code demonstrations.
+
+              LessonVisual handles syntax highlighting,
+              teaching events, variables and expected output.
+            -->
+
+            <ng-container
+              [ngTemplateOutlet]="visualRenderer">
+            </ng-container>
+
+          } @else if (hasMonacoCode()) {
+
+            <!--
+              Backward compatibility for older lessons
+              that use the separate code example API.
+            -->
+
+            <app-monaco-workspace
+              [code]="code()"
+              [language]="codeLanguage()"
+              [editable]="false"
+              [highlightedLine]="highlightedCodeLine()">
+            </app-monaco-workspace>
+
+          } @else {
+
+            <div class="workspace-placeholder">
+
+              <div class="placeholder-icon">
+                <mat-icon>code</mat-icon>
+              </div>
+
+              <h3>Code demonstration</h3>
+
+              <p>
+                The code example will appear here
+                when it becomes available.
+              </p>
+
+            </div>
+
+          }
+
+        </div>
+
+        <div class="workspace-footer code-footer">
+
+          <mat-icon aria-hidden="true">
+            info_outline
+          </mat-icon>
+
+          <span>
+            Teaching demonstration.
+            Expected output is illustrative,
+            not a live execution result.
+          </span>
+
+          @if (practiceAvailable()) {
+
+            <button
+              type="button"
+              class="practice-button"
+              (click)="selectWorkspace('PRACTICE')">
+
+              <mat-icon>edit_note</mat-icon>
+
+              Try it yourself
+
+            </button>
+
+          }
+
+        </div>
+
+      }
+
+      <!-- ==================================== -->
+      <!-- AI WHITEBOARD -->
+      <!-- ==================================== -->
+
+      @case ('WHITEBOARD') {
+
+  <div class="whiteboard-workspace">
+
+    @if (whiteboardLoading()) {
+
+      <div
+        class="workspace-loading"
+        role="status">
+
+        <mat-icon>
+          hourglass_top
+        </mat-icon>
+
+        <p>
+          Preparing the teaching whiteboard...
+        </p>
+
+      </div>
+
+    } @else if (whiteboardError()) {
+
+      <div
+        class="workspace-error"
+        role="alert">
+
+        <mat-icon>
+          error_outline
+        </mat-icon>
+
+        <p>
+          {{ whiteboardError() }}
+        </p>
+
+      </div>
+
+    } @else {
+
+      <app-ai-whiteboard
+        [actions]="whiteboardActions()"
+        [sentenceIndex]="whiteboardSentenceIndex()"
+        [playbackStatus]="whiteboardPlaybackStatus()">
+      </app-ai-whiteboard>
+
+    }
+
+  </div>
+
+}
+
+      <!-- ==================================== -->
+      <!-- VISUAL EXPLANATION -->
+      <!-- ==================================== -->
+
+      @case ('VISUAL') {
+
+        @if (hasConceptVisual()) {
+
+          <div class="visual-container">
+
+            <ng-container
+              [ngTemplateOutlet]="visualRenderer">
+            </ng-container>
+
+          </div>
+
+        } @else {
+
+          <div class="workspace-placeholder">
+
+            <div class="placeholder-icon">
+              <mat-icon>account_tree</mat-icon>
+            </div>
+
+            <h3>Visual explanation</h3>
+
+            <p>
+              No additional visual is available
+              for this teaching step.
+            </p>
+
+          </div>
+
+        }
+
+      }
+
+      <!-- ==================================== -->
+      <!-- DATA WORKSPACE -->
+      <!-- ==================================== -->
+
+      @case ('DATA') {
+
+        @if (hasDataVisual()) {
+
+          <div class="data-container">
+
+            <ng-container
+              [ngTemplateOutlet]="visualRenderer">
+            </ng-container>
+
+          </div>
+
+        } @else {
+
+          <div class="workspace-placeholder">
+
+            <div class="placeholder-icon">
+              <mat-icon>bar_chart</mat-icon>
+            </div>
+
+            <h3>Data workspace</h3>
+
+            <p>
+              Charts, tables and timelines will
+              appear here when available.
+            </p>
+
+          </div>
+
+        }
+
+      }
+
+      <!-- ==================================== -->
+      <!-- STUDENT PRACTICE -->
+      <!-- ==================================== -->
+
+      @case ('PRACTICE') {
+
+  <section class="practice-workspace">
+
+    <!-- ==================================== -->
+    <!-- PRACTICE HEADER -->
+    <!-- ==================================== -->
+
+    <header class="practice-header">
+
+      <div class="practice-heading">
+
+        <div class="practice-icon">
+
+          <mat-icon>
+            terminal
+          </mat-icon>
+
+        </div>
+
+        <div>
+
+          <h3>Your Coding Workspace</h3>
+
+          <p>
+            Write, experiment and apply
+            what you have learned.
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="practice-reset-button"
+        [disabled]="
+          !practiceModified() ||
+          practiceRunning()
+        "
+        (click)="onPracticeReset()">
+
+        <mat-icon>
+          restart_alt
+        </mat-icon>
+
+        <span>
+          Reset code
+        </span>
+
+      </button>
+
+    </header>
+
+    <!-- ======================================== -->
+<!-- CODING PRACTICE MODE AND EXERCISE PANEL -->
+<!-- ======================================== -->
+
+<section class="coding-exercise-panel">
+
+  <!-- PRACTICE MODE -->
+
+  <div
+    class="practice-mode-switch"
+    aria-label="Coding practice mode">
+
+    <button
+      type="button"
+      class="practice-mode-button"
+      [class.active]="exerciseMode() === 'FREE_PRACTICE'"
+      [attr.aria-pressed]="exerciseMode() === 'FREE_PRACTICE'"
+      [disabled]="exerciseBusy()"
+      (click)="onExerciseModeChanged('FREE_PRACTICE')">
+
+      <mat-icon>code</mat-icon>
+
+      <span>Free Practice</span>
+
+    </button>
+
+    <button
+      type="button"
+      class="practice-mode-button"
+      [class.active]="exerciseMode() === 'AI_EXERCISE'"
+      [attr.aria-pressed]="exerciseMode() === 'AI_EXERCISE'"
+      [disabled]="exerciseBusy()"
+      (click)="onExerciseModeChanged('AI_EXERCISE')">
+
+      <mat-icon>auto_awesome</mat-icon>
+
+      <span>AI Exercise</span>
+
+    </button>
+
+  </div>
+
+  <!-- FREE PRACTICE -->
+
+  @if (exerciseMode() === 'FREE_PRACTICE') {
+
+    <div class="free-practice-notice">
+
+      <mat-icon>terminal</mat-icon>
+
+      <div>
+
+        <strong>Independent coding workspace</strong>
+
+        <p>
+          Write, experiment and practice your own code
+          without generating an exercise.
+        </p>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <!-- AI EXERCISE CONFIGURATION -->
+
+    <div class="exercise-configuration">
+
+      <div class="exercise-configuration-heading">
+
+        <div class="exercise-heading-icon">
+
+          <mat-icon>auto_awesome</mat-icon>
+
+        </div>
+
+        <div>
+
+          <h4>Practice with Ish</h4>
+
+          <p>
+            Generate a coding exercise based on
+            your current lesson.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="exercise-configuration-controls">
+
+        <div class="exercise-field">
+
+          <label>Programming language</label>
+
+          <div class="exercise-language-display">
+
+            <mat-icon>code</mat-icon>
+
+            <span>
+              {{ formatExerciseLanguage(practiceLanguage()) }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <mat-form-field
+          appearance="outline"
+          subscriptSizing="dynamic"
+          class="exercise-difficulty-field">
+
+          <mat-label>Difficulty</mat-label>
+
+          <mat-select
+            [value]="exerciseDifficulty()"
+            [disabled]="exerciseBusy()"
+            (selectionChange)="
+              onExerciseDifficultyChanged($event.value)
+            ">
+
+            @for (
+              difficulty of exerciseDifficulties;
+              track difficulty.value
+            ) {
+
+              <mat-option [value]="difficulty.value">
+
+                {{ difficulty.label }}
+
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+      <button
+        type="button"
+        class="generate-exercise-button"
+        [disabled]="!exerciseCanGenerate() || exerciseBusy()"
+        (click)="onGenerateExercise()">
+
+        @if (exerciseGenerating()) {
+
+          <span
+            class="exercise-spinner"
+            aria-hidden="true">
+          </span>
+
+          <span>Generating exercise...</span>
+
+        } @else {
+
+          <mat-icon>auto_awesome</mat-icon>
+
+          <span>
+            {{ exercise()
+              ? 'Generate New Exercise'
+              : 'Generate Exercise' }}
+          </span>
+
+        }
+
+      </button>
+
+      @if (
+        practiceLanguage() === 'sql' ||
+        practiceLanguage() === 'plaintext'
+      ) {
+
+        <p class="exercise-support-notice">
+
+          AI exercise generation currently supports
+          Java, Python, JavaScript and TypeScript.
+
+          You can change the language using the
+          editor language selector.
+
+        </p>
+
+      }
+
+    </div>
+
+    <!-- GENERATION LOADING STATE -->
+
+    @if (exerciseGenerating()) {
+
+      <div
+        class="exercise-loading-card"
+        role="status"
+        aria-live="polite">
+
+        <span
+          class="exercise-spinner large-spinner"
+          aria-hidden="true">
+        </span>
+
+        <div>
+
+          <strong>Ish is preparing your exercise</strong>
+
+          <p>
+            Creating the problem, starter code,
+            hints and test cases.
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+    <!-- EXISTING EXERCISE LOADING STATE -->
+
+    @if (exerciseLoading()) {
+
+      <div
+        class="exercise-loading-card"
+        role="status">
+
+        <span
+          class="exercise-spinner"
+          aria-hidden="true">
+        </span>
+
+        <span>Loading saved exercise...</span>
+
+      </div>
+
+    }
+
+    <!-- API ERROR -->
+
+    @if (exerciseError()) {
+
+      <div class="exercise-error-card" role="alert">
+
+        <mat-icon>error_outline</mat-icon>
+
+        <p>{{ exerciseError() }}</p>
+
+        <button
+          type="button"
+          class="exercise-icon-button"
+          aria-label="Dismiss error"
+          (click)="exerciseErrorDismiss.emit()">
+
+          <mat-icon>close</mat-icon>
+
+        </button>
+
+      </div>
+
+    }
+
+    <!-- EXERCISE NAVIGATION -->
+
+    <nav
+      class="exercise-tabs"
+      aria-label="Exercise information">
+
+      @for (tab of exerciseTabs; track tab.value) {
+
+        <button
+          type="button"
+          class="exercise-tab"
+          [class.active]="exerciseTab() === tab.value"
+          [attr.aria-pressed]="exerciseTab() === tab.value"
+          (click)="onExerciseTabChanged(tab.value)">
+
+          <mat-icon>{{ tab.icon }}</mat-icon>
+
+          <span>{{ tab.label }}</span>
+
+        </button>
+
+      }
+
+    </nav>
+
+    <!-- EXERCISE TAB CONTENT -->
+
+    <div class="exercise-tab-content">
+
+      @switch (exerciseTab()) {
+
+        <!-- ================================== -->
+        <!-- PROBLEM -->
+        <!-- ================================== -->
+
+        @case ('PROBLEM') {
+
+          @if (exercise(); as currentExercise) {
+
+            <article class="exercise-problem">
+
+              <div class="exercise-problem-heading">
+
+                <span class="exercise-eyebrow">
+
+                  CODING CHALLENGE
+
+                </span>
+
+                <h4>{{ currentExercise.title }}</h4>
+
+                <div class="exercise-metadata">
+
+                  <span class="exercise-language-badge">
+
+                    {{ formatExerciseLanguage(
+                      currentExercise.language
+                    ) }}
+
+                  </span>
+
+                  <span
+                    class="exercise-difficulty-badge"
+                    [attr.data-difficulty]="
+                      currentExercise.difficulty
+                    ">
+
+                    {{ formatExerciseDifficulty(
+                      currentExercise.difficulty
+                    ) }}
+
+                  </span>
+
+                  <span class="exercise-test-count">
+
+                    <mat-icon>fact_check</mat-icon>
+
+                    {{ currentExercise.totalTestCases }}
+                    test cases
+
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- PROBLEM DESCRIPTION -->
+
+              <div class="exercise-description">
+
+                {{ currentExercise.description }}
+
+              </div>
+
+              <!-- CONSTRAINTS -->
+
+              @if (currentExercise.constraints.length) {
+
+                <section class="exercise-constraints">
+
+                  <h5>
+
+                    <mat-icon>rule</mat-icon>
+
+                    Constraints
+
+                  </h5>
+
+                  <ul>
+
+                    @for (
+                      constraint of currentExercise.constraints;
+                      track $index
+                    ) {
+
+                      <li>{{ constraint }}</li>
+
+                    }
+
+                  </ul>
+
+                </section>
+
+              }
+
+              <!-- PUBLIC TEST CASES -->
+
+              @if (currentExercise.examples.length) {
+
+                <section class="exercise-examples">
+
+                  <h5>
+
+                    <mat-icon>data_object</mat-icon>
+
+                    Examples
+
+                  </h5>
+
+                  @for (
+                    example of currentExercise.examples;
+                    track example.id
+                  ) {
+
+                    <div class="exercise-example-card">
+
+                      <strong>{{ example.name }}</strong>
+
+                      <div class="exercise-example-grid">
+
+                        <div class="exercise-example-value">
+
+                          <span>Input</span>
+
+                          <pre>{{ example.input || '(empty)' }}</pre>
+
+                        </div>
+
+                        <div class="exercise-example-value">
+
+                          <span>Expected output</span>
+
+                          <pre>{{ example.expectedOutput || '(empty)' }}</pre>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  }
+
+                </section>
+
+              }
+
+              <!-- VERIFICATION STATUS -->
+
+              @if (!currentExercise.verificationAvailable) {
+
+                <div class="exercise-verification-notice">
+
+                  <mat-icon>info_outline</mat-icon>
+
+                  <span>
+                    Automated verification is not yet
+                    available for this exercise.
+                  </span>
+
+                </div>
+
+              }
+
+            </article>
+
+          } @else {
+
+            <div class="exercise-empty-state">
+
+              <mat-icon>integration_instructions</mat-icon>
+
+              <h4>No exercise selected</h4>
+
+              <p>
+                Generate a new exercise or select one
+                from your exercise history.
+              </p>
+
+            </div>
+
+          }
+
+        }
+
+        <!-- ================================== -->
+        <!-- HINTS -->
+        <!-- ================================== -->
+
+        @case ('HINTS') {
+
+          @if (exercise(); as currentExercise) {
+
+            <section class="exercise-hints">
+
+              <h4>
+
+                <mat-icon>lightbulb</mat-icon>
+
+                Need a little help?
+
+              </h4>
+
+              <p>
+                Reveal a hint when you need guidance.
+              </p>
+
+              @for (
+                hint of currentExercise.hints;
+                track $index
+              ) {
+
+                <details class="exercise-hint-card">
+
+                  <summary>
+
+                    <mat-icon>lightbulb_outline</mat-icon>
+
+                    <span>Hint {{ $index + 1 }}</span>
+
+                    <mat-icon class="hint-expand-icon">
+
+                      expand_more
+
+                    </mat-icon>
+
+                  </summary>
+
+                  <p>{{ hint }}</p>
+
+                </details>
+
+              }
+
+            </section>
+
+          } @else {
+
+            <div class="exercise-empty-state">
+
+              <mat-icon>lightbulb_outline</mat-icon>
+
+              <h4>No hints available</h4>
+
+              <p>
+                Generate or select an exercise first.
+              </p>
+
+            </div>
+
+          }
+
+        }
+
+        <!-- ================================== -->
+        <!-- EXERCISE HISTORY -->
+        <!-- ================================== -->
+
+        @case ('HISTORY') {
+
+          <section class="exercise-history">
+
+            <div class="exercise-history-heading">
+
+              <div>
+
+                <h4>Exercise History</h4>
+
+                <p>
+                  Previously generated exercises
+                  for this lesson step.
+                </p>
+
+              </div>
+
+              <button
+                type="button"
+                class="exercise-icon-button"
+                aria-label="Refresh exercise history"
+                [disabled]="exerciseHistoryLoading()"
+                (click)="exerciseHistoryRefresh.emit()">
+
+                <mat-icon>refresh</mat-icon>
+
+              </button>
+
+            </div>
+
+            @if (exerciseHistoryLoading()) {
+
+              <div
+                class="exercise-loading-card"
+                role="status">
+
+                <span class="exercise-spinner"></span>
+
+                <span>Loading exercise history...</span>
+
+              </div>
+
+            } @else if (exerciseHistoryError()) {
+
+              <div
+                class="exercise-error-card"
+                role="alert">
+
+                <mat-icon>error_outline</mat-icon>
+
+                <p>{{ exerciseHistoryError() }}</p>
+
+              </div>
+
+              <button
+                type="button"
+                class="exercise-retry-button"
+                (click)="exerciseHistoryRefresh.emit()">
+
+                Try Again
+
+              </button>
+
+            } @else if (exerciseHistory(); as history) {
+
+              @if (history.content.length) {
+
+                <div class="exercise-history-list">
+
+                  @for (
+                    item of history.content;
+                    track item.exerciseId
+                  ) {
+
+                    <button
+                      type="button"
+                      class="exercise-history-item"
+                      [class.selected]="
+                        exercise()?.exerciseId === item.exerciseId
+                      "
+                      [disabled]="exerciseBusy()"
+                      (click)="onOpenExercise(item.exerciseId)">
+
+                      <div class="history-item-icon">
+
+                        <mat-icon>integration_instructions</mat-icon>
+
+                      </div>
+
+                      <div class="history-item-content">
+
+                        <strong>{{ item.title }}</strong>
+
+                        <span>
+
+                          {{ formatExerciseLanguage(
+                            item.language
+                          ) }}
+
+                          ·
+
+                          {{ formatExerciseDifficulty(
+                            item.difficulty
+                          ) }}
+
+                        </span>
+
+                      </div>
+
+                      <mat-icon>chevron_right</mat-icon>
+
+                    </button>
+
+                  }
+
+                </div>
+
+                <div class="exercise-history-pagination">
+
+                  <button
+                    type="button"
+                    class="exercise-icon-button"
+                    aria-label="Previous history page"
+                    [disabled]="history.first"
+                    (click)="exerciseHistoryPrevious.emit()">
+
+                    <mat-icon>chevron_left</mat-icon>
+
+                  </button>
+
+                  <span>
+
+                    Page {{ history.page + 1 }}
+                    of {{ history.totalPages }}
+
+                  </span>
+
+                  <button
+                    type="button"
+                    class="exercise-icon-button"
+                    aria-label="Next history page"
+                    [disabled]="history.last"
+                    (click)="exerciseHistoryNext.emit()">
+
+                    <mat-icon>chevron_right</mat-icon>
+
+                  </button>
+
+                </div>
+
+              } @else {
+
+                <div class="exercise-empty-state">
+
+                  <mat-icon>history</mat-icon>
+
+                  <h4>No previous exercises</h4>
+
+                  <p>
+                    Your generated exercises
+                    will appear here.
+                  </p>
+
+                </div>
+
+              }
+
+            } @else {
+
+              <div class="exercise-empty-state">
+
+                <mat-icon>history</mat-icon>
+
+                <p>Load your previous exercises.</p>
+
+                <button
+                  type="button"
+                  class="exercise-retry-button"
+                  (click)="exerciseHistoryRefresh.emit()">
+
+                  Load History
+
+                </button>
+
+              </div>
+
+            }
+
+          </section>
+
+        }
+
+      }
+
+    </div>
+
+  }
+
+</section>
+
+    <!-- ==================================== -->
+    <!-- LANGUAGE TOOLBAR -->
+    <!-- ==================================== -->
+
+    <div class="practice-toolbar">
+
+      <div class="practice-language-control">
+
+        <mat-icon
+          class="practice-language-icon"
+          aria-hidden="true">
+
+          code
+
+        </mat-icon>
+
+        <mat-form-field
+          appearance="outline"
+          subscriptSizing="dynamic"
+          class="practice-language-field">
+
+          <mat-label>
+            Programming language
+          </mat-label>
+
+          <mat-select
+
+            [value]="practiceLanguage()"
+
+            [disabled]="
+              !practiceAvailable() ||
+              practiceRunning()
+            "
+
+            (selectionChange)="
+              onPracticeLanguageChanged($event.value)
+            ">
+
+            @for (
+              language of practiceLanguages;
+              track language.value
+            ) {
+
+              <mat-option
+                [value]="language.value">
+
+                {{ language.label }}
+
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+      <div
+        class="practice-status"
+        [class.is-modified]="practiceModified()">
+
+        <span class="practice-status-dot"></span>
+
+        @if (practiceModified()) {
+
+          <span>Modified</span>
+
+        } @else {
+
+          <span>Ready to practice</span>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- ==================================== -->
+    <!-- MONACO EDITOR -->
+    <!-- ==================================== -->
+
+    <div class="practice-editor">
+
+      <app-monaco-workspace
+
+        [code]="practiceCode()"
+
+        [language]="practiceLanguage()"
+
+        [editable]="!practiceRunning()"
+
+        [highlightedLine]="null"
+
+        (codeChanged)="onCodeChanged($event)">
+
+      </app-monaco-workspace>
+
+    </div>
+
+    <!-- ==================================== -->
+    <!-- PRACTICE ACTIONS -->
+    <!-- ==================================== -->
+
+    <div class="practice-action-bar">
+
+      <div class="practice-primary-actions">
+
+        <button
+          type="button"
+          class="practice-action-button run-code-button"
+          [disabled]="!practiceCanRun()"
+          (click)="runPracticeCode()">
+
+          <mat-icon>
+            play_arrow
+          </mat-icon>
+
+          <span>
+
+            @if (practiceRunning()) {
+
+              Running...
+
+            } @else {
+
+              Run Code
+
+            }
+
+          </span>
+
+        </button>
+
+        <button
+          type="button"
+          class="practice-action-button verify-code-button"
+          [disabled]="!practiceCanVerify()"
+          (click)="verifyPracticeCode()">
+
+          <mat-icon>
+            fact_check
+          </mat-icon>
+
+          <span>
+            Verify Code
+          </span>
+
+        </button>
+
+        <button
+          type="button"
+          class="practice-action-button ask-ish-code-button"
+          [disabled]="!practiceCanAskIsh()"
+          (click)="askIshAboutPracticeCode()">
+
+          <mat-icon>
+            auto_awesome
+          </mat-icon>
+
+          <span>
+            Ask Ish
+          </span>
+
+        </button>
+
+      </div>
+
+      <div class="practice-action-status">
+
+        <span
+          class="action-status-dot"
+          [class.is-running]="practiceRunning()">
+        </span>
+
+        {{ practiceExecutionLabel() }}
+
+      </div>
+
+    </div>
+
+    @if (practiceLanguage() === 'plaintext') {
+
+      <div class="practice-language-notice">
+
+        <mat-icon>
+          info_outline
+        </mat-icon>
+
+        <span>
+          Select a programming language to
+          enable execution and verification controls.
+        </span>
+
+      </div>
+
+    }
+
+    <!-- ==================================== -->
+    <!-- PRACTICE RESULTS -->
+    <!-- ==================================== -->
+
+    <section
+      class="practice-results"
+      aria-label="Practice results">
+
+      <!-- RESULT NAVIGATION -->
+
+      <header class="practice-results-header">
+
+        <nav
+          class="practice-result-tabs"
+          aria-label="Result views">
+
+          @for (
+            tab of practiceResultTabs;
+            track tab.value
+          ) {
+
+            <button
+              type="button"
+              class="practice-result-tab"
+              [class.active]="
+                practiceResultTab() === tab.value
+              "
+              [attr.aria-pressed]="
+                practiceResultTab() === tab.value
+              "
+              (click)="
+                selectPracticeResultTab(tab.value)
+              ">
+
+              <mat-icon>
+                {{ tab.icon }}
+              </mat-icon>
+
+              <span>
+                {{ tab.label }}
+              </span>
+
+              @if (
+                tab.value === 'TEST_CASES' &&
+                practiceTestResults().length > 0
+              ) {
+
+                <span class="test-count">
+
+                  {{ practiceTestResults().length }}
+
+                </span>
+
+              }
+
+            </button>
+
+          }
+
+        </nav>
+
+        <button
+          type="button"
+          class="clear-results-button"
+          title="Clear results"
+          aria-label="Clear practice results"
+          [disabled]="practiceRunning()"
+          (click)="clearPracticeResults()">
+
+          <mat-icon>
+            delete_outline
+          </mat-icon>
+
+        </button>
+
+      </header>
+
+      <!-- ACTION MESSAGE -->
+
+      @if (practiceActionMessage()) {
+
+        <div
+          class="practice-action-notice"
+          role="status">
+
+          <mat-icon>
+            info_outline
+          </mat-icon>
+
+          <span>
+            {{ practiceActionMessage() }}
+          </span>
+
+        </div>
+
+      }
+
+      <!-- RESULT CONTENT -->
+
+      <div class="practice-result-content">
+
+        @switch (practiceResultTab()) {
+
+          <!-- ============================ -->
+          <!-- CONSOLE -->
+          <!-- ============================ -->
+
+          @case ('CONSOLE') {
+
+            <div
+              class="practice-console"
+              aria-live="polite">
+
+              @if (practiceRunning()) {
+
+                <div class="console-empty-state">
+
+                  <mat-icon>
+                    hourglass_top
+                  </mat-icon>
+
+                  <p>Executing your code...</p>
+
+                </div>
+
+              } @else if (
+                practiceExecutionResult();
+                as result
+              ) {
+
+                <div class="console-result-meta">
+
+                  @if (result.exitCode !== null) {
+
+                    <span>
+                      Exit code: {{ result.exitCode }}
+                    </span>
+
+                  }
+
+                  @if (
+                    result.executionTimeMs !== null
+                  ) {
+
+                    <span>
+                      {{ result.executionTimeMs }} ms
+                    </span>
+
+                  }
+
+                </div>
+
+                @if (result.stdout) {
+
+                  <pre
+                    class="console-stdout">{{ result.stdout }}</pre>
+
+                }
+
+                @if (result.stderr) {
+
+                  <pre
+                    class="console-stderr">{{ result.stderr }}</pre>
+
+                }
+
+                @if (
+                  !result.stdout &&
+                  !result.stderr
+                ) {
+
+                  <p class="console-no-output">
+                    Program produced no output.
+                  </p>
+
+                }
+
+              } @else {
+
+                <div class="console-empty-state">
+
+                  <mat-icon>
+                    terminal
+                  </mat-icon>
+
+                  <strong>
+                    Waiting for execution
+                  </strong>
+
+                  <p>
+                    Program output and errors
+                    will appear here.
+                  </p>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+          <!-- ============================ -->
+          <!-- TEST CASES -->
+          <!-- ============================ -->
+
+          @case ('TEST_CASES') {
+
+            <div class="practice-tests">
+
+              @if (
+                practiceTestResults().length > 0
+              ) {
+
+                <div class="practice-test-summary">
+
+                  <span class="passed-summary">
+
+                    <mat-icon>
+                      check_circle
+                    </mat-icon>
+
+                    {{ practicePassedTests() }} passed
+
+                  </span>
+
+                  <span class="failed-summary">
+
+                    <mat-icon>
+                      cancel
+                    </mat-icon>
+
+                    {{ practiceFailedTests() }} failed
+
+                  </span>
+
+                </div>
+
+                @for (
+                  test of practiceTestResults();
+                  track test.id
+                ) {
+
+                  <article
+                    class="practice-test-card"
+                    [class.test-passed]="test.passed"
+                    [class.test-failed]="!test.passed">
+
+                    <header class="test-card-header">
+
+                      <mat-icon>
+
+                        {{
+                          test.passed
+                            ? 'check_circle'
+                            : 'cancel'
+                        }}
+
+                      </mat-icon>
+
+                      <strong>
+                        {{ test.name }}
+                      </strong>
+
+                      <span class="test-result-label">
+
+                        {{
+                          test.passed
+                            ? 'Passed'
+                            : 'Failed'
+                        }}
+
+                      </span>
+
+                    </header>
+
+                    <div class="test-output-grid">
+
+                      <div>
+
+                        <span class="test-output-label">
+                          Expected output
+                        </span>
+
+                        <pre>{{ test.expectedOutput }}</pre>
+
+                      </div>
+
+                      <div>
+
+                        <span class="test-output-label">
+                          Actual output
+                        </span>
+
+                        <pre>{{ test.actualOutput }}</pre>
+
+                      </div>
+
+                    </div>
+
+                    @if (test.message) {
+
+                      <p class="test-result-message">
+                        {{ test.message }}
+                      </p>
+
+                    }
+
+                  </article>
+
+                }
+
+              } @else {
+
+                <div class="practice-result-empty">
+
+                  <mat-icon>
+                    fact_check
+                  </mat-icon>
+
+                  <h4>No test results yet</h4>
+
+                  <p>
+                    Automated verification results
+                    will appear here when an exercise
+                    is submitted.
+                  </p>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+          <!-- ============================ -->
+          <!-- ISH AI FEEDBACK -->
+          <!-- ============================ -->
+
+          @case ('AI_FEEDBACK') {
+
+            <div class="practice-feedback">
+
+              @if (
+                practiceAiFeedback();
+                as feedback
+              ) {
+
+                <article class="feedback-card">
+
+                  <header class="feedback-header">
+
+                    <div class="feedback-avatar">
+
+                      <mat-icon>
+                        auto_awesome
+                      </mat-icon>
+
+                    </div>
+
+                    <div>
+
+                      <h4>Ish's Code Review</h4>
+
+                      <span>
+                        Personalized learning feedback
+                      </span>
+
+                    </div>
+
+                  </header>
+
+                  <p class="feedback-summary">
+
+                    {{ feedback.summary }}
+
+                  </p>
+
+                  @if (
+                    feedback.strengths.length > 0
+                  ) {
+
+                    <div class="feedback-section">
+
+                      <h5>
+                        What you did well
+                      </h5>
+
+                      @for (
+                        strength of feedback.strengths;
+                        track $index
+                      ) {
+
+                        <div class="feedback-item">
+
+                          <mat-icon
+                            class="strength-icon">
+
+                            check_circle
+
+                          </mat-icon>
+
+                          <span>
+                            {{ strength }}
+                          </span>
+
+                        </div>
+
+                      }
+
+                    </div>
+
+                  }
+
+                  @if (
+                    feedback.improvements.length > 0
+                  ) {
+
+                    <div class="feedback-section">
+
+                      <h5>
+                        Areas to improve
+                      </h5>
+
+                      @for (
+                        improvement of feedback.improvements;
+                        track $index
+                      ) {
+
+                        <div class="feedback-item">
+
+                          <mat-icon
+                            class="improvement-icon">
+
+                            lightbulb_outline
+
+                          </mat-icon>
+
+                          <span>
+                            {{ improvement }}
+                          </span>
+
+                        </div>
+
+                      }
+
+                    </div>
+
+                  }
+
+                  <div class="feedback-explanation">
+
+                    <h5>
+                      Ish's explanation
+                    </h5>
+
+                    <p>
+                      {{ feedback.explanation }}
+                    </p>
+
+                  </div>
+
+                </article>
+
+              } @else {
+
+                <div class="practice-result-empty">
+
+                  <mat-icon>
+                    auto_awesome
+                  </mat-icon>
+
+                  <h4>No feedback yet</h4>
+
+                  <p>
+                    Ish's code explanation,
+                    suggestions and personalized
+                    feedback will appear here.
+                  </p>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- ==================================== -->
+    <!-- PRACTICE GUIDANCE -->
+    <!-- ==================================== -->
+
+    <div class="practice-guidance">
+
+      <div class="practice-guidance-icon">
+
+        <mat-icon>
+          lightbulb_outline
+        </mat-icon>
+
+      </div>
+
+      <div>
+
+        <strong>
+          Learn by experimenting
+        </strong>
+
+        <p>
+          Write your own solution and experiment
+          with different approaches. Your changes
+          will not affect Ish's original
+          teaching demonstration.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- ==================================== -->
+    <!-- PRACTICE FOOTER -->
+    <!-- ==================================== -->
+
+    <footer class="practice-footer">
+
+      <div class="practice-footer-info">
+
+        <mat-icon>
+          info_outline
+        </mat-icon>
+
+        <span>
+          Your code is retained during this
+          classroom session.
+        </span>
+
+      </div>
+
+      <span class="execution-status">
+        Execution not connected
+      </span>
+
+    </footer>
+
+  </section>
+
+}
+
+      <!-- ==================================== -->
+      <!-- DEFAULT LESSON PRESENTATION -->
+      <!-- ==================================== -->
+
+      @default {
+
+        <div class="workspace-placeholder presentation-placeholder">
+
+          <div class="placeholder-icon">
+
+            <mat-icon>school</mat-icon>
+
+          </div>
+
+          <span class="presentation-eyebrow">
+            CURRENT TEACHING CONCEPT
+          </span>
+
+          <h3>{{ stepTitle() }}</h3>
+
+          <p>
+            Ish is explaining this concept through
+            the lesson narration and live captions.
+          </p>
+
+          <div class="presentation-hint">
+
+            <mat-icon>lightbulb_outline</mat-icon>
+
+            <span>
+              Additional teaching tools will appear
+              automatically when available.
+            </span>
+
+          </div>
+
+        </div>
+
+      }
+
+    }
+
+  </div>
+
+  <!-- ======================================== -->
+  <!-- REUSABLE UNIVERSAL VISUAL RENDERER -->
+  <!-- ======================================== -->
+
+  <ng-template #visualRenderer>
+
+    <app-lesson-visual
+      [subject]="subject()"
+      [stepTitle]="stepTitle()"
+      [teachingCue]="teachingCue()"
+      [visualSpec]="visualSpec()"
+      [diagramActions]="diagramActions()"
+      [visualAction]="visualAction()"
+      [visualValue]="visualValue()">
+    </app-lesson-visual>
+
+  </ng-template>
+
+</section>

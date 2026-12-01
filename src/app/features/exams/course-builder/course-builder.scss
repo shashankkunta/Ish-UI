@@ -1,0 +1,2419 @@
+$primary: #03085f;
+$primary-hover: #171d85;
+$primary-light: #f0f1ff;
+$background: #f8fafc;
+$white: #ffffff;
+$text-primary: #172033;
+$text-secondary: #64748b;
+$border: #e2e8f0;
+$success: #15803d;
+$warning: #92400e;
+$danger: #dc2626;
+
+$shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+button,
+a,
+input,
+textarea,
+select,
+summary {
+  &:focus-visible {
+    outline: 3px solid rgba($primary, 0.25);
+    outline-offset: 3px;
+  }
+}
+
+.material-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 21px;
+  line-height: 1;
+}
+
+
+// =====================================
+// PAGE LAYOUT
+// =====================================
+
+.builder-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+  color: $text-primary;
+  min-width: 0;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+
+  > div {
+    min-width: 0;
+  }
+
+  h1 {
+    margin: 8px 0 10px;
+    color: $primary;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+  }
+
+  p {
+    max-width: 800px;
+    margin: 0;
+    color: $text-secondary;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  color: $primary;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border: 1px solid $border;
+  border-radius: 9px;
+  background: $white;
+  color: $primary;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+
+  &:hover {
+    background: $primary-light;
+    border-color: rgba($primary, 0.2);
+  }
+}
+
+
+// =====================================
+// COMMON BUTTONS
+// =====================================
+
+.send-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.send-button {
+  border: 1px solid $primary;
+  background: $primary;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background: $primary-hover;
+    border-color: $primary-hover;
+    box-shadow: 0 4px 12px rgba($primary, 0.15);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+.secondary-button {
+  border: 1px solid $border;
+  background: $white;
+  color: $primary;
+
+  &:hover:not(:disabled) {
+    background: $primary-light;
+    border-color: rgba($primary, 0.25);
+  }
+}
+
+
+// =====================================
+// COMMON FORM CONTROLS
+// =====================================
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  background: $white;
+  color: $text-primary;
+  font-size: 14px;
+  line-height: 1.6;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+
+  &:focus {
+    outline: none;
+    border-color: rgba($primary, 0.55);
+    box-shadow: 0 0 0 3px rgba($primary, 0.07);
+  }
+
+  &:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+    font-size: 13px;
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+select {
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.level-select {
+  width: 100%;
+  min-height: 46px;
+}
+
+.help-text {
+  margin: 0;
+  color: $text-secondary;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.required-indicator {
+  margin-left: 3px;
+  color: $danger;
+}
+
+.error-message {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+
+// =====================================
+// LEARNING PATH WORKFLOW
+// =====================================
+
+.builder-workflow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $white;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  strong {
+    color: $text-secondary;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  > div > span {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  &.active {
+    .workflow-step-number {
+      background: $primary;
+      color: $white;
+    }
+
+    strong {
+      color: $primary;
+    }
+
+    > div > span {
+      color: $text-secondary;
+    }
+  }
+}
+
+.workflow-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: $text-secondary;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workflow-arrow {
+  color: #cbd5e1;
+  font-size: 22px;
+}
+
+
+// =====================================
+// TWO-PANEL COURSE BUILDER
+// =====================================
+
+.builder-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.chat-panel,
+.details-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid $border;
+  border-radius: 14px;
+  background: $white;
+  box-shadow: $shadow;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    color: $primary;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}
+
+.demo-label {
+  padding: 5px 10px;
+  border: 1px solid $border;
+  border-radius: 6px;
+  background: $background;
+  color: $text-secondary;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+// =====================================
+// ISH COURSE ASSISTANT
+// =====================================
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 280px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: $background;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.message {
+  align-self: flex-start;
+  max-width: 90%;
+  padding: 14px 16px;
+  border: 1px solid $border;
+  border-radius: 3px 12px 12px 12px;
+  background: $white;
+
+  p {
+    margin: 7px 0 0;
+    color: $text-primary;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &.user {
+    align-self: flex-end;
+    border-color: $primary;
+    border-radius: 12px 3px 12px 12px;
+    background: $primary;
+
+    .message-author {
+      color: rgba($white, 0.75);
+    }
+
+    p {
+      color: $white;
+    }
+  }
+}
+
+.message-author {
+  color: $primary;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.chat-input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+
+  textarea {
+    min-height: 105px;
+  }
+}
+
+
+// =====================================
+// ASSISTANT GUIDANCE
+// =====================================
+
+.assistant-guidance {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #e4e7f5;
+  border-radius: 10px;
+  background: #fafaff;
+
+  p,
+  li {
+    color: $text-secondary;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  p {
+    margin: 10px 0;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+    padding-left: 20px;
+  }
+
+  .assistant-guidance-note {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #e4e7f5;
+    color: $primary;
+    font-weight: 550;
+  }
+}
+
+.assistant-guidance-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $primary;
+
+  h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+
+// =====================================
+// LEARNING REQUIREMENTS
+// =====================================
+
+.details-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .panel-heading {
+    margin-bottom: 0;
+  }
+
+  > .help-text {
+    margin-bottom: 4px;
+  }
+
+  label {
+    display: block;
+    margin-top: 5px;
+    color: $text-primary;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+  }
+}
+
+.learning-preferences {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 22px;
+  border-top: 1px solid $border;
+
+  h3 {
+    margin: 0;
+    color: $primary;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.learning-schedule-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #dfe3fa;
+  border-radius: 10px;
+  background: $primary-light;
+
+  > .material-icons {
+    margin-top: 2px;
+    color: $primary;
+    font-size: 23px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    color: $primary;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0;
+    color: #535b80;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+.generate-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+}
+
+.generate-button-description {
+  margin: 0;
+  color: $text-secondary;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+// =====================================
+// GENERATED COURSE PREVIEW
+// =====================================
+
+.preview-panel {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid $border;
+  border-radius: 16px;
+  background: $white;
+  box-shadow: $shadow;
+}
+
+.ready-preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+
+  > div {
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 8px 0;
+    color: $primary;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 13px;
+    line-height: 1.7;
+    text-transform: capitalize;
+  }
+}
+
+.course-goal-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #e4e7f5;
+  border-radius: 12px;
+  background: #fafaff;
+
+  > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    color: $primary;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: $primary-light;
+  color: $primary;
+}
+
+
+// =====================================
+// SECTION HEADINGS
+// =====================================
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+
+  > div {
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 7px 0 8px;
+    color: $primary;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+  }
+
+  p {
+    max-width: 780px;
+    margin: 0;
+    color: $text-secondary;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+
+// =====================================
+// LEARNING ESTIMATE PANEL
+// =====================================
+
+.learning-estimate-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid $border;
+  border-radius: 14px;
+  background: $white;
+}
+
+.estimate-overview {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid #e0e4f8;
+  border-radius: 12px;
+  background: linear-gradient(
+    120deg,
+    #f0f1ff 0%,
+    #fafaff 100%
+  );
+}
+
+.estimate-main {
+  min-width: 0;
+
+  p {
+    margin: 10px 0 0;
+    color: $text-secondary;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.estimate-label {
+  display: block;
+  color: #535b80;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estimate-value {
+  margin-top: 8px;
+  color: $primary;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  overflow-wrap: anywhere;
+
+  > span {
+    margin-left: 4px;
+    color: $primary;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}
+
+.estimate-statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.estimate-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border: 1px solid #e0e4f8;
+  border-radius: 10px;
+  background: rgba($white, 0.85);
+  text-align: center;
+
+  .material-icons {
+    color: $primary;
+    font-size: 24px;
+  }
+
+  strong {
+    color: $primary;
+    font-size: 26px;
+    font-weight: 750;
+  }
+
+  > span:last-child {
+    color: $text-secondary;
+    font-size: 12px;
+  }
+}
+
+
+// =====================================
+// LEARNING EFFORT DISTRIBUTION
+// =====================================
+
+.effort-distribution {
+  h3 {
+    margin: 0 0 16px;
+    color: $text-primary;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.effort-progress-bar {
+  display: flex;
+  width: 100%;
+  height: 13px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e2e8f0;
+}
+
+.effort-progress-segment {
+  flex-basis: 0;
+  min-width: 0;
+  transition: flex-grow 200ms ease;
+}
+
+.effort-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.effort-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $white;
+}
+
+.effort-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: $background;
+
+  .material-icons {
+    font-size: 22px;
+  }
+}
+
+.effort-item-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+
+  > span {
+    color: $text-secondary;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  strong {
+    color: $text-primary;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.effort-percentage {
+  flex-shrink: 0;
+  color: $text-secondary;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estimate-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: $background;
+
+  .material-icons {
+    margin-top: 2px;
+    color: $text-secondary;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+
+// =====================================
+// PERSONALIZED STUDY SCHEDULE
+// =====================================
+
+.study-schedule-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid $border;
+  border-radius: 14px;
+  background: $white;
+}
+
+.schedule-confirmed-label {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid #bbf7d0;
+  border-radius: 7px;
+  background: #f0fdf4;
+  color: $success;
+  font-size: 11px;
+  font-weight: 650;
+
+  .material-icons {
+    font-size: 17px;
+  }
+}
+
+.schedule-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  > label,
+  .schedule-field-label {
+    color: $text-primary;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  > select {
+    max-width: 420px;
+  }
+}
+
+
+// =====================================
+// STUDY DAYS SELECTOR
+// =====================================
+
+.study-days-options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 700px;
+}
+
+.study-day-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 72px;
+  padding: 10px 6px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $white;
+  color: $text-secondary;
+
+  strong {
+    color: $text-primary;
+    font-size: 20px;
+    font-weight: 750;
+  }
+
+  > span {
+    font-size: 11px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: rgba($primary, 0.45);
+    background: #fafaff;
+  }
+
+  &.selected {
+    border-color: $primary;
+    background: $primary-light;
+    color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+
+    strong {
+      color: $primary;
+    }
+  }
+}
+
+
+// =====================================
+// TARGET DURATION
+// =====================================
+
+.target-duration-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  input {
+    flex: 1;
+    max-width: 320px;
+    min-width: 180px;
+  }
+}
+
+
+// =====================================
+// ESTIMATED TIMELINE
+// =====================================
+
+.schedule-summary {
+  padding: 22px;
+  border: 1px solid #e0e4f8;
+  border-radius: 12px;
+  background: #f7f8ff;
+}
+
+.schedule-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: $primary;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.schedule-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.schedule-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e0e4f8;
+  border-radius: 10px;
+  background: $white;
+
+  .material-icons {
+    color: $primary;
+    font-size: 23px;
+  }
+
+  strong {
+    color: $primary;
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+
+.schedule-stat-label {
+  color: $text-secondary;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.schedule-duration-description {
+  margin: 16px 0 0;
+  color: $text-secondary;
+  font-size: 12px;
+  line-height: 1.7;
+
+  strong {
+    color: $primary;
+  }
+}
+
+
+// =====================================
+// TARGET DURATION COMPARISON
+// =====================================
+
+.target-comparison {
+  padding: 20px;
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  h3 {
+    margin: 0 0 16px;
+    color: $text-primary;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.target-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    > span {
+      color: $text-secondary;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: $primary;
+      font-size: 18px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+
+// =====================================
+// SCHEDULE WARNINGS
+// =====================================
+
+.schedule-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: $warning;
+
+  > .material-icons {
+    margin-top: 2px;
+    font-size: 24px;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 7px 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .secondary-button {
+    margin-top: 10px;
+    border-color: #f5d68a;
+    color: $warning;
+
+    &:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+  }
+}
+
+
+// =====================================
+// ISH SCHEDULE RECOMMENDATION
+// =====================================
+
+.ish-schedule-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #e0e4f8;
+  border-radius: 12px;
+  background: #fafaff;
+
+  > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .recommendation-note {
+    margin-top: 10px;
+    color: $text-secondary;
+    font-size: 11px;
+  }
+}
+
+.ish-recommendation-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: $primary;
+  color: $white;
+
+  .material-icons {
+    font-size: 25px;
+  }
+}
+
+.recommendation-author {
+  color: $primary;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+
+// =====================================
+// SCHEDULE CONFIRMATION
+// =====================================
+
+.schedule-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid $border;
+
+  > div {
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    color: $primary;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.schedule-confirm-button {
+  flex-shrink: 0;
+
+  &.confirmed {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: $success;
+    opacity: 1;
+  }
+}
+
+
+// =====================================
+// CURRICULUM PREVIEW
+// =====================================
+
+.curriculum-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.curriculum-count {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border: 1px solid $border;
+  border-radius: 7px;
+  background: $background;
+  color: $text-secondary;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.module-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $white;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    border-color: rgba($primary, 0.2);
+    box-shadow: $shadow;
+  }
+
+  > h3 {
+    margin: 12px 0 18px;
+    color: $primary;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
+
+.module-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.module-number {
+  color: $primary;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.module-lesson-count {
+  color: $text-secondary;
+  font-size: 11px;
+}
+
+.curriculum-lesson-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.curriculum-lesson {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid #edf0f5;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.curriculum-lesson-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  background: $primary-light;
+  color: $primary;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.curriculum-lesson-content {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    margin: 3px 0 6px;
+    color: $text-primary;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+}
+
+.lesson-description {
+  margin: 6px 0;
+  color: $text-secondary;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+
+// =====================================
+// LESSON TIME ESTIMATES
+// =====================================
+
+.lesson-time-estimates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.lesson-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.5;
+
+  .material-icons {
+    color: $primary;
+    font-size: 15px;
+  }
+}
+
+
+// =====================================
+// EXPANDABLE LEARNING OBJECTIVES
+// =====================================
+
+.lesson-objectives {
+  margin-top: 12px;
+
+  summary {
+    color: $primary;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.6;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding-left: 17px;
+  }
+
+  li {
+    color: $text-secondary;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+// =====================================
+// FINAL COURSE APPROVAL
+// =====================================
+
+.approval-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid #dfe3fa;
+  border-radius: 12px;
+  background: $primary-light;
+
+  > div {
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    color: $primary;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 0;
+    color: #535b80;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  > button {
+    flex-shrink: 0;
+  }
+}
+
+.final-schedule-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: $primary;
+    font-size: 11px;
+    font-weight: 650;
+  }
+
+  .material-icons {
+    font-size: 17px;
+  }
+}
+
+.preview-error {
+  margin-top: 18px;
+}
+
+
+// =====================================
+// FULL-PAGE GENERATION SCREEN
+// =====================================
+
+.generation-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.generation-heading {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+
+  > p {
+    margin: 14px auto;
+    color: $text-secondary;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+.generation-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+
+  h1 {
+    margin: 0;
+    color: $primary;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+  }
+}
+
+.generation-sparkle {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 28px;
+  animation: sparkle-pulse 1.8s ease-in-out infinite;
+}
+
+.generation-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: 1px solid #e0e4f8;
+  border-radius: 20px;
+  background: $primary-light;
+  color: $primary;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+.generation-status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $primary;
+  animation: status-pulse 1.5s ease-in-out infinite;
+}
+
+.generation-footer {
+  max-width: 640px;
+  margin: 0 auto;
+  color: $text-secondary;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+
+// =====================================
+// SKELETON LOADING
+// =====================================
+
+.skeleton-preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9edf3;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($white, 0.7),
+      transparent
+    );
+    content: '';
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.7s infinite;
+  }
+}
+
+.skeleton-preview-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.skeleton-preview-eyebrow {
+  width: 150px;
+  max-width: 100%;
+  height: 11px;
+}
+
+.skeleton-preview-title {
+  width: 70%;
+  max-width: 380px;
+  height: 27px;
+}
+
+.skeleton-preview-description {
+  width: 55%;
+  max-width: 280px;
+  height: 13px;
+}
+
+.skeleton-preview-edit {
+  flex-shrink: 0;
+  width: 130px;
+  height: 38px;
+}
+
+.skeleton-module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+
+  &:hover {
+    border-color: $border;
+    box-shadow: none;
+  }
+}
+
+.skeleton-module-label {
+  width: 75px;
+  height: 10px;
+}
+
+.skeleton-module-title {
+  width: 80%;
+  height: 20px;
+}
+
+.skeleton-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.skeleton-lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skeleton-lesson-dot {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.skeleton-lesson-title {
+  width: 75%;
+  height: 12px;
+}
+
+.skeleton-approval-panel {
+  background: $background;
+}
+
+.skeleton-approval-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-approval-title {
+  width: 70%;
+  max-width: 280px;
+  height: 20px;
+}
+
+.skeleton-approval-description {
+  width: 85%;
+  max-width: 380px;
+  height: 12px;
+}
+
+.skeleton-approval-button {
+  flex-shrink: 0;
+  width: 180px;
+  height: 42px;
+}
+
+
+// =====================================
+// CONFIRMATION MODAL
+// =====================================
+
+.confirm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  animation: backdrop-enter 160ms ease-out;
+}
+
+.confirm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid $border;
+  border-radius: 18px;
+  background: $white;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+  animation: modal-enter 200ms ease-out;
+
+  > h2 {
+    margin: 18px 0 10px;
+    color: $primary;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  > p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+  }
+}
+
+.confirm-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: $text-secondary;
+  font-size: 26px;
+
+  &:hover:not(:disabled) {
+    background: #f1f5f9;
+    color: $text-primary;
+  }
+}
+
+.confirm-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: $primary-light;
+  color: $primary;
+
+  .material-icons {
+    font-size: 30px;
+  }
+}
+
+
+// =====================================
+// MODAL COURSE SUMMARY
+// =====================================
+
+.confirm-course-summary {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $background;
+
+  h3 {
+    margin: 0 0 14px;
+    color: $primary;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
+
+.confirm-summary-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid $border;
+
+  > span {
+    color: $text-secondary;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  strong {
+    color: $text-primary;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+    text-align: right;
+    text-transform: capitalize;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.confirm-modal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: $primary-light;
+  color: $primary;
+  font-size: 11px;
+  line-height: 1.7;
+
+  .material-icons {
+    margin-top: 1px;
+    font-size: 17px;
+  }
+}
+
+
+// =====================================
+// MODAL ACTIONS
+// =====================================
+
+.confirm-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.confirm-modal-cancel,
+.confirm-modal-submit {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.confirm-modal-cancel {
+  border: 1px solid $border;
+  background: $white;
+  color: $text-primary;
+
+  &:hover:not(:disabled) {
+    background: $background;
+  }
+}
+
+.confirm-modal-submit {
+  border: 1px solid $primary;
+  background: $primary;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background: $primary-hover;
+  }
+}
+
+
+// =====================================
+// ANIMATIONS
+// =====================================
+
+@keyframes skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba($primary, 0.15);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 5px rgba($primary, 0.08);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+// =====================================
+// RESPONSIVE — SMALL DESKTOP
+// =====================================
+
+@media (max-width: 1200px) {
+  .builder-page {
+    padding: 24px;
+  }
+
+  .builder-grid {
+    gap: 18px;
+  }
+
+  .chat-panel,
+  .details-panel {
+    padding: 20px;
+  }
+
+  .schedule-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .builder-workflow {
+    gap: 12px;
+  }
+
+  .workflow-step {
+    gap: 8px;
+  }
+}
+
+
+// =====================================
+// RESPONSIVE — TABLET
+// =====================================
+
+@media (max-width: 900px) {
+  .builder-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builder-workflow {
+    flex-wrap: wrap;
+  }
+
+  .workflow-step {
+    flex: 1 1 180px;
+  }
+
+  .workflow-arrow {
+    display: none;
+  }
+
+  .preview-panel {
+    padding: 22px;
+  }
+
+  .estimate-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .estimate-statistics {
+    max-width: 420px;
+  }
+
+  .module-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approval-panel,
+  .schedule-confirmation {
+    flex-direction: column;
+    align-items: stretch;
+
+    > button {
+      width: 100%;
+    }
+  }
+}
+
+
+// =====================================
+// RESPONSIVE — MOBILE
+// =====================================
+
+@media (max-width: 600px) {
+  .builder-page {
+    padding: 16px 12px 32px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+
+    h1 {
+      font-size: 25px;
+    }
+  }
+
+  .builder-workflow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .workflow-step {
+    flex: 0 0 auto;
+  }
+
+  .chat-panel,
+  .details-panel {
+    padding: 16px;
+  }
+
+  .messages {
+    min-height: 220px;
+    max-height: 360px;
+    padding: 12px;
+  }
+
+  .message {
+    max-width: 95%;
+    padding: 12px;
+  }
+
+  .chat-input {
+    .send-button {
+      width: 100%;
+    }
+  }
+
+  .preview-panel {
+    padding: 16px;
+  }
+
+  .ready-preview-panel {
+    gap: 20px;
+  }
+
+  .preview-heading,
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .preview-heading {
+    > button {
+      width: 100%;
+    }
+  }
+
+  .section-heading {
+    h2 {
+      font-size: 19px;
+    }
+  }
+
+  .course-goal-summary {
+    padding: 14px;
+  }
+
+  .learning-estimate-panel,
+  .study-schedule-panel {
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .estimate-overview {
+    padding: 16px;
+  }
+
+  .estimate-value {
+    font-size: 38px;
+
+    > span {
+      font-size: 16px;
+    }
+  }
+
+  .estimate-stat {
+    padding: 16px 8px;
+  }
+
+  .effort-breakdown-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .effort-item {
+    padding: 12px;
+  }
+
+  .study-days-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .study-day-option {
+    min-height: 64px;
+  }
+
+  .schedule-summary {
+    padding: 14px;
+  }
+
+  .schedule-statistics-grid {
+    gap: 8px;
+  }
+
+  .schedule-stat-card {
+    padding: 12px;
+
+    strong {
+      font-size: 17px;
+    }
+  }
+
+  .target-duration-controls {
+    flex-direction: column;
+    align-items: stretch;
+
+    input {
+      max-width: none;
+      min-width: 0;
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .target-comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+
+    > div {
+      padding-bottom: 12px;
+      border-bottom: 1px solid $border;
+
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .schedule-warning,
+  .ish-schedule-recommendation {
+    padding: 14px;
+  }
+
+  .module-card {
+    padding: 16px;
+  }
+
+  .approval-panel {
+    padding: 18px;
+  }
+
+  .generation-screen {
+    gap: 20px;
+    padding-top: 12px;
+  }
+
+  .generation-title {
+    gap: 8px;
+  }
+
+  .generation-sparkle {
+    font-size: 23px;
+  }
+
+  .skeleton-preview-edit {
+    display: none;
+  }
+
+  .skeleton-approval-button {
+    width: 100%;
+  }
+
+  .confirm-modal-backdrop {
+    padding: 12px;
+  }
+
+  .confirm-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 24px 18px;
+
+    > h2 {
+      font-size: 21px;
+    }
+  }
+
+  .confirm-modal-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+// =====================================
+// RESPONSIVE — EXTRA SMALL MOBILE
+// =====================================
+
+@media (max-width: 360px) {
+  .study-days-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .schedule-statistics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .estimate-statistics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .confirm-summary-row {
+    flex-direction: column;
+    gap: 5px;
+
+    strong {
+      text-align: left;
+    }
+  }
+}
+
+
+// =====================================
+// ACCESSIBILITY — REDUCED MOTION
+// =====================================
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

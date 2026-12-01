@@ -1,0 +1,1057 @@
+@if (hasVisual()) {
+
+  <section class="visual-card">
+
+    <!-- VISUAL HEADER -->
+
+    <header class="visual-heading">
+
+      <div class="visual-heading-content">
+
+        <span class="eyebrow">
+          ISH TEACHING WORKSPACE
+        </span>
+
+        <h3>{{ visualTitle() }}</h3>
+
+      </div>
+
+      <span class="visual-tag">
+        {{ visualLabel() }}
+      </span>
+
+    </header>
+
+    @if (visualDescription()) {
+
+      <p class="visual-description">
+        {{ visualDescription() }}
+      </p>
+
+    }
+
+
+    @switch (visualType()) {
+
+
+      <!-- DIAGRAM -->
+
+      @case ('diagram') {
+
+        <ng-container
+          [ngTemplateOutlet]="diagramTemplate">
+        </ng-container>
+
+      }
+
+
+      <!-- FLOWCHART -->
+
+      @case ('flowchart') {
+
+        <ng-container
+          [ngTemplateOutlet]="diagramTemplate">
+        </ng-container>
+
+      }
+
+
+      <!-- CODE STUDIO -->
+
+      @case ('code') {
+
+        <div class="code-studio">
+
+          <div class="studio-toolbar">
+
+            <div class="window-controls">
+              <span class="window-dot red"></span>
+              <span class="window-dot yellow"></span>
+              <span class="window-dot green"></span>
+            </div>
+
+            <span class="studio-title">
+              Ish Code Studio
+            </span>
+
+            <span class="studio-mode">
+              Teacher mode
+            </span>
+
+          </div>
+
+
+          <div class="editor-tabs">
+
+            <div class="editor-tab active">
+
+              <span class="material-icons">
+                code
+              </span>
+
+              <span>{{ fileName() }}</span>
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="code-workspace"
+            #codeViewport>
+
+            <div class="lesson-code">
+
+              @for (
+                tokens of tokenizedCode();
+                track $index;
+                let lineIndex = $index
+              ) {
+
+                <div
+                  class="code-line"
+                  [class.active]="
+                    isCodeLineActive(lineIndex + 1)
+                  ">
+
+                  <span class="line-number">
+                    {{ lineIndex + 1 }}
+                  </span>
+
+                  <span class="line-content">@for (
+                    token of tokens;
+                    track $index
+                  ) {<span
+                    [class]="'token-' + token.kind"
+                  >{{ token.text }}</span>}</span>
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          @if (variables().length > 0) {
+
+            <div class="variable-panel">
+
+              <div class="studio-panel-heading">
+
+                <span class="material-icons">
+                  data_object
+                </span>
+
+                VARIABLE WATCH
+
+              </div>
+
+              <div class="variable-grid">
+
+                @for (
+                  variable of variables();
+                  track $index
+                ) {
+
+                  <div class="variable-item">
+
+                    <span class="variable-name">
+                      {{ variable.name }}
+                    </span>
+
+                    <strong>
+                      {{ variable.value }}
+                    </strong>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
+
+          @if (expectedOutput()) {
+
+            <div class="terminal-panel">
+
+              <div class="studio-panel-heading">
+
+                <span class="material-icons">
+                  terminal
+                </span>
+
+                EXPECTED OUTPUT
+
+              </div>
+
+              <pre class="terminal-output">{{ expectedOutput() }}</pre>
+
+              <span class="terminal-note">
+                Illustrative output — code has not been executed.
+              </span>
+
+            </div>
+
+          }
+
+
+          <footer class="editor-statusbar">
+
+            <span>{{ language() }}</span>
+
+            <div class="editor-status-right">
+
+              @if (highlightedCodeRange(); as range) {
+
+                <span>
+                  Ln {{ range.start }}
+
+                  @if (range.end !== range.start) {
+                    – {{ range.end }}
+                  }
+                </span>
+
+              }
+
+              <span>UTF-8</span>
+
+              <span>Teaching</span>
+
+            </div>
+
+          </footer>
+
+        </div>
+
+      }
+
+
+      <!-- PROGRESSIVE EQUATIONS -->
+
+      @case ('equation') {
+
+        <div class="visual-workspace equation-workspace">
+
+          @for (
+            step of visibleEquationSteps();
+            track $index
+          ) {
+
+            <div
+              class="equation-step"
+              [class.active]="
+                $index === activeEquationIndex()
+              ">
+
+              <span class="equation-step-number">
+                STEP {{ $index + 1 }}
+              </span>
+
+              <div class="equation-expression">
+                {{ step.expression }}
+              </div>
+
+              @if (step.explanation) {
+
+                <p class="equation-explanation">
+                  {{ step.explanation }}
+                </p>
+
+              }
+
+            </div>
+
+            @if (!$last) {
+
+              <span class="material-icons equation-arrow">
+                arrow_downward
+              </span>
+
+            }
+
+          }
+
+        </div>
+
+      }
+
+
+      <!-- MATHEMATICAL GRAPH -->
+
+      @case ('graph') {
+
+        <div class="visual-workspace graph-workspace">
+
+          @if (expression()) {
+
+            <div class="graph-expression">
+              {{ expression() }}
+            </div>
+
+          }
+
+          @if (plottedPoints().length > 0) {
+
+            <svg
+              class="educational-graph"
+              viewBox="0 0 700 380"
+              role="img"
+              [attr.aria-label]="visualTitle()">
+
+              <!-- VERTICAL GRID -->
+
+              @for (
+                tick of graphXTicks();
+                track $index
+              ) {
+
+                <line
+                  class="graph-grid-line"
+                  [attr.x1]="tick.position"
+                  y1="40"
+                  [attr.x2]="tick.position"
+                  y2="320">
+                </line>
+
+                <text
+                  class="graph-tick"
+                  [attr.x]="tick.position"
+                  y="343"
+                  text-anchor="middle">
+                  {{ formatNumber(tick.value) }}
+                </text>
+
+              }
+
+
+              <!-- HORIZONTAL GRID -->
+
+              @for (
+                tick of graphYTicks();
+                track $index
+              ) {
+
+                <line
+                  class="graph-grid-line"
+                  x1="65"
+                  [attr.y1]="tick.position"
+                  x2="635"
+                  [attr.y2]="tick.position">
+                </line>
+
+                <text
+                  class="graph-tick"
+                  x="54"
+                  [attr.y]="tick.position + 4"
+                  text-anchor="end">
+                  {{ formatNumber(tick.value) }}
+                </text>
+
+              }
+
+
+              <!-- AXES -->
+
+              <line
+                class="graph-axis"
+                x1="65"
+                [attr.y1]="graphXAxis()"
+                x2="635"
+                [attr.y2]="graphXAxis()">
+              </line>
+
+              <line
+                class="graph-axis"
+                [attr.x1]="graphYAxis()"
+                y1="40"
+                [attr.x2]="graphYAxis()"
+                y2="320">
+              </line>
+
+
+              <!-- AXIS LABELS -->
+
+              <text
+                class="graph-axis-label"
+                x="650"
+                [attr.y]="graphXAxis() + 4">
+                {{ visualSpec()?.xLabel || 'x' }}
+              </text>
+
+              <text
+                class="graph-axis-label"
+                [attr.x]="graphYAxis() + 8"
+                y="25">
+                {{ visualSpec()?.yLabel || 'y' }}
+              </text>
+
+
+              <!-- GRAPH LINE -->
+
+              <path
+                class="graph-curve"
+                [attr.d]="graphPath()">
+              </path>
+
+
+              <!-- GRAPH POINTS -->
+
+              @for (
+                point of plottedPoints();
+                track $index
+              ) {
+
+                @if (
+                  plottedPoints().length <= 30 ||
+                  point.label
+                ) {
+
+                  <circle
+                    class="graph-point"
+                    [attr.cx]="point.screenX"
+                    [attr.cy]="point.screenY"
+                    r="3">
+                  </circle>
+
+                }
+
+                @if (point.label) {
+
+                  <text
+                    class="graph-point-label"
+                    [attr.x]="point.screenX + 8"
+                    [attr.y]="point.screenY - 10">
+                    {{ point.label }}
+                  </text>
+
+                }
+
+              }
+
+
+              <!-- ACTIVE GRAPH POINT -->
+
+              @if (activeGraphPoint(); as point) {
+
+                <line
+                  class="graph-guide"
+                  [attr.x1]="point.screenX"
+                  [attr.y1]="point.screenY"
+                  [attr.x2]="point.screenX"
+                  [attr.y2]="graphXAxis()">
+                </line>
+
+                <circle
+                  class="active-graph-point"
+                  [attr.cx]="point.screenX"
+                  [attr.cy]="point.screenY"
+                  r="7">
+                </circle>
+
+              }
+
+            </svg>
+
+
+            @if (activeGraphPoint(); as point) {
+
+              <div class="graph-point-details">
+
+                <span>Selected point</span>
+
+                <strong>
+                  ({{ formatNumber(point.x) }},
+                  {{ formatNumber(point.y) }})
+                </strong>
+
+              </div>
+
+            }
+
+          } @else {
+
+            <div class="visual-empty">
+
+              <span class="material-icons">
+                show_chart
+              </span>
+
+              <p>
+                No graph coordinates were provided
+                for this teaching step.
+              </p>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+
+      <!-- EDUCATIONAL TABLE -->
+
+      @case ('table') {
+
+        <div class="visual-workspace table-workspace">
+
+          @if (columns().length > 0) {
+
+            <table class="educational-table">
+
+              <thead>
+
+                <tr>
+
+                  @for (
+                    column of columns();
+                    track $index
+                  ) {
+
+                    <th scope="col">
+                      {{ column }}
+                    </th>
+
+                  }
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                @for (
+                  row of rows();
+                  track $index;
+                  let rowIndex = $index
+                ) {
+
+                  <tr
+                    [class.active]="
+                      activeTableRow() === rowIndex
+                    ">
+
+                    @for (
+                      cell of row;
+                      track $index
+                    ) {
+
+                      <td>
+                        {{ cell === null ? 'NULL' : cell }}
+                      </td>
+
+                    }
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+            <div class="table-footer">
+              {{ rows().length }} rows
+              · {{ columns().length }} columns
+            </div>
+
+          } @else {
+
+            <div class="visual-empty">
+              No table data was provided.
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+
+      <!-- EDUCATIONAL CHART -->
+
+      @case ('chart') {
+
+        <div class="visual-workspace chart-workspace">
+
+          @if (chartBars().length > 0) {
+
+            <svg
+              class="educational-chart"
+              viewBox="0 0 700 350"
+              role="img"
+              [attr.aria-label]="visualTitle()">
+
+              @for (
+                tick of chartTicks();
+                track $index
+              ) {
+
+                <line
+                  class="graph-grid-line"
+                  x1="65"
+                  [attr.y1]="tick.position"
+                  x2="635"
+                  [attr.y2]="tick.position">
+                </line>
+
+                <text
+                  class="graph-tick"
+                  x="54"
+                  [attr.y]="tick.position + 4"
+                  text-anchor="end">
+                  {{ formatNumber(tick.value) }}
+                </text>
+
+              }
+
+              <line
+                class="graph-axis"
+                x1="65"
+                [attr.y1]="chartBaseline()"
+                x2="635"
+                [attr.y2]="chartBaseline()">
+              </line>
+
+              @if (chartType() === 'line') {
+
+                <path
+                  class="graph-curve"
+                  [attr.d]="chartLinePath()">
+                </path>
+
+              }
+
+              @for (
+                item of chartBars();
+                track $index
+              ) {
+
+                @if (chartType() === 'bar') {
+
+                  <rect
+                    class="chart-bar"
+                    [class.active]="
+                      activeChartIndex() === $index
+                    "
+                    [attr.x]="item.x"
+                    [attr.y]="item.y"
+                    [attr.width]="item.width"
+                    [attr.height]="item.height"
+                    rx="4">
+
+                    <title>
+                      {{ item.label }}: {{ item.value }}
+                    </title>
+
+                  </rect>
+
+                } @else {
+
+                  <circle
+                    class="chart-line-point"
+                    [class.active]="
+                      activeChartIndex() === $index
+                    "
+                    [attr.cx]="item.centerX"
+                    [attr.cy]="item.valueY"
+                    r="5">
+                  </circle>
+
+                }
+
+                @if (
+                  chartBars().length <= 10 ||
+                  activeChartIndex() === $index
+                ) {
+
+                  <text
+                    class="chart-value"
+                    [attr.x]="item.centerX"
+                    [attr.y]="
+                      item.value >= 0
+                        ? item.valueY - 9
+                        : item.valueY + 16
+                    "
+                    text-anchor="middle">
+                    {{ formatNumber(item.value) }}
+                  </text>
+
+                }
+
+                @if (chartBars().length <= 12) {
+
+                  <text
+                    class="chart-label"
+                    [attr.x]="item.centerX"
+                    y="310"
+                    text-anchor="middle">
+
+                    {{ item.label.length > 12
+                      ? item.label.slice(0, 10) + '…'
+                      : item.label }}
+
+                  </text>
+
+                }
+
+              }
+
+            </svg>
+
+            <div class="chart-legend">
+
+              @for (
+                item of chartData();
+                track $index
+              ) {
+
+                <div
+                  class="chart-legend-item"
+                  [class.active]="
+                    activeChartIndex() === $index
+                  ">
+
+                  <span>{{ item.label }}</span>
+
+                  <strong>
+                    {{ formatNumber(item.value) }}
+                  </strong>
+
+                </div>
+
+              }
+
+            </div>
+
+          } @else {
+
+            <div class="visual-empty">
+              No chart data was provided.
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+
+      <!-- TIMELINE -->
+
+      @case ('timeline') {
+
+        <div class="visual-workspace timeline-workspace">
+
+          @for (
+            item of timeline();
+            track $index
+          ) {
+
+            <article
+              class="timeline-item"
+              [class.active]="
+                activeTimelineIndex() === $index
+              ">
+
+              <div class="timeline-marker"></div>
+
+              <div class="timeline-content">
+
+                @if (item.date) {
+
+                  <span class="timeline-date">
+                    {{ item.date }}
+                  </span>
+
+                }
+
+                <h4>{{ item.title }}</h4>
+
+                @if (item.description) {
+
+                  <p>{{ item.description }}</p>
+
+                }
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+
+      <!-- EDUCATIONAL IMAGE -->
+
+      @case ('image') {
+
+        @if (imageUrl()) {
+
+          <div class="visual-workspace image-workspace">
+
+            <img
+              class="visual-image"
+              [src]="imageUrl()"
+              [alt]="
+                visualDescription() || visualTitle()
+              "
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+
+          </div>
+
+        }
+
+      }
+
+    }
+
+
+    <!-- CURRENT TEACHING EVENT -->
+
+    @if (activeTeachingEvent(); as event) {
+
+      @if (event.narration) {
+
+        <div class="visual-narration">
+
+          <span class="material-icons narration-icon">
+            record_voice_over
+          </span>
+
+          <div>
+
+            <span class="narration-label">
+              ISH IS EXPLAINING
+            </span>
+
+            <p>{{ event.narration }}</p>
+
+          </div>
+
+        </div>
+
+      }
+
+    }
+
+  </section>
+
+}
+
+
+<!-- ==========================================
+     REUSABLE DIAGRAM TEMPLATE
+     ========================================== -->
+
+<ng-template #diagramTemplate>
+
+  <div
+    class="visual-workspace diagram-workspace"
+    #diagramViewport>
+
+    @if (positionedNodes().length > 0) {
+
+      <svg
+        class="connected-diagram"
+        [attr.viewBox]="diagramViewBox()"
+        [style.min-width.px]="
+          diagramWidth() > 600
+            ? diagramWidth() * 0.85
+            : null
+        "
+        preserveAspectRatio="xMidYMin meet"
+        role="img"
+        [attr.aria-label]="visualTitle()">
+
+        <defs>
+
+          <marker
+            id="lesson-visual-arrow"
+            markerWidth="9"
+            markerHeight="9"
+            refX="8"
+            refY="3"
+            orient="auto"
+            markerUnits="strokeWidth">
+
+            <path
+              d="M0,0 L0,6 L9,3 z"
+              fill="#94a3b8">
+            </path>
+
+          </marker>
+
+          <marker
+            id="lesson-visual-active-arrow"
+            markerWidth="9"
+            markerHeight="9"
+            refX="8"
+            refY="3"
+            orient="auto"
+            markerUnits="strokeWidth">
+
+            <path
+              d="M0,0 L0,6 L9,3 z"
+              fill="#4f46e5">
+            </path>
+
+          </marker>
+
+        </defs>
+
+
+        <!-- CONNECTIONS -->
+
+        @for (
+          edge of positionedEdges();
+          track $index
+        ) {
+
+          <path
+            class="diagram-connection"
+            [class.active]="isEdgeActive(edge)"
+            [attr.d]="edge.path"
+            [attr.marker-end]="
+              isEdgeActive(edge)
+                ? 'url(#lesson-visual-active-arrow)'
+                : 'url(#lesson-visual-arrow)'
+            ">
+          </path>
+
+          @if (edge.label) {
+
+            <text
+              class="connection-label"
+              [attr.x]="edge.labelX"
+              [attr.y]="edge.labelY"
+              text-anchor="middle">
+
+              {{ edge.label }}
+
+            </text>
+
+          }
+
+        }
+
+
+        <!-- NODES -->
+
+        @for (
+          node of positionedNodes();
+          track node.id
+        ) {
+
+          <g
+            class="diagram-node"
+            [attr.data-node-id]="node.id"
+            [class.active]="isNodeActive(node.id)"
+            [attr.transform]="
+              'translate(' + node.x + ',' + node.y + ')'
+            ">
+
+            <title>
+              {{ node.description || node.label }}
+            </title>
+
+            @switch (node.shape) {
+
+              @case ('decision') {
+
+                <polygon
+                  points="0,-52 115,0 0,52 -115,0"
+                  class="node-shape">
+                </polygon>
+
+              }
+
+              @case ('terminal') {
+
+                <rect
+                  x="-110"
+                  y="-43"
+                  width="220"
+                  height="86"
+                  rx="43"
+                  class="node-shape">
+                </rect>
+
+              }
+
+              @default {
+
+                <rect
+                  x="-110"
+                  y="-43"
+                  width="220"
+                  height="86"
+                  rx="12"
+                  class="node-shape">
+                </rect>
+
+              }
+
+            }
+
+            <text
+              class="node-label"
+              text-anchor="middle"
+              dominant-baseline="middle">
+
+              @for (
+                line of node.lines;
+                track $index
+              ) {
+
+                <tspan
+                  x="0"
+                  [attr.dy]="
+                    $first
+                      ? -((node.lines.length - 1) * 9)
+                      : 18
+                  ">
+
+                  {{ line }}
+
+                </tspan>
+
+              }
+
+            </text>
+
+          </g>
+
+        }
+
+      </svg>
+
+    } @else {
+
+      <div class="visual-empty">
+
+        <span class="material-icons">
+          account_tree
+        </span>
+
+        <p>No diagram elements were provided.</p>
+
+      </div>
+
+    }
+
+  </div>
+
+</ng-template>

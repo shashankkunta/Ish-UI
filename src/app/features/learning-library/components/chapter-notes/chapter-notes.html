@@ -1,0 +1,123 @@
+
+<section class="chapter-panel">
+  <div class="panel-heading">
+    <div>
+      <h3>My Notes</h3>
+      <p>
+        Save important concepts and explanations.
+        Your notes are stored securely in your account.
+      </p>
+    </div>
+
+    <span>{{ notes().length }} notes</span>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="message error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="message success-message" role="status">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <form class="editor" (ngSubmit)="saveNote()">
+    <input
+      name="title"
+      [(ngModel)]="title"
+      placeholder="Note title"
+      aria-label="Note title"
+      maxlength="200"
+      [disabled]="saving()"
+      required
+    />
+
+    <textarea
+      name="content"
+      [(ngModel)]="content"
+      placeholder="Write your notes here..."
+      aria-label="Note content"
+      rows="5"
+      [disabled]="saving()"
+      required
+    ></textarea>
+
+    <div class="form-actions">
+      @if (editingId() !== null) {
+        <button
+          type="button"
+          class="secondary"
+          (click)="resetForm()"
+          [disabled]="saving()"
+        >
+          Cancel
+        </button>
+      }
+
+      <button
+        type="submit"
+        class="delete-button"
+        [disabled]="saving() || !title.trim() || !content.trim()"
+      >
+        @if (saving()) {
+          Saving...
+        } @else {
+          {{ editingId() !== null ? 'Update Note' : 'Save Note' }}
+        }
+      </button>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <p class="loading-message" role="status">
+      Loading your saved notes...
+    </p>
+  } @else {
+    <div class="items">
+      @for (note of notes(); track note.id) {
+        <article class="item-card">
+          <div class="item-header">
+            <h4>{{ note.title }}</h4>
+
+            <div class="note-actions">
+              <button
+                type="button"
+                class="delete-button"
+                (click)="editNote(note.id)"
+                [disabled]="saving() || deletingId() !== null"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-button"
+                (click)="deleteNote(note.id)"
+                [disabled]="saving() || deletingId() !== null"
+              >
+                {{
+                  deletingId() === note.id
+                    ? 'Deleting...'
+                    : 'Delete'
+                }}
+              </button>
+            </div>
+          </div>
+
+          <p class="note-content">{{ note.content }}</p>
+
+          <small>
+            Updated {{ formatDate(note.updatedAt) }}
+          </small>
+        </article>
+      } @empty {
+        @if (!errorMessage()) {
+          <p>No notes yet. Create your first note above.</p>
+        }
+      }
+    </div>
+  }
+</section>

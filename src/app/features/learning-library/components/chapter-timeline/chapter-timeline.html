@@ -1,0 +1,145 @@
+
+<section class="chapter-panel">
+
+  <div class="panel-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        YOUR LEARNING JOURNEY
+      </div>
+
+      <h3>Learning Timeline</h3>
+
+      <p>
+        Follow your lessons, saved notes,
+        and conversations with Ish.
+      </p>
+    </div>
+
+    
+<button
+  type="button"
+  class="refresh-button"
+  (click)="loadTimeline()"
+  [disabled]="loading()"
+>
+  <mat-icon [class.spinning]="loading()">refresh</mat-icon>
+  <span>Refresh</span>
+</button>
+
+  </div>
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <span>Total Activities</span>
+      <strong>{{ totalActivities() }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Lesson Events</span>
+      <strong>{{ lessonActivities() }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Ish Questions</span>
+      <strong>{{ questionActivities() }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Notes</span>
+      <strong>{{ noteActivities() }}</strong>
+    </div>
+
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">
+      {{ error() }}
+    </div>
+  }
+
+  @if (loading()) {
+
+    <div class="loading-state" role="status">
+      <span class="spinner"></span>
+      Loading your learning journey...
+    </div>
+
+  } @else {
+
+    <div class="timeline">
+
+      @for (activity of activities(); track activity.id) {
+
+        <article
+          class="timeline-item"
+          [class.completed]="activity.type === 'LESSON_COMPLETED'"
+          [class.question]="activity.type === 'QUESTION_ASKED'"
+          [class.note]="activity.type === 'NOTE_UPDATED'"
+        >
+
+          <div class="timeline-marker">
+            {{ iconFor(activity.type) }}
+          </div>
+
+          <div class="timeline-content">
+
+            <div class="activity-top">
+              <h4>{{ activity.title }}</h4>
+
+              <time>
+                {{ formatDate(activity.occurredAt) }}
+              </time>
+            </div>
+
+            <p class="activity-description">
+              {{ activity.description }}
+            </p>
+
+            <div class="activity-meta">
+
+              @if (activity.lessonId !== null) {
+                <span class="meta-pill">
+                  Lesson {{ activity.lessonId }}
+                </span>
+              }
+
+              @if (activity.source === 'CLASSROOM') {
+                <span class="meta-pill classroom">
+                  AI Classroom
+                </span>
+              }
+
+              @if (activity.source === 'LIBRARY') {
+                <span class="meta-pill library">
+                  Learning Library
+                </span>
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-state">
+          <div class="empty-icon">◷</div>
+
+          <h4>Your learning journey starts here</h4>
+
+          <p>
+            Start a lesson, save a note, or ask Ish
+            a question. Your activity will appear here.
+          </p>
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</section>
