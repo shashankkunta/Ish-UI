@@ -1,0 +1,71 @@
+<div class="player-stage">
+  <div class="unified-player-identity"><mat-icon>smart_toy</mat-icon><strong>Ish</strong><span>{{ teacherStatus()
+      }}</span></div>
+  <ng-content />
+</div>
+
+<div class="player-bottom-dock">
+  <div class="player-screen-toolbar" role="group" aria-label="Classroom screen controls">
+    <button type="button" (click)="screenModeChanged.emit('standard')" [attr.aria-pressed]="screenMode() === 'standard'"
+      title="Standard view">
+      <mat-icon>view_column</mat-icon><span>Standard</span>
+    </button>
+    <button type="button" (click)="screenModeChanged.emit('theater')" [attr.aria-pressed]="screenMode() === 'theater'"
+      title="Theater view">
+      <mat-icon>theaters</mat-icon><span>Theater</span>
+    </button>
+    <button type="button" (click)="fullscreenRequested.emit()" [attr.aria-pressed]="fullscreenActive()"
+      [attr.aria-label]="fullscreenActive() ? 'Exit fullscreen' : 'Enter fullscreen'">
+      <mat-icon>{{ fullscreenActive() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      <span>{{ fullscreenActive() ? 'Exit fullscreen' : 'Fullscreen' }}</span>
+    </button>
+  </div>
+  @if (screenError()) {
+  <p class="player-screen-error" role="status">{{ screenError() }}</p>
+  }
+  <div class="classroom-player-bar">
+    <div class="sentence-timeline">
+      <input type="range" min="0" [max]="sentenceCount() > 0 ? sentenceCount() - 1 : 0" step="1"
+        [value]="sentenceIndex() < 0 ? 0 : sentenceIndex()" [disabled]="!seekEnabled() || sentenceCount() < 2"
+        (change)="seekFromInput($event)" aria-label="Seek teaching sentence" />
+      <span>Sentence {{ sentenceIndex() + 1 }} / {{ sentenceCount() }}</span>
+    </div>
+    <div class="player-actions" role="group" aria-label="Teaching playback">
+      <button type="button" aria-label="Previous step" title="Previous step" [disabled]="currentStepIndex() === 0"
+        (click)="previousRequested.emit()"><mat-icon>skip_previous</mat-icon></button>
+      @if (!liveModeEnabled() && !liveModeLoading() && voiceSupported()) {
+      <button type="button" class="player-play" (click)="playRequested.emit()"
+        [disabled]="playbackState() === 'listening' || playbackState() === 'answering' || playbackState() === 'waiting-for-student'"
+        [attr.aria-label]="playbackState() === 'teaching' ? 'Pause teaching' : 'Play teaching'">
+        <mat-icon>{{ playbackState() === 'teaching' ? 'pause' : 'play_arrow' }}</mat-icon><span>{{ playbackState() ===
+          'teaching' ? 'Pause' : playbackState() === 'paused' ? 'Resume' : 'Play' }}</span>
+      </button>
+      <button type="button" aria-label="Stop teaching" title="Stop teaching" [disabled]="playbackState() === 'idle'"
+        (click)="stopRequested.emit()"><mat-icon>stop</mat-icon><span>Stop</span></button>
+      } @else if (liveModeEnabled() || liveModeLoading()) {
+      <span class="player-step">Live voice</span>
+      }
+      <button type="button" aria-label="Next step" title="Next step" [disabled]="isLastStep()"
+        (click)="nextRequested.emit()"><mat-icon>skip_next</mat-icon></button>
+      <span class="player-step">Step {{ currentStepIndex() + 1 }} / {{ stepCount() }}</span>
+      <span class="player-spacer"></span>
+      <button type="button" title="Take me to the current explanation"
+        (click)="followRequested.emit()"><mat-icon>my_location</mat-icon><span>Follow Ish</span></button>
+      <button type="button" aria-label="Toggle captions" title="Captions" [attr.aria-pressed]="captionsEnabled()"
+        (click)="captionsRequested.emit()"><mat-icon>{{ captionsEnabled() ? 'closed_caption' : 'closed_caption_off'
+          }}</mat-icon></button>
+      <button type="button" aria-label="Player settings" title="Settings" [attr.aria-expanded]="settingsOpen()"
+        (click)="settingsOpen.set(!settingsOpen())" #settingsButton><mat-icon>settings</mat-icon><span>Classroom
+          controls</span></button>
+    </div>
+  </div>
+
+  <section [hidden]="!settingsOpen()" class="player-settings" aria-label="Player settings"
+    (keydown.escape)="$event.stopPropagation(); settingsOpen.set(false); settingsButton.focus()">
+    <div class="player-settings-heading"><strong>Playback settings</strong><button type="button"
+        (click)="settingsOpen.set(false); settingsButton.focus()"
+        aria-label="Close settings"><mat-icon>close</mat-icon></button></div>
+    <ng-content select="[playerSettings]" />
+  </section>
+
+</div>

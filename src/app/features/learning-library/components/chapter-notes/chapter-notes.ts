@@ -1,12 +1,4 @@
-
-import {
-  Component,
-  computed,
-  effect,
-  inject,
-  input,
-  signal
-} from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ChapterLearning } from '../../../../core/services/chapter-learning';
 
@@ -14,16 +6,14 @@ import { ChapterLearning } from '../../../../core/services/chapter-learning';
   selector: 'app-chapter-notes',
   imports: [FormsModule],
   templateUrl: './chapter-notes.html',
-  styleUrl: './chapter-notes.scss'
+  styleUrl: './chapter-notes.scss',
 })
 export class ChapterNotes {
   readonly chapterId = input.required<number>();
   readonly learning = inject(ChapterLearning);
 
   readonly notes = computed(() =>
-    this.learning.notes().filter(
-      note => note.chapterId === this.chapterId()
-    )
+    this.learning.notes().filter((note) => note.chapterId === this.chapterId()),
   );
 
   readonly editingId = signal<number | null>(null);
@@ -62,9 +52,7 @@ export class ChapterNotes {
       console.error('Unable to load chapter notes', error);
 
       if (version === this.loadVersion) {
-        this.errorMessage.set(
-          'Unable to load notes. Please try again.'
-        );
+        this.errorMessage.set('Unable to load notes. Please try again.');
       }
     } finally {
       if (version === this.loadVersion) {
@@ -74,7 +62,7 @@ export class ChapterNotes {
   }
 
   editNote(id: number): void {
-    const note = this.notes().find(item => item.id === id);
+    const note = this.notes().find((item) => item.id === id);
 
     if (!note || this.saving()) {
       return;
@@ -115,19 +103,11 @@ export class ChapterNotes {
 
     try {
       if (editingId !== null) {
-        await this.learning.updateNote(
-          editingId,
-          title,
-          content
-        );
+        await this.learning.updateNote(editingId, title, content);
 
         this.successMessage.set('Note updated successfully.');
       } else {
-        await this.learning.addNote(
-          chapterId,
-          title,
-          content
-        );
+        await this.learning.addNote(chapterId, title, content);
 
         this.successMessage.set('Note saved successfully.');
       }
@@ -139,9 +119,7 @@ export class ChapterNotes {
     } catch (error) {
       console.error('Unable to save note', error);
 
-      this.errorMessage.set(
-        'Unable to save your note. Your text has been kept.'
-      );
+      this.errorMessage.set('Unable to save your note. Your text has been kept.');
     } finally {
       this.saving.set(false);
     }
@@ -152,9 +130,7 @@ export class ChapterNotes {
       return;
     }
 
-    const confirmed = window.confirm(
-      'Are you sure you want to delete this note?'
-    );
+    const confirmed = window.confirm('Are you sure you want to delete this note?');
 
     if (!confirmed) {
       return;
@@ -175,9 +151,7 @@ export class ChapterNotes {
     } catch (error) {
       console.error('Unable to delete note', error);
 
-      this.errorMessage.set(
-        'Unable to delete the note. Please try again.'
-      );
+      this.errorMessage.set('Unable to delete the note. Please try again.');
     } finally {
       this.deletingId.set(null);
     }

@@ -380,3 +380,16 @@ $border: #e2e8f0;
     padding: 5px;
   }
 }
+
+.create-button {
+  color: $primary;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 7px;
+
+  &:hover {
+    border: 1px solid #011e5c;
+    border-radius: 5px;
+    background-color: #eeeefd;
+  }
+}

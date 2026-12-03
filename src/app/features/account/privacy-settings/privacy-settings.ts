@@ -1,10 +1,4 @@
-
-import {
-  Component,
-  OnInit,
-  inject,
-  signal
-} from '@angular/core';
+import { Component, OnInit, inject, signal, effect } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -12,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import {
   AccountSettingsService,
   PrivacyPreferences,
-  AccountDeletionStatus
+  AccountDeletionStatus,
 } from '../../../core/services/account-settings';
 
 @Component({
@@ -20,10 +14,9 @@ import {
   standalone: true,
   imports: [FormsModule],
   templateUrl: './privacy-settings.html',
-  styleUrl: './privacy-settings.scss'
+  styleUrl: './privacy-settings.scss',
 })
 export class PrivacySettingsComponent implements OnInit {
-
   private readonly service = inject(AccountSettingsService);
 
   readonly loading = signal(true);
@@ -34,11 +27,25 @@ export class PrivacySettingsComponent implements OnInit {
   readonly success = signal('');
   readonly confirmDeletion = signal(false);
 
+  private readonly successPopupEffect = effect((onCleanup) => {
+    if (!this.success()) {
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      this.success.set('');
+    }, 2500);
+
+    onCleanup(() => {
+      clearTimeout(timeout);
+    });
+  });
+
   preferences: PrivacyPreferences | null = null;
 
   deletionStatus = signal<AccountDeletionStatus>({
     status: 'NONE',
-    requestedAt: null
+    requestedAt: null,
   });
 
   readonly retentionOptions: {
@@ -48,7 +55,7 @@ export class PrivacySettingsComponent implements OnInit {
     { value: 30, label: '30 days' },
     { value: 90, label: '90 days' },
     { value: 365, label: '1 year' },
-    { value: 1825, label: '5 years' }
+    { value: 1825, label: '5 years' },
   ];
 
   async ngOnInit(): Promise<void> {
@@ -62,7 +69,7 @@ export class PrivacySettingsComponent implements OnInit {
     try {
       const [preferences, deletion] = await Promise.all([
         firstValueFrom(this.service.getPrivacyPreferences()),
-        firstValueFrom(this.service.getDeletionStatus())
+        firstValueFrom(this.service.getDeletionStatus()),
       ]);
 
       this.preferences = preferences;
@@ -84,8 +91,8 @@ export class PrivacySettingsComponent implements OnInit {
     try {
       this.preferences = await firstValueFrom(
         this.service.savePrivacyPreferences({
-          ...this.preferences
-        })
+          ...this.preferences,
+        }),
       );
 
       this.success.set('Privacy preferences saved.');
@@ -104,14 +111,9 @@ export class PrivacySettingsComponent implements OnInit {
     this.success.set('');
 
     try {
-      const data = await firstValueFrom(
-        this.service.exportAccountData()
-      );
+      const data = await firstValueFrom(this.service.exportAccountData());
 
-      const blob = new Blob(
-        [JSON.stringify(data, null, 2)],
-        { type: 'application/json' }
-      );
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -149,16 +151,12 @@ export class PrivacySettingsComponent implements OnInit {
     this.success.set('');
 
     try {
-      const result = await firstValueFrom(
-        this.service.requestAccountDeletion()
-      );
+      const result = await firstValueFrom(this.service.requestAccountDeletion());
 
       this.deletionStatus.set(result);
       this.confirmDeletion.set(false);
 
-      this.success.set(
-        'Deletion request recorded. Your account has not been deleted.'
-      );
+      this.success.set('Deletion request recorded. Your account has not been deleted.');
     } catch {
       this.error.set('Unable to submit deletion request.');
     } finally {
@@ -174,9 +172,7 @@ export class PrivacySettingsComponent implements OnInit {
     this.success.set('');
 
     try {
-      const result = await firstValueFrom(
-        this.service.cancelAccountDeletion()
-      );
+      const result = await firstValueFrom(this.service.cancelAccountDeletion());
 
       this.deletionStatus.set(result);
       this.success.set('Deletion request cancelled.');

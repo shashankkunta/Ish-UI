@@ -1,3 +1,4 @@
+import { ClassroomQuestionStream } from './classroom-question-stream';
 import { environment } from '../../../environments/environment';
 
 import { inject, Injectable } from '@angular/core';
@@ -31,6 +32,11 @@ export interface StudentQuestionResponse {
 export class StudentQuestionApiService {
 
   private readonly http = inject(HttpClient);
+  private readonly stream = inject(ClassroomQuestionStream);
+
+  streamQuestion(lessonId: number, request: AskQuestionRequest, signal: AbortSignal, onDelta: (text: string) => void, onSentence?: (text: string) => void): Promise<StudentQuestionResponse> {
+    return this.stream.run(lessonId, request, signal, onDelta, onSentence);
+  }
 
   private readonly baseUrl =
     `${environment.apiUrl}/lessons`;

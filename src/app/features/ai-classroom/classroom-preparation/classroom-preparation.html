@@ -1,7 +1,4 @@
-<section
-  class="preparation-page"
-  aria-labelledby="preparation-title"
->
+<section class="preparation-page" aria-labelledby="preparation-title">
   <div class="preparation-card">
 
     <!-- ====================================== -->
@@ -10,26 +7,22 @@
 
     <div class="preparation-header">
 
-      <div
-        class="teacher-orb"
-        [class.teacher-orb-ready]="isReady()"
-        [class.teacher-orb-error]="hasError()"
-      >
+      <div class="teacher-orb" [class.teacher-orb-ready]="isReady()" [class.teacher-orb-error]="hasError()">
 
         @if (!isReady() && !hasError()) {
-          <div class="orb-ring"></div>
-          <div class="orb-ring orb-ring-secondary"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring orb-ring-secondary"></div>
         }
 
         <div class="teacher-icon">
 
           <mat-icon>
             {{
-              isReady()
-                ? 'check_circle'
-                : hasError()
-                  ? 'error_outline'
-                  : 'school'
+            isReady()
+            ? 'check_circle'
+            : hasError()
+            ? 'error_outline'
+            : 'school'
             }}
           </mat-icon>
 
@@ -48,16 +41,13 @@
 
       @if (lessonTitle()) {
 
-        <div class="lesson-title">
-          {{ lessonTitle() }}
-        </div>
+      <div class="lesson-title">
+        {{ lessonTitle() }}
+      </div>
 
       }
 
-      <p
-        class="preparation-description"
-        aria-live="polite"
-      >
+      <p class="preparation-description" aria-live="polite">
         {{ statusMessage() }}
       </p>
 
@@ -83,14 +73,14 @@
 
           @if (totalSections() > 0) {
 
-            {{ completedSections() }}
-            of
-            {{ totalSections() }}
-            sections prepared
+          {{ completedSections() }}
+          of
+          {{ totalSections() }}
+          sections prepared
 
           } @else {
 
-            Preparing lesson plan
+          Preparing lesson plan
 
           }
 
@@ -98,30 +88,20 @@
 
       </div>
 
-      <div
-        class="progress-track"
-        role="progressbar"
-        aria-label="Classroom preparation progress"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        [attr.aria-valuenow]="progressPercentage()"
-      >
+      <div class="progress-track" role="progressbar" aria-label="Classroom preparation progress" aria-valuemin="0"
+        aria-valuemax="100" [attr.aria-valuenow]="progressPercentage()">
 
-        <div
-          class="progress-fill"
-          [class.progress-fill-ready]="isReady()"
-          [class.progress-fill-error]="hasError()"
-          [style.width.%]="progressPercentage()"
-        ></div>
+        <div class="progress-fill" [class.progress-fill-ready]="isReady()" [class.progress-fill-error]="hasError()"
+          [style.width.%]="progressPercentage()"></div>
 
         @if (
-          isPlanning() &&
-          !hasError() &&
-          !isReady() &&
-          progressPercentage() === 0
+        isPlanning() &&
+        !hasError() &&
+        !isReady() &&
+        progressPercentage() === 0
         ) {
 
-          <div class="progress-indeterminate"></div>
+        <div class="progress-indeterminate"></div>
 
         }
 
@@ -135,61 +115,61 @@
 
     @if (totalSections() > 0) {
 
-      <div class="section-statistics">
+    <div class="section-statistics">
 
-        <div class="stat-card completed-stat">
+      <div class="stat-card completed-stat">
 
-          <div class="stat-icon">
-            <mat-icon>check_circle_outline</mat-icon>
-          </div>
-
-          <strong>{{ completedSections() }}</strong>
-
-          <span>Completed</span>
-
+        <div class="stat-icon">
+          <mat-icon>check_circle_outline</mat-icon>
         </div>
 
-        <div class="stat-card generating-stat">
+        <strong>{{ completedSections() }}</strong>
 
-          <div class="stat-icon">
-            <mat-icon>auto_awesome</mat-icon>
-          </div>
-
-          <strong>{{ generatingSections() }}</strong>
-
-          <span>Generating</span>
-
-        </div>
-
-        <div class="stat-card pending-stat">
-
-          <div class="stat-icon">
-            <mat-icon>schedule</mat-icon>
-          </div>
-
-          <strong>{{ pendingSections() }}</strong>
-
-          <span>Pending</span>
-
-        </div>
-
-        @if (failedSections() > 0) {
-
-          <div class="stat-card failed-stat">
-
-            <div class="stat-icon">
-              <mat-icon>error_outline</mat-icon>
-            </div>
-
-            <strong>{{ failedSections() }}</strong>
-
-            <span>Interrupted</span>
-
-          </div>
-
-        }
+        <span>Completed</span>
 
       </div>
+
+      <div class="stat-card generating-stat">
+
+        <div class="stat-icon">
+          <mat-icon>auto_awesome</mat-icon>
+        </div>
+
+        <strong>{{ generatingSections() }}</strong>
+
+        <span>Generating</span>
+
+      </div>
+
+      <div class="stat-card pending-stat">
+
+        <div class="stat-icon">
+          <mat-icon>schedule</mat-icon>
+        </div>
+
+        <strong>{{ pendingSections() }}</strong>
+
+        <span>Pending</span>
+
+      </div>
+
+      @if (failedSections() > 0) {
+
+      <div class="stat-card failed-stat">
+
+        <div class="stat-icon">
+          <mat-icon>error_outline</mat-icon>
+        </div>
+
+        <strong>{{ failedSections() }}</strong>
+
+        <span>Interrupted</span>
+
+      </div>
+
+      }
+
+    </div>
 
     }
 
@@ -203,23 +183,19 @@
 
       <!-- Lesson planning -->
 
-      <div
-        class="milestone"
-        [class.milestone-complete]="planPrepared()"
-        [class.milestone-active]="
+      <div class="milestone" [class.milestone-complete]="planPrepared()" [class.milestone-active]="
           isPlanning() &&
           !planPrepared() &&
           !hasError()
-        "
-      >
+        ">
 
         <div class="milestone-icon">
 
           <mat-icon>
             {{
-              planPrepared()
-                ? 'check'
-                : 'description'
+            planPrepared()
+            ? 'check'
+            : 'description'
             }}
           </mat-icon>
 
@@ -237,13 +213,13 @@
 
         @if (planPrepared()) {
 
-          <span class="milestone-status done">
-            Done
-          </span>
+        <span class="milestone-status done">
+          Done
+        </span>
 
         } @else if (isPlanning() && !hasError()) {
 
-          <span class="small-spinner"></span>
+        <span class="small-spinner"></span>
 
         }
 
@@ -251,21 +227,17 @@
 
       <!-- Teaching content -->
 
-      <div
-        class="milestone"
-        [class.milestone-complete]="contentPrepared()"
-        [class.milestone-active]="
+      <div class="milestone" [class.milestone-complete]="contentPrepared()" [class.milestone-active]="
           isGenerating() && !hasError()
-        "
-      >
+        ">
 
         <div class="milestone-icon">
 
           <mat-icon>
             {{
-              contentPrepared()
-                ? 'check'
-                : 'menu_book'
+            contentPrepared()
+            ? 'check'
+            : 'menu_book'
             }}
           </mat-icon>
 
@@ -283,13 +255,13 @@
 
         @if (contentPrepared()) {
 
-          <span class="milestone-status done">
-            Done
-          </span>
+        <span class="milestone-status done">
+          Done
+        </span>
 
         } @else if (isGenerating() && !hasError()) {
 
-          <span class="small-spinner"></span>
+        <span class="small-spinner"></span>
 
         }
 
@@ -297,21 +269,17 @@
 
       <!-- Validation and publication -->
 
-      <div
-        class="milestone"
-        [class.milestone-complete]="isReady()"
-        [class.milestone-active]="
+      <div class="milestone" [class.milestone-complete]="isReady()" [class.milestone-active]="
           isPublishing() && !hasError()
-        "
-      >
+        ">
 
         <div class="milestone-icon">
 
           <mat-icon>
             {{
-              isReady()
-                ? 'check'
-                : 'verified'
+            isReady()
+            ? 'check'
+            : 'verified'
             }}
           </mat-icon>
 
@@ -329,13 +297,13 @@
 
         @if (isReady()) {
 
-          <span class="milestone-status done">
-            Done
-          </span>
+        <span class="milestone-status done">
+          Done
+        </span>
 
         } @else if (isPublishing() && !hasError()) {
 
-          <span class="small-spinner"></span>
+        <span class="small-spinner"></span>
 
         }
 
@@ -343,18 +311,15 @@
 
       <!-- Ready -->
 
-      <div
-        class="milestone"
-        [class.milestone-complete]="isReady()"
-      >
+      <div class="milestone" [class.milestone-complete]="isReady()">
 
         <div class="milestone-icon">
 
           <mat-icon>
             {{
-              isReady()
-                ? 'check'
-                : 'school'
+            isReady()
+            ? 'check'
+            : 'school'
             }}
           </mat-icon>
 
@@ -372,9 +337,9 @@
 
         @if (isReady()) {
 
-          <span class="milestone-status done">
-            Done
-          </span>
+        <span class="milestone-status done">
+          Done
+        </span>
 
         }
 
@@ -388,105 +353,94 @@
 
     @if (hasError()) {
 
-      <div
-        class="feedback-panel error-panel"
-        role="alert"
-      >
+    <div class="feedback-panel error-panel" role="alert">
 
-        <mat-icon>error_outline</mat-icon>
+      <mat-icon>error_outline</mat-icon>
 
-        <div class="feedback-content">
+      <div class="feedback-content">
 
-          <strong>
-            Classroom preparation interrupted
-          </strong>
+        <strong>
+          Classroom preparation interrupted
+        </strong>
 
-          <p>{{ statusMessage() }}</p>
+        <p>{{ statusMessage() }}</p>
 
-          @if (completedSections() > 0) {
+        @if (completedSections() > 0) {
 
-            <p>
-              Your completed teaching sections have
-              been saved.
-            </p>
+        <p>
+          Your completed teaching sections have
+          been saved.
+        </p>
 
-          }
-
-        </div>
+        }
 
       </div>
 
-      @if (canRetry()) {
+    </div>
 
-        <button
-          type="button"
-          class="retry-button"
-          [disabled]="loading()"
-          (click)="retry()"
-        >
+    @if (canRetry()) {
 
-          <mat-icon>refresh</mat-icon>
+    <button type="button" class="retry-button" [disabled]="loading()" (click)="retry()">
 
-          Retry preparation
+      <mat-icon>refresh</mat-icon>
 
-        </button>
+      Retry preparation
 
-      } @else if (!loading()) {
+    </button>
 
-        <p class="recovery-message">
-          Follow the message above before trying again.
-        </p>
+    } @else if (!loading()) {
 
-      }
+    <p class="recovery-message">
+      Follow the message above before trying again.
+    </p>
+
+    }
 
     } @else if (isReady()) {
 
-      <!-- ==================================== -->
-      <!-- SUCCESS -->
-      <!-- ==================================== -->
+    <!-- ==================================== -->
+    <!-- SUCCESS -->
+    <!-- ==================================== -->
 
-      <div
-        class="feedback-panel success-panel"
-        role="status"
-      >
+    <div class="feedback-panel success-panel" role="status">
 
-        <mat-icon>check_circle</mat-icon>
+      <mat-icon>check_circle</mat-icon>
 
-        <div class="feedback-content">
+      <div class="feedback-content">
 
-          <strong>Your classroom is ready!</strong>
+        <strong>Your classroom is ready!</strong>
 
-          <p>
-            Ish is opening your personalized lesson.
-          </p>
-
-        </div>
+        <p>
+          Ish is opening your personalized lesson.
+        </p>
 
       </div>
+
+    </div>
 
     } @else {
 
-      <!-- ==================================== -->
-      <!-- BACKGROUND GENERATION INFORMATION -->
-      <!-- ==================================== -->
+    <!-- ==================================== -->
+    <!-- BACKGROUND GENERATION INFORMATION -->
+    <!-- ==================================== -->
 
-      <div class="feedback-panel information-panel">
+    <div class="feedback-panel information-panel">
 
-        <mat-icon>info_outline</mat-icon>
+      <mat-icon>info_outline</mat-icon>
 
-        <div class="feedback-content">
+      <div class="feedback-content">
 
-          <strong>Take your time</strong>
+        <strong>Take your time</strong>
 
-          <p>
-            You can leave this page and return later.
-            Ish will continue preparing your classroom
-            while the backend is running.
-          </p>
-
-        </div>
+        <p>
+          You can leave this page and return later.
+          Ish will continue preparing your classroom
+          while the backend is running.
+        </p>
 
       </div>
+
+    </div>
 
     }
 

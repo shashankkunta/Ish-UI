@@ -26,15 +26,11 @@
 
     </div>
 
-    <div
-      class="whiteboard-status"
-      [class.is-teaching]="
+    <div class="whiteboard-status" [class.is-teaching]="
         playbackStatus() === 'teaching'
-      "
-      [class.is-paused]="
+      " [class.is-paused]="
         playbackStatus() === 'paused'
-      "
-      [class.is-answering]="
+      " [class.is-answering]="
         playbackStatus() === 'answering'
       ">
 
@@ -54,20 +50,13 @@
 
   @if (hasActions()) {
 
-    <div
-      class="whiteboard-progress"
-      role="progressbar"
-      aria-label="Whiteboard demonstration progress"
-      [attr.aria-valuenow]="progressPercentage()"
-      aria-valuemin="0"
-      aria-valuemax="100">
+  <div class="whiteboard-progress" role="progressbar" aria-label="Whiteboard demonstration progress"
+    [attr.aria-valuenow]="progressPercentage()" aria-valuemin="0" aria-valuemax="100">
 
-      <div
-        class="whiteboard-progress-fill"
-        [style.width.%]="progressPercentage()">
-      </div>
-
+    <div class="whiteboard-progress-fill" [style.width.%]="progressPercentage()">
     </div>
+
+  </div>
 
   }
 
@@ -89,15 +78,15 @@
 
     @if (hasActions()) {
 
-      <span class="action-counter">
+    <span class="action-counter">
 
-        {{ completedActions() }}
-        /
-        {{ totalActions() }}
+      {{ completedActions() }}
+      /
+      {{ totalActions() }}
 
-        actions
+      actions
 
-      </span>
+    </span>
 
     }
 
@@ -107,26 +96,14 @@
 
   <div class="whiteboard-canvas">
 
-    <svg
-      viewBox="0 0 1000 600"
-      preserveAspectRatio="xMidYMid meet"
-      role="img"
-      aria-label="Ish teaching whiteboard">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ish teaching whiteboard">
 
       <defs>
 
-        <marker
-          [attr.id]="arrowMarkerId"
-          markerWidth="10"
-          markerHeight="10"
-          refX="8"
-          refY="3"
-          orient="auto"
+        <marker [attr.id]="arrowMarkerId" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"
           markerUnits="strokeWidth">
 
-          <path
-            d="M0,0 L0,6 L9,3 z"
-            fill="context-stroke">
+          <path d="M0,0 L0,6 L9,3 z" fill="context-stroke">
           </path>
 
         </marker>
@@ -135,146 +112,107 @@
 
       @for (element of elements(); track element.id) {
 
-        <g
-          class="board-element"
-          [class.active-element]="element.active">
+      <g class="board-element" [class.active-element]="element.active">
 
-          @switch (element.type) {
+        @switch (element.type) {
 
-            <!-- TEXT -->
+        <!-- TEXT -->
 
-            @case ('WRITE_TEXT') {
+        @case ('WRITE_TEXT') {
 
-              <text
-                class="board-text"
-                [attr.x]="element.x"
-                [attr.y]="element.y"
-                [attr.fill]="element.color"
-                font-size="28"
-                font-weight="500">
+        <text class="board-text" [attr.x]="element.x" [attr.y]="element.y" [attr.fill]="element.color" font-size="28"
+          font-weight="500">
 
-                @for (
-                  line of element.lines;
-                  track $index
-                ) {
+          @for (
+          line of element.lines;
+          track $index
+          ) {
 
-                  <tspan
-                    [attr.x]="element.x"
-                    [attr.dy]="$first ? 0 : 36">
+          <tspan [attr.x]="element.x" [attr.dy]="$first ? 0 : 36">
 
-                    {{ line }}
+            {{ line }}
 
-                  </tspan>
+          </tspan>
 
-                }
+          }
 
-              </text>
+        </text>
 
-            }
+        }
 
-            <!-- EQUATION -->
+        <!-- EQUATION -->
 
-            @case ('WRITE_EQUATION') {
+        @case ('WRITE_EQUATION') {
 
-              <text
-                class="board-equation"
-                [attr.x]="element.x"
-                [attr.y]="element.y"
-                [attr.fill]="element.color"
-                font-size="34"
-                font-weight="600">
+        <text class="board-equation" [attr.x]="element.x" [attr.y]="element.y" [attr.fill]="element.color"
+          font-size="34" font-weight="600">
 
-                @for (
-                  line of element.lines;
-                  track $index
-                ) {
+          @for (
+          line of element.lines;
+          track $index
+          ) {
 
-                  <tspan
-                    [attr.x]="element.x"
-                    [attr.dy]="$first ? 0 : 44">
+          <tspan [attr.x]="element.x" [attr.dy]="$first ? 0 : 44">
 
-                    {{ line }}
+            {{ line }}
 
-                  </tspan>
+          </tspan>
 
-                }
+          }
 
-              </text>
+        </text>
 
-            }
+        }
 
-            <!-- RECTANGLE -->
+        <!-- RECTANGLE -->
 
-            @case ('DRAW_RECTANGLE') {
+        @case ('DRAW_RECTANGLE') {
 
-              <rect
-                class="board-shape"
-                [attr.x]="element.x"
-                [attr.y]="element.y"
-                [attr.width]="element.width"
-                [attr.height]="element.height"
-                [attr.stroke]="element.color"
-                [attr.stroke-width]="
+        <rect class="board-shape" [attr.x]="element.x" [attr.y]="element.y" [attr.width]="element.width"
+          [attr.height]="element.height" [attr.stroke]="element.color" [attr.stroke-width]="
                   element.active ? 5 : 3
-                "
-                [attr.fill]="
+                " [attr.fill]="
                   element.active
                     ? '#eef2ff'
                     : 'none'
-                "
-                rx="10">
-              </rect>
+                " rx="10">
+        </rect>
 
-            }
+        }
 
-            <!-- CIRCLE -->
+        <!-- CIRCLE -->
 
-            @case ('DRAW_CIRCLE') {
+        @case ('DRAW_CIRCLE') {
 
-              <ellipse
-                class="board-shape"
-                [attr.cx]="element.x"
-                [attr.cy]="element.y"
-                [attr.rx]="element.width / 2"
-                [attr.ry]="element.height / 2"
-                [attr.stroke]="element.color"
-                [attr.stroke-width]="
+        <ellipse class="board-shape" [attr.cx]="element.x" [attr.cy]="element.y" [attr.rx]="element.width / 2"
+          [attr.ry]="element.height / 2" [attr.stroke]="element.color" [attr.stroke-width]="
                   element.active ? 5 : 3
-                "
-                [attr.fill]="
+                " [attr.fill]="
                   element.active
                     ? '#eef2ff'
                     : 'none'
                 ">
-              </ellipse>
+        </ellipse>
 
-            }
+        }
 
-            <!-- ARROW -->
+        <!-- ARROW -->
 
-            @case ('DRAW_ARROW') {
+        @case ('DRAW_ARROW') {
 
-              <line
-                class="board-arrow"
-                [attr.x1]="element.x"
-                [attr.y1]="element.y"
-                [attr.x2]="element.endX"
-                [attr.y2]="element.endY"
-                [attr.stroke]="element.color"
-                [attr.stroke-width]="
+        <line class="board-arrow" [attr.x1]="element.x" [attr.y1]="element.y" [attr.x2]="element.endX"
+          [attr.y2]="element.endY" [attr.stroke]="element.color" [attr.stroke-width]="
                   element.active ? 5 : 3
-                "
-                [attr.marker-end]="
+                " [attr.marker-end]="
                   'url(#' + arrowMarkerId + ')'
-                "
-                stroke-linecap="round">
-              </line>
+                " stroke-linecap="round">
+        </line>
 
-            }
+        }
 
-          }
+        }
 
-        </g>
+      </g>
 
       }
 
@@ -284,25 +222,25 @@
 
     @if (!hasContent()) {
 
-      <div class="whiteboard-empty">
+    <div class="whiteboard-empty">
 
-        <div class="empty-icon">
+      <div class="empty-icon">
 
-          <span class="material-icons">
-            draw
-          </span>
-
-        </div>
-
-        <h4>
-          Teaching canvas
-        </h4>
-
-        <p>
-          {{ emptyMessage() }}
-        </p>
+        <span class="material-icons">
+          draw
+        </span>
 
       </div>
+
+      <h4>
+        Teaching canvas
+      </h4>
+
+      <p>
+        {{ emptyMessage() }}
+      </p>
+
+    </div>
 
     }
 
@@ -314,9 +252,7 @@
 
     <div class="sync-indicator">
 
-      <span
-        class="sync-dot"
-        [class.sync-active]="
+      <span class="sync-dot" [class.sync-active]="
           playbackStatus() === 'teaching'
         ">
       </span>
@@ -329,11 +265,11 @@
 
     @if (hasActions()) {
 
-      <span class="progress-label">
+    <span class="progress-label">
 
-        {{ progressPercentage() }}% complete
+      {{ progressPercentage() }}% complete
 
-      </span>
+    </span>
 
     }
 

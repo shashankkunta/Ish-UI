@@ -1,0 +1,68 @@
+:host { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.player-screen-toolbar, .player-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 40px; min-width: 40px; padding: 6px 10px;
+    border: 1px solid transparent; border-radius: 8px;
+    background: transparent; color: inherit; font: inherit; cursor: pointer;
+    &:disabled { opacity: .4; cursor: not-allowed; }
+    &:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    &[aria-pressed='true'] { background: #e0e7ff; color: #312e81; }
+    &:hover:not(:disabled) { border-color: #818cf8; }
+  }
+}
+.player-screen-toolbar { padding: 8px 12px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+.classroom-player-bar { background: #111827; color: #fff; padding: 12px; }
+.player-progress { height: 5px; border-radius: 8px; background: #475569; overflow: hidden; margin-bottom: 8px;
+  > div { height: 100%; background: #a5b4fc; }
+}
+.player-actions { .player-play { background: #3730a3; } .player-step { font-size: 12px; color: #e2e8f0; } .player-spacer { flex: 1; } }
+.player-screen-error { margin: 0; padding: 8px 12px; font-size: 12px; color: #92400e; background: #fffbeb; }
+@media (max-width: 600px) { .player-screen-toolbar button { padding: 5px; } }
+
+// Keep the overlay in a reserved screen dock so it cannot cover Monaco or whiteboard controls.
+.player-stage { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.player-overlay-dock { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #111827; color: #fff; border-bottom: 1px solid #374151; }
+.player-teacher-overlay { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.player-teacher-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #3730a3; color: #fff; }
+.player-teacher-identity { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.player-teacher-identity > span { color: #cbd5e1; font-size: 11px; }
+.player-subtitle { flex: 1; min-width: 0; max-height: 8em; overflow: auto; padding: 8px 12px; border-radius: 6px; background: #030712; color: #fff; text-align: center; font-size: clamp(13px, 1.5vw, 18px); line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .player-overlay-dock { flex-wrap: wrap; } .player-subtitle { flex-basis: 100%; } }
+
+.player-shortcut-surface { color: #cbd5e1; font-size: 11px; padding: 4px 0 8px; cursor: default; &:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; } }
+.player-settings { background: #1e293b; color: #fff; padding: 16px; display: grid; gap: 12px; border-top: 1px solid #475569; font-size: 13px; }
+.player-settings-heading { display: flex; justify-content: space-between; align-items: center; button { background: transparent; color: inherit; border: 0; cursor: pointer; } }
+.player-settings label { display: flex; flex-direction: column; gap: 6px; }
+.player-settings label.player-setting-check { flex-direction: row; align-items: center; }
+.player-settings select { background: #fff; color: #111827; border-radius: 6px; padding: 8px; max-width: 100%; }
+.player-settings small { color: #cbd5e1; }
+.player-settings :focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+
+.unified-player-identity { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #cbd5e1; }
+.unified-player-identity span { font-size: .85rem; opacity: .8; }
+.player-stage { min-height: 0; }
+.player-settings[hidden] { display: none !important; }
+
+.classroom-player-bar { position: sticky; top: 0; z-index: 5; border-radius: 0 0 8px 8px; }
+.player-settings { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+.player-stage { flex: 0 1 auto; }
+
+/* Keep the entire control dock at the bottom of the presentation. */
+.player-bottom-dock { position: sticky; bottom: 0; z-index: 30; margin-top: auto; background: #111827; border-radius: 8px; }
+.classroom-player-bar { position: static; border-radius: 0 0 8px 8px; }
+.player-bottom-dock .player-settings { max-height: 35vh; overflow-y: auto; }
+
+.sentence-timeline { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 12px; }
+.sentence-timeline input { flex: 1; min-width: 0; accent-color: #a5b4fc; cursor: pointer; }
+.sentence-timeline input:disabled { cursor: default; opacity: .5; }
+:host ::ng-deep .caption-sentence.active-sentence { background: #e0e7ff; color: #312e81; border-inline-start: 3px solid #6366f1; border-radius: 6px; }
+
+/* Keep the sentence action accessible without cluttering the transcript. */
+@media (hover: hover) and (pointer: fine) {
+  :host ::ng-deep .caption-sentence .transcript-seek { opacity: 0; pointer-events: none; }
+  :host ::ng-deep .caption-sentence:hover .transcript-seek,
+  :host ::ng-deep .caption-sentence:focus-within .transcript-seek { opacity: 1; pointer-events: auto; }
+  :host ::ng-deep .caption-sentence:hover .transcript-seek:disabled { opacity: .45; }
+}

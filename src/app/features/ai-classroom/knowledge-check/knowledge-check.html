@@ -1,7 +1,4 @@
-<section
-  class="knowledge-check-panel"
-  aria-label="Classroom knowledge check"
->
+<section class="knowledge-check-panel" aria-label="Classroom knowledge check">
 
   <!-- ============================================= -->
   <!-- HEADER                                        -->
@@ -31,12 +28,8 @@
 
     </div>
 
-    <button
-      type="button"
-      class="close-button"
-      aria-label="Skip knowledge check and return to classroom"
-      (click)="skip()"
-    >
+    <button type="button" class="close-button" aria-label="Skip knowledge check and return to classroom"
+      (click)="skip()">
 
       <mat-icon>close</mat-icon>
 
@@ -73,89 +66,79 @@
     <!-- QUESTION GENERATION -->
 
     @if (
-      state() === 'idle' ||
-      state() === 'generating'
+    state() === 'idle' ||
+    state() === 'generating'
     ) {
 
-      <div
-        class="loading-state"
-        role="status"
-      >
+    <div class="loading-state" role="status">
 
-        <span class="spinner"></span>
+      <span class="spinner"></span>
 
-        <h3>Ish is preparing a question</h3>
+      <h3>Ish is preparing a question</h3>
 
-        <p>
-          Creating a short question based on the
-          concept you just learned.
-        </p>
+      <p>
+        Creating a short question based on the
+        concept you just learned.
+      </p>
 
-      </div>
+    </div>
 
     }
 
     <!-- GENERATION ERROR -->
 
     @else if (
-      state() === 'error' &&
-      !question()
+    state() === 'error' &&
+    !question()
     ) {
 
-      <div
-        class="error-state"
-        role="alert"
-      >
+    <div class="error-state" role="alert">
 
-        <mat-icon>error_outline</mat-icon>
+      <mat-icon>error_outline</mat-icon>
 
-        <h3>Unable to prepare a question</h3>
+      <h3>Unable to prepare a question</h3>
 
-        <p>
-          {{
-            errorMessage() ||
-            'Ish could not prepare a knowledge check.'
-          }}
-        </p>
+      <p>
+        {{
+        errorMessage() ||
+        'Ish could not prepare a knowledge check.'
+        }}
+      </p>
 
-        <button
-          type="button"
-          class="primary-button"
-          (click)="regenerate()"
-        >
+      <button type="button" class="primary-button" (click)="regenerate()">
 
-          <mat-icon>refresh</mat-icon>
+        <mat-icon>refresh</mat-icon>
 
-          Try again
+        Try again
 
-        </button>
+      </button>
 
-      </div>
+    </div>
 
     }
 
     <!-- COMPLETED OR SKIPPED -->
 
     @else if (
-      state() === 'completed' ||
-      state() === 'skipped'
+    state() === 'completed' ||
+    state() === 'skipped'
     ) {
 
-      <div class="completion-state">
+    <div class="completion-state">
 
-        <mat-icon>check_circle_outline</mat-icon>
+      <mat-icon>check_circle_outline</mat-icon>
 
-        <h3>
-          {{
-            state() === 'completed'
-              ? 'Knowledge check completed'
-              : 'Knowledge check skipped'
-          }}
-        </h3>
+      <h3>
+        {{
+        state() === 'completed'
+        ? 'Knowledge check completed'
+        : 'Knowledge check skipped'
+        }}
+      </h3>
 
-        <p>Returning to your classroom.</p>
+      <p>Returning to your classroom.</p>
 
-      </div>
+    </div>
 
     }
 
@@ -163,454 +146,397 @@
 
     @else if (question(); as currentQuestion) {
 
-      <!-- ========================================= -->
-      <!-- TEACHER IDENTITY                          -->
-      <!-- ========================================= -->
+    <!-- ========================================= -->
+    <!-- TEACHER IDENTITY                          -->
+    <!-- ========================================= -->
 
-      <div class="teacher-header">
+    <div class="teacher-header">
 
-        <div
-          class="teacher-avatar"
-          [class.speaking]="teacherSpeaking()"
-        >
+      <div class="teacher-avatar" [class.speaking]="teacherSpeaking()">
 
-          <mat-icon>school</mat-icon>
+        <mat-icon>school</mat-icon>
 
-        </div>
+      </div>
 
-        <div class="teacher-identity">
+      <div class="teacher-identity">
 
-          <h3>Ish</h3>
+        <h3>Ish</h3>
 
-          <div
-            class="teacher-status"
-            role="status"
-          >
+        <div class="teacher-status" role="status">
 
-            <mat-icon>
-              {{ statusIcon() }}
-            </mat-icon>
+          <mat-icon>
+            {{ statusIcon() }}
+          </mat-icon>
 
-            <span>{{ statusLabel() }}</span>
-
-          </div>
+          <span>{{ statusLabel() }}</span>
 
         </div>
 
-        <span class="difficulty-label">
+      </div>
 
-          {{ difficultyLabel() }}
+      <span class="difficulty-label">
+
+        {{ difficultyLabel() }}
+
+      </span>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- QUESTION CARD                             -->
+    <!-- ========================================= -->
+
+    <article class="question-card">
+
+      <div class="question-header">
+
+        <span class="section-label">
+
+          YOUR QUESTION
+
+        </span>
+
+        @if (voiceEnabled()) {
+
+        <button type="button" class="icon-button" [disabled]="!canReplayQuestion()" (click)="replayQuestion()"
+          aria-label="Replay question" title="Replay question">
+
+          <mat-icon>volume_up</mat-icon>
+
+        </button>
+
+        }
+
+      </div>
+
+      <p class="question-text">
+
+        {{ currentQuestion.question }}
+
+      </p>
+
+    </article>
+
+    <!-- ========================================= -->
+    <!-- LIVE CAPTIONS                             -->
+    <!-- ========================================= -->
+
+    @if (
+    teacherSpeaking() ||
+    state() === 'asking' ||
+    state() === 'explaining'
+    ) {
+
+    <section class="live-caption-panel" aria-label="Teacher captions">
+
+      <div class="caption-header">
+
+        <mat-icon>subtitles</mat-icon>
+
+        <span>Teaching captions</span>
+
+        @if (teacherSpeaking()) {
+
+        <div class="audio-wave" aria-hidden="true">
+
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+        }
+
+      </div>
+
+      <p>
+
+        {{
+        liveCaption() ||
+        'Ish is preparing the explanation...'
+        }}
+
+      </p>
+
+    </section>
+
+    }
+
+    <!-- ========================================= -->
+    <!-- HINT                                      -->
+    <!-- ========================================= -->
+
+    @if (
+    currentQuestion.hint &&
+    !evaluation()
+    ) {
+
+    <div class="hint-section">
+
+      <button type="button" class="hint-button" [disabled]="busy()" [attr.aria-expanded]="hintVisible()"
+        (click)="toggleHint()">
+
+        <mat-icon>lightbulb_outline</mat-icon>
+
+        <span>
+
+          {{
+          hintVisible()
+          ? 'Hide hint'
+          : 'Need a hint?'
+          }}
+
+        </span>
+
+        <mat-icon class="hint-chevron">
+
+          {{
+          hintVisible()
+          ? 'expand_less'
+          : 'expand_more'
+          }}
+
+        </mat-icon>
+
+      </button>
+
+      @if (hintVisible()) {
+
+      <div class="hint-content">
+
+        {{ currentQuestion.hint }}
+
+      </div>
+
+      }
+
+    </div>
+
+    }
+
+    <!-- ========================================= -->
+    <!-- STUDENT ANSWER                            -->
+    <!-- ========================================= -->
+
+    <section class="answer-section">
+
+      <div class="answer-heading">
+
+        <label for="knowledge-check-answer">
+
+          Your answer
+
+        </label>
+
+        <span class="attempt-label">
+
+          Attempt {{ attemptNumber() }}
 
         </span>
 
       </div>
 
-      <!-- ========================================= -->
-      <!-- QUESTION CARD                             -->
-      <!-- ========================================= -->
+      <div class="answer-container" [class.listening]="state() === 'listening'">
 
-      <article class="question-card">
+        <textarea id="knowledge-check-answer" rows="5" [value]="studentAnswer()" [readOnly]="!answerEditable()"
+          [attr.maxlength]="maxAnswerLength" placeholder="Explain the concept in your own words..."
+          (input)="onAnswerInput($event)"></textarea>
 
-        <div class="question-header">
+        <div class="answer-toolbar">
 
-          <span class="section-label">
+          @if (microphoneEnabled()) {
 
-            YOUR QUESTION
+          <button type="button" class="microphone-button" [class.recording]="state() === 'listening'"
+            [disabled]="!canUseMicrophone()" [attr.aria-label]="
+                  state() === 'listening'
+                    ? 'Stop recording'
+                    : 'Answer using your voice'
+                " (click)="toggleMicrophone()">
 
-          </span>
-
-          @if (voiceEnabled()) {
-
-            <button
-              type="button"
-              class="icon-button"
-              [disabled]="!canReplayQuestion()"
-              (click)="replayQuestion()"
-              aria-label="Replay question"
-              title="Replay question"
-            >
-
-              <mat-icon>volume_up</mat-icon>
-
-            </button>
-
-          }
-
-        </div>
-
-        <p class="question-text">
-
-          {{ currentQuestion.question }}
-
-        </p>
-
-      </article>
-
-      <!-- ========================================= -->
-      <!-- LIVE CAPTIONS                             -->
-      <!-- ========================================= -->
-
-      @if (
-        teacherSpeaking() ||
-        state() === 'asking' ||
-        state() === 'explaining'
-      ) {
-
-        <section
-          class="live-caption-panel"
-          aria-label="Teacher captions"
-        >
-
-          <div class="caption-header">
-
-            <mat-icon>subtitles</mat-icon>
-
-            <span>Teaching captions</span>
-
-            @if (teacherSpeaking()) {
-
-              <div
-                class="audio-wave"
-                aria-hidden="true"
-              >
-
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-
-              </div>
-
-            }
-
-          </div>
-
-          <p>
-
-            {{
-              liveCaption() ||
-              'Ish is preparing the explanation...'
-            }}
-
-          </p>
-
-        </section>
-
-      }
-
-      <!-- ========================================= -->
-      <!-- HINT                                      -->
-      <!-- ========================================= -->
-
-      @if (
-        currentQuestion.hint &&
-        !evaluation()
-      ) {
-
-        <div class="hint-section">
-
-          <button
-            type="button"
-            class="hint-button"
-            [disabled]="busy()"
-            [attr.aria-expanded]="hintVisible()"
-            (click)="toggleHint()"
-          >
-
-            <mat-icon>lightbulb_outline</mat-icon>
-
-            <span>
+            <mat-icon>
 
               {{
-                hintVisible()
-                  ? 'Hide hint'
-                  : 'Need a hint?'
-              }}
-
-            </span>
-
-            <mat-icon class="hint-chevron">
-
-              {{
-                hintVisible()
-                  ? 'expand_less'
-                  : 'expand_more'
+              state() === 'listening'
+              ? 'stop_circle'
+              : 'mic'
               }}
 
             </mat-icon>
 
+            <span>
+
+              {{
+              state() === 'listening'
+              ? 'Stop listening'
+              : 'Speak answer'
+              }}
+
+            </span>
+
           </button>
-
-          @if (hintVisible()) {
-
-            <div class="hint-content">
-
-              {{ currentQuestion.hint }}
-
-            </div>
 
           }
 
-        </div>
+          <span class="character-count">
 
-      }
-
-      <!-- ========================================= -->
-      <!-- STUDENT ANSWER                            -->
-      <!-- ========================================= -->
-
-      <section class="answer-section">
-
-        <div class="answer-heading">
-
-          <label for="knowledge-check-answer">
-
-            Your answer
-
-          </label>
-
-          <span class="attempt-label">
-
-            Attempt {{ attemptNumber() }}
+            {{ answerLength() }}
+            /
+            {{ maxAnswerLength }}
 
           </span>
 
         </div>
 
-        <div
-          class="answer-container"
-          [class.listening]="state() === 'listening'"
-        >
+      </div>
 
-          <textarea
-            id="knowledge-check-answer"
-            rows="5"
-            [value]="studentAnswer()"
-            [readOnly]="!answerEditable()"
-            [attr.maxlength]="maxAnswerLength"
-            placeholder="Explain the concept in your own words..."
-            (input)="onAnswerInput($event)"
-          ></textarea>
+      @if (state() === 'listening') {
 
-          <div class="answer-toolbar">
+      <div class="listening-message" role="status">
 
-            @if (microphoneEnabled()) {
+        <span class="recording-dot"></span>
 
-              <button
-                type="button"
-                class="microphone-button"
-                [class.recording]="state() === 'listening'"
-                [disabled]="!canUseMicrophone()"
-                [attr.aria-label]="
-                  state() === 'listening'
-                    ? 'Stop recording'
-                    : 'Answer using your voice'
-                "
-                (click)="toggleMicrophone()"
-              >
+        Ish is listening. Speak naturally.
 
-                <mat-icon>
+      </div>
 
-                  {{
-                    state() === 'listening'
-                      ? 'stop_circle'
-                      : 'mic'
-                  }}
+      }
 
-                </mat-icon>
+    </section>
 
-                <span>
+    <!-- ========================================= -->
+    <!-- EVALUATION LOADING                        -->
+    <!-- ========================================= -->
 
-                  {{
-                    state() === 'listening'
-                      ? 'Stop listening'
-                      : 'Speak answer'
-                  }}
+    @if (state() === 'evaluating') {
 
-                </span>
+    <div class="evaluation-loading" role="status">
 
-              </button>
+      <span class="spinner small"></span>
 
-            }
+      <div>
 
-            <span class="character-count">
+        <strong>
+          Reviewing your answer
+        </strong>
 
-              {{ answerLength() }}
-              /
-              {{ maxAnswerLength }}
+        <p>
+          Ish is checking your understanding.
+        </p>
 
-            </span>
+      </div>
 
-          </div>
+    </div>
+
+    }
+
+    <!-- ========================================= -->
+    <!-- EVALUATION ERROR                          -->
+    <!-- ========================================= -->
+
+    @if (errorMessage()) {
+
+    <div class="error-banner" role="alert">
+
+      <mat-icon>error_outline</mat-icon>
+
+      <span>{{ errorMessage() }}</span>
+
+    </div>
+
+    }
+
+    <!-- ========================================= -->
+    <!-- EVALUATION FEEDBACK                       -->
+    <!-- ========================================= -->
+
+    @if (evaluation(); as result) {
+
+    <section class="feedback-card" [class.correct]="assessmentClass() === 'correct'"
+      [class.partial]="assessmentClass() === 'partial'" [class.incorrect]="assessmentClass() === 'incorrect'"
+      aria-label="Answer evaluation">
+
+      <div class="feedback-header">
+
+        <div class="assessment-icon">
+
+          <mat-icon>
+
+            {{ assessmentIcon() }}
+
+          </mat-icon>
 
         </div>
 
-        @if (state() === 'listening') {
+        <div class="feedback-heading">
 
-          <div
-            class="listening-message"
-            role="status"
-          >
+          <span class="section-label">
 
-            <span class="recording-dot"></span>
+            TEACHER FEEDBACK
 
-            Ish is listening. Speak naturally.
+          </span>
 
-          </div>
+          <h3>
+
+            {{ assessmentLabel() }}
+
+          </h3>
+
+        </div>
+
+        @if (voiceEnabled()) {
+
+        <button type="button" class="icon-button" [disabled]="!canReplayFeedback()" (click)="replayFeedback()"
+          aria-label="Replay teacher feedback" title="Replay teacher feedback">
+
+          <mat-icon>volume_up</mat-icon>
+
+        </button>
 
         }
 
-      </section>
+      </div>
 
-      <!-- ========================================= -->
-      <!-- EVALUATION LOADING                        -->
-      <!-- ========================================= -->
+      <p class="feedback-text">
 
-      @if (state() === 'evaluating') {
+        {{ result.feedback }}
 
-        <div
-          class="evaluation-loading"
-          role="status"
-        >
+      </p>
 
-          <span class="spinner small"></span>
+      <div class="correct-explanation">
 
-          <div>
+        <h4>
 
-            <strong>
-              Reviewing your answer
-            </strong>
+          <mat-icon>menu_book</mat-icon>
 
-            <p>
-              Ish is checking your understanding.
-            </p>
+          Concept explanation
 
-          </div>
+        </h4>
 
-        </div>
+        <p>
 
-      }
+          {{ result.correctExplanation }}
 
-      <!-- ========================================= -->
-      <!-- EVALUATION ERROR                          -->
-      <!-- ========================================= -->
+        </p>
 
-      @if (errorMessage()) {
+      </div>
 
-        <div
-          class="error-banner"
-          role="alert"
-        >
+      <div class="encouragement">
 
-          <mat-icon>error_outline</mat-icon>
+        <mat-icon>auto_awesome</mat-icon>
 
-          <span>{{ errorMessage() }}</span>
+        <p>
 
-        </div>
+          {{ result.encouragement }}
 
-      }
+        </p>
 
-      <!-- ========================================= -->
-      <!-- EVALUATION FEEDBACK                       -->
-      <!-- ========================================= -->
+      </div>
 
-      @if (evaluation(); as result) {
+    </section>
 
-        <section
-          class="feedback-card"
-          [class.correct]="assessmentClass() === 'correct'"
-          [class.partial]="assessmentClass() === 'partial'"
-          [class.incorrect]="assessmentClass() === 'incorrect'"
-          aria-label="Answer evaluation"
-        >
-
-          <div class="feedback-header">
-
-            <div class="assessment-icon">
-
-              <mat-icon>
-
-                {{ assessmentIcon() }}
-
-              </mat-icon>
-
-            </div>
-
-            <div class="feedback-heading">
-
-              <span class="section-label">
-
-                TEACHER FEEDBACK
-
-              </span>
-
-              <h3>
-
-                {{ assessmentLabel() }}
-
-              </h3>
-
-            </div>
-
-            @if (voiceEnabled()) {
-
-              <button
-                type="button"
-                class="icon-button"
-                [disabled]="!canReplayFeedback()"
-                (click)="replayFeedback()"
-                aria-label="Replay teacher feedback"
-                title="Replay teacher feedback"
-              >
-
-                <mat-icon>volume_up</mat-icon>
-
-              </button>
-
-            }
-
-          </div>
-
-          <p class="feedback-text">
-
-            {{ result.feedback }}
-
-          </p>
-
-          <div class="correct-explanation">
-
-            <h4>
-
-              <mat-icon>menu_book</mat-icon>
-
-              Concept explanation
-
-            </h4>
-
-            <p>
-
-              {{ result.correctExplanation }}
-
-            </p>
-
-          </div>
-
-          <div class="encouragement">
-
-            <mat-icon>auto_awesome</mat-icon>
-
-            <p>
-
-              {{ result.encouragement }}
-
-            </p>
-
-          </div>
-
-        </section>
-
-      }
+    }
 
     }
 
@@ -624,77 +550,60 @@
 
     @if (canContinue()) {
 
-      @if (canRetry()) {
+    @if (canRetry()) {
 
-        <button
-          type="button"
-          class="secondary-button"
-          (click)="retry()"
-        >
+    <button type="button" class="secondary-button" (click)="retry()">
 
-          <mat-icon>refresh</mat-icon>
+      <mat-icon>refresh</mat-icon>
 
-          Try again
+      Try again
 
-        </button>
+    </button>
 
-      }
+    }
 
-      <button
-        type="button"
-        class="primary-button continue-button"
-        (click)="continueLearning()"
-      >
+    <button type="button" class="primary-button continue-button" (click)="continueLearning()">
 
-        Continue learning
+      Continue learning
 
-        <mat-icon>arrow_forward</mat-icon>
+      <mat-icon>arrow_forward</mat-icon>
 
-      </button>
+    </button>
 
     }
 
     @else if (
-      state() !== 'completed' &&
-      state() !== 'skipped'
+    state() !== 'completed' &&
+    state() !== 'skipped'
     ) {
 
-      <button
-        type="button"
-        class="secondary-button"
-        (click)="skip()"
-      >
+    <button type="button" class="secondary-button" (click)="skip()">
 
-        Skip for now
+      Skip for now
 
-      </button>
+    </button>
 
-      @if (question()) {
+    @if (question()) {
 
-        <button
-          type="button"
-          class="primary-button submit-button"
-          [disabled]="!canSubmitAnswer()"
-          (click)="submitAnswer()"
-        >
+    <button type="button" class="primary-button submit-button" [disabled]="!canSubmitAnswer()" (click)="submitAnswer()">
 
-          @if (state() === 'evaluating') {
+      @if (state() === 'evaluating') {
 
-            <span class="button-spinner"></span>
+      <span class="button-spinner"></span>
 
-            Evaluating...
+      Evaluating...
 
-          } @else {
+      } @else {
 
-            <mat-icon>send</mat-icon>
+      <mat-icon>send</mat-icon>
 
-            Submit answer
-
-          }
-
-        </button>
+      Submit answer
 
       }
+
+    </button>
+
+    }
 
     }
 

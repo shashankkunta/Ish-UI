@@ -1,3 +1,4 @@
+import { concat, takeWhile } from 'rxjs';
 import {
   Component,
   computed,
@@ -6,16 +7,12 @@ import {
   input,
   output,
   signal,
-  untracked
+  untracked,
 } from '@angular/core';
 
-import {
-  HttpErrorResponse
-} from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
-import {
-  MatIconModule
-} from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
 
 import {
   Observable,
@@ -25,36 +22,26 @@ import {
   of,
   throwError,
   catchError,
-  expand,
-  switchMap
+  switchMap,
 } from 'rxjs';
 
-import {
-  LessonGenerationApiService
-} from '../../../core/services/lesson-generation-api';
+import { LessonGenerationApiService } from '../../../core/services/lesson-generation-api';
 
-import {
-  LessonGenerationStatusResponse
-} from '../../../core/models/lesson-generation';
+import { LessonGenerationStatusResponse } from '../../../core/models/lesson-generation';
 
 @Component({
   selector: 'app-classroom-preparation',
   standalone: true,
-  imports: [
-    MatIconModule
-  ],
+  imports: [MatIconModule],
   templateUrl: './classroom-preparation.html',
-  styleUrl: './classroom-preparation.scss'
+  styleUrl: './classroom-preparation.scss',
 })
 export class ClassroomPreparation {
-
-  private readonly generationApi =
-    inject(LessonGenerationApiService);
+  private readonly generationApi = inject(LessonGenerationApiService);
 
   private readonly pollingInterval = 3000;
 
-  private generationSubscription:
-    Subscription | null = null;
+  private generationSubscription: Subscription | null = null;
 
   // ============================================
   // INPUTS AND OUTPUTS
@@ -70,10 +57,7 @@ export class ClassroomPreparation {
   // COMPONENT STATE
   // ============================================
 
-  readonly generationStatus =
-    signal<LessonGenerationStatusResponse | null>(
-      null
-    );
+  readonly generationStatus = signal<LessonGenerationStatusResponse | null>(null);
 
   readonly loading = signal(false);
 
@@ -86,73 +70,42 @@ export class ClassroomPreparation {
   // ============================================
 
   readonly progressPercentage = computed(() => {
+    const percentage = this.generationStatus()?.progressPercentage ?? 0;
 
-    const percentage =
-      this.generationStatus()?.progressPercentage ?? 0;
-
-    return Math.max(
-      0,
-      Math.min(100, percentage)
-    );
+    return Math.max(0, Math.min(100, percentage));
   });
 
-  readonly totalSections = computed(() =>
-    this.generationStatus()?.totalSections ?? 0
-  );
+  readonly totalSections = computed(() => this.generationStatus()?.totalSections ?? 0);
 
-  readonly completedSections = computed(() =>
-    this.generationStatus()?.completedSections ?? 0
-  );
+  readonly completedSections = computed(() => this.generationStatus()?.completedSections ?? 0);
 
-  readonly generatingSections = computed(() =>
-    this.generationStatus()?.generatingSections ?? 0
-  );
+  readonly generatingSections = computed(() => this.generationStatus()?.generatingSections ?? 0);
 
-  readonly pendingSections = computed(() =>
-    this.generationStatus()?.pendingSections ?? 0
-  );
+  readonly pendingSections = computed(() => this.generationStatus()?.pendingSections ?? 0);
 
-  readonly failedSections = computed(() =>
-    this.generationStatus()?.failedSections ?? 0
-  );
+  readonly failedSections = computed(() => this.generationStatus()?.failedSections ?? 0);
 
-  readonly isReady = computed(() =>
-    this.generationStatus()?.ready === true
-  );
+  readonly isReady = computed(() => this.generationStatus()?.ready === true);
 
   readonly isPlanning = computed(() => {
-
     const status = this.generationStatus()?.status;
 
-    return !status ||
-      status === 'NOT_STARTED' ||
-      status === 'QUEUED' ||
-      status === 'PLANNING';
+    return !status || status === 'NOT_STARTED' || status === 'QUEUED' || status === 'PLANNING';
   });
 
-  readonly isGenerating = computed(() =>
-    this.generationStatus()?.status === 'GENERATING'
-  );
+  readonly isGenerating = computed(() => this.generationStatus()?.status === 'GENERATING');
 
-  readonly isPublishing = computed(() =>
-    this.generationStatus()?.status === 'PUBLISHING'
-  );
+  readonly isPublishing = computed(() => this.generationStatus()?.status === 'PUBLISHING');
 
   readonly isFailed = computed(() => {
-
     const status = this.generationStatus()?.status;
 
-    return status === 'FAILED' ||
-      status === 'RETRY_REQUIRED' ||
-      status === 'RETRY_LIMIT_REACHED';
+    return status === 'FAILED' || status === 'RETRY_REQUIRED' || status === 'RETRY_LIMIT_REACHED';
   });
 
-  readonly hasError = computed(() =>
-    !!this.errorMessage() || this.isFailed()
-  );
+  readonly hasError = computed(() => !!this.errorMessage() || this.isFailed());
 
   readonly canRetry = computed(() => {
-
     if (this.loading()) {
       return false;
     }
@@ -164,27 +117,20 @@ export class ClassroomPreparation {
     return this.generationStatus()?.canRetry === true;
   });
 
-  readonly planPrepared = computed(() =>
-    this.generationStatus()?.planId != null ||
-    this.isReady()
-  );
+  readonly planPrepared = computed(() => this.generationStatus()?.planId != null || this.isReady());
 
-  readonly contentPrepared = computed(() =>
-    this.isReady() ||
-    (
-      this.totalSections() > 0 &&
-      this.completedSections() === this.totalSections()
-    )
+  readonly contentPrepared = computed(
+    () =>
+      this.isReady() ||
+      (this.totalSections() > 0 && this.completedSections() === this.totalSections()),
   );
 
   readonly statusTitle = computed(() => {
-
     if (this.errorMessage()) {
       return 'Unable to retrieve classroom status';
     }
 
     switch (this.generationStatus()?.status) {
-
       case 'QUEUED':
         return 'Your classroom is in the queue';
 
@@ -215,13 +161,13 @@ export class ClassroomPreparation {
   });
 
   readonly statusMessage = computed(() => {
-
     if (this.errorMessage()) {
       return this.errorMessage();
     }
 
-    return this.generationStatus()?.message ??
-      'Ish is preparing your personalized learning experience.';
+    return (
+      this.generationStatus()?.message ?? 'Ish is preparing your personalized learning experience.'
+    );
   });
 
   // ============================================
@@ -229,13 +175,10 @@ export class ClassroomPreparation {
   // ============================================
 
   constructor() {
-
-    effect(onCleanup => {
-
+    effect((onCleanup) => {
       const lessonId = this.lessonId();
 
       untracked(() => {
-
         this.stopPolling();
 
         this.generationStatus.set(null);
@@ -257,12 +200,8 @@ export class ClassroomPreparation {
   // INITIALIZE CLASSROOM GENERATION
   // ============================================
 
-  private initializeGeneration(
-    lessonId: number
-  ): void {
-
+  private initializeGeneration(lessonId: number): void {
     if (!Number.isSafeInteger(lessonId) || lessonId <= 0) {
-
       this.loading.set(false);
 
       this.errorMessage.set('Invalid classroom lesson ID.');
@@ -272,31 +211,19 @@ export class ClassroomPreparation {
       return;
     }
 
-    const request = this.generationApi
-      .getGenerationStatus(lessonId)
-      .pipe(
+    const request = this.generationApi.getGenerationStatus(lessonId).pipe(
+      switchMap((status) => {
+        if (status.status === 'NOT_STARTED') {
+          return this.generationApi
+            .startGeneration(lessonId)
+            .pipe(catchError((error) => this.recoverStatusResponse(error)));
+        }
 
-        switchMap(status => {
-
-          if (status.status === 'NOT_STARTED') {
-
-            return this.generationApi
-              .startGeneration(lessonId)
-              .pipe(
-                catchError(error =>
-                  this.recoverStatusResponse(error)
-                )
-              );
-          }
-
-          return of(status);
-        })
-      );
-
-    this.beginPolling(
-      lessonId,
-      request
+        return of(status);
+      }),
     );
+
+    this.beginPolling(lessonId, request);
   }
 
   // ============================================
@@ -304,14 +231,10 @@ export class ClassroomPreparation {
   // ============================================
 
   private beginPolling(
-
     lessonId: number,
 
-    initialRequest:
-      Observable<LessonGenerationStatusResponse>
-
+    initialRequest: Observable<LessonGenerationStatusResponse>,
   ): void {
-
     this.stopPolling();
 
     this.loading.set(true);
@@ -322,27 +245,19 @@ export class ClassroomPreparation {
 
     this.generationSubscription = initialRequest
       .pipe(
-
-        expand(status => {
-
-          if (!this.shouldContinuePolling(status)) {
-            return EMPTY;
-          }
-
-          return timer(this.pollingInterval)
-            .pipe(
-
-              switchMap(() =>
-                this.generationApi
-                  .getGenerationStatus(lessonId)
-              )
-            );
-        }, 1)
+        switchMap((status) => {
+          if (!this.shouldContinuePolling(status)) return of(status);
+          return concat(
+            of(status),
+            this.generationApi.watchGeneration(lessonId).pipe(catchError(() => EMPTY)),
+            timer(this.pollingInterval, this.pollingInterval).pipe(
+              switchMap(() => this.generationApi.getGenerationStatus(lessonId)),
+            ),
+          ).pipe(takeWhile((value) => this.shouldContinuePolling(value), true));
+        }),
       )
       .subscribe({
-
-        next: status => {
-
+        next: (status) => {
           if (this.lessonId() !== lessonId) {
             return;
           }
@@ -354,13 +269,11 @@ export class ClassroomPreparation {
           this.errorMessage.set('');
 
           if (status.ready) {
-
             this.ready.emit(lessonId);
           }
         },
 
-        error: error => {
-
+        error: (error) => {
           if (this.lessonId() !== lessonId) {
             return;
           }
@@ -371,11 +284,10 @@ export class ClassroomPreparation {
         },
 
         complete: () => {
-
           if (this.lessonId() === lessonId) {
             this.loading.set(false);
           }
-        }
+        },
       });
   }
 
@@ -383,18 +295,17 @@ export class ClassroomPreparation {
   // CHECK WHETHER GENERATION IS ACTIVE
   // ============================================
 
-  private shouldContinuePolling(
-    status: LessonGenerationStatusResponse
-  ): boolean {
-
+  private shouldContinuePolling(status: LessonGenerationStatusResponse): boolean {
     if (status.ready) {
       return false;
     }
 
-    return status.status === 'QUEUED' ||
+    return (
+      status.status === 'QUEUED' ||
       status.status === 'PLANNING' ||
       status.status === 'GENERATING' ||
-      status.status === 'PUBLISHING';
+      status.status === 'PUBLISHING'
+    );
   }
 
   // ============================================
@@ -402,7 +313,6 @@ export class ClassroomPreparation {
   // ============================================
 
   retry(): void {
-
     if (!this.canRetry()) {
       return;
     }
@@ -415,64 +325,37 @@ export class ClassroomPreparation {
     // Retrieve the latest status before submitting
     // another generation request.
 
-    const request = this.generationApi
-      .getGenerationStatus(lessonId)
-      .pipe(
-
-        switchMap(status => {
-
-          if (status.ready) {
-            return of(status);
-          }
-
-          if (status.status === 'NOT_STARTED') {
-
-            return this.generationApi
-              .startGeneration(lessonId)
-              .pipe(
-                catchError(error =>
-                  this.recoverStatusResponse(error)
-                )
-              );
-          }
-
-          if (
-            status.status === 'RETRY_REQUIRED' &&
-            status.canRetry
-          ) {
-
-            return this.generationApi
-              .retryGeneration(lessonId)
-              .pipe(
-                catchError(error =>
-                  this.recoverStatusResponse(error)
-                )
-              );
-          }
-
+    const request = this.generationApi.getGenerationStatus(lessonId).pipe(
+      switchMap((status) => {
+        if (status.ready) {
           return of(status);
-        })
-      );
+        }
 
-    this.beginPolling(
-      lessonId,
-      request
+        if (status.status === 'NOT_STARTED') {
+          return this.generationApi
+            .startGeneration(lessonId)
+            .pipe(catchError((error) => this.recoverStatusResponse(error)));
+        }
+
+        if (status.status === 'RETRY_REQUIRED' && status.canRetry) {
+          return this.generationApi
+            .retryGeneration(lessonId)
+            .pipe(catchError((error) => this.recoverStatusResponse(error)));
+        }
+
+        return of(status);
+      }),
     );
+
+    this.beginPolling(lessonId, request);
   }
 
   // ============================================
   // HANDLE STRUCTURED BACKEND CONFLICTS
   // ============================================
 
-  private recoverStatusResponse(
-    error: unknown
-  ): Observable<LessonGenerationStatusResponse> {
-
-    if (
-      error instanceof HttpErrorResponse &&
-      error.status === 409
-    ) {
-
+  private recoverStatusResponse(error: unknown): Observable<LessonGenerationStatusResponse> {
+    if (error instanceof HttpErrorResponse && error.status === 409) {
       const response = error.error;
 
       if (
@@ -484,10 +367,7 @@ export class ClassroomPreparation {
         typeof response.canRetry === 'boolean' &&
         typeof response.progressPercentage === 'number'
       ) {
-
-        return of(
-          response as LessonGenerationStatusResponse
-        );
+        return of(response as LessonGenerationStatusResponse);
       }
     }
 
@@ -498,15 +378,9 @@ export class ClassroomPreparation {
   // HTTP ERROR HANDLING
   // ============================================
 
-  private handleRequestError(
-    error: unknown
-  ): void {
-
+  private handleRequestError(error: unknown): void {
     if (!(error instanceof HttpErrorResponse)) {
-
-      this.errorMessage.set(
-        'An unexpected classroom preparation error occurred.'
-      );
+      this.errorMessage.set('An unexpected classroom preparation error occurred.');
 
       this.requestErrorRetryable.set(true);
 
@@ -514,12 +388,9 @@ export class ClassroomPreparation {
     }
 
     switch (error.status) {
-
       case 0:
-
         this.errorMessage.set(
-          'Unable to connect to the backend. ' +
-          'Check your connection and try again.'
+          'Unable to connect to the backend. ' + 'Check your connection and try again.',
         );
 
         this.requestErrorRetryable.set(true);
@@ -527,40 +398,29 @@ export class ClassroomPreparation {
         break;
 
       case 401:
-
-        this.errorMessage.set(
-          'Your session has expired. Please sign in again.'
-        );
+        this.errorMessage.set('Your session has expired. Please sign in again.');
 
         this.requestErrorRetryable.set(false);
 
         break;
 
       case 403:
-
-        this.errorMessage.set(
-          'You do not have permission to access this classroom.'
-        );
+        this.errorMessage.set('You do not have permission to access this classroom.');
 
         this.requestErrorRetryable.set(false);
 
         break;
 
       case 404:
-
-        this.errorMessage.set(
-          'The requested classroom could not be found.'
-        );
+        this.errorMessage.set('The requested classroom could not be found.');
 
         this.requestErrorRetryable.set(false);
 
         break;
 
       case 409:
-
         this.errorMessage.set(
-          'Classroom generation state changed. ' +
-          'Please check the latest status.'
+          'Classroom generation state changed. ' + 'Please check the latest status.',
         );
 
         this.requestErrorRetryable.set(true);
@@ -568,21 +428,14 @@ export class ClassroomPreparation {
         break;
 
       case 429:
-
-        this.errorMessage.set(
-          'The AI service is temporarily busy. ' +
-          'Please try again later.'
-        );
+        this.errorMessage.set('The AI service is temporarily busy. ' + 'Please try again later.');
 
         this.requestErrorRetryable.set(true);
 
         break;
 
       case 422:
-
-        this.errorMessage.set(
-          'The generated classroom could not pass validation.'
-        );
+        this.errorMessage.set('The generated classroom could not pass validation.');
 
         this.requestErrorRetryable.set(false);
 
@@ -591,10 +444,9 @@ export class ClassroomPreparation {
       case 502:
       case 503:
       case 504:
-
         this.errorMessage.set(
           'Classroom preparation is temporarily unavailable. ' +
-          'Previously saved teaching sections are preserved.'
+            'Previously saved teaching sections are preserved.',
         );
 
         this.requestErrorRetryable.set(true);
@@ -602,11 +454,7 @@ export class ClassroomPreparation {
         break;
 
       default:
-
-        this.errorMessage.set(
-          'Unable to prepare your classroom. ' +
-          'Please try again.'
-        );
+        this.errorMessage.set('Unable to prepare your classroom. ' + 'Please try again.');
 
         this.requestErrorRetryable.set(true);
     }
@@ -617,7 +465,6 @@ export class ClassroomPreparation {
   // ============================================
 
   private stopPolling(): void {
-
     this.generationSubscription?.unsubscribe();
 
     this.generationSubscription = null;

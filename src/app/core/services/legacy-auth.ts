@@ -1,4 +1,3 @@
-
 import {
   Injectable,
   computed,
@@ -134,7 +133,8 @@ readonly tokenExpiresAt =
     fullName: string,
     username: string,
     email: string,
-    password: string
+    password: string,
+    code: string
   ): Observable<RegisterResponse> {
 
     // Backend does not store usernames yet.
@@ -143,7 +143,7 @@ readonly tokenExpiresAt =
       {
         fullName: fullName.trim(),
         email: email.trim().toLowerCase(),
-        password
+        password, code
       }
     );
   }

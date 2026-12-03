@@ -1,24 +1,16 @@
-
-import {
-  Component,
-  computed,
-  effect,
-  inject,
-  input,
-  signal
-} from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import {
   ChapterLearning,
   ChapterTimelineEvent,
-  ChapterTimelineEventType
+  ChapterTimelineEventType,
 } from '../../../../core/services/chapter-learning';
 
 @Component({
   selector: 'app-chapter-timeline',
   imports: [MatIconModule],
   templateUrl: './chapter-timeline.html',
-  styleUrl: './chapter-timeline.scss'
+  styleUrl: './chapter-timeline.scss',
 })
 export class ChapterTimeline {
   readonly chapterId = input.required<number>();
@@ -29,26 +21,18 @@ export class ChapterTimeline {
   readonly loading = signal(false);
   readonly error = signal('');
 
-  readonly totalActivities = computed(
-    () => this.activities().length
-  );
+  readonly totalActivities = computed(() => this.activities().length);
 
   readonly lessonActivities = computed(
-    () => this.activities().filter(
-      item => item.type.startsWith('LESSON_')
-    ).length
+    () => this.activities().filter((item) => item.type.startsWith('LESSON_')).length,
   );
 
   readonly questionActivities = computed(
-    () => this.activities().filter(
-      item => item.type === 'QUESTION_ASKED'
-    ).length
+    () => this.activities().filter((item) => item.type === 'QUESTION_ASKED').length,
   );
 
   readonly noteActivities = computed(
-    () => this.activities().filter(
-      item => item.type === 'NOTE_UPDATED'
-    ).length
+    () => this.activities().filter((item) => item.type === 'NOTE_UPDATED').length,
   );
 
   private requestVersion = 0;
@@ -60,9 +44,7 @@ export class ChapterTimeline {
     });
   }
 
-  async loadTimeline(
-    chapterId = this.chapterId()
-  ): Promise<void> {
+  async loadTimeline(chapterId = this.chapterId()): Promise<void> {
     const version = ++this.requestVersion;
 
     this.loading.set(true);
@@ -84,9 +66,7 @@ export class ChapterTimeline {
 
       console.error('Timeline load failed:', error);
 
-      this.error.set(
-        'Unable to load your learning timeline. Please try again.'
-      );
+      this.error.set('Unable to load your learning timeline. Please try again.');
     } finally {
       if (version === this.requestVersion) {
         this.loading.set(false);
@@ -127,7 +107,7 @@ export class ChapterTimeline {
       day: 'numeric',
       year: 'numeric',
       hour: 'numeric',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   }
 }

@@ -1,4 +1,3 @@
-
 import {
   Injectable,
   NgZone,
@@ -7,7 +6,7 @@ import {
   signal
 } from '@angular/core';
 
-import { GeminiTtsApiService } from './gemini-tts-api';
+import { KokoroTtsApiService } from './kokoro-tts-api';
 
 export type SentenceStartCallback = (
   sentenceIndex: number
@@ -28,7 +27,7 @@ export type SpeechCompletionCallback = (
 export class TeacherVoice implements OnDestroy {
 
   private readonly zone = inject(NgZone);
-  private readonly ttsApi = inject(GeminiTtsApiService);
+  private readonly ttsApi = inject(KokoroTtsApiService);
 
   private readonly synth =
     typeof window !== 'undefined' &&
@@ -54,9 +53,34 @@ export class TeacherVoice implements OnDestroy {
 readonly speechRate = signal(1.0);
 
   private sentences: string[] = [];
+  private streamOpen = false;
+  private pendingPlay: string | null = null;
+
+  startSentenceStream(onComplete: SpeechCompletionCallback, onSentenceStart: SentenceStartCallback): void {
+    this.stop();
+    this.streamOpen = true;
+    this.onComplete = onComplete;
+    this.onSentenceStart = onSentenceStart;
+    this.speaking.set(true);
+  }
+
+  appendStreamSentence(text: string): void {
+    if (!this.streamOpen || !text.trim()) return;
+    this.sentences.push(text.trim());
+    this.prefetch(this.sentenceIndex);
+    this.prefetch(this.sentenceIndex + 1);
+    if (!this.audioUrl && !this.paused()) void this.playSentence(this.generation);
+  }
+
+  finishSentenceStream(): void {
+    if (!this.streamOpen) return;
+    this.streamOpen = false;
+    if (this.sentenceIndex >= this.sentences.length) this.finish('completed');
+  }
   private sentenceIndex = 0;
   private generation = 0;
   private playbackUnlocked = false;
+  private unlockPending = false;
 
  private audio: HTMLAudioElement | null =
   typeof Audio !== 'undefined' ? new Audio() : null;
@@ -66,6 +90,33 @@ private audioUrl: string | null = null;
 
   private onComplete: SpeechCompletionCallback | null = null;
   private onSentenceStart: SentenceStartCallback | null = null;
+
+  private wordFrame: number | null = null;
+
+  // Kokoro currently returns audio without word timestamps. Estimate the
+  // active word from the actual audio clock, weighted by word length.
+  private startWordTracking(audio: HTMLAudioElement, index: number, generation: number): void {
+    this.stopWordTracking();
+    const words = this.sentences[index]?.match(/\S+/g) ?? [];
+    const weights = words.map(word => Math.max(2, word.replace(/[^\p{L}\p{N}]/gu, '').length) + (/[,.!?;:]$/.test(word) ? 2 : 0));
+    const total = weights.reduce((sum, weight) => sum + weight, 0);
+    const tick = (): void => {
+      if (generation !== this.generation || this.audio !== audio || !this.audioUrl) return;
+      if (!audio.paused && Number.isFinite(audio.duration) && audio.duration > 0 && total > 0) {
+        const position = Math.min(total - 0.0001, Math.max(0, audio.currentTime / audio.duration * total));
+        let boundary = 0;
+        const active = weights.findIndex(weight => (boundary += weight) > position);
+        if (active !== this.currentWordIndex()) this.zone.run(() => this.currentWordIndex.set(active));
+      }
+      this.wordFrame = requestAnimationFrame(tick);
+    };
+    this.zone.runOutsideAngular(tick);
+  }
+
+  private stopWordTracking(): void {
+    if (this.wordFrame !== null) cancelAnimationFrame(this.wordFrame);
+    this.wordFrame = null;
+  }
 
   private readonly audioCache = new Map<number, Promise<Blob>>();
 
@@ -112,26 +163,19 @@ private audioUrl: string | null = null;
   }
 
   unlockAudio(): void {
-  if (this.playbackUnlocked || typeof Audio === 'undefined') {
-    return;
-  }
-
-  const audio = new Audio();
-
-  audio.muted = true;
-
-  void audio.play()
-    .then(() => {
-      audio.pause();
+    if (this.playbackUnlocked || this.unlockPending || !this.audio || this.audioUrl) return;
+    const audio = this.audio;
+    this.unlockPending = true;
+    // A valid silent WAV, rather than attempting to play an empty element.
+    audio.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQIAAAAAAA==';
+    const generation = this.generation;
+    void audio.play().then(() => {
       this.playbackUnlocked = true;
-    })
-    .catch(error => {
-      console.warn(
-        '[Ish Gemini TTS] Audio unlock failed:',
-        error
-      );
-    });
-}
+      if (generation === this.generation && !this.audioUrl) audio.pause();
+    }).catch(error => {
+      if (error?.name !== 'AbortError') console.debug('[Ish Kokoro TTS] Audio unlock:', error);
+    }).finally(() => { this.unlockPending = false; });
+  }
 
   speakSentences(
     sentences: string[],
@@ -168,6 +212,19 @@ private audioUrl: string | null = null;
     void this.playSentence(generation);
   }
 
+  private readonly preparedAudio = new Map<string, Promise<Blob>>();
+
+  prepareSentence(text: string): Promise<Blob> {
+    const key = JSON.stringify([this.selectedVoiceName(), this.speechRate(), text.trim()]);
+    const cached = this.preparedAudio.get(key);
+    if (cached) return cached;
+    const request = this.ttsApi.generate(text.trim(), this.selectedVoiceName(), this.speechRate());
+    this.preparedAudio.set(key, request);
+    void request.catch(() => { if (this.preparedAudio.get(key) === request) this.preparedAudio.delete(key); });
+    if (this.preparedAudio.size > 64) this.preparedAudio.delete(this.preparedAudio.keys().next().value!);
+    return request;
+  }
+
   private prefetch(index: number): void {
 
   if (
@@ -178,15 +235,7 @@ private audioUrl: string | null = null;
     return;
   }
 
-  const request = this.ttsApi.generate(
-
-    this.sentences[index],
-
-    this.selectedVoiceName(),
-
-    this.speechRate()
-
-  );
+  const request = this.prepareSentence(this.sentences[index]);
 
   void request.catch(() => undefined);
 
@@ -206,7 +255,10 @@ private audioUrl: string | null = null;
     }
 
     const index = this.sentenceIndex;
-    const text = this.sentences[index];
+    const attempt = `${generation}:${index}`;
+    if (this.pendingPlay === attempt || this.audioUrl) return;
+    this.pendingPlay = attempt;
+    if (index === 0) this.preparingAudio.set(true);
 
     try {
       this.prefetch(index);
@@ -247,11 +299,12 @@ audio.load();
           if (generation !== this.generation) return;
 
           this.cleanupAudio();
-          this.playBrowserFallback(text, index, generation);
+          this.finish('error');
         });
       };
 
       await audio.play();
+      this.playbackUnlocked = true;
 
 if (generation !== this.generation) {
   return;
@@ -268,6 +321,7 @@ if (this.paused()) {
         this.currentWordIndex.set(-1);
         this.onSentenceStart?.(index);
       });
+      this.startWordTracking(audio, index, generation);
 
       this.prefetch(index + 2);
 
@@ -281,94 +335,25 @@ if (this.paused()) {
     error.name === 'AbortError'
   ) {
     this.preparingAudio.set(false);
+    if (!this.paused()) this.finish('error');
     console.debug(
-      '[Ish Gemini TTS] Audio playback interrupted.'
+      '[Ish Kokoro TTS] Audio playback interrupted.'
     );
     return;
   }
 
   console.error(
-    '[Ish Gemini TTS] Audio request/playback failed:',
+    '[Ish Kokoro TTS] Audio request/playback failed:',
     error
   );
 
   this.zone.run(() => {
     this.cleanupAudio();
-    this.playBrowserFallback(text, index, generation);
+    this.finish('error');
   });
+} finally {
+  if (this.pendingPlay === attempt) this.pendingPlay = null;
 }
-  }
-
-  private playBrowserFallback(
-    text: string,
-    index: number,
-    generation: number
-  ): void {
-
-    this.preparingAudio.set(false);
-
-    if (!this.synth) {
-      this.finish('error');
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    const browserVoice = this.voices().find(
-      voice => voice.name === this.selectedVoiceName()
-    );
-
-    if (browserVoice) {
-      utterance.voice = browserVoice;
-      utterance.lang = browserVoice.lang;
-    } else {
-      utterance.lang = 'en-US';
-    }
-
-    utterance.rate = this.speechRate();
-
-    this.utterance = utterance;
-
-    utterance.onstart = () => {
-      this.zone.run(() => {
-        if (generation !== this.generation) return;
-
-        this.currentSentenceIndex.set(index);
-        this.currentWordIndex.set(-1);
-        this.onSentenceStart?.(index);
-      });
-    };
-
-    utterance.onboundary = event => {
-      if (generation !== this.generation) return;
-      if (event.name && event.name !== 'word') return;
-
-      this.zone.run(() => {
-        const prefix = text.slice(0, event.charIndex);
-        this.currentWordIndex.set(
-          (prefix.match(/\S+/g) ?? []).length
-        );
-      });
-    };
-
-    utterance.onend = () => {
-      this.zone.run(() => {
-        if (generation !== this.generation) return;
-        this.utterance = null;
-        this.finishSentence(generation);
-      });
-    };
-
-    utterance.onerror = () => {
-      this.zone.run(() => {
-        if (generation !== this.generation) return;
-        this.finish('error');
-      });
-    };
-
-    if (!this.paused()) {
-      this.synth.speak(utterance);
-    }
   }
 
   private finishSentence(generation: number): void {
@@ -381,7 +366,7 @@ if (this.paused()) {
     this.sentenceIndex++;
 
     if (this.sentenceIndex >= this.sentences.length) {
-      this.finish('completed');
+      if (!this.streamOpen) this.finish('completed');
       return;
     }
 
@@ -438,6 +423,15 @@ if (this.paused()) {
     void this.audio.play().then(() => {
       if (generation === this.generation && !this.paused()) {
         this.preparingAudio.set(false);
+        const index = this.sentenceIndex;
+        if (this.currentSentenceIndex() !== index) {
+          this.zone.run(() => {
+            this.currentSentenceIndex.set(index);
+            this.currentWordIndex.set(-1);
+            this.onSentenceStart?.(index);
+          });
+        }
+        if (this.audio) this.startWordTracking(this.audio, index, generation);
       }
     }).catch(() => {
 
@@ -485,21 +479,11 @@ if (this.paused()) {
   }
 
   startAudioFromUserGesture(): void {
-  const audio = this.audio;
-
-  if (!audio) {
-    return;
+    this.unlockAudio();
   }
 
-  void audio.play().catch(error => {
-    console.debug(
-      '[Ish Gemini TTS] Initial playback attempt:',
-      error
-    );
-  });
-}
-
   private cleanupAudio(): void {
+  this.stopWordTracking();
   if (this.audio) {
     this.audio.onended = null;
     this.audio.onerror = null;
@@ -515,6 +499,8 @@ if (this.paused()) {
 
   private resetState(): void {
     this.sentences = [];
+    this.streamOpen = false;
+    this.pendingPlay = null;
     this.sentenceIndex = 0;
 
     this.utterance = null;

@@ -1,3 +1,4 @@
+import { ClassroomEventStream } from './classroom-event-stream';
 import { environment } from '../../../environments/environment';
 
 import { Injectable, inject } from '@angular/core';
@@ -23,6 +24,7 @@ import type {
 export class LessonTheoryApiService {
 
   private readonly http = inject(HttpClient);
+  private readonly stream = inject(ClassroomEventStream);
 
   private readonly apiUrl =
     `${environment.apiUrl}/lessons`;
@@ -52,10 +54,28 @@ export class LessonTheoryApiService {
     stepId: number
   ): Observable<LessonTheoryResponse> {
 
-    return this.http.post<LessonTheoryResponse>(
-      `${this.buildTheoryUrl(lessonId, stepId)}/generate`,
-      {}
-    );
+    return new Observable<LessonTheoryResponse>(subscriber => {
+      let result: LessonTheoryResponse | undefined;
+      const subscription = this.stream.open(
+        `/lessons/${lessonId}/steps/${stepId}/detailed-theory/generate/stream`, 'POST'
+      ).subscribe({
+        next: event => {
+          if (event.name === 'theory.ready') {
+            const value = event.data as LessonTheoryResponse;
+            if (value?.lessonId !== lessonId || value.stepId !== stepId || !value.content) {
+              subscriber.error(new Error('Invalid theory response')); return;
+            }
+            result = value;
+          } else if (event.name === 'stream.completed') {
+            if (!result) { subscriber.error(new Error('Missing theory result')); return; }
+            subscriber.next(result); subscriber.complete();
+          } else if (event.name === 'stream.error') subscriber.error(new Error('Theory generation interrupted'));
+        },
+        error: error => subscriber.error(error),
+        complete: () => { if (!subscriber.closed) subscriber.error(new Error('Theory stream disconnected')); }
+      });
+      return () => subscription.unsubscribe();
+    });
   }
 
   /**

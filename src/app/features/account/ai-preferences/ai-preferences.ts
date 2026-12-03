@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  inject,
-  signal
-} from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal, effect } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -21,12 +15,10 @@ import {
   ExplanationDepth,
   ResponseLength,
   TeachingLanguage,
-  KnowledgeCheckMode
+  KnowledgeCheckMode,
 } from '../../../core/services/account-settings';
 
-import {
-  GeminiTtsApiService
-} from '../../../core/services/gemini-tts-api';
+import { KokoroTtsApiService } from '../../../core/services/kokoro-tts-api';
 
 interface KokoroVoice {
   id: string;
@@ -38,30 +30,34 @@ interface KokoroVoice {
 @Component({
   selector: 'app-ai-preferences',
   standalone: true,
-  imports: [
-    FormsModule,
-    MatIconModule,
-    MatSelectModule,
-    MatFormFieldModule,
-    MatSlideToggleModule
-  ],
+  imports: [FormsModule, MatIconModule, MatSelectModule, MatFormFieldModule, MatSlideToggleModule],
   templateUrl: './ai-preferences.html',
-  styleUrl: './ai-preferences.scss'
+  styleUrl: './ai-preferences.scss',
 })
-export class AiPreferencesComponent
-  implements OnInit, OnDestroy {
+export class AiPreferencesComponent implements OnInit, OnDestroy {
+  private readonly service = inject(AccountSettingsService);
 
-  private readonly service =
-    inject(AccountSettingsService);
-
-  private readonly ttsApi =
-    inject(GeminiTtsApiService);
+  private readonly ttsApi = inject(KokoroTtsApiService);
 
   readonly loading = signal(true);
   readonly saving = signal(false);
 
   readonly error = signal('');
   readonly success = signal('');
+
+  private readonly successPopupEffect = effect((onCleanup) => {
+    if (!this.success()) {
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      this.success.set('');
+    }, 2500);
+
+    onCleanup(() => {
+      clearTimeout(timeout);
+    });
+  });
 
   readonly previewLoading = signal(false);
   readonly previewPlaying = signal(false);
@@ -80,7 +76,7 @@ export class AiPreferencesComponent
   readonly previewText =
     "Hello! I'm Ish, your personal AI teacher. " +
     "Together, we'll make learning simple, " +
-    "interactive and enjoyable. " +
+    'interactive and enjoyable. ' +
     "Let's discover something new today.";
 
   // ==========================================
@@ -96,24 +92,21 @@ export class AiPreferencesComponent
     {
       value: 'FRIENDLY',
       label: 'Friendly Teacher',
-      description:
-        'Supportive, conversational explanations.',
-      icon: 'sentiment_satisfied'
+      description: 'Supportive, conversational explanations.',
+      icon: 'sentiment_satisfied',
     },
     {
       value: 'PROFESSIONAL',
       label: 'Professional Teacher',
-      description:
-        'Structured and direct instruction.',
-      icon: 'school'
+      description: 'Structured and direct instruction.',
+      icon: 'school',
     },
     {
       value: 'SOCRATIC',
       label: 'Socratic Teacher',
-      description:
-        'Guides learning through questions.',
-      icon: 'psychology'
-    }
+      description: 'Guides learning through questions.',
+      icon: 'psychology',
+    },
   ];
 
   // ==========================================
@@ -128,21 +121,18 @@ export class AiPreferencesComponent
     {
       value: 'SIMPLE',
       label: 'Simple',
-      description:
-        'Focus on essential concepts.'
+      description: 'Focus on essential concepts.',
     },
     {
       value: 'BALANCED',
       label: 'Balanced',
-      description:
-        'Combine clarity with useful detail.'
+      description: 'Combine clarity with useful detail.',
     },
     {
       value: 'DETAILED',
       label: 'Detailed',
-      description:
-        'Explore concepts more deeply.'
-    }
+      description: 'Explore concepts more deeply.',
+    },
   ];
 
   readonly lengths: {
@@ -151,7 +141,7 @@ export class AiPreferencesComponent
   }[] = [
     { value: 'SHORT', label: 'Short' },
     { value: 'MEDIUM', label: 'Medium' },
-    { value: 'LONG', label: 'Long' }
+    { value: 'LONG', label: 'Long' },
   ];
 
   readonly languages: {
@@ -161,7 +151,7 @@ export class AiPreferencesComponent
     { value: 'en', label: 'English' },
     { value: 'es', label: 'Spanish' },
     { value: 'hi', label: 'Hindi' },
-    { value: 'te', label: 'Telugu' }
+    { value: 'te', label: 'Telugu' },
   ];
 
   // ==========================================
@@ -173,32 +163,32 @@ export class AiPreferencesComponent
       id: 'af_heart',
       name: 'Heart',
       gender: 'Female',
-      description: 'Warm and expressive'
+      description: 'Warm and expressive',
     },
     {
       id: 'af_bella',
       name: 'Bella',
       gender: 'Female',
-      description: 'Gentle and friendly'
+      description: 'Gentle and friendly',
     },
     {
       id: 'af_sarah',
       name: 'Sarah',
       gender: 'Female',
-      description: 'Clear and composed'
+      description: 'Clear and composed',
     },
     {
       id: 'am_michael',
       name: 'Michael',
       gender: 'Male',
-      description: 'Natural and conversational'
+      description: 'Natural and conversational',
     },
     {
       id: 'am_adam',
       name: 'Adam',
       gender: 'Male',
-      description: 'Deep and steady'
-    }
+      description: 'Deep and steady',
+    },
   ];
 
   // ==========================================
@@ -213,21 +203,18 @@ export class AiPreferencesComponent
     {
       value: 'off',
       label: 'Off — Manual only',
-      description:
-        'Start knowledge checks manually whenever you want.'
+      description: 'Start knowledge checks manually whenever you want.',
     },
     {
       value: 'adaptive',
       label: 'Adaptive — Recommended',
-      description:
-        'Ish periodically checks your understanding during lessons.'
+      description: 'Ish periodically checks your understanding during lessons.',
     },
     {
       value: 'frequent',
       label: 'Frequent — More practice',
-      description:
-        'Ish checks your understanding more frequently.'
-    }
+      description: 'Ish checks your understanding more frequently.',
+    },
   ];
 
   // ==========================================
@@ -239,7 +226,6 @@ export class AiPreferencesComponent
   }
 
   ngOnDestroy(): void {
-
     this.destroyed = true;
 
     this.stopVoicePreview();
@@ -250,7 +236,6 @@ export class AiPreferencesComponent
   // ==========================================
 
   async load(): Promise<void> {
-
     this.stopVoicePreview();
 
     this.loading.set(true);
@@ -259,43 +244,26 @@ export class AiPreferencesComponent
     this.previewError.set('');
 
     try {
-
-      const response = await firstValueFrom(
-        this.service.getAiPreferences()
-      );
+      const response = await firstValueFrom(this.service.getAiPreferences());
 
       if (this.destroyed) return;
 
       this.preferences = {
         ...response,
 
-        knowledgeCheckMode:
-          response.knowledgeCheckMode ?? 'adaptive'
+        knowledgeCheckMode: response.knowledgeCheckMode ?? 'adaptive',
       };
 
       if (this.preferences.teachingLanguage === 'en') {
+        this.preferences.voiceName = this.resolveKokoroVoice(this.preferences.voiceName);
 
-        this.preferences.voiceName =
-          this.resolveKokoroVoice(
-            this.preferences.voiceName
-          );
-
-        this.preferences.speechRate =
-          this.normalizeKokoroSpeed(
-            this.preferences.speechRate
-          );
+        this.preferences.speechRate = this.normalizeKokoroSpeed(this.preferences.speechRate);
       }
-
     } catch {
-
       if (this.destroyed) return;
 
-      this.error.set(
-        'Unable to load AI preferences.'
-      );
-
+      this.error.set('Unable to load AI preferences.');
     } finally {
-
       if (!this.destroyed) {
         this.loading.set(false);
       }
@@ -307,7 +275,6 @@ export class AiPreferencesComponent
   // ==========================================
 
   selectStyle(value: TeachingStyle): void {
-
     if (!this.preferences || this.saving()) return;
 
     this.preferences.teachingStyle = value;
@@ -316,7 +283,6 @@ export class AiPreferencesComponent
   }
 
   selectDepth(value: ExplanationDepth): void {
-
     if (!this.preferences || this.saving()) return;
 
     this.preferences.explanationDepth = value;
@@ -325,7 +291,6 @@ export class AiPreferencesComponent
   }
 
   selectLength(value: ResponseLength): void {
-
     if (!this.preferences || this.saving()) return;
 
     this.preferences.responseLength = value;
@@ -334,7 +299,6 @@ export class AiPreferencesComponent
   }
 
   onPreferenceChanged(): void {
-
     this.success.set('');
   }
 
@@ -342,10 +306,7 @@ export class AiPreferencesComponent
   // TEACHING LANGUAGE
   // ==========================================
 
-  onLanguageChanged(
-    language: TeachingLanguage
-  ): void {
-
+  onLanguageChanged(language: TeachingLanguage): void {
     if (!this.preferences || this.saving()) return;
 
     this.stopVoicePreview();
@@ -355,16 +316,9 @@ export class AiPreferencesComponent
     this.preferences.teachingLanguage = language;
 
     if (language === 'en') {
+      this.preferences.voiceName = this.resolveKokoroVoice(this.preferences.voiceName);
 
-      this.preferences.voiceName =
-        this.resolveKokoroVoice(
-          this.preferences.voiceName
-        );
-
-      this.preferences.speechRate =
-        this.normalizeKokoroSpeed(
-          this.preferences.speechRate
-        );
+      this.preferences.speechRate = this.normalizeKokoroSpeed(this.preferences.speechRate);
     }
 
     this.onPreferenceChanged();
@@ -375,18 +329,11 @@ export class AiPreferencesComponent
   // ==========================================
 
   selectVoice(voiceId: string): void {
-
-    if (
-      !this.preferences ||
-      this.saving() ||
-      this.preferences.teachingLanguage !== 'en'
-    ) {
+    if (!this.preferences || this.saving() || this.preferences.teachingLanguage !== 'en') {
       return;
     }
 
-    const validVoice = this.kokoroVoices.some(
-      voice => voice.id === voiceId
-    );
+    const validVoice = this.kokoroVoices.some((voice) => voice.id === voiceId);
 
     if (!validVoice) return;
 
@@ -400,33 +347,19 @@ export class AiPreferencesComponent
   }
 
   selectedVoiceName(): string {
+    const voiceId = this.resolveKokoroVoice(this.preferences?.voiceName ?? null);
 
-    const voiceId = this.resolveKokoroVoice(
-      this.preferences?.voiceName ?? null
-    );
-
-    return this.kokoroVoices.find(
-      voice => voice.id === voiceId
-    )?.name ?? 'Heart';
+    return this.kokoroVoices.find((voice) => voice.id === voiceId)?.name ?? 'Heart';
   }
 
-  private resolveKokoroVoice(
-    voiceName: string | null
-  ): string {
-
-    if (
-      voiceName &&
-      this.kokoroVoices.some(
-        voice => voice.id === voiceName
-      )
-    ) {
+  private resolveKokoroVoice(voiceName: string | null): string {
+    if (voiceName && this.kokoroVoices.some((voice) => voice.id === voiceName)) {
       return voiceName;
     }
 
     // Compatibility with previous Gemini voice IDs.
 
     switch (voiceName) {
-
       case 'Aoede':
         return 'af_bella';
 
@@ -453,36 +386,27 @@ export class AiPreferencesComponent
   // ==========================================
 
   onSpeechRateChanged(value: number): void {
-
     if (!this.preferences || this.saving()) return;
 
     this.stopVoicePreview();
 
     this.previewError.set('');
 
-    this.preferences.speechRate =
-      this.normalizeKokoroSpeed(Number(value));
+    this.preferences.speechRate = this.normalizeKokoroSpeed(Number(value));
 
     this.onPreferenceChanged();
   }
 
-  private normalizeKokoroSpeed(
-    speed: number
-  ): number {
-
+  private normalizeKokoroSpeed(speed: number): number {
     if (!Number.isFinite(speed)) {
       return 1;
     }
 
-    return Math.round(
-      Math.min(1.5, Math.max(0.7, speed)) * 100
-    ) / 100;
+    return Math.round(Math.min(1.5, Math.max(0.7, speed)) * 100) / 100;
   }
 
   speechRateLabel(): string {
-
-    const speed =
-      this.preferences?.speechRate ?? 1;
+    const speed = this.preferences?.speechRate ?? 1;
 
     if (speed < 0.9) {
       return 'Slower';
@@ -500,12 +424,7 @@ export class AiPreferencesComponent
   // ==========================================
 
   async toggleVoicePreview(): Promise<void> {
-
-    if (
-      this.previewLoading() ||
-      this.previewPlaying()
-    ) {
-
+    if (this.previewLoading() || this.previewPlaying()) {
       this.stopVoicePreview();
 
       return;
@@ -515,7 +434,6 @@ export class AiPreferencesComponent
   }
 
   async playVoicePreview(): Promise<void> {
-
     if (
       !this.preferences ||
       this.destroyed ||
@@ -531,79 +449,49 @@ export class AiPreferencesComponent
 
     const requestId = this.previewRequestId;
 
-    const voice = this.resolveKokoroVoice(
-      this.preferences.voiceName
-    );
+    const voice = this.resolveKokoroVoice(this.preferences.voiceName);
 
-    const speed = this.normalizeKokoroSpeed(
-      this.preferences.speechRate
-    );
+    const speed = this.normalizeKokoroSpeed(this.preferences.speechRate);
 
     this.previewLoading.set(true);
 
     try {
-
-      const audioBlob = await this.ttsApi.generate(
-        this.previewText,
-        voice,
-        speed
-      );
+      const audioBlob = await this.ttsApi.generate(this.previewText, voice, speed);
 
       // Ignore responses from cancelled or outdated
       // preview requests.
 
-      if (
-        this.destroyed ||
-        requestId !== this.previewRequestId
-      ) {
+      if (this.destroyed || requestId !== this.previewRequestId) {
         return;
       }
 
       if (!audioBlob || audioBlob.size === 0) {
-
-        throw new Error(
-          'Empty voice preview response'
-        );
+        throw new Error('Empty voice preview response');
       }
 
-      this.previewUrl =
-        URL.createObjectURL(audioBlob);
+      this.previewUrl = URL.createObjectURL(audioBlob);
 
       const audio = new Audio(this.previewUrl);
 
       this.previewAudio = audio;
 
       audio.onended = () => {
-
-        if (
-          requestId === this.previewRequestId
-        ) {
-
+        if (requestId === this.previewRequestId) {
           this.stopVoicePreview();
         }
       };
 
       audio.onerror = () => {
-
-        if (
-          requestId === this.previewRequestId
-        ) {
-
+        if (requestId === this.previewRequestId) {
           this.stopVoicePreview();
 
-          this.previewError.set(
-            'Unable to play the voice preview.'
-          );
+          this.previewError.set('Unable to play the voice preview.');
         }
       };
 
       await audio.play();
 
-      if (
-        this.destroyed ||
-        requestId !== this.previewRequestId
-      ) {
-
+      if (this.destroyed || requestId !== this.previewRequestId) {
         audio.pause();
 
         return;
@@ -612,13 +500,8 @@ export class AiPreferencesComponent
       this.previewLoading.set(false);
 
       this.previewPlaying.set(true);
-
     } catch {
-
-      if (
-        this.destroyed ||
-        requestId !== this.previewRequestId
-      ) {
+      if (this.destroyed || requestId !== this.previewRequestId) {
         return;
       }
 
@@ -626,17 +509,15 @@ export class AiPreferencesComponent
 
       this.previewError.set(
         'Unable to play the voice preview. ' +
-        'Please try again and ensure the voice service is running.'
+          'Please try again and ensure the voice service is running.',
       );
     }
   }
 
   stopVoicePreview(): void {
-
     this.previewRequestId++;
 
     if (this.previewAudio) {
-
       this.previewAudio.onended = null;
       this.previewAudio.onerror = null;
 
@@ -650,7 +531,6 @@ export class AiPreferencesComponent
     }
 
     if (this.previewUrl) {
-
       URL.revokeObjectURL(this.previewUrl);
 
       this.previewUrl = null;
@@ -665,17 +545,10 @@ export class AiPreferencesComponent
   // KNOWLEDGE CHECK PREFERENCES
   // ==========================================
 
-  selectKnowledgeCheckMode(
-    mode: KnowledgeCheckMode
-  ): void {
-
+  selectKnowledgeCheckMode(mode: KnowledgeCheckMode): void {
     if (!this.preferences || this.saving()) return;
 
-    if (
-      !this.knowledgeCheckModes.some(
-        item => item.value === mode
-      )
-    ) {
+    if (!this.knowledgeCheckModes.some((item) => item.value === mode)) {
       return;
     }
 
@@ -685,14 +558,9 @@ export class AiPreferencesComponent
   }
 
   knowledgeCheckDescription(): string {
+    const mode = this.preferences?.knowledgeCheckMode ?? 'adaptive';
 
-    const mode =
-      this.preferences?.knowledgeCheckMode ??
-      'adaptive';
-
-    return this.knowledgeCheckModes.find(
-      item => item.value === mode
-    )?.description ?? '';
+    return this.knowledgeCheckModes.find((item) => item.value === mode)?.description ?? '';
   }
 
   // ==========================================
@@ -700,12 +568,7 @@ export class AiPreferencesComponent
   // ==========================================
 
   async save(): Promise<void> {
-
-    if (
-      !this.preferences ||
-      this.saving() ||
-      this.destroyed
-    ) {
+    if (!this.preferences || this.saving() || this.destroyed) {
       return;
     }
 
@@ -715,20 +578,13 @@ export class AiPreferencesComponent
     this.success.set('');
 
     const payload: AiPreferences = {
-      ...this.preferences
+      ...this.preferences,
     };
 
     if (payload.teachingLanguage === 'en') {
+      payload.voiceName = this.resolveKokoroVoice(payload.voiceName);
 
-      payload.voiceName =
-        this.resolveKokoroVoice(
-          payload.voiceName
-        );
-
-      payload.speechRate =
-        this.normalizeKokoroSpeed(
-          payload.speechRate
-        );
+      payload.speechRate = this.normalizeKokoroSpeed(payload.speechRate);
     }
 
     if (
@@ -736,10 +592,7 @@ export class AiPreferencesComponent
       payload.speechRate < 0.5 ||
       payload.speechRate > 2
     ) {
-
-      this.error.set(
-        'Invalid speech speed.'
-      );
+      this.error.set('Invalid speech speed.');
 
       return;
     }
@@ -747,29 +600,18 @@ export class AiPreferencesComponent
     this.saving.set(true);
 
     try {
-
-      const response = await firstValueFrom(
-        this.service.saveAiPreferences(payload)
-      );
+      const response = await firstValueFrom(this.service.saveAiPreferences(payload));
 
       if (this.destroyed) return;
 
       this.preferences = response;
 
-      this.success.set(
-        'AI tutor preferences saved successfully.'
-      );
-
+      this.success.set('AI preferences saved successfully.');
     } catch {
-
       if (this.destroyed) return;
 
-      this.error.set(
-        'Unable to save AI preferences.'
-      );
-
+      this.error.set('Unable to save AI preferences.');
     } finally {
-
       if (!this.destroyed) {
         this.saving.set(false);
       }

@@ -1,7 +1,4 @@
-<section
-  class="session-dialog"
-  [attr.aria-busy]="isBusy()"
->
+<section class="session-dialog" [attr.aria-busy]="isBusy()">
 
   <!-- BRAND HEADER -->
 
@@ -20,25 +17,19 @@
 
   <!-- SESSION STATUS ICON -->
 
-  <div
-    class="status-icon"
-    [class.status-icon--error]="
+  <div class="status-icon" [class.status-icon--error]="
       isUnavailable() || isExpired()
-    "
-  >
+    ">
 
     @if (isBusy()) {
 
-      <mat-spinner
-        [diameter]="32"
-        aria-label="Processing session request"
-      />
+    <mat-spinner [diameter]="32" aria-label="Processing session request" />
 
     } @else {
 
-      <mat-icon aria-hidden="true">
-        {{ dialogIcon() }}
-      </mat-icon>
+    <mat-icon aria-hidden="true">
+      {{ dialogIcon() }}
+    </mat-icon>
 
     }
 
@@ -47,11 +38,7 @@
 
   <!-- DIALOG TITLE -->
 
-  <h2
-    mat-dialog-title
-    id="session-expiration-title"
-    class="dialog-title"
-  >
+  <h2 mat-dialog-title id="session-expiration-title" class="dialog-title">
     {{ dialogTitle() }}
   </h2>
 
@@ -60,11 +47,7 @@
 
   <mat-dialog-content class="dialog-content">
 
-    <p
-      id="session-expiration-description"
-      class="dialog-description"
-      aria-live="polite"
-    >
+    <p id="session-expiration-description" class="dialog-description" aria-live="polite">
       {{ dialogDescription() }}
     </p>
 
@@ -73,75 +56,59 @@
 
     @if (!isExpired()) {
 
-      <div class="countdown-section">
+    <div class="countdown-section">
 
-        <span class="countdown-label">
+      <span class="countdown-label">
 
-          @if (isUnavailable()) {
+        @if (isUnavailable()) {
 
-            Session status unverified
+        Session status unverified
 
-          } @else {
+        } @else {
 
-            Time remaining
+        Time remaining
 
-          }
+        }
 
-        </span>
+      </span>
 
-        <div
-          class="countdown-value"
-          [class.countdown-value--urgent]="
+      <div class="countdown-value" [class.countdown-value--urgent]="
             remainingSeconds() <= 30
-          "
-          role="timer"
-          aria-live="off"
-          aria-label="Remaining session time"
-        >
+          " role="timer" aria-live="off" aria-label="Remaining session time">
 
-          @if (isUnavailable()) {
+        @if (isUnavailable()) {
 
-            --:--
+        --:--
 
-          } @else {
+        } @else {
 
-            {{ countdown() }}
+        {{ countdown() }}
 
-          }
+        }
 
-        </div>
+      </div>
 
 
-        <!-- COUNTDOWN PROGRESS -->
+      <!-- COUNTDOWN PROGRESS -->
 
-        <div
-          class="countdown-track"
-          role="progressbar"
-          aria-label="Remaining session time percentage"
-          [attr.aria-valuemin]="0"
-          [attr.aria-valuemax]="100"
-          [attr.aria-valuenow]="
+      <div class="countdown-track" role="progressbar" aria-label="Remaining session time percentage"
+        [attr.aria-valuemin]="0" [attr.aria-valuemax]="100" [attr.aria-valuenow]="
             isUnavailable()
               ? null
               : progressPercentage()
-          "
-        >
+          ">
 
-          <div
-            class="countdown-fill"
-            [class.countdown-fill--urgent]="
+        <div class="countdown-fill" [class.countdown-fill--urgent]="
               remainingSeconds() <= 30
-            "
-            [style.width.%]="
+            " [style.width.%]="
               isUnavailable()
                 ? 0
                 : progressPercentage()
-            "
-          ></div>
-
-        </div>
+            "></div>
 
       </div>
+
+    </div>
 
     }
 
@@ -149,23 +116,23 @@
     <!-- ABSOLUTE SESSION LIMIT -->
 
     @if (
-      isAbsoluteDeadline() &&
-      !isExpired() &&
-      !isUnavailable()
+    isAbsoluteDeadline() &&
+    !isExpired() &&
+    !isUnavailable()
     ) {
 
-      <div class="session-notice">
+    <div class="session-notice">
 
-        <mat-icon aria-hidden="true">
-          info_outline
-        </mat-icon>
+      <mat-icon aria-hidden="true">
+        info_outline
+      </mat-icon>
 
-        <span>
-          This session cannot be extended.
-          Signing in again is required.
-        </span>
+      <span>
+        This session cannot be extended.
+        Signing in again is required.
+      </span>
 
-      </div>
+    </div>
 
     }
 
@@ -174,20 +141,17 @@
 
     @if (errorMessage()) {
 
-      <div
-        class="error-message"
-        role="alert"
-      >
+    <div class="error-message" role="alert">
 
-        <mat-icon aria-hidden="true">
-          error_outline
-        </mat-icon>
+      <mat-icon aria-hidden="true">
+        error_outline
+      </mat-icon>
 
-        <span>
-          {{ errorMessage() }}
-        </span>
+      <span>
+        {{ errorMessage() }}
+      </span>
 
-      </div>
+    </div>
 
     }
 
@@ -200,57 +164,46 @@
 
     @if (!isExpired()) {
 
-      <button
-        mat-stroked-button
-        type="button"
-        class="sign-out-button"
-        [disabled]="isBusy()"
-        (click)="onSignOut()"
-      >
+    <button mat-stroked-button type="button" class="sign-out-button" [disabled]="isBusy()" (click)="onSignOut()">
 
-        @if (pendingAction() === 'sign-out') {
+      @if (pendingAction() === 'sign-out') {
 
-          <mat-spinner [diameter]="18" />
+      <mat-spinner [diameter]="18" />
 
-          Signing out...
+      Signing out...
 
-        } @else {
+      } @else {
 
-          Sign out
+      Sign out
 
-        }
+      }
 
-      </button>
+    </button>
 
     }
 
 
     <!-- PRIMARY ACTION -->
 
-    <button
-      mat-flat-button
-      type="button"
-      class="primary-button"
-      [disabled]="primaryDisabled()"
-      (click)="onPrimaryAction()"
-    >
+    <button mat-flat-button type="button" class="primary-button" [disabled]="primaryDisabled()"
+      (click)="onPrimaryAction()">
 
       @if (
-        isExtending() ||
-        isValidating() ||
-        (
-          pendingAction() !== null &&
-          pendingAction() !== 'sign-out'
-        )
+      isExtending() ||
+      isValidating() ||
+      (
+      pendingAction() !== null &&
+      pendingAction() !== 'sign-out'
+      )
       ) {
 
-        <mat-spinner [diameter]="18" />
+      <mat-spinner [diameter]="18" />
 
-        Please wait...
+      Please wait...
 
       } @else {
 
-        {{ primaryButtonLabel() }}
+      {{ primaryButtonLabel() }}
 
       }
 

@@ -13,7 +13,9 @@ import { ChapterService } from './chapter';
 
 import {
   ProgressApiService,
-  StudentProgressResponse
+  StudentProgressResponse,
+  PlaybackCheckpoint,
+  validPlaybackCheckpoint
 } from './progress-api';
 
 // ============================================
@@ -43,6 +45,7 @@ export interface LessonProgress {
   stepIndex: number;
   completed: boolean;
   updatedAt: string;
+  checkpoint?: PlaybackCheckpoint | null;
 }
 
 // ============================================
@@ -87,6 +90,9 @@ export class LessonService {
 
   private progressPromise:
     Promise<void> | null = null;
+
+  private readonly saveQueues = new Map<number, Promise<void>>();
+  private progressEpoch = 0;
 
   private readonly saveVersions =
     new Map<number, number>();
@@ -616,7 +622,9 @@ private parseVisualSpec(
 
     this.progressState.set([]);
 
+    this.progressEpoch++;
     this.saveVersions.clear();
+    this.saveQueues.clear();
   }
 
   // ============================================
@@ -685,7 +693,8 @@ private parseVisualSpec(
 
   saveProgress(
     lessonId: number,
-    stepIndex: number
+    stepIndex: number,
+    checkpoint?: PlaybackCheckpoint
   ): void {
 
     const lesson = this.getLesson(lessonId);
@@ -709,6 +718,7 @@ private parseVisualSpec(
       lessonId,
       stepIndex: safeIndex,
       completed: previous?.completed ?? false,
+      checkpoint: validPlaybackCheckpoint(checkpoint) ? checkpoint : null,
       updatedAt: new Date().toISOString()
     });
   }
@@ -786,12 +796,16 @@ private parseVisualSpec(
 
     // Persist progress to Spring Boot / Oracle.
 
-    firstValueFrom(
+    const epoch = this.progressEpoch;
+    const pending = (this.saveQueues.get(record.lessonId) ?? Promise.resolve()).then(async () => {
+      if (epoch !== this.progressEpoch) return;
+      await firstValueFrom(
       this.progressApi.saveProgress(
         record.lessonId,
         {
           stepIndex: record.stepIndex,
-          completed: record.completed
+          completed: record.completed,
+          checkpoint: record.checkpoint ?? null
         }
       )
     )
@@ -800,7 +814,7 @@ private parseVisualSpec(
         // Ignore older save responses.
 
         if (
-          this.saveVersions.get(
+          epoch !== this.progressEpoch || this.saveVersions.get(
             record.lessonId
           ) !== version
         ) {
@@ -821,7 +835,7 @@ private parseVisualSpec(
         );
 
         if (
-          this.saveVersions.get(
+          epoch !== this.progressEpoch || this.saveVersions.get(
             record.lessonId
           ) !== version
         ) {
@@ -845,6 +859,11 @@ private parseVisualSpec(
             : remaining;
         });
       });
+    });
+    this.saveQueues.set(record.lessonId, pending);
+    void pending.finally(() => {
+      if (this.saveQueues.get(record.lessonId) === pending) this.saveQueues.delete(record.lessonId);
+    });
   }
 
   // ============================================
@@ -876,6 +895,7 @@ private parseVisualSpec(
       lessonId: record.lessonId,
       stepIndex: record.stepIndex,
       completed: record.completed,
+      checkpoint: validPlaybackCheckpoint(record.checkpoint) ? record.checkpoint : null,
       updatedAt: record.updatedAt
     };
   }

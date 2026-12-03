@@ -1,4 +1,3 @@
-
 <section class="adaptive-page">
 
   <!-- ===================================== -->
@@ -34,337 +33,289 @@
 
   @if (loading()) {
 
-    <div
-      role="status"
-      aria-label="Analyzing your performance and loading practice recommendations"
-      aria-busy="true"
-    >
+  <div role="status" aria-label="Analyzing your performance and loading practice recommendations" aria-busy="true">
 
-      <!-- SUMMARY SKELETON -->
-
-      <div class="practice-summary">
-
-        @for (item of [1, 2, 3, 4]; track item) {
-
-          <div
-            class="summary-card skeleton-summary-card"
-            aria-hidden="true"
-          >
-
-            <div
-              class="skeleton skeleton-summary-label"
-            ></div>
-
-            <div
-              class="skeleton skeleton-summary-value"
-            ></div>
-
-          </div>
-
-        }
-
-      </div>
-
-
-      <!-- RECOMMENDATIONS SKELETON -->
-
-      <div
-        class="skeleton skeleton-section-heading"
-        aria-hidden="true"
-      ></div>
-
-      <div class="practice-grid">
-
-        @for (item of [1, 2, 3, 4]; track item) {
-
-          <article
-            class="practice-card skeleton-practice-card"
-            aria-hidden="true"
-          >
-
-            <div class="practice-heading">
-
-              <div
-                class="skeleton skeleton-topic-icon"
-              ></div>
-
-              <div
-                class="skeleton skeleton-accuracy"
-              ></div>
-
-            </div>
-
-            <div
-              class="skeleton skeleton-subject"
-            ></div>
-
-            <div
-              class="skeleton skeleton-topic-title"
-            ></div>
-
-            <div
-              class="skeleton skeleton-description"
-            ></div>
-
-            <div
-              class="skeleton skeleton-description-short"
-            ></div>
-
-            <div class="skeleton-detail-row">
-
-              <div
-                class="skeleton skeleton-detail"
-              ></div>
-
-              <div
-                class="skeleton skeleton-detail"
-              ></div>
-
-              <div
-                class="skeleton skeleton-detail"
-              ></div>
-
-            </div>
-
-            <div
-              class="skeleton skeleton-practice-button"
-            ></div>
-
-          </article>
-
-        }
-
-      </div>
-
-    </div>
-
-  } @else if (error()) {
-
-    <!-- ===================================== -->
-    <!-- ERROR -->
-    <!-- ===================================== -->
-
-    <div class="empty-state" role="alert">
-
-      <h2>Unable to load recommendations</h2>
-
-      <p>{{ error() }}</p>
-
-      <button
-        type="button"
-        class="common-button"
-        (click)="loadPracticeTopics()"
-      >
-        Try Again
-      </button>
-
-    </div>
-
-  } @else {
-
-    <!-- ===================================== -->
-    <!-- ACTUAL SUMMARY -->
-    <!-- ===================================== -->
+    <!-- SUMMARY SKELETON -->
 
     <div class="practice-summary">
 
-      <div class="summary-card">
+      @for (item of [1, 2, 3, 4]; track item) {
 
-        <span>Topics Needing Practice</span>
+      <div class="summary-card skeleton-summary-card" aria-hidden="true">
 
-        <strong>
-          {{ totalRecommendations() }}
-        </strong>
+        <div class="skeleton skeleton-summary-label"></div>
 
-      </div>
-
-      <div class="summary-card">
-
-        <span>Completed Practice Sessions</span>
-
-        <strong>
-          {{ totalCompletedPractices() }}
-        </strong>
+        <div class="skeleton skeleton-summary-value"></div>
 
       </div>
 
-      <div class="summary-card">
-
-        <span>Topics Improved</span>
-
-        <strong>
-          {{ improvedTopics() }}
-        </strong>
-
-      </div>
-
-      <div class="summary-card">
-
-        <span>Topics Mastered</span>
-
-        <strong>
-          {{ masteredTopics() }}
-        </strong>
-
-      </div>
+      }
 
     </div>
 
 
-    <!-- ===================================== -->
-    <!-- RECOMMENDED PRACTICE -->
-    <!-- ===================================== -->
+    <!-- RECOMMENDATIONS SKELETON -->
 
-    @if (practiceTopics().length > 0) {
+    <div class="skeleton skeleton-section-heading" aria-hidden="true"></div>
 
-      <h2 class="practice-section-title">
-        Recommended Practice
-      </h2>
+    <div class="practice-grid">
 
-      <div class="practice-grid">
+      @for (item of [1, 2, 3, 4]; track item) {
 
-        @for (
-          item of practiceTopics();
-          track item.key
-        ) {
+      <article class="practice-card skeleton-practice-card" aria-hidden="true">
 
-          <article class="practice-card">
+        <div class="practice-heading">
 
-            <div class="practice-heading">
+          <div class="skeleton skeleton-topic-icon"></div>
 
-              <span
-                class="topic-icon"
-                aria-hidden="true"
-              >
-                🎯
-              </span>
+          <div class="skeleton skeleton-accuracy"></div>
 
-              <span class="accuracy">
-                {{ item.accuracy }}% historical accuracy
-              </span>
+        </div>
 
-            </div>
+        <div class="skeleton skeleton-subject"></div>
 
-            <span class="subject">
-              {{ getSubjectName(item.subjectId) }}
-            </span>
+        <div class="skeleton skeleton-topic-title"></div>
 
-            <h2>{{ item.topic }}</h2>
+        <div class="skeleton skeleton-description"></div>
 
-            <p>
-              Strengthen your understanding
-              with a personalized  Ish AI practice quiz.
-            </p>
+        <div class="skeleton skeleton-description-short"></div>
 
-            <div class="practice-details">
+        <div class="skeleton-detail-row">
 
-              <span>
-                📊 {{ item.questionCount }}
-                questions analyzed
-              </span>
+          <div class="skeleton skeleton-detail"></div>
 
-              <span>
-                ❌ {{ item.incorrectAnswers }}
-                incorrect
-              </span>
+          <div class="skeleton skeleton-detail"></div>
 
-              <span>
-                ⏭️ {{ item.skippedQuestions }}
-                skipped
-              </span>
+          <div class="skeleton skeleton-detail"></div>
 
-              <span>
-                🎯 {{ getDifficultyLabel(item.difficulty) }}
-              </span>
+        </div>
 
-            </div>
+        <div class="skeleton skeleton-practice-button"></div>
 
-            @if (getProgressForTopic(item); as topicProgress) {
+      </article>
 
-              <div class="practice-details">
+      }
 
-                <span>
-                  📝 {{ topicProgress.practiceCount }}
-                  completed practice sessions
-                </span>
+    </div>
 
-                @if (topicProgress.practiceCount > 1) {
+  </div>
 
-                  <span>
-                    Previous:
-                    {{ topicProgress.previousAccuracy }}%
-                  </span>
+  } @else if (error()) {
 
-                  <span>
-                    Latest:
-                    {{ topicProgress.latestAccuracy }}%
-                  </span>
+  <!-- ===================================== -->
+  <!-- ERROR -->
+  <!-- ===================================== -->
 
-                  <span>
-                    Improvement:
-                    {{ topicProgress.improvement > 0 ? '+' : '' }}
-                    {{ topicProgress.improvement }}
-                    percentage points
-                  </span>
+  <div class="empty-state" role="alert">
 
-                } @else {
+    <h2>Unable to load recommendations</h2>
 
-                  <span>
-                    Latest practice:
-                    {{ topicProgress.latestAccuracy }}%
-                  </span>
+    <p>{{ error() }}</p>
 
-                  <span>
-                    Complete another practice to compare progress.
-                  </span>
+    <button type="button" class="common-button" (click)="loadPracticeTopics()">
+      Try Again
+    </button>
 
-                }
+  </div>
 
-                <span>
-                  {{ getMasteryLabel(topicProgress.masteryLevel) }}
-                </span>
+  } @else {
 
-              </div>
+  <!-- ===================================== -->
+  <!-- ACTUAL SUMMARY -->
+  <!-- ===================================== -->
 
-            }
+  <div class="practice-summary">
 
-            <button
-              type="button"
-              class="common-button"
-              (click)="startPractice(item)"
-            >
-              Start Ish AI Practice →
-            </button>
+    <div class="summary-card">
 
-          </article>
+      <span>Topics Needing Practice</span>
+
+      <strong>
+        {{ totalRecommendations() }}
+      </strong>
+
+    </div>
+
+    <div class="summary-card">
+
+      <span>Completed Practice Sessions</span>
+
+      <strong>
+        {{ totalCompletedPractices() }}
+      </strong>
+
+    </div>
+
+    <div class="summary-card">
+
+      <span>Topics Improved</span>
+
+      <strong>
+        {{ improvedTopics() }}
+      </strong>
+
+    </div>
+
+    <div class="summary-card">
+
+      <span>Topics Mastered</span>
+
+      <strong>
+        {{ masteredTopics() }}
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================== -->
+  <!-- RECOMMENDED PRACTICE -->
+  <!-- ===================================== -->
+
+  @if (practiceTopics().length > 0) {
+
+  <h2 class="practice-section-title">
+    Recommended Practice
+  </h2>
+
+  <div class="practice-grid">
+
+    @for (
+    item of practiceTopics();
+    track item.key
+    ) {
+
+    <article class="practice-card">
+
+      <div class="practice-heading">
+
+        <span class="topic-icon" aria-hidden="true">
+          🎯
+        </span>
+
+        <span class="accuracy">
+          {{ item.accuracy }}% historical accuracy
+        </span>
+
+      </div>
+
+      <span class="subject">
+        {{ getSubjectName(item.subjectId) }}
+      </span>
+
+      <h2>{{ item.topic }}</h2>
+
+      <p>
+        Strengthen your understanding
+        with a personalized Ish AI practice quiz.
+      </p>
+
+      <div class="practice-details">
+
+        <span>
+          📊 {{ item.questionCount }}
+          questions analyzed
+        </span>
+
+        <span>
+          ❌ {{ item.incorrectAnswers }}
+          incorrect
+        </span>
+
+        <span>
+          ⏭️ {{ item.skippedQuestions }}
+          skipped
+        </span>
+
+        <span>
+          🎯 {{ getDifficultyLabel(item.difficulty) }}
+        </span>
+
+      </div>
+
+      @if (getProgressForTopic(item); as topicProgress) {
+
+      <div class="practice-details">
+
+        <span>
+          📝 {{ topicProgress.practiceCount }}
+          completed practice sessions
+        </span>
+
+        @if (topicProgress.practiceCount > 1) {
+
+        <span>
+          Previous:
+          {{ topicProgress.previousAccuracy }}%
+        </span>
+
+        <span>
+          Latest:
+          {{ topicProgress.latestAccuracy }}%
+        </span>
+
+        <span>
+          Improvement:
+          {{ topicProgress.improvement > 0 ? '+' : '' }}
+          {{ topicProgress.improvement }}
+          percentage points
+        </span>
+
+        } @else {
+
+        <span>
+          Latest practice:
+          {{ topicProgress.latestAccuracy }}%
+        </span>
+
+        <span>
+          Complete another practice to compare progress.
+        </span>
 
         }
 
-      </div>
-
-    } @else {
-
-      <!-- EMPTY RECOMMENDATIONS -->
-
-      <div class="empty-state">
-
-        <h2>No weak topics found</h2>
-
-        <p>
-          Complete an Ish AI assessment to discover
-          your learning strengths and weaknesses.
-          If you've already completed assessments,
-          your current topics may not need review.
-        </p>
-
-        <a routerLink="/exams/create" class="common-button">
-          Create Ish AI Assessment
-          <mat-icon>arrow_right</mat-icon>
-        </a>
+        <span>
+          {{ getMasteryLabel(topicProgress.masteryLevel) }}
+        </span>
 
       </div>
+
+      }
+
+      <button type="button" class="common-button" (click)="startPractice(item)">
+        Start Ish AI Practice →
+      </button>
+
+    </article>
 
     }
+
+  </div>
+
+  } @else {
+
+  <!-- EMPTY RECOMMENDATIONS -->
+
+  <div class="empty-state">
+
+    <h2>No weak topics found</h2>
+
+    <p>
+      Complete an Ish AI assessment to discover
+      your learning strengths and weaknesses.
+      If you've already completed assessments,
+      your current topics may not need review.
+    </p>
+
+    <a routerLink="/exams/create" class="common-button">
+      Create Ish AI Assessment
+      <mat-icon>arrow_right</mat-icon>
+    </a>
+
+  </div>
+
+  }
 
   }
 
@@ -375,220 +326,188 @@
 
   @if (!loading() && !error()) {
 
-    <section class="adaptive-progress">
+  <section class="adaptive-progress">
 
-      <h2>Your Practice Progress</h2>
+    <h2>Your Practice Progress</h2>
 
-      <p>
-        See how your accuracy changes across
-        completed targeted practice sessions.
-      </p>
+    <p>
+      See how your accuracy changes across
+      completed targeted practice sessions.
+    </p>
 
-      @if (progressLoading()) {
+    @if (progressLoading()) {
 
-        <!-- PRACTICE PROGRESS SKELETON -->
+    <!-- PRACTICE PROGRESS SKELETON -->
 
-        <div
-          class="practice-grid"
-          role="status"
-          aria-label="Loading practice progress"
-          aria-busy="true"
-        >
+    <div class="practice-grid" role="status" aria-label="Loading practice progress" aria-busy="true">
 
-          @for (item of [1, 2]; track item) {
+      @for (item of [1, 2]; track item) {
 
-            <article
-              class="practice-card skeleton-practice-card skeleton-progress-card"
-              aria-hidden="true"
-            >
+      <article class="practice-card skeleton-practice-card skeleton-progress-card" aria-hidden="true">
 
-              <div
-                class="skeleton skeleton-subject"
-              ></div>
+        <div class="skeleton skeleton-subject"></div>
 
-              <div
-                class="skeleton skeleton-topic-title"
-              ></div>
+        <div class="skeleton skeleton-topic-title"></div>
 
-              <div class="skeleton-detail-row">
+        <div class="skeleton-detail-row">
 
-                <div
-                  class="skeleton skeleton-detail"
-                ></div>
+          <div class="skeleton skeleton-detail"></div>
 
-                <div
-                  class="skeleton skeleton-detail"
-                ></div>
+          <div class="skeleton skeleton-detail"></div>
 
-                <div
-                  class="skeleton skeleton-detail"
-                ></div>
+          <div class="skeleton skeleton-detail"></div>
 
-              </div>
+        </div>
 
-              <div class="practice-summary">
+        <div class="practice-summary">
 
-                @for (stat of [1, 2, 3]; track stat) {
+          @for (stat of [1, 2, 3]; track stat) {
 
-                  <div class="summary-card skeleton-mini-card">
+          <div class="summary-card skeleton-mini-card">
 
-                    <div
-                      class="skeleton skeleton-mini-label"
-                    ></div>
+            <div class="skeleton skeleton-mini-label"></div>
 
-                    <div
-                      class="skeleton skeleton-mini-value"
-                    ></div>
+            <div class="skeleton skeleton-mini-value"></div>
 
-                  </div>
-
-                }
-
-              </div>
-
-              <div
-                class="skeleton skeleton-practice-button"
-              ></div>
-
-            </article>
+          </div>
 
           }
 
         </div>
 
-      } @else if (progressError()) {
+        <div class="skeleton skeleton-practice-button"></div>
 
-        <!-- PROGRESS ERROR -->
-
-        <div class="empty-state" role="alert">
-
-          <p>{{ progressError() }}</p>
-
-          <button
-            type="button"
-            class="common-button"
-            (click)="loadPracticeTopics()"
-          >
-            Try Again
-          </button>
-
-        </div>
-
-      } @else if (progressTopics().length > 0) {
-
-        <!-- ACTUAL PRACTICE PROGRESS -->
-
-        <div class="practice-grid">
-
-          @for (
-            item of progressTopics();
-            track item.subjectId + ':' +
-                  item.lessonId + ':' +
-                  item.topic
-          ) {
-
-            <article class="practice-card">
-
-              <span class="subject">
-                {{ getSubjectName(item.subjectId) }}
-              </span>
-
-              <h2>{{ item.topic }}</h2>
-
-              <div class="practice-details">
-
-                <span>
-                  {{ getMasteryLabel(item.masteryLevel) }}
-                </span>
-
-                <span>
-                  {{ item.practiceCount }}
-                  completed sessions
-                </span>
-
-                <span>
-                  {{ item.totalQuestions }}
-                  questions practiced
-                </span>
-
-              </div>
-
-              <div class="practice-summary">
-
-                <div class="summary-card">
-
-                  <span>Previous</span>
-
-                  <strong>
-                    @if (item.practiceCount > 1) {
-                      {{ item.previousAccuracy }}%
-                    } @else {
-                      —
-                    }
-                  </strong>
-
-                </div>
-
-                <div class="summary-card">
-
-                  <span>Latest</span>
-
-                  <strong>
-                    {{ item.latestAccuracy }}%
-                  </strong>
-
-                </div>
-
-                <div class="summary-card">
-
-                  <span>Improvement</span>
-
-                  <strong>
-                    @if (item.practiceCount > 1) {
-                      {{ item.improvement > 0 ? '+' : '' }}
-                      {{ item.improvement }} pp
-                    } @else {
-                      —
-                    }
-                  </strong>
-
-                </div>
-
-              </div>
-
-              <button
-                type="button"
-                class="common-button"
-                (click)="practiceAgain(item)"
-              >
-                Practice Again
-                <mat-icon>arrow_right</mat-icon>
-              </button>
-
-            </article>
-
-          }
-
-        </div>
-
-      } @else {
-
-        <!-- EMPTY PRACTICE HISTORY -->
-
-        <div class="empty-state">
-
-          <h2>No practice history yet</h2>
-
-          <p>
-            Complete a targeted Adaptive Practice quiz
-            to start tracking your progress.
-          </p>
-
-        </div>
+      </article>
 
       }
 
-    </section>
+    </div>
+
+    } @else if (progressError()) {
+
+    <!-- PROGRESS ERROR -->
+
+    <div class="empty-state" role="alert">
+
+      <p>{{ progressError() }}</p>
+
+      <button type="button" class="common-button" (click)="loadPracticeTopics()">
+        Try Again
+      </button>
+
+    </div>
+
+    } @else if (progressTopics().length > 0) {
+
+    <!-- ACTUAL PRACTICE PROGRESS -->
+
+    <div class="practice-grid">
+
+      @for (
+      item of progressTopics();
+      track item.subjectId + ':' +
+      item.lessonId + ':' +
+      item.topic
+      ) {
+
+      <article class="practice-card">
+
+        <span class="subject">
+          {{ getSubjectName(item.subjectId) }}
+        </span>
+
+        <h2>{{ item.topic }}</h2>
+
+        <div class="practice-details">
+
+          <span>
+            {{ getMasteryLabel(item.masteryLevel) }}
+          </span>
+
+          <span>
+            {{ item.practiceCount }}
+            completed sessions
+          </span>
+
+          <span>
+            {{ item.totalQuestions }}
+            questions practiced
+          </span>
+
+        </div>
+
+        <div class="practice-summary">
+
+          <div class="summary-card">
+
+            <span>Previous</span>
+
+            <strong>
+              @if (item.practiceCount > 1) {
+              {{ item.previousAccuracy }}%
+              } @else {
+              —
+              }
+            </strong>
+
+          </div>
+
+          <div class="summary-card">
+
+            <span>Latest</span>
+
+            <strong>
+              {{ item.latestAccuracy }}%
+            </strong>
+
+          </div>
+
+          <div class="summary-card">
+
+            <span>Improvement</span>
+
+            <strong>
+              @if (item.practiceCount > 1) {
+              {{ item.improvement > 0 ? '+' : '' }}
+              {{ item.improvement }} pp
+              } @else {
+              —
+              }
+            </strong>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="common-button" (click)="practiceAgain(item)">
+          Practice Again
+          <mat-icon>arrow_right</mat-icon>
+        </button>
+
+      </article>
+
+      }
+
+    </div>
+
+    } @else {
+
+    <!-- EMPTY PRACTICE HISTORY -->
+
+    <div class="empty-state">
+
+      <h2>No practice history yet</h2>
+
+      <p>
+        Complete a targeted Adaptive Practice quiz
+        to start tracking your progress.
+      </p>
+
+    </div>
+
+    }
+
+  </section>
 
   }
 

@@ -1,4 +1,3 @@
-
 <section class="exam-page">
 
   <header class="page-header">
@@ -14,391 +13,324 @@
   </header>
 
   @if (error()) {
-    <div class="error-message" role="alert">
-      {{ error() }}
-    </div>
+  <div class="error-message" role="alert">
+    {{ error() }}
+  </div>
   }
 
   @if (!selectedSubject()) {
 
-    <div class="section-heading">
-      <div>
-        <h2>Choose your subject</h2>
-        <p>
-          Select a subject to explore available assessments.
-        </p>
+  <div class="section-heading">
+    <div>
+      <h2>Choose your subject</h2>
+      <p>
+        Select a subject to explore available assessments.
+      </p>
+    </div>
+  </div>
+
+  @if (loadingSubjects()) {
+  <div class="loading-state">
+    Loading your subjects...
+  </div>
+  } @else {
+
+  <div class="subject-grid">
+    @for (subject of subjects(); track subject.id) {
+
+    <article class="subject-card">
+
+      <div class="subject-top">
+        <div class="subject-icon">📚</div>
+        <span class="subject-tag">Learning path</span>
       </div>
+
+      <h3>{{ subject.name }}</h3>
+
+      <p class="subject-description">
+        {{ subject.description || 'Explore and practice this subject.' }}
+      </p>
+
+      <div class="progress-info">
+        <span>Learning progress</span>
+        <strong>{{ subject.progressPercent }}%</strong>
+      </div>
+
+      <div class="progress-track" role="progressbar" [attr.aria-valuenow]="subject.progressPercent" aria-valuemin="0"
+        aria-valuemax="100">
+        <div class="progress-fill" [style.width.%]="subject.progressPercent"></div>
+      </div>
+
+      <div class="subject-stats">
+        <span>
+          {{ subject.completedLessons }} /
+          {{ subject.totalLessons }} lessons
+        </span>
+
+        <span>
+          {{ subject.completedChapters }} /
+          {{ subject.totalChapters }} chapters
+        </span>
+      </div>
+
+      <button type="button" class="primary-button" (click)="chooseSubject(subject.id)" [disabled]="loadingChapters()">
+        Choose Subject
+        <mat-icon>arrow_right</mat-icon>
+      </button>
+
+    </article>
+
+    } @empty {
+    <div class="empty-state">
+      No subjects are available yet.
+    </div>
+    }
+  </div>
+
+  }
+
+  } @else {
+
+  <div class="subject-banner">
+    <div>
+      <span class="eyebrow">YOUR SELECTED SUBJECT</span>
+      <h2>{{ selectedSubject()!.name }}</h2>
+      <p>
+        {{ selectedSubject()!.completedLessons }} of
+        {{ selectedSubject()!.totalLessons }}
+        lessons completed
+      </p>
     </div>
 
-    @if (loadingSubjects()) {
-      <div class="loading-state">
-        Loading your subjects...
+    <div class="banner-progress">
+      {{ selectedSubject()!.progressPercent }}%
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>1. Select chapters & lessons</h2>
+      <p>
+        Select any completed lessons, or include
+        unfinished topics for an extra challenge.
+      </p>
+    </div>
+
+    <button type="button" class="back-button" (click)="selectAllEligible()">
+      {{ allEligibleSelected() ? 'Clear all' : 'Select all eligible' }}
+    </button>
+  </div>
+
+  <label class="option-row">
+    <input type="checkbox" [checked]="allowUnfinished()" (change)="setAllowUnfinished(!allowUnfinished())" />
+
+    <span>
+      Include lessons I haven't completed yet
+    </span>
+  </label>
+
+  <div class="chapters">
+
+    @for (chapter of chapters(); track chapter.id) {
+
+    <article class="chapter-card">
+
+      <div class="chapter-header">
+
+        <div class="chapter-info">
+          <span class="chapter-number">
+            CHAPTER {{ chapter.chapterOrder }}
+          </span>
+
+          <h3>{{ chapter.title }}</h3>
+
+          <p>
+            {{ chapter.description }}
+          </p>
+
+          <div class="chapter-progress">
+            {{ chapter.completedLessons }} /
+            {{ chapter.totalLessons }} lessons completed
+          </div>
+        </div>
+
+        <button type="button" class="back-button" (click)="toggleChapter(chapter)"
+          [disabled]="eligibleInChapter(chapter) === 0">
+          @if (
+          selectedInChapter(chapter) ===
+          eligibleInChapter(chapter) &&
+          eligibleInChapter(chapter) > 0
+          ) {
+          Deselect chapter
+          } @else {
+          Select chapter
+          }
+        </button>
+
       </div>
-    } @else {
 
-      <div class="subject-grid">
-        @for (subject of subjects(); track subject.id) {
+      <div class="lesson-list">
 
-          <article class="subject-card">
+        @for (lesson of chapter.lessons; track lesson.id) {
 
-            <div class="subject-top">
-              <div class="subject-icon">📚</div>
-              <span class="subject-tag">Learning path</span>
-            </div>
+        <label class="lesson-row" [class.unavailable]="!isEligible(lesson)">
 
-            <h3>{{ subject.name }}</h3>
+          <input type="checkbox" [checked]="isLessonSelected(lesson.id)" [disabled]="!isEligible(lesson)"
+            (change)="toggleLesson(lesson)" />
 
-            <p class="subject-description">
-              {{ subject.description || 'Explore and practice this subject.' }}
-            </p>
+          <div class="lesson-details">
+            <strong>{{ lesson.title }}</strong>
 
-            <div class="progress-info">
-              <span>Learning progress</span>
-              <strong>{{ subject.progressPercent }}%</strong>
-            </div>
+            <span>
+              {{ lesson.estimatedMinutes }} min
+              · Lesson {{ lesson.lessonOrder }}
+            </span>
+          </div>
 
-            <div
-              class="progress-track"
-              role="progressbar"
-              [attr.aria-valuenow]="subject.progressPercent"
-              aria-valuemin="0"
-              aria-valuemax="100"
-            >
-              <div
-                class="progress-fill"
-                [style.width.%]="subject.progressPercent"
-              ></div>
-            </div>
+          @if (lesson.completed) {
+          <span class="status completed">
+            ✓ Completed
+          </span>
+          } @else if (lesson.started) {
+          <span class="status in-progress">
+            In progress
+          </span>
+          } @else {
+          <span class="status upcoming">
+            Not started
+          </span>
+          }
 
-            <div class="subject-stats">
-              <span>
-                {{ subject.completedLessons }} /
-                {{ subject.totalLessons }} lessons
-              </span>
-
-              <span>
-                {{ subject.completedChapters }} /
-                {{ subject.totalChapters }} chapters
-              </span>
-            </div>
-
-            <button
-              type="button"
-              class="primary-button"
-              (click)="chooseSubject(subject.id)"
-              [disabled]="loadingChapters()"
-            >
-              Choose Subject
-              <mat-icon>arrow_right</mat-icon>
-            </button>
-
-          </article>
+        </label>
 
         } @empty {
-          <div class="empty-state">
-            No subjects are available yet.
-          </div>
+        <p class="empty-chapter">
+          No lessons available in this chapter.
+        </p>
         }
+
       </div>
 
+    </article>
+
+    } @empty {
+    <div class="empty-state">
+      This subject has no chapters yet.
+    </div>
     }
 
-  } @else {
+  </div>
 
-    <div class="subject-banner">
-      <div>
-        <span class="eyebrow">YOUR SELECTED SUBJECT</span>
-        <h2>{{ selectedSubject()!.name }}</h2>
-        <p>
-          {{ selectedSubject()!.completedLessons }} of
-          {{ selectedSubject()!.totalLessons }}
-          lessons completed
-        </p>
-      </div>
-
-      <div class="banner-progress">
-        {{ selectedSubject()!.progressPercent }}%
-      </div>
+  <div class="section-heading settings-heading">
+    <div>
+      <h2>2. Customize your assessment</h2>
+      <p>
+        Choose how you'd like to be tested.
+      </p>
     </div>
+  </div>
 
-    <div class="section-heading">
-      <div>
-        <h2>1. Select chapters & lessons</h2>
-        <p>
-          Select any completed lessons, or include
-          unfinished topics for an extra challenge.
-        </p>
-      </div>
+  <div class="settings-card">
 
-      <button
-        type="button"
-        class="back-button"
-        (click)="selectAllEligible()"
-      >
-        {{ allEligibleSelected() ? 'Clear all' : 'Select all eligible' }}
-      </button>
-    </div>
+    <div class="setting-group">
+      <h3>Assessment mode</h3>
 
-    <label class="option-row">
-      <input
-        type="checkbox"
-        [checked]="allowUnfinished()"
-        (change)="setAllowUnfinished(!allowUnfinished())"
-      />
+      <div class="mode-grid">
 
-      <span>
-        Include lessons I haven't completed yet
-      </span>
-    </label>
+        <button type="button" class="mode-card" [class.active]="mode() === 'PRACTICE'" (click)="setMode('PRACTICE')">
+          <strong>✦ Practice Mode</strong>
+          <span>Feedback after each question</span>
+        </button>
 
-    <div class="chapters">
+        <button type="button" class="mode-card" [class.active]="mode() === 'EXAM'" (click)="setMode('EXAM')">
+          <strong>🎓 Exam Mode</strong>
+          <span>Results after submission</span>
+        </button>
 
-      @for (chapter of chapters(); track chapter.id) {
-
-        <article class="chapter-card">
-
-          <div class="chapter-header">
-
-            <div class="chapter-info">
-              <span class="chapter-number">
-                CHAPTER {{ chapter.chapterOrder }}
-              </span>
-
-              <h3>{{ chapter.title }}</h3>
-
-              <p>
-                {{ chapter.description }}
-              </p>
-
-              <div class="chapter-progress">
-                {{ chapter.completedLessons }} /
-                {{ chapter.totalLessons }} lessons completed
-              </div>
-            </div>
-
-            <button
-              type="button"
-              class="back-button"
-              (click)="toggleChapter(chapter)"
-              [disabled]="eligibleInChapter(chapter) === 0"
-            >
-              @if (
-                selectedInChapter(chapter) ===
-                eligibleInChapter(chapter) &&
-                eligibleInChapter(chapter) > 0
-              ) {
-                Deselect chapter
-              } @else {
-                Select chapter
-              }
-            </button>
-
-          </div>
-
-          <div class="lesson-list">
-
-            @for (lesson of chapter.lessons; track lesson.id) {
-
-              <label
-                class="lesson-row"
-                [class.unavailable]="!isEligible(lesson)"
-              >
-
-                <input
-                  type="checkbox"
-                  [checked]="isLessonSelected(lesson.id)"
-                  [disabled]="!isEligible(lesson)"
-                  (change)="toggleLesson(lesson)"
-                />
-
-                <div class="lesson-details">
-                  <strong>{{ lesson.title }}</strong>
-
-                  <span>
-                    {{ lesson.estimatedMinutes }} min
-                    · Lesson {{ lesson.lessonOrder }}
-                  </span>
-                </div>
-
-                @if (lesson.completed) {
-                  <span class="status completed">
-                    ✓ Completed
-                  </span>
-                } @else if (lesson.started) {
-                  <span class="status in-progress">
-                    In progress
-                  </span>
-                } @else {
-                  <span class="status upcoming">
-                    Not started
-                  </span>
-                }
-
-              </label>
-
-            } @empty {
-              <p class="empty-chapter">
-                No lessons available in this chapter.
-              </p>
-            }
-
-          </div>
-
-        </article>
-
-      } @empty {
-        <div class="empty-state">
-          This subject has no chapters yet.
-        </div>
-      }
-
-    </div>
-
-    <div class="section-heading settings-heading">
-      <div>
-        <h2>2. Customize your assessment</h2>
-        <p>
-          Choose how you'd like to be tested.
-        </p>
       </div>
     </div>
 
-    <div class="settings-card">
+    <div class="settings-grid">
 
       <div class="setting-group">
-        <h3>Assessment mode</h3>
+        <h3>Number of questions</h3>
 
-        <div class="mode-grid">
-
-          <button
-            type="button"
-            class="mode-card"
-            [class.active]="mode() === 'PRACTICE'"
-            (click)="setMode('PRACTICE')"
-          >
-            <strong>✦ Practice Mode</strong>
-            <span>Feedback after each question</span>
+        <div class="choice-row">
+          @for (count of [5, 10, 20, 30]; track count) {
+          <button type="button" class="choice-button" [class.active]="questionCount() === count"
+            (click)="setQuestionCount(count)">
+            {{ count }}
           </button>
-
-          <button
-            type="button"
-            class="mode-card"
-            [class.active]="mode() === 'EXAM'"
-            (click)="setMode('EXAM')"
-          >
-            <strong>🎓 Exam Mode</strong>
-            <span>Results after submission</span>
-          </button>
-
+          }
         </div>
       </div>
 
-      <div class="settings-grid">
+      <div class="setting-group">
+        <h3>Difficulty</h3>
 
-        <div class="setting-group">
-          <h3>Number of questions</h3>
+        <div class="choice-row">
+          <button type="button" class="choice-button" [class.active]="difficulty() === 'EASY'"
+            (click)="setDifficulty('EASY')">
+            Easy
+          </button>
 
-          <div class="choice-row">
-            @for (count of [5, 10, 20, 30]; track count) {
-              <button
-                type="button"
-                class="choice-button"
-                [class.active]="questionCount() === count"
-                (click)="setQuestionCount(count)"
-              >
-                {{ count }}
-              </button>
-            }
-          </div>
+          <button type="button" class="choice-button" [class.active]="difficulty() === 'MEDIUM'"
+            (click)="setDifficulty('MEDIUM')">
+            Medium
+          </button>
+
+          <button type="button" class="choice-button" [class.active]="difficulty() === 'HARD'"
+            (click)="setDifficulty('HARD')">
+            Hard
+          </button>
+
+          <button type="button" class="choice-button" [class.active]="difficulty() === 'MIXED'"
+            (click)="setDifficulty('MIXED')">
+            Mixed
+          </button>
         </div>
-
-        <div class="setting-group">
-          <h3>Difficulty</h3>
-
-          <div class="choice-row">
-            <button
-              type="button"
-              class="choice-button"
-              [class.active]="difficulty() === 'EASY'"
-              (click)="setDifficulty('EASY')"
-            >
-              Easy
-            </button>
-
-            <button
-              type="button"
-              class="choice-button"
-              [class.active]="difficulty() === 'MEDIUM'"
-              (click)="setDifficulty('MEDIUM')"
-            >
-              Medium
-            </button>
-
-            <button
-              type="button"
-              class="choice-button"
-              [class.active]="difficulty() === 'HARD'"
-              (click)="setDifficulty('HARD')"
-            >
-              Hard
-            </button>
-
-            <button
-              type="button"
-              class="choice-button"
-              [class.active]="difficulty() === 'MIXED'"
-              (click)="setDifficulty('MIXED')"
-            >
-              Mixed
-            </button>
-          </div>
-        </div>
-
       </div>
 
     </div>
 
-    <div class="assessment-summary">
+  </div>
 
-      <div>
-        <span class="eyebrow">ASSESSMENT SUMMARY</span>
-        <h3>Ready to practice?</h3>
+  <div class="assessment-summary">
 
-        <p>
-          {{ selectedLessonIds().length }} lessons
-          across {{ selectedChapterCount() }} chapters
-          · {{ questionCount() }} questions
-          · {{ mode() === 'PRACTICE' ? 'Practice' : 'Exam' }}
-          mode
-        </p>
-      </div>
+    <div>
+      <span class="eyebrow">ASSESSMENT SUMMARY</span>
+      <h3>Ready to practice?</h3>
 
-      <button
-      class="back-button"
-  type="button"
-  [disabled]="!canContinue()"
-  (click)="createAiExam()"
->
-  @if (generatingExam()) {
-    Generating Ish Questions...
-  } @else {
-    Generate & Start Exam
-  }
-</button>
-
-@if (generatingExam()) {
-  <p>{{ generationMessage() }}</p>
-}
-
-@if (error()) {
-  <p class="error-message">{{ error() }}</p>
-}
+      <p>
+        {{ selectedLessonIds().length }} lessons
+        across {{ selectedChapterCount() }} chapters
+        · {{ questionCount() }} questions
+        · {{ mode() === 'PRACTICE' ? 'Practice' : 'Exam' }}
+        mode
+      </p>
     </div>
 
-    <p class="coming-soon">
-      Assessment generation is the next development phase.
-      Your selections are ready to be connected to Spring Boot.
-    </p>
+    <button class="back-button" type="button" [disabled]="!canContinue()" (click)="createAiExam()">
+      @if (generatingExam()) {
+      Generating Ish Questions...
+      } @else {
+      Generate & Start Exam
+      }
+    </button>
+
+    @if (generatingExam()) {
+    <p>{{ generationMessage() }}</p>
+    }
+
+    @if (error()) {
+    <p class="error-message">{{ error() }}</p>
+    }
+  </div>
+
+  <p class="coming-soon">
+    Assessment generation is the next development phase.
+    Your selections are ready to be connected to Spring Boot.
+  </p>
 
   }
 

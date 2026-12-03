@@ -1,4 +1,3 @@
-
 <section class="ai-preferences">
 
   <header class="preferences-header">
@@ -14,15 +13,10 @@
     </div>
   </header>
 
-  
-@if (loading()) {
 
-  <div
-    class="ai-skeleton"
-    role="status"
-    aria-label="Loading AI tutor preferences"
-    aria-busy="true"
-  >
+  @if (loading()) {
+
+  <div class="ai-skeleton" role="status" aria-label="Loading AI tutor preferences" aria-busy="true">
 
     <!-- TEACHING STYLE -->
     <div class="preference-section" aria-hidden="true">
@@ -36,12 +30,12 @@
 
         @for (item of [1, 2, 3]; track item) {
 
-          <div class="skeleton-option-card">
-            <div class="ai-skeleton-block skeleton-option-icon"></div>
-            <div class="ai-skeleton-block skeleton-option-title"></div>
-            <div class="ai-skeleton-block skeleton-option-text"></div>
-            <div class="ai-skeleton-block skeleton-option-text short"></div>
-          </div>
+        <div class="skeleton-option-card">
+          <div class="ai-skeleton-block skeleton-option-icon"></div>
+          <div class="ai-skeleton-block skeleton-option-title"></div>
+          <div class="ai-skeleton-block skeleton-option-text"></div>
+          <div class="ai-skeleton-block skeleton-option-text short"></div>
+        </div>
 
         }
 
@@ -61,11 +55,11 @@
 
         @for (item of [1, 2, 3]; track item) {
 
-          <div class="skeleton-option-card">
-            <div class="ai-skeleton-block skeleton-option-title"></div>
-            <div class="ai-skeleton-block skeleton-option-text"></div>
-            <div class="ai-skeleton-block skeleton-option-text short"></div>
-          </div>
+        <div class="skeleton-option-card">
+          <div class="ai-skeleton-block skeleton-option-title"></div>
+          <div class="ai-skeleton-block skeleton-option-text"></div>
+          <div class="ai-skeleton-block skeleton-option-text short"></div>
+        </div>
 
         }
 
@@ -122,16 +116,16 @@
 
       @for (item of [1, 2, 3]; track item) {
 
-        <div class="skeleton-toggle-row">
+      <div class="skeleton-toggle-row">
 
-          <div class="skeleton-toggle-copy">
-            <div class="ai-skeleton-block skeleton-toggle-title"></div>
-            <div class="ai-skeleton-block skeleton-toggle-description"></div>
-          </div>
-
-          <div class="ai-skeleton-block skeleton-toggle"></div>
-
+        <div class="skeleton-toggle-copy">
+          <div class="ai-skeleton-block skeleton-toggle-title"></div>
+          <div class="ai-skeleton-block skeleton-toggle-description"></div>
         </div>
+
+        <div class="ai-skeleton-block skeleton-toggle"></div>
+
+      </div>
 
       }
 
@@ -144,261 +138,228 @@
 
   </div>
 
-} 
- @else if (preferences; as settings) {
+  }
+  @else if (preferences; as settings) {
 
-    @if (error()) {
-      <div class="alert error" role="alert">
-        {{ error() }}
-      </div>
-    }
-
-    @if (success()) {
-      <div class="alert success" role="status">
-        {{ success() }}
-      </div>
-    }
-
-
-    <form #aiForm="ngForm" (ngSubmit)="save()">
-
-
-<div class="preference-section">
-
-  <div class="section-title">
-    <h3>Response Length</h3>
-
-    <p>
-      Choose how long your tutor's answers should be.
-    </p>
+  @if (error()) {
+  <div class="alert error" role="alert">
+    {{ error() }}
   </div>
+  }
 
-  <div class="form-group">
+  @if (success()) {
+  <div class="success-overlay">
 
-    <label for="responseLength">
-      Preferred Answer Length
-    </label>
+    <div class="success-popup" role="status" aria-live="polite">
 
-    <mat-form-field
-      appearance="outline"
-      class="preference-select-field"
-      subscriptSizing="dynamic"
-    >
-
-      <mat-select
-        id="responseLength"
-        name="responseLength"
-        aria-label="Preferred answer length"
-        panelClass="ai-preference-select-panel"
-
-        [ngModel]="settings.responseLength"
-
-        [disabled]="saving()"
-
-        (ngModelChange)="selectLength($event)"
-      >
-
-        @for (length of lengths; track length.value) {
-
-          <mat-option [value]="length.value">
-
-            {{ length.label }}
-
-          </mat-option>
-
-        }
-
-      </mat-select>
-
-    </mat-form-field>
-
-  </div>
-
-</div>
-
-      <!-- TEACHING STYLE -->
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>Teaching Style</h3>
-          <p>How should your AI teacher interact with you?</p>
-        </div>
-
-        <div class="option-grid">
-          @for (style of styles; track style.value) {
-            <button
-              type="button"
-              class="option-card"
-              [class.selected]="settings.teachingStyle === style.value"
-              [attr.aria-pressed]="settings.teachingStyle === style.value"
-              (click)="selectStyle(style.value)"
-            >
-              <span class="material-icons">{{ style.icon }}</span>
-              <strong>{{ style.label }}</strong>
-              <small>{{ style.description }}</small>
-            </button>
-          }
-        </div>
+      <div class="success-icon">
+        <span class="material-icons">
+          check_circle
+        </span>
       </div>
 
-      <!-- EXPLANATION DEPTH -->
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>Explanation Depth</h3>
-          <p>How much detail should each lesson include?</p>
-        </div>
+      <h3>Successfully saved!</h3>
 
-        <div class="option-grid">
-          @for (depth of depths; track depth.value) {
-            <button
-              type="button"
-              class="option-card"
-              [class.selected]="settings.explanationDepth === depth.value"
-              [attr.aria-pressed]="settings.explanationDepth === depth.value"
-              (click)="selectDepth(depth.value)"
-            >
-              <strong>{{ depth.label }}</strong>
-              <small>{{ depth.description }}</small>
-            </button>
-          }
-        </div>
+      <p>{{ success() }}</p>
+
+      <div class="success-progress">
+        <div class="success-progress-bar"></div>
       </div>
-
-      <!-- RESPONSE LENGTH -->
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>Response Length</h3>
-          <p>Choose how long your tutor's answers should be.</p>
-        </div>
-
-        <div class="form-group">
-          <label for="responseLength">Preferred Answer Length</label>
-
-          <select
-            id="responseLength"
-            name="responseLength"
-            [(ngModel)]="settings.responseLength"
-          >
-            @for (length of lengths; track length.value) {
-              <option [value]="length.value">
-                {{ length.label }}
-              </option>
-            }
-          </select>
-        </div>
-      </div>
-
-      <!-- LANGUAGE -->
-      <!-- LANGUAGE -->
-
-<div class="preference-section">
-
-  <div class="section-title">
-
-    <h3>Teaching Language</h3>
-
-    <p>
-      Choose your preferred language for lessons.
-    </p>
-
-  </div>
-
-  <div class="form-group">
-
-    <label for="teachingLanguage">
-      Language
-    </label>
-
-    <mat-form-field
-      appearance="outline"
-      class="preference-select-field"
-      subscriptSizing="dynamic"
-    >
-
-      <mat-select
-        id="teachingLanguage"
-        name="teachingLanguage"
-        aria-label="Teaching language"
-        panelClass="ai-preference-select-panel"
-
-        [ngModel]="settings.teachingLanguage"
-
-        [disabled]="saving()"
-
-        (ngModelChange)="onLanguageChanged($event)"
-      >
-
-        @for (
-          language of languages;
-          track language.value
-        ) {
-
-          <mat-option [value]="language.value">
-
-            {{ language.label }}
-
-          </mat-option>
-
-        }
-
-      </mat-select>
-
-    </mat-form-field>
-
-  </div>
-
-</div>
-
-      <!-- VOICE -->
-      <!-- TEACHER VOICE -->
-
-<div class="preference-section">
-
-  <div class="section-title">
-
-    <h3>Teacher Voice</h3>
-
-    <p>
-      Choose how Ish sounds during your learning sessions.
-    </p>
-
-  </div>
-
-  @if (settings.teachingLanguage === 'en') {
-
-    <div class="voice-section-label">
-
-      <label>Preferred Voice</label>
-
-      <span class="voice-engine-label">
-
-        <mat-icon>graphic_eq</mat-icon>
-
-        Natural AI Voice
-
-      </span>
 
     </div>
 
-    <div class="voice-grid">
+  </div>
+  }
 
-      @for (voice of kokoroVoices; track voice.id) {
 
-        <button
-          type="button"
-          class="voice-card"
+  <form #aiForm="ngForm" (ngSubmit)="save()">
 
-          [class.selected]="
+
+    <div class="preference-section">
+
+      <div class="section-title">
+        <h3>Response Length</h3>
+
+        <p>
+          Choose how long your tutor's answers should be.
+        </p>
+      </div>
+
+      <div class="form-group">
+
+        <label for="responseLength">
+          Preferred Answer Length
+        </label>
+
+        <mat-form-field appearance="outline" class="preference-select-field" subscriptSizing="dynamic">
+
+          <mat-select id="responseLength" name="responseLength" aria-label="Preferred answer length"
+            panelClass="ai-preference-select-panel" [ngModel]="settings.responseLength" [disabled]="saving()"
+            (ngModelChange)="selectLength($event)">
+
+            @for (length of lengths; track length.value) {
+
+            <mat-option [value]="length.value">
+
+              {{ length.label }}
+
+            </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+    </div>
+
+    <!-- TEACHING STYLE -->
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>Teaching Style</h3>
+        <p>How should your AI teacher interact with you?</p>
+      </div>
+
+      <div class="option-grid">
+        @for (style of styles; track style.value) {
+        <button type="button" class="option-card" [class.selected]="settings.teachingStyle === style.value"
+          [attr.aria-pressed]="settings.teachingStyle === style.value" (click)="selectStyle(style.value)">
+          <span class="material-icons">{{ style.icon }}</span>
+          <strong>{{ style.label }}</strong>
+          <small>{{ style.description }}</small>
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- EXPLANATION DEPTH -->
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>Explanation Depth</h3>
+        <p>How much detail should each lesson include?</p>
+      </div>
+
+      <div class="option-grid">
+        @for (depth of depths; track depth.value) {
+        <button type="button" class="option-card" [class.selected]="settings.explanationDepth === depth.value"
+          [attr.aria-pressed]="settings.explanationDepth === depth.value" (click)="selectDepth(depth.value)">
+          <strong>{{ depth.label }}</strong>
+          <small>{{ depth.description }}</small>
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- RESPONSE LENGTH -->
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>Response Length</h3>
+        <p>Choose how long your tutor's answers should be.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="responseLength">Preferred Answer Length</label>
+
+        <select id="responseLength" name="responseLength" [(ngModel)]="settings.responseLength">
+          @for (length of lengths; track length.value) {
+          <option [value]="length.value">
+            {{ length.label }}
+          </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- LANGUAGE -->
+    <!-- LANGUAGE -->
+
+    <div class="preference-section">
+
+      <div class="section-title">
+
+        <h3>Teaching Language</h3>
+
+        <p>
+          Choose your preferred language for lessons.
+        </p>
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="teachingLanguage">
+          Language
+        </label>
+
+        <mat-form-field appearance="outline" class="preference-select-field" subscriptSizing="dynamic">
+
+          <mat-select id="teachingLanguage" name="teachingLanguage" aria-label="Teaching language"
+            panelClass="ai-preference-select-panel" [ngModel]="settings.teachingLanguage" [disabled]="saving()"
+            (ngModelChange)="onLanguageChanged($event)">
+
+            @for (
+            language of languages;
+            track language.value
+            ) {
+
+            <mat-option [value]="language.value">
+
+              {{ language.label }}
+
+            </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+    </div>
+
+    <!-- VOICE -->
+    <!-- TEACHER VOICE -->
+
+    <div class="preference-section">
+
+      <div class="section-title">
+
+        <h3>Teacher Voice</h3>
+
+        <p>
+          Choose how Ish sounds during your learning sessions.
+        </p>
+
+      </div>
+
+      @if (settings.teachingLanguage === 'en') {
+
+      <div class="voice-section-label">
+
+        <label>Preferred Voice</label>
+
+        <span class="voice-engine-label">
+
+          <mat-icon>graphic_eq</mat-icon>
+
+          Natural AI Voice
+
+        </span>
+
+      </div>
+
+      <div class="voice-grid">
+
+        @for (voice of kokoroVoices; track voice.id) {
+
+        <button type="button" class="voice-card" [class.selected]="
             settings.voiceName === voice.id
-          "
-
-          [attr.aria-pressed]="
+          " [attr.aria-pressed]="
             settings.voiceName === voice.id
-          "
-
-          [disabled]="saving()"
-
-          (click)="selectVoice(voice.id)"
-        >
+          " [disabled]="saving()" (click)="selectVoice(voice.id)">
 
           <div class="voice-card-header">
 
@@ -411,9 +372,9 @@
             <mat-icon class="voice-selection-icon">
 
               {{
-                settings.voiceName === voice.id
-                  ? 'check_circle'
-                  : 'radio_button_unchecked'
+              settings.voiceName === voice.id
+              ? 'check_circle'
+              : 'radio_button_unchecked'
               }}
 
             </mat-icon>
@@ -436,145 +397,115 @@
 
         </button>
 
-      }
+        }
 
-    </div>
+      </div>
 
-    <!-- SPEAKING SPEED -->
+      <!-- SPEAKING SPEED -->
 
-    <div class="speech-speed-section">
+      <div class="speech-speed-section">
 
-      <div class="speech-speed-header">
+        <div class="speech-speed-header">
 
-        <label for="speechRate">
-          Speaking Speed
-        </label>
+          <label for="speechRate">
+            Speaking Speed
+          </label>
 
-        <div class="speech-speed-value">
+          <div class="speech-speed-value">
 
-          <span>
-            {{ speechRateLabel() }}
-          </span>
+            <span>
+              {{ speechRateLabel() }}
+            </span>
 
-          <strong>
+            <strong>
 
-            {{ settings.speechRate }}x
+              {{ settings.speechRate }}x
 
-          </strong>
+            </strong>
+
+          </div>
+
+        </div>
+
+        <input id="speechRate" name="speechRate" type="range" class="speech-speed-slider" min="0.7" max="1.5" step="0.1"
+          [ngModel]="settings.speechRate" [disabled]="saving()" (ngModelChange)="onSpeechRateChanged($event)" />
+
+        <div class="speech-speed-labels">
+
+          <span>Slower</span>
+
+          <span>Natural</span>
+
+          <span>Faster</span>
 
         </div>
 
       </div>
 
-      <input
-        id="speechRate"
-        name="speechRate"
-        type="range"
-        class="speech-speed-slider"
+      <!-- VOICE PREVIEW -->
 
-        min="0.7"
-        max="1.5"
-        step="0.1"
+      <div class="voice-preview" [class.preview-active]="previewPlaying()">
 
-        [ngModel]="settings.speechRate"
-
-        [disabled]="saving()"
-
-        (ngModelChange)="onSpeechRateChanged($event)"
-      />
-
-      <div class="speech-speed-labels">
-
-        <span>Slower</span>
-
-        <span>Natural</span>
-
-        <span>Faster</span>
-
-      </div>
-
-    </div>
-
-    <!-- VOICE PREVIEW -->
-
-    <div
-      class="voice-preview"
-
-      [class.preview-active]="previewPlaying()"
-    >
-
-      <button
-        type="button"
-        class="voice-preview-button"
-
-        [disabled]="saving()"
-
-        [attr.aria-label]="
+        <button type="button" class="voice-preview-button" [disabled]="saving()" [attr.aria-label]="
           previewLoading() || previewPlaying()
             ? 'Stop voice preview'
             : 'Play voice preview'
-        "
-
-        (click)="toggleVoicePreview()"
-      >
-
-        @if (previewLoading()) {
-
-          <span class="voice-preview-spinner"></span>
-
-        } @else if (previewPlaying()) {
-
-          <mat-icon>stop</mat-icon>
-
-        } @else {
-
-          <mat-icon>play_arrow</mat-icon>
-
-        }
-
-      </button>
-
-      <div class="voice-preview-content">
-
-        <strong>
+        " (click)="toggleVoicePreview()">
 
           @if (previewLoading()) {
 
-            Preparing voice preview...
+          <span class="voice-preview-spinner"></span>
 
           } @else if (previewPlaying()) {
 
-            Playing {{ selectedVoiceName() }}
+          <mat-icon>stop</mat-icon>
 
           } @else {
 
-            Preview Voice
+          <mat-icon>play_arrow</mat-icon>
 
           }
 
-        </strong>
+        </button>
 
-        <p>
+        <div class="voice-preview-content">
 
-          Listen to {{ selectedVoiceName() }}
-          at {{ settings.speechRate }}x speed.
+          <strong>
 
-        </p>
+            @if (previewLoading()) {
 
-        <small>
+            Preparing voice preview...
 
-          “Hello! I'm Ish, your personal AI teacher.”
+            } @else if (previewPlaying()) {
 
-        </small>
+            Playing {{ selectedVoiceName() }}
 
-      </div>
+            } @else {
 
-      @if (previewPlaying()) {
+            Preview Voice
 
-        <div
-          class="voice-wave"
-          aria-hidden="true"
-        >
+            }
+
+          </strong>
+
+          <p>
+
+            Listen to {{ selectedVoiceName() }}
+            at {{ settings.speechRate }}x speed.
+
+          </p>
+
+          <small>
+
+            “Hello! I'm Ish, your personal AI teacher.”
+
+          </small>
+
+        </div>
+
+        @if (previewPlaying()) {
+
+        <div class="voice-wave" aria-hidden="true">
 
           <span></span>
           <span></span>
@@ -584,16 +515,13 @@
 
         </div>
 
-      }
+        }
 
-    </div>
+      </div>
 
-    @if (previewError()) {
+      @if (previewError()) {
 
-      <div
-        class="voice-preview-error"
-        role="alert"
-      >
+      <div class="voice-preview-error" role="alert">
 
         <mat-icon>error_outline</mat-icon>
 
@@ -601,239 +529,189 @@
 
       </div>
 
-    }
+      }
 
-  } @else {
+      } @else {
 
-    <div class="voice-language-notice">
+      <div class="voice-language-notice">
 
-      <mat-icon>info_outline</mat-icon>
+        <mat-icon>info_outline</mat-icon>
 
-      <div>
+        <div>
 
-        <strong>
-          Voice customization unavailable
-        </strong>
+          <strong>
+            Voice customization unavailable
+          </strong>
+
+          <p>
+
+            Natural AI voice customization is currently
+            available for English. Your preferred teaching
+            language will still be saved.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      }
+
+    </div>
+
+    <!-- CLASSROOM BEHAVIOR -->
+    <!-- CLASSROOM BEHAVIOR -->
+
+    <div class="preference-section">
+
+      <div class="section-title">
+
+        <h3>Classroom Behavior</h3>
 
         <p>
-
-          Natural AI voice customization is currently
-          available for English. Your preferred teaching
-          language will still be saved.
-
+          Choose your preferred teaching experience.
         </p>
 
       </div>
 
-    </div>
+      <!-- LIVE CAPTIONS -->
 
-  }
+      <div class="toggle-row">
 
-</div>
+        <div class="toggle-copy">
 
-      <!-- CLASSROOM BEHAVIOR -->
-     <!-- CLASSROOM BEHAVIOR -->
+          <strong>Live Captions</strong>
 
-<div class="preference-section">
+          <p>
+            Display subtitles as Ish speaks.
+          </p>
 
-  <div class="section-title">
+        </div>
 
-    <h3>Classroom Behavior</h3>
-
-    <p>
-      Choose your preferred teaching experience.
-    </p>
-
-  </div>
-
-  <!-- LIVE CAPTIONS -->
-
-  <div class="toggle-row">
-
-    <div class="toggle-copy">
-
-      <strong>Live Captions</strong>
-
-      <p>
-        Display subtitles as Ish speaks.
-      </p>
-
-    </div>
-
-    <mat-slide-toggle
-      name="captionsEnabled"
-      class="preference-toggle"
-
-      aria-label="Enable live captions"
-
-      [(ngModel)]="settings.captionsEnabled"
-
-      [disabled]="saving()"
-
-      (ngModelChange)="onPreferenceChanged()"
-    />
-
-  </div>
-
-  <!-- AUTO ADVANCE -->
-
-  <div class="toggle-row">
-
-    <div class="toggle-copy">
-
-      <strong>Auto-Advance Lessons</strong>
-
-      <p>
-        Automatically continue to the next teaching step.
-      </p>
-
-    </div>
-
-    <mat-slide-toggle
-      name="autoAdvance"
-      class="preference-toggle"
-
-      aria-label="Enable auto-advance"
-
-      [(ngModel)]="settings.autoAdvance"
-
-      [disabled]="saving()"
-
-      (ngModelChange)="onPreferenceChanged()"
-    />
-
-  </div>
-
-  <!-- CODE EXAMPLES -->
-
-  <div class="toggle-row">
-
-    <div class="toggle-copy">
-
-      <strong>Code Examples</strong>
-
-      <p>
-        Include code examples in programming lessons.
-      </p>
-
-    </div>
-
-    <mat-slide-toggle
-      name="codeExamplesEnabled"
-      class="preference-toggle"
-
-      aria-label="Enable code examples"
-
-      [(ngModel)]="settings.codeExamplesEnabled"
-
-      [disabled]="saving()"
-
-      (ngModelChange)="onPreferenceChanged()"
-    />
-
-  </div>
-
-  <!-- KNOWLEDGE CHECK FREQUENCY -->
-
-  <div class="knowledge-preference">
-
-    <div class="knowledge-preference-heading">
-
-      <div class="knowledge-preference-icon">
-
-        <mat-icon>psychology</mat-icon>
+        <mat-slide-toggle name="captionsEnabled" class="preference-toggle" aria-label="Enable live captions"
+          [(ngModel)]="settings.captionsEnabled" [disabled]="saving()" (ngModelChange)="onPreferenceChanged()" />
 
       </div>
 
-      <div>
+      <!-- AUTO ADVANCE -->
 
-        <strong>Knowledge Checks</strong>
+      <div class="toggle-row">
 
-        <p>
-          Check your understanding while learning.
-        </p>
+        <div class="toggle-copy">
+
+          <strong>Auto-Advance Lessons</strong>
+
+          <p>
+            Automatically continue to the next teaching step.
+          </p>
+
+        </div>
+
+        <mat-slide-toggle name="autoAdvance" class="preference-toggle" aria-label="Enable auto-advance"
+          [(ngModel)]="settings.autoAdvance" [disabled]="saving()" (ngModelChange)="onPreferenceChanged()" />
+
+      </div>
+
+      <!-- CODE EXAMPLES -->
+
+      <div class="toggle-row">
+
+        <div class="toggle-copy">
+
+          <strong>Code Examples</strong>
+
+          <p>
+            Include code examples in programming lessons.
+          </p>
+
+        </div>
+
+        <mat-slide-toggle name="codeExamplesEnabled" class="preference-toggle" aria-label="Enable code examples"
+          [(ngModel)]="settings.codeExamplesEnabled" [disabled]="saving()" (ngModelChange)="onPreferenceChanged()" />
+
+      </div>
+
+      <!-- KNOWLEDGE CHECK FREQUENCY -->
+
+      <div class="knowledge-preference">
+
+        <div class="knowledge-preference-heading">
+
+          <div class="knowledge-preference-icon">
+
+            <mat-icon>psychology</mat-icon>
+
+          </div>
+
+          <div>
+
+            <strong>Knowledge Checks</strong>
+
+            <p>
+              Check your understanding while learning.
+            </p>
+
+          </div>
+
+        </div>
+
+        <mat-form-field appearance="outline" class="preference-select-field" subscriptSizing="dynamic">
+
+          <mat-select name="knowledgeCheckMode" aria-label="Knowledge check frequency"
+            panelClass="ai-preference-select-panel" [ngModel]="settings.knowledgeCheckMode" [disabled]="saving()"
+            (ngModelChange)="selectKnowledgeCheckMode($event)">
+
+            @for (
+            mode of knowledgeCheckModes;
+            track mode.value
+            ) {
+
+            <mat-option [value]="mode.value">
+
+              {{ mode.label }}
+
+            </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <div class="knowledge-preference-description">
+
+          <mat-icon>info_outline</mat-icon>
+
+          <span>
+
+            {{ knowledgeCheckDescription() }}
+
+          </span>
+
+        </div>
 
       </div>
 
     </div>
 
-    <mat-form-field
-      appearance="outline"
-      class="preference-select-field"
-      subscriptSizing="dynamic"
-    >
-
-      <mat-select
-        name="knowledgeCheckMode"
-        aria-label="Knowledge check frequency"
-        panelClass="ai-preference-select-panel"
-
-        [ngModel]="settings.knowledgeCheckMode"
-
-        [disabled]="saving()"
-
-        (ngModelChange)="selectKnowledgeCheckMode($event)"
-      >
-
-        @for (
-          mode of knowledgeCheckModes;
-          track mode.value
-        ) {
-
-          <mat-option [value]="mode.value">
-
-            {{ mode.label }}
-
-          </mat-option>
-
-        }
-
-      </mat-select>
-
-    </mat-form-field>
-
-    <div class="knowledge-preference-description">
-
-      <mat-icon>info_outline</mat-icon>
-
-      <span>
-
-        {{ knowledgeCheckDescription() }}
-
-      </span>
-
-    </div>
-
-  </div>
-
-</div>
-
-      <div class="form-actions">
-        <button
-          type="submit"
-          class="primary-button"
-          [disabled]="saving() || aiForm.invalid"
-        >
-          <span class="material-icons">save</span>
-          {{ saving() ? 'Saving...' : 'Save AI Preferences' }}
-        </button>
-      </div>
-
-    </form>
-
-  } @else {
-
-    <div class="loading-state">
-      <p>AI preferences are unavailable.</p>
-
-      <button
-        type="button"
-        class="secondary-button"
-        (click)="load()"
-      >
-        Try Again
+    <div class="form-actions">
+      <button type="submit" class="primary-button" [disabled]="saving() || aiForm.invalid">
+        <span class="material-icons">save</span>
+        {{ saving() ? 'Saving...' : 'Save AI Preferences' }}
       </button>
     </div>
+
+  </form>
+
+  } @else {
+
+  <div class="loading-state">
+    <p>AI preferences are unavailable.</p>
+
+    <button type="button" class="secondary-button" (click)="load()">
+      Try Again
+    </button>
+  </div>
 
   }
 

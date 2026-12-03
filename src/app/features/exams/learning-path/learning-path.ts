@@ -1,93 +1,60 @@
-
-import {
-  Component,
-  computed,
-  inject,
-  OnInit,
-  signal
-} from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import {
-  firstValueFrom
-} from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 
-import {
-  RouterLink
-} from '@angular/router';
+import { RouterLink } from '@angular/router';
 
-import {
-  LessonService
-} from '../../../core/services/lesson';
+import { LessonService } from '../../../core/services/lesson';
 
-import {
-  LearningPathService
-} from '../../../core/services/learning-path';
+import { LearningPathService } from '../../../core/services/learning-path';
 
-import {
-  CustomLearningPathService
-} from '../../../core/services/custom-learning-path';
+import { CustomLearningPathService } from '../../../core/services/custom-learning-path';
 
 @Component({
   selector: 'app-learning-path',
   standalone: true,
   imports: [RouterLink, MatIconModule],
   templateUrl: './learning-path.html',
-  styleUrl: './learning-path.scss'
+  styleUrl: './learning-path.scss',
 })
 export class LearningPath implements OnInit {
-
   // =====================================
   // SERVICES
   // =====================================
 
-  readonly learningPathService = inject(
-    LearningPathService
-  );
+  readonly learningPathService = inject(LearningPathService);
 
-  readonly customCourseService = inject(
-    CustomLearningPathService
-  );
+  readonly customCourseService = inject(CustomLearningPathService);
 
-  private readonly lessonService = inject(
-    LessonService
-  );
+  private readonly lessonService = inject(LessonService);
 
   // =====================================
   // AI RECOMMENDED REVISION PATH
   // =====================================
 
-  readonly steps =
-    this.learningPathService.steps;
+  readonly steps = this.learningPathService.steps;
 
-  readonly completedCount =
-    this.learningPathService.completedCount;
+  readonly completedCount = this.learningPathService.completedCount;
 
-  readonly progressPercentage =
-    this.learningPathService.progressPercentage;
+  readonly progressPercentage = this.learningPathService.progressPercentage;
 
-  readonly totalSteps = computed(
-    () => this.steps().length
-  );
+  readonly totalSteps = computed(() => this.steps().length);
 
   // =====================================
   // STUDENT-CREATED LEARNING PATHS
   // =====================================
 
-  readonly createdCourses =
-    this.customCourseService.courses;
+  readonly createdCourses = this.customCourseService.courses;
 
   // =====================================
   // ACTUAL COURSE PROGRESS
   // =====================================
 
-  readonly totalCourseLessons =
-    this.customCourseService.totalLessons;
+  readonly totalCourseLessons = this.customCourseService.totalLessons;
 
-  readonly completedCourseLessons =
-    this.customCourseService.completedLessons;
+  readonly completedCourseLessons = this.customCourseService.completedLessons;
 
-  readonly courseProgressPercentage =
-    this.customCourseService.overallProgress;
+  readonly courseProgressPercentage = this.customCourseService.overallProgress;
 
   // =====================================
   // INITIAL PAGE LOADING
@@ -110,25 +77,16 @@ export class LearningPath implements OnInit {
     this.initializationError.set('');
 
     const results = await Promise.allSettled([
-      firstValueFrom(
-        this.customCourseService.loadMyCourses()
-      ),
-      this.lessonService.refreshProgress()
+      firstValueFrom(this.customCourseService.loadMyCourses()),
+      this.lessonService.refreshProgress(),
     ]);
 
-    const failures = results.filter(
-      result => result.status === 'rejected'
-    );
+    const failures = results.filter((result) => result.status === 'rejected');
 
     if (failures.length > 0) {
-      console.error(
-        '[LearningPath] Some data could not load:',
-        failures
-      );
+      console.error('[LearningPath] Some data could not load:', failures);
 
-      this.initializationError.set(
-        'Some learning progress data could not be loaded.'
-      );
+      this.initializationError.set('Some learning progress data could not be loaded.');
     }
 
     this.initializing.set(false);

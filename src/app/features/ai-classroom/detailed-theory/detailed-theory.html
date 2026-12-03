@@ -1,9 +1,4 @@
-
-<section
-  class="theory-panel"
-  [class.expanded]="expanded()"
-  aria-label="Detailed theory"
->
+<section class="theory-panel" [class.expanded]="expanded()" aria-label="Detailed theory">
 
   <!-- PANEL HEADER -->
 
@@ -22,23 +17,15 @@
 
     <div class="header-actions">
 
-      <button
-        type="button"
-        (click)="expanded.set(!expanded())"
-        [attr.aria-label]="
+      <button type="button" (click)="expanded.set(!expanded())" [attr.aria-label]="
           expanded() ? 'Restore panel' : 'Expand panel'
-        "
-      >
+        ">
         <mat-icon>
           {{ expanded() ? 'fullscreen_exit' : 'fullscreen' }}
         </mat-icon>
       </button>
 
-      <button
-        type="button"
-        (click)="closed.emit()"
-        aria-label="Close detailed theory"
-      >
+      <button type="button" (click)="closed.emit()" aria-label="Close detailed theory">
         <mat-icon>close</mat-icon>
       </button>
 
@@ -46,10 +33,10 @@
 
   </header>
   <!-- ============================================= -->
-<!-- ORIGINAL CLASSROOM CHECKPOINT                 -->
-<!-- ============================================= -->
+  <!-- ORIGINAL CLASSROOM CHECKPOINT                 -->
+  <!-- ============================================= -->
 
-@if (classroomInterrupted()) {
+  @if (classroomInterrupted()) {
 
   <div class="classroom-interruption-banner">
 
@@ -70,37 +57,37 @@
 
   </div>
 
-}
+  }
 
   <!-- LOADING AND GENERATION STATE -->
 
   @if (
-    state() === 'loading' ||
-    state() === 'generating' ||
-    state() === 'idle'
+  state() === 'loading' ||
+  state() === 'generating' ||
+  state() === 'idle'
   ) {
 
-    <div class="state-panel" role="status">
+  <div class="state-panel" role="status">
 
-      <span class="spinner"></span>
+    <span class="spinner"></span>
 
-      <h3>
-        {{
-          state() === 'generating'
-            ? 'Ish is preparing your theory'
-            : 'Loading detailed theory'
-        }}
-      </h3>
+    <h3>
+      {{
+      state() === 'generating'
+      ? 'Ish is preparing your theory'
+      : 'Loading detailed theory'
+      }}
+    </h3>
 
-      <p>
-        {{
-          state() === 'generating'
-            ? 'Creating explanations, examples and practice questions. This may take a moment.'
-            : 'Checking your saved learning material.'
-        }}
-      </p>
+    <p>
+      {{
+      state() === 'generating'
+      ? 'Creating explanations, examples and practice questions. This may take a moment.'
+      : 'Checking your saved learning material.'
+      }}
+    </p>
 
-    </div>
+  </div>
 
   }
 
@@ -108,23 +95,19 @@
 
   @else if (state() === 'error') {
 
-    <div class="state-panel" role="alert">
+  <div class="state-panel" role="alert">
 
-      <mat-icon>error_outline</mat-icon>
+    <mat-icon>error_outline</mat-icon>
 
-      <h3>Unable to load theory</h3>
+    <h3>Unable to load theory</h3>
 
-      <p>{{ errorMessage() }}</p>
+    <p>{{ errorMessage() }}</p>
 
-      <button
-        class="primary"
-        type="button"
-        (click)="retry()"
-      >
-        Try again
-      </button>
+    <button class="primary" type="button" (click)="retry()">
+      Try again
+    </button>
 
-    </div>
+  </div>
 
   }
 
@@ -132,170 +115,140 @@
 
   @else if (response(); as result) {
 
-    <!-- LESSON HEADING -->
+  <!-- LESSON HEADING -->
 
-    <div class="lesson-heading">
+  <div class="lesson-heading">
 
-      <h3>{{ result.title }}</h3>
+    <h3>{{ result.title }}</h3>
 
-      <div class="metadata">
+    <div class="metadata">
 
-        <span>
-          <mat-icon>schedule</mat-icon>
-          {{ readingMinutes() }} min read (est.)
-        </span>
+      <span>
+        <mat-icon>schedule</mat-icon>
+        {{ readingMinutes() }} min read (est.)
+      </span>
 
-        <span>
-          <mat-icon>check_circle_outline</mat-icon>
+      <span>
+        <mat-icon>check_circle_outline</mat-icon>
 
-          {{ result.cached ? 'Saved theory' : 'New theory' }}
-        </span>
-
-      </div>
+        {{ result.cached ? 'Saved theory' : 'New theory' }}
+      </span>
 
     </div>
 
-    <!-- NAVIGATION TABS -->
+  </div>
 
-    <nav
-      class="tabs"
-      aria-label="Theory sections"
-    >
+  <!-- NAVIGATION TABS -->
 
-      @for (item of tabs; track item.id) {
+  <nav class="tabs" aria-label="Theory sections">
 
-        <button
-          type="button"
-          [class.active]="tab() === item.id"
-          [attr.aria-pressed]="tab() === item.id"
-          (click)="tab.set(item.id)"
-        >
+    @for (item of tabs; track item.id) {
 
-          <mat-icon>{{ item.icon }}</mat-icon>
+    <button type="button" [class.active]="tab() === item.id" [attr.aria-pressed]="tab() === item.id"
+      (click)="selectTab(item.id)">
 
-          {{ item.label }}
+      <mat-icon>{{ item.icon }}</mat-icon>
 
-        </button>
+      {{ item.label }}
 
-      }
+    </button>
 
-    </nav>
+    }
 
-    <!-- SCROLLABLE READING AREA -->
+  </nav>
 
-    <div class="reading-area">
-      <!-- ============================================= -->
-<!-- INTERACTIVE THEORY TEACHER                    -->
-<!-- ============================================= -->
+  <!-- SCROLLABLE READING AREA -->
 
-@if (hasTeachingContent()) {
+  <div class="reading-area" #readingArea>
 
-  <section
-    class="theory-teaching-card"
-    aria-label="Interactive theory teaching"
-  >
+    @if (hasTeachingContent()) {
 
-    <!-- TEACHER IDENTITY -->
+    <section class="theory-teaching-card" aria-label="Interactive theory teaching">
 
-    <div class="theory-teacher-header">
+      <!-- TEACHER IDENTITY -->
 
-      <div
-        class="theory-teacher-avatar"
-        [class.is-speaking]="
+      <div class="theory-teacher-header">
+
+        <div class="theory-teacher-avatar" [class.is-speaking]="
           playbackState() === 'teaching'
-        "
-      >
+        ">
 
-        <mat-icon>school</mat-icon>
+          <mat-icon>school</mat-icon>
 
-      </div>
+        </div>
 
-      <div class="theory-teacher-identity">
+        <div class="theory-teacher-identity">
 
-        <h4>Learn with Ish</h4>
+          <h4>Learn with Ish</h4>
 
-        <span>
-          Your personal AI teacher
-        </span>
+          <span>
+            Your personal AI teacher
+          </span>
 
-      </div>
+        </div>
 
-      <div
-        class="theory-playback-status"
-        [class.is-teaching]="
+        <div class="theory-playback-status" [class.is-teaching]="
           playbackState() === 'teaching'
-        "
-        [class.is-paused]="
+        " [class.is-paused]="
           playbackState() === 'paused'
-        "
-        [class.is-completed]="
+        " [class.is-completed]="
           playbackState() === 'completed'
-        "
-      >
+        ">
 
-        <mat-icon>
-          {{ theoryPlaybackIcon() }}
-        </mat-icon>
+          <mat-icon>
+            {{ theoryPlaybackIcon() }}
+          </mat-icon>
 
-        <span>
-          {{ theoryPlaybackLabel() }}
-        </span>
+          <span>
+            {{ theoryPlaybackLabel() }}
+          </span>
 
-      </div>
-
-    </div>
-
-    <!-- PROGRESS -->
-
-    <div class="theory-teaching-progress">
-
-      <div class="theory-progress-label">
-
-        <span>
-          Explanation progress
-        </span>
-
-        <strong>
-          {{ theorySentencePosition() }}
-          /
-          {{ totalTeachingSentences() }}
-        </strong>
+        </div>
 
       </div>
 
-      <div
-        class="theory-progress-track"
-        role="progressbar"
-        aria-label="Theory explanation progress"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        [attr.aria-valuenow]="
+      <!-- PROGRESS -->
+
+      <div class="theory-teaching-progress">
+
+        <div class="theory-progress-label">
+
+          <span>
+            Explanation progress
+          </span>
+
+          <strong>
+            {{ theorySentencePosition() }}
+            /
+            {{ totalTeachingSentences() }}
+          </strong>
+
+        </div>
+
+        <div class="theory-progress-track" role="progressbar" aria-label="Theory explanation progress" aria-valuemin="0"
+          aria-valuemax="100" [attr.aria-valuenow]="
           theoryTeachingProgress()
-        "
-      >
+        ">
 
-        <div
-          class="theory-progress-fill"
-          [style.width.%]="
+          <div class="theory-progress-fill" [style.width.%]="
             theoryTeachingProgress()
-          "
-        ></div>
+          "></div>
+
+        </div>
 
       </div>
 
-    </div>
+      <!-- LIVE CAPTIONS -->
 
-    <!-- LIVE CAPTIONS -->
+      <div class="theory-caption-panel">
 
-    <div class="theory-caption-panel">
+        <div class="theory-caption-heading">
 
-      <div class="theory-caption-heading">
+          <mat-icon>subtitles</mat-icon>
 
-        <mat-icon>subtitles</mat-icon>
+          <span>Teaching captions</span>
 
-        <span>Teaching captions</span>
-
-        @if (playbackState() === 'teaching') {
+          @if (playbackState() === 'teaching') {
 
           <div class="theory-audio-wave">
 
@@ -307,13 +260,13 @@
 
           </div>
 
-        }
+          }
 
-      </div>
+        </div>
 
-      <div class="theory-caption-content">
+        <div class="theory-caption-content">
 
-        @if (playbackState() === 'completed') {
+          @if (playbackState() === 'completed') {
 
           <div class="theory-completed-message">
 
@@ -332,7 +285,7 @@
 
           </div>
 
-        } @else if (currentTeachingSentence()) {
+          } @else if (currentTeachingSentence()) {
 
           <p class="active-theory-sentence">
 
@@ -340,7 +293,7 @@
 
           </p>
 
-        } @else if (playbackState() === 'loading') {
+          } @else if (playbackState() === 'loading') {
 
           <p class="theory-caption-placeholder">
 
@@ -348,7 +301,7 @@
 
           </p>
 
-        } @else {
+          } @else {
 
           <p class="theory-caption-placeholder">
 
@@ -357,20 +310,17 @@
 
           </p>
 
-        }
+          }
+
+        </div>
 
       </div>
 
-    </div>
+      <!-- PLAYBACK ERROR -->
 
-    <!-- PLAYBACK ERROR -->
+      @if (playbackError()) {
 
-    @if (playbackError()) {
-
-      <div
-        class="theory-playback-error"
-        role="alert"
-      >
+      <div class="theory-playback-error" role="alert">
 
         <mat-icon>error_outline</mat-icon>
 
@@ -378,130 +328,95 @@
 
       </div>
 
-    }
+      }
 
-    <!-- PLAYBACK CONTROLS -->
+      <!-- PLAYBACK CONTROLS -->
 
-    <div class="theory-playback-controls">
+      <div class="theory-playback-controls">
 
-      @switch (playbackState()) {
+        @switch (playbackState()) {
 
         @case ('loading') {
 
-          <button
-            type="button"
-            class="secondary"
-            [disabled]="!teachingEnabled()"
-            (click)="pauseTeaching()"
-          >
+        <button type="button" class="secondary" [disabled]="!teachingEnabled()" (click)="pauseTeaching()">
 
-            <mat-icon>pause</mat-icon>
+          <mat-icon>pause</mat-icon>
 
-            Pause
+          Pause
 
-          </button>
+        </button>
 
         }
 
         @case ('teaching') {
 
-          <button
-            type="button"
-            class="primary"
-            [disabled]="!teachingEnabled()"
-            (click)="pauseTeaching()"
-          >
+        <button type="button" class="primary" [disabled]="!teachingEnabled()" (click)="pauseTeaching()">
 
-            <mat-icon>pause</mat-icon>
+          <mat-icon>pause</mat-icon>
 
-            Pause
+          Pause
 
-          </button>
+        </button>
 
         }
 
         @case ('paused') {
 
-          <button
-            type="button"
-            class="primary"
-            [disabled]="!teachingEnabled()"
-            (click)="resumeTeaching()"
-          >
+        <button type="button" class="primary" [disabled]="!teachingEnabled()" (click)="resumeTeaching()">
 
-            <mat-icon>play_arrow</mat-icon>
+          <mat-icon>play_arrow</mat-icon>
 
-            Resume
+          Resume
 
-          </button>
+        </button>
 
         }
 
         @case ('completed') {
 
-          <button
-            type="button"
-            class="primary"
-            [disabled]="!canStartTeaching()"
-            (click)="teach()"
-          >
+        <button type="button" class="primary" [disabled]="!canStartTeaching()" (click)="teach()">
 
-            <mat-icon>replay</mat-icon>
+          <mat-icon>replay</mat-icon>
 
-            Teach Again
+          Teach Again
 
-          </button>
+        </button>
 
         }
 
         @case ('error') {
 
-          <button
-            type="button"
-            class="primary"
-            [disabled]="!canStartTeaching()"
-            (click)="teach()"
-          >
+        <button type="button" class="primary" [disabled]="!canStartTeaching()" (click)="teach()">
 
-            <mat-icon>refresh</mat-icon>
+          <mat-icon>refresh</mat-icon>
 
-            Try Again
+          Try Again
 
-          </button>
+        </button>
 
         }
 
         @default {
 
-          <button
-            type="button"
-            class="primary"
-            [disabled]="!canStartTeaching()"
-            (click)="teach()"
-          >
+        <button type="button" class="primary" [disabled]="!canStartTeaching()" (click)="teach()">
 
-            <mat-icon>play_arrow</mat-icon>
+          <mat-icon>play_arrow</mat-icon>
 
-            Teach Me This
+          Teach Me This
 
-          </button>
+        </button>
 
         }
 
-      }
+        }
 
-      @if (
+        @if (
         playbackState() === 'loading' ||
         playbackState() === 'teaching' ||
         playbackState() === 'paused'
-      ) {
+        ) {
 
-        <button
-          type="button"
-          class="secondary"
-          [disabled]="!teachingEnabled()"
-          (click)="restartTeaching()"
-        >
+        <button type="button" class="secondary" [disabled]="!teachingEnabled()" (click)="restartTeaching()">
 
           <mat-icon>restart_alt</mat-icon>
 
@@ -509,11 +424,7 @@
 
         </button>
 
-        <button
-          type="button"
-          class="secondary"
-          (click)="stopTeaching()"
-        >
+        <button type="button" class="secondary" (click)="stopTeaching()">
 
           <mat-icon>stop</mat-icon>
 
@@ -521,11 +432,11 @@
 
         </button>
 
-      }
+        }
 
-    </div>
+      </div>
 
-    @if (!teachingEnabled()) {
+      @if (!teachingEnabled()) {
 
       <div class="theory-teaching-unavailable">
 
@@ -535,244 +446,234 @@
 
       </div>
 
+      }
+
+    </section>
+
     }
-
-  </section>
-
-}
+    <div class="theory-tab-content" #tabContent>
 
       @switch (tab()) {
 
-        <!-- ========================================= -->
-        <!-- THEORY TAB                                -->
-        <!-- ========================================= -->
+      @case ('theory') {
 
-        @case ('theory') {
+      <article>
 
-          <article>
+        <h4>Introduction</h4>
 
-            <h4>Introduction</h4>
+        <app-markdown-renderer [content]="result.content.introduction"></app-markdown-renderer>
 
-            <p>{{ result.content.introduction }}</p>
+      </article>
 
-          </article>
+      <article>
 
-          <article>
+        <h4>Conceptual understanding</h4>
 
-            <h4>Conceptual understanding</h4>
+        <app-markdown-renderer [content]="result.content.theory"></app-markdown-renderer>
 
-            <p>{{ result.content.theory }}</p>
+      </article>
 
-          </article>
+      <article>
 
-          <article>
+        <h4>Why it matters</h4>
 
-            <h4>Why it matters</h4>
+        <app-markdown-renderer [content]="result.content.whyItMatters"></app-markdown-renderer>
 
-            <p>{{ result.content.whyItMatters }}</p>
+      </article>
 
-          </article>
+      <article>
 
-          <article>
+        <h4>How it works</h4>
 
-            <h4>How it works</h4>
+        <app-markdown-renderer [content]="result.content.howItWorks"></app-markdown-renderer>
 
-            <p>{{ result.content.howItWorks }}</p>
+      </article>
 
-          </article>
+      <article class="analogy">
 
-          <article class="analogy">
+        <h4>
+          <mat-icon>lightbulb</mat-icon>
+          Real-world analogy
+        </h4>
 
-            <h4>
-              <mat-icon>lightbulb</mat-icon>
-              Real-world analogy
-            </h4>
+        <app-markdown-renderer [content]="result.content.realWorldAnalogy"></app-markdown-renderer>
 
-            <p>{{ result.content.realWorldAnalogy }}</p>
-
-          </article>
-
-        }
-
-        <!-- ========================================= -->
-        <!-- EXAMPLES TAB                              -->
-        <!-- ========================================= -->
-
-        @case ('examples') {
-
-          @for (
-            example of result.content.examples;
-            track $index
-          ) {
-
-            <article>
-
-              <span class="eyebrow">
-                EXAMPLE {{ $index + 1 }}
-              </span>
-
-              <h4>{{ example.title }}</h4>
-
-              <p>{{ example.explanation }}</p>
-
-              <!-- OPTIONAL CODE EXAMPLE -->
-
-              @if (example.code; as code) {
-
-                <div class="code-block">
-
-                  <div class="code-header">
-
-                    <span>
-                      {{ example.language || 'Code' }}
-                    </span>
-
-                    <button
-                      type="button"
-                      (click)="copyCode(code)"
-                    >
-
-                      <mat-icon>content_copy</mat-icon>
-
-                      Copy
-
-                    </button>
-
-                  </div>
-
-                  <pre><code>{{ code }}</code></pre>
-
-                </div>
-
-              }
-
-            </article>
-
-          } @empty {
-
-            <p>No examples available for this step.</p>
-
-          }
-
-          <p role="status">{{ copyMessage() }}</p>
-
-        }
-
-        <!-- ========================================= -->
-        <!-- PRACTICE TAB                              -->
-        <!-- ========================================= -->
-
-        @case ('practice') {
-
-          @for (
-            question of result.content.practiceQuestions;
-            track $index
-          ) {
-
-            <article>
-
-              <span class="eyebrow">
-                QUESTION {{ $index + 1 }}
-              </span>
-
-              <h4>{{ question.question }}</h4>
-
-              <button
-                type="button"
-                class="secondary"
-                [attr.aria-expanded]="
-                  revealed().includes($index)
-                "
-                (click)="toggleAnswer($index)"
-              >
-
-                {{
-                  revealed().includes($index)
-                    ? 'Hide answer'
-                    : 'Reveal answer'
-                }}
-
-              </button>
-
-              @if (revealed().includes($index)) {
-
-                <p class="answer">
-                  {{ question.answer }}
-                </p>
-
-              }
-
-            </article>
-
-          } @empty {
-
-            <p>No practice questions available.</p>
-
-          }
-
-        }
-
-        <!-- ========================================= -->
-        <!-- SUMMARY TAB                               -->
-        <!-- ========================================= -->
-
-        @case ('summary') {
-
-          <!-- KEY TAKEAWAYS -->
-
-          <article>
-
-            <h4>Key takeaways</h4>
-
-            <ul>
-
-              @for (
-                item of result.content.keyTakeaways;
-                track $index
-              ) {
-
-                <li>{{ item }}</li>
-
-              }
-
-            </ul>
-
-          </article>
-
-          <!-- COMMON MISTAKES -->
-
-          <article class="mistakes">
-
-            <h4>Common mistakes</h4>
-
-            <ul>
-
-              @for (
-                item of result.content.commonMistakes;
-                track $index
-              ) {
-
-                <li>{{ item }}</li>
-
-              }
-
-            </ul>
-
-          </article>
-
-        }
+      </article>
 
       }
 
+      <!-- ========================================= -->
+      <!-- EXAMPLES TAB                              -->
+      <!-- ========================================= -->
+
+      @case ('examples') {
+
+      @for (
+      example of result.content.examples;
+      track $index
+      ) {
+
+      <article>
+
+        <span class="eyebrow">
+          EXAMPLE {{ $index + 1 }}
+        </span>
+
+        <h4>{{ example.title }}</h4>
+
+        <app-markdown-renderer [content]="example.explanation"></app-markdown-renderer>
+
+        <!-- OPTIONAL CODE EXAMPLE -->
+
+        @if (example.code; as code) {
+
+        <div class="code-block">
+
+          <div class="code-header">
+
+            <span>
+              {{ example.language || 'Code' }}
+            </span>
+
+            <button type="button" (click)="copyCode(code)">
+
+              <mat-icon>content_copy</mat-icon>
+
+              Copy
+
+            </button>
+
+          </div>
+
+          <pre><code>{{ code }}</code></pre>
+
+        </div>
+
+        }
+
+      </article>
+
+      } @empty {
+
+      <p>No examples available for this step.</p>
+
+      }
+
+      <p role="status">{{ copyMessage() }}</p>
+
+      }
+
+      <!-- ========================================= -->
+      <!-- PRACTICE TAB                              -->
+      <!-- ========================================= -->
+
+      @case ('practice') {
+
+      @for (
+      question of result.content.practiceQuestions;
+      track $index
+      ) {
+
+      <article>
+
+        <span class="eyebrow">
+          QUESTION {{ $index + 1 }}
+        </span>
+
+        <h4>{{ question.question }}</h4>
+
+        <button type="button" class="secondary" [attr.aria-expanded]="
+                  revealed().includes($index)
+                " (click)="toggleAnswer($index)">
+
+          {{
+          revealed().includes($index)
+          ? 'Hide answer'
+          : 'Reveal answer'
+          }}
+
+        </button>
+
+        @if (revealed().includes($index)) {
+
+        <p class="answer">
+          {{ question.answer }}
+        </p>
+
+        }
+
+      </article>
+
+      } @empty {
+
+      <p>No practice questions available.</p>
+
+      }
+
+      }
+
+      <!-- ========================================= -->
+      <!-- SUMMARY TAB                               -->
+      <!-- ========================================= -->
+
+      @case ('summary') {
+
+      <!-- KEY TAKEAWAYS -->
+
+      <article>
+
+        <h4>Key takeaways</h4>
+
+        <ul>
+
+          @for (
+          item of result.content.keyTakeaways;
+          track $index
+          ) {
+
+          <li>{{ item }}</li>
+
+          }
+
+        </ul>
+
+      </article>
+
+      <!-- COMMON MISTAKES -->
+
+      <article class="mistakes">
+
+        <h4>Common mistakes</h4>
+
+        <ul>
+
+          @for (
+          item of result.content.commonMistakes;
+          track $index
+          ) {
+
+          <li>{{ item }}</li>
+
+          }
+
+        </ul>
+
+      </article>
+
+      }
+
+      }
     </div>
 
-    <!-- ============================================= -->
-    <!-- FOOTER ACTIONS                                -->
-    <!-- ============================================= -->
+  </div>
 
-<!-- FOOTER ACTIONS -->
+  <!-- ============================================= -->
+  <!-- FOOTER ACTIONS                                -->
+  <!-- ============================================= -->
 
-@if (saveSuccess()) {
+  <!-- FOOTER ACTIONS -->
+
+  @if (saveSuccess()) {
 
   <div class="theory-save-success" role="status">
 
@@ -782,9 +683,9 @@
 
   </div>
 
-}
+  }
 
-@if (saveError()) {
+  @if (saveError()) {
 
   <div class="theory-save-error" role="alert">
 
@@ -794,38 +695,29 @@
 
   </div>
 
-}
+  }
 
-<footer class="theory-footer">
+  <footer class="theory-footer">
 
-  <button
-    type="button"
-    class="secondary"
-    [disabled]="saving()"
-    (click)="save()"
-  >
+    <button type="button" class="secondary" [disabled]="saving()" (click)="save()">
 
-    <mat-icon>
-      {{ saving() ? 'hourglass_top' : 'bookmark_add' }}
-    </mat-icon>
+      <mat-icon>
+        {{ saving() ? 'hourglass_top' : 'bookmark_add' }}
+      </mat-icon>
 
-    {{ saving() ? 'Saving...' : 'Save to Notes' }}
+      {{ saving() ? 'Saving...' : 'Save to Notes' }}
 
-  </button>
+    </button>
 
-  <button
-    type="button"
-    class="primary return-classroom-button"
-    (click)="closed.emit()"
-  >
+    <button type="button" class="primary return-classroom-button" (click)="closed.emit()">
 
-    <mat-icon>arrow_back</mat-icon>
+      <mat-icon>arrow_back</mat-icon>
 
-    Return to Classroom
+      Return to Classroom
 
-  </button>
+    </button>
 
-</footer>
+  </footer>
 
   }
 

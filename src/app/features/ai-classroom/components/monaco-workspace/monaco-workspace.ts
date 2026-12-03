@@ -6,36 +6,25 @@ import {
   effect,
   input,
   output,
-  viewChild
+  viewChild,
 } from '@angular/core';
 
 import * as monaco from 'monaco-editor';
 
-export type CodeLanguage =
-  | 'java'
-  | 'python'
-  | 'javascript'
-  | 'typescript'
-  | 'sql'
-  | 'plaintext';
+export type CodeLanguage = 'java' | 'python' | 'javascript' | 'typescript' | 'sql' | 'plaintext';
 
 @Component({
   selector: 'app-monaco-workspace',
   standalone: true,
   templateUrl: './monaco-workspace.html',
-  styleUrl: './monaco-workspace.scss'
+  styleUrl: './monaco-workspace.scss',
 })
-export class MonacoWorkspace
-  implements AfterViewInit, OnDestroy {
-
+export class MonacoWorkspace implements AfterViewInit, OnDestroy {
   // ==================================================
   // EDITOR HOST
   // ==================================================
 
-  private readonly editorHost =
-    viewChild.required<ElementRef<HTMLDivElement>>(
-      'editorHost'
-    );
+  private readonly editorHost = viewChild.required<ElementRef<HTMLDivElement>>('editorHost');
 
   // ==================================================
   // PUBLIC INPUTS
@@ -47,8 +36,7 @@ export class MonacoWorkspace
 
   readonly editable = input<boolean>(false);
 
-  readonly highlightedLine =
-    input<number | null>(null);
+  readonly highlightedLine = input<number | null>(null);
 
   // ==================================================
   // PUBLIC OUTPUTS
@@ -60,20 +48,15 @@ export class MonacoWorkspace
   // MONACO RESOURCES
   // ==================================================
 
-  private editor:
-    monaco.editor.IStandaloneCodeEditor | null = null;
+  private editor: monaco.editor.IStandaloneCodeEditor | null = null;
 
-  private model:
-    monaco.editor.ITextModel | null = null;
+  private model: monaco.editor.ITextModel | null = null;
 
-  private decorations:
-    monaco.editor.IEditorDecorationsCollection | null = null;
+  private decorations: monaco.editor.IEditorDecorationsCollection | null = null;
 
-  private contentChangeListener:
-    monaco.IDisposable | null = null;
+  private contentChangeListener: monaco.IDisposable | null = null;
 
-  private resizeObserver:
-    ResizeObserver | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   // ==================================================
   // INTERNAL STATE
@@ -92,68 +75,49 @@ export class MonacoWorkspace
   // ==================================================
 
   constructor() {
-
     // Synchronize external code updates.
     effect(() => {
-
       const nextCode = this.code();
 
       const editable = this.editable();
 
-      this.updateEditorCode(
-        nextCode,
-        editable
-      );
+      this.updateEditorCode(nextCode, editable);
     });
 
     // Synchronize programming language.
     effect(() => {
-
       const language = this.language();
 
       const model = this.model;
 
-      if (
-        model &&
-        !model.isDisposed() &&
-        model.getLanguageId() !== language
-      ) {
-
-        monaco.editor.setModelLanguage(
-          model,
-          language
-        );
+      if (model && !model.isDisposed() && model.getLanguageId() !== language) {
+        monaco.editor.setModelLanguage(model, language);
       }
     });
 
     // Synchronize teaching and practice modes.
     effect(() => {
-
       const editable = this.editable();
 
       this.editor?.updateOptions({
-
         readOnly: !editable,
 
         domReadOnly: !editable,
 
-        renderLineHighlight:
-          editable ? 'all' : 'none',
+        renderLineHighlight: editable ? 'all' : 'none',
 
         quickSuggestions: editable,
 
-        suggestOnTriggerCharacters: editable
+        suggestOnTriggerCharacters: editable,
       });
 
       if (editable) {
-
         this.clearHighlight();
       }
     });
 
     // Synchronize teacher line highlighting.
     effect(() => {
-
       const line = this.highlightedLine();
 
       const editable = this.editable();
@@ -162,9 +126,7 @@ export class MonacoWorkspace
       // progressively typing a new line.
       this.code();
 
-      this.highlightLine(
-        editable ? null : line
-      );
+      this.highlightLine(editable ? null : line);
     });
   }
 
@@ -173,118 +135,99 @@ export class MonacoWorkspace
   // ==================================================
 
   ngAfterViewInit(): void {
-
     if (this.destroyed || this.editor) {
       return;
     }
 
-    const host =
-      this.editorHost().nativeElement;
+    const host = this.editorHost().nativeElement;
 
     // Explicitly create and own the Monaco model.
     // This allows us to dispose it when leaving
     // the workspace.
 
     this.model = monaco.editor.createModel(
-
       this.code(),
 
-      this.language()
+      this.language(),
     );
 
-    this.editor = monaco.editor.create(
-      host,
-      {
-        model: this.model,
+    this.editor = monaco.editor.create(host, {
+      model: this.model,
 
-        theme: 'vs-dark',
+      theme: 'vs-dark',
 
-        automaticLayout: false,
+      automaticLayout: false,
 
-        readOnly: !this.editable(),
+      readOnly: !this.editable(),
 
-        domReadOnly: !this.editable(),
+      domReadOnly: !this.editable(),
 
-        fontSize: 14,
+      fontSize: 14,
 
-        lineHeight: 23,
+      lineHeight: 23,
 
-        minimap: {
-          enabled: false
-        },
+      minimap: {
+        enabled: false,
+      },
 
-        scrollBeyondLastLine: false,
+      scrollBeyondLastLine: false,
 
-        wordWrap: 'on',
+      wordWrap: 'on',
 
-        lineNumbers: 'on',
+      lineNumbers: 'on',
 
-        glyphMargin: true,
+      glyphMargin: true,
 
-        folding: true,
+      folding: true,
 
-        renderLineHighlight:
-          this.editable() ? 'all' : 'none',
+      renderLineHighlight: this.editable() ? 'all' : 'none',
 
-        padding: {
-          top: 16,
-          bottom: 16
-        },
+      padding: {
+        top: 16,
+        bottom: 16,
+      },
 
-        tabSize: 2,
+      tabSize: 2,
 
-        cursorBlinking: 'smooth',
+      cursorBlinking: 'smooth',
 
-        smoothScrolling: true,
+      smoothScrolling: true,
 
-        quickSuggestions: this.editable(),
+      quickSuggestions: this.editable(),
 
-        suggestOnTriggerCharacters:
-          this.editable(),
+      suggestOnTriggerCharacters: this.editable(),
 
-        contextmenu: true,
+      contextmenu: true,
 
-        accessibilitySupport: 'auto',
+      accessibilitySupport: 'auto',
 
-        ariaLabel: this.editable()
-          ? 'Student practice code editor'
-          : 'AI teacher code demonstration'
-      }
-    );
+      ariaLabel: this.editable() ? 'Student practice code editor' : 'AI teacher code demonstration',
+    });
 
     // ================================================
     // TEACHER LINE DECORATIONS
     // ================================================
 
-    this.decorations =
-      this.editor.createDecorationsCollection();
+    this.decorations = this.editor.createDecorationsCollection();
 
     // ================================================
     // STUDENT EDIT LISTENER
     // ================================================
 
-    this.contentChangeListener =
-      this.editor.onDidChangeModelContent(() => {
+    this.contentChangeListener = this.editor.onDidChangeModelContent(() => {
+      if (this.destroyed || this.applyingExternalValue || !this.editable() || !this.editor) {
+        return;
+      }
 
-        if (
-          this.destroyed ||
-          this.applyingExternalValue ||
-          !this.editable() ||
-          !this.editor
-        ) {
-          return;
-        }
+      const nextCode = this.editor.getValue();
 
-        const nextCode =
-          this.editor.getValue();
+      // Avoid emitting unchanged values.
+      if (nextCode === this.code()) {
+        return;
+      }
 
-        // Avoid emitting unchanged values.
-        if (nextCode === this.code()) {
-          return;
-        }
-
-        this.codeChanged.emit(nextCode);
-      });
+      this.codeChanged.emit(nextCode);
+    });
 
     // ================================================
     // RESPONSIVE EDITOR LAYOUT
@@ -296,12 +239,7 @@ export class MonacoWorkspace
     // INITIAL TEACHER HIGHLIGHT
     // ================================================
 
-    this.highlightLine(
-
-      this.editable()
-        ? null
-        : this.highlightedLine()
-    );
+    this.highlightLine(this.editable() ? null : this.highlightedLine());
 
     this.scheduleLayout();
   }
@@ -310,29 +248,17 @@ export class MonacoWorkspace
   // SYNCHRONIZE EXTERNAL CODE
   // ==================================================
 
-  private updateEditorCode(
-    nextCode: string,
-    editable: boolean
-  ): void {
-
+  private updateEditorCode(nextCode: string, editable: boolean): void {
     const editor = this.editor;
 
     const model = this.model;
 
-    if (
-      this.destroyed ||
-      !editor ||
-      !model ||
-      model.isDisposed()
-    ) {
+    if (this.destroyed || !editor || !model || model.isDisposed()) {
       return;
     }
 
     // Normalize line endings to match the model.
-    const normalizedCode = nextCode.replace(
-      /\r\n|\r|\n/g,
-      model.getEOL()
-    );
+    const normalizedCode = nextCode.replace(/\r\n|\r|\n/g, model.getEOL());
 
     const currentCode = model.getValue();
 
@@ -349,9 +275,7 @@ export class MonacoWorkspace
     this.applyingExternalValue = true;
 
     try {
-
       if (editable) {
-
         // ============================================
         // STUDENT PRACTICE EXTERNAL UPDATE
         // ============================================
@@ -366,7 +290,7 @@ export class MonacoWorkspace
 
         editor.setPosition({
           lineNumber: 1,
-          column: 1
+          column: 1,
         });
 
         editor.setScrollTop(0);
@@ -374,49 +298,36 @@ export class MonacoWorkspace
         editor.setScrollLeft(0);
 
         this.clearHighlight();
-
       } else {
-
         // ============================================
         // TEACHER PROGRESSIVE CODE UPDATE
         // ============================================
 
-        if (
-          normalizedCode.startsWith(currentCode)
-        ) {
-
+        if (normalizedCode.startsWith(currentCode)) {
           // Ish is progressively appending code.
 
-          const appendedText =
-            normalizedCode.slice(
-              currentCode.length
-            );
+          const appendedText = normalizedCode.slice(currentCode.length);
 
-          const lastLine =
-            model.getLineCount();
+          const lastLine = model.getLineCount();
 
-          const lastColumn =
-            model.getLineMaxColumn(lastLine);
+          const lastColumn = model.getLineMaxColumn(lastLine);
 
           model.applyEdits([
             {
               range: new monaco.Range(
-
                 lastLine,
 
                 lastColumn,
 
                 lastLine,
 
-                lastColumn
+                lastColumn,
               ),
 
-              text: appendedText
-            }
+              text: appendedText,
+            },
           ]);
-
         } else {
-
           // Teacher restarted, changed steps,
           // or restored a teaching checkpoint.
 
@@ -425,42 +336,26 @@ export class MonacoWorkspace
           this.lastRevealedLine = null;
         }
       }
-
     } finally {
-
       this.applyingExternalValue = false;
     }
 
     // Refresh the highlight after code changes.
-    this.highlightLine(
-
-      editable
-        ? null
-        : this.highlightedLine()
-    );
+    this.highlightLine(editable ? null : this.highlightedLine());
   }
 
   // ==================================================
   // TEACHER LINE HIGHLIGHTING
   // ==================================================
 
-  private highlightLine(
-    line: number | null
-  ): void {
-
+  private highlightLine(line: number | null): void {
     const editor = this.editor;
 
     const model = this.model;
 
     const decorations = this.decorations;
 
-    if (
-      this.destroyed ||
-      !editor ||
-      !model ||
-      model.isDisposed() ||
-      !decorations
-    ) {
+    if (this.destroyed || !editor || !model || model.isDisposed() || !decorations) {
       return;
     }
 
@@ -468,7 +363,6 @@ export class MonacoWorkspace
     // line highlighting.
 
     if (this.editable()) {
-
       this.clearHighlight();
 
       return;
@@ -476,13 +370,7 @@ export class MonacoWorkspace
 
     // Validate the requested line.
 
-    if (
-      line === null ||
-      !Number.isInteger(line) ||
-      line < 1 ||
-      line > model.getLineCount()
-    ) {
-
+    if (line === null || !Number.isInteger(line) || line < 1 || line > model.getLineCount()) {
       this.clearHighlight();
 
       return;
@@ -495,34 +383,29 @@ export class MonacoWorkspace
     decorations.set([
       {
         range: new monaco.Range(
-
           line,
 
           1,
 
           line,
 
-          model.getLineMaxColumn(line)
+          model.getLineMaxColumn(line),
         ),
 
         options: {
-
           isWholeLine: true,
 
           className: 'ai-highlighted-line',
 
-          glyphMarginClassName:
-            'ai-highlight-glyph',
+          glyphMarginClassName: 'ai-highlight-glyph',
 
           overviewRuler: {
-
             color: '#a78bfa',
 
-            position:
-              monaco.editor.OverviewRulerLane.Full
-          }
-        }
-      }
+            position: monaco.editor.OverviewRulerLane.Full,
+          },
+        },
+      },
     ]);
 
     // ================================================
@@ -530,12 +413,10 @@ export class MonacoWorkspace
     // ================================================
 
     if (this.lastRevealedLine !== line) {
-
       editor.revealLineInCenterIfOutsideViewport(
-
         line,
 
-        monaco.editor.ScrollType.Smooth
+        monaco.editor.ScrollType.Smooth,
       );
 
       this.lastRevealedLine = line;
@@ -547,7 +428,6 @@ export class MonacoWorkspace
   // ==================================================
 
   private clearHighlight(): void {
-
     this.decorations?.clear();
 
     this.lastRevealedLine = null;
@@ -558,26 +438,17 @@ export class MonacoWorkspace
   // ==================================================
 
   private initializeResizeObserver(): void {
-
-    if (
-      this.destroyed ||
-      typeof ResizeObserver === 'undefined'
-    ) {
+    if (this.destroyed || typeof ResizeObserver === 'undefined') {
       return;
     }
 
     this.resizeObserver?.disconnect();
 
-    this.resizeObserver =
-      new ResizeObserver(() => {
+    this.resizeObserver = new ResizeObserver(() => {
+      this.scheduleLayout();
+    });
 
-        this.scheduleLayout();
-      });
-
-    this.resizeObserver.observe(
-
-      this.editorHost().nativeElement
-    );
+    this.resizeObserver.observe(this.editorHost().nativeElement);
   }
 
   // ==================================================
@@ -585,12 +456,7 @@ export class MonacoWorkspace
   // ==================================================
 
   private scheduleLayout(): void {
-
-    if (
-      this.destroyed ||
-      !this.editor ||
-      typeof requestAnimationFrame === 'undefined'
-    ) {
+    if (this.destroyed || !this.editor || typeof requestAnimationFrame === 'undefined') {
       return;
     }
 
@@ -601,13 +467,11 @@ export class MonacoWorkspace
       return;
     }
 
-    this.layoutFrame =
-      requestAnimationFrame(() => {
+    this.layoutFrame = requestAnimationFrame(() => {
+      this.layoutFrame = null;
 
-        this.layoutFrame = null;
-
-        this.updateEditorLayout();
-      });
+      this.updateEditorLayout();
+    });
   }
 
   // ==================================================
@@ -615,18 +479,13 @@ export class MonacoWorkspace
   // ==================================================
 
   private updateEditorLayout(): void {
-
     const editor = this.editor;
 
-    if (
-      this.destroyed ||
-      !editor
-    ) {
+    if (this.destroyed || !editor) {
       return;
     }
 
-    const host =
-      this.editorHost().nativeElement;
+    const host = this.editorHost().nativeElement;
 
     const width = host.clientWidth;
 
@@ -634,26 +493,19 @@ export class MonacoWorkspace
 
     // Do not layout a hidden or collapsed workspace.
 
-    if (
-      width <= 0 ||
-      height <= 0
-    ) {
+    if (width <= 0 || height <= 0) {
       return;
     }
 
-    const currentLayout =
-      editor.getLayoutInfo();
+    const currentLayout = editor.getLayoutInfo();
 
-    if (
-      currentLayout.width === width &&
-      currentLayout.height === height
-    ) {
+    if (currentLayout.width === width && currentLayout.height === height) {
       return;
     }
 
     editor.layout({
       width,
-      height
+      height,
     });
   }
 
@@ -662,16 +514,12 @@ export class MonacoWorkspace
   // ==================================================
 
   ngOnDestroy(): void {
-
     this.destroyed = true;
 
     // Cancel pending layout work.
 
     if (this.layoutFrame !== null) {
-
-      cancelAnimationFrame(
-        this.layoutFrame
-      );
+      cancelAnimationFrame(this.layoutFrame);
 
       this.layoutFrame = null;
     }
@@ -702,11 +550,7 @@ export class MonacoWorkspace
 
     // Dispose the explicitly owned Monaco model.
 
-    if (
-      this.model &&
-      !this.model.isDisposed()
-    ) {
-
+    if (this.model && !this.model.isDisposed()) {
       this.model.dispose();
     }
 

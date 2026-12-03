@@ -483,11 +483,21 @@ button {
 }
 
 .answer-content {
-  color: #334155;
-  font-size: 13px;
+  min-width: 0;
+  width: 100%;
+
+  font-size: 14px;
   line-height: 1.8;
-  white-space: pre-wrap;
+  color: #334155;
+
+  white-space: normal;
   overflow-wrap: anywhere;
+
+  app-markdown-renderer {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .unanswered {

@@ -1,4 +1,4 @@
-
+import { MarkdownRenderer } from '../../../shared/components/markdown-renderer/markdown-renderer';
 import {
   Component,
   computed,
@@ -6,43 +6,42 @@ import {
   inject,
   input,
   output,
-  signal
+  signal,
+  ElementRef,
+  viewChild,
+  afterNextRender,
+  Injector,
 } from '@angular/core';
 
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
 import { catchError, throwError } from 'rxjs';
 
-import {
-  LessonTheoryApiService
-} from '../../../core/services/lesson-theory-api';
+import { LessonTheoryApiService } from '../../../core/services/lesson-theory-api';
 
 import type {
   LessonTheoryResponse,
   LessonTheoryTab,
-  LessonTheoryLoadingState
+  LessonTheoryLoadingState,
 } from '../../../core/models/lesson-theory';
 
 export type TheoryPlaybackState =
-  | 'idle'
-  | 'loading'
-  | 'teaching'
-  | 'paused'
-  | 'completed'
-  | 'error';
+  'idle' | 'loading' | 'teaching' | 'paused' | 'completed' | 'error';
 
 @Component({
   selector: 'app-detailed-theory',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [MatIconModule, MarkdownRenderer],
   templateUrl: './detailed-theory.html',
-  styleUrl: './detailed-theory.scss'
+  styleUrl: './detailed-theory.scss',
 })
 export class DetailedTheory {
-
   private readonly api = inject(LessonTheoryApiService);
+  private readonly injector = inject(Injector);
 
-  // INPUTS
+  private readonly readingArea = viewChild<ElementRef<HTMLDivElement>>('readingArea');
+
+  private readonly tabContent = viewChild<ElementRef<HTMLDivElement>>('tabContent');
 
   readonly lessonId = input.required<number>();
   readonly stepId = input.required<number>();
@@ -53,203 +52,198 @@ export class DetailedTheory {
   readonly teachingEnabled = input(false);
 
   // ==============================================
-// THEORY PLAYBACK INPUTS
-// ==============================================
-
-readonly playbackState =
-  input<TheoryPlaybackState>('idle');
-
-readonly activeSentenceIndex =
-  input<number>(-1);
-
-readonly playbackError =
-  input<string>('');
-
-readonly classroomInterrupted =
-  input<boolean>(false);
+  // THEORY PLAYBACK INPUTS
   // ==============================================
-// THEORY PLAYBACK OUTPUTS
-// ==============================================
 
-readonly pauseRequested = output<void>();
+  readonly playbackState = input<TheoryPlaybackState>('idle');
 
-readonly resumeRequested = output<void>();
+  readonly activeSentenceIndex = input<number>(-1);
 
-readonly restartRequested = output<void>();
+  readonly playbackError = input<string>('');
 
-readonly stopRequested = output<void>();
+  readonly classroomInterrupted = input<boolean>(false);
+  // ==============================================
+  // THEORY PLAYBACK OUTPUTS
+  // ==============================================
 
-// ==============================================
-// THEORY TEACHING SENTENCES
-// ==============================================
+  readonly pauseRequested = output<void>();
 
-readonly teachingSentences = computed(() => {
+  readonly resumeRequested = output<void>();
 
-  const sentences =
-    this.response()?.content.teachingSentences;
+  readonly restartRequested = output<void>();
 
-  if (!Array.isArray(sentences)) {
-    return [];
+  readonly stopRequested = output<void>();
+
+  // ==============================================
+  // THEORY TEACHING SENTENCES
+  // ==============================================
+
+  readonly teachingSentences = computed(() => {
+    const sentences = this.response()?.content.teachingSentences;
+
+    if (!Array.isArray(sentences)) {
+      return [];
+    }
+
+    return sentences
+      .filter((sentence): sentence is string => typeof sentence === 'string')
+      .map((sentence) => sentence.trim())
+      .filter(Boolean);
+  });
+
+  readonly hasTeachingContent = computed(() => {
+    return this.teachingSentences().length > 0;
+  });
+
+  readonly totalTeachingSentences = computed(() => {
+    return this.teachingSentences().length;
+  });
+
+  readonly currentTeachingSentence = computed(() => {
+    const index = this.activeSentenceIndex();
+
+    return this.teachingSentences()[index] ?? '';
+  });
+
+  readonly theoryTeachingProgress = computed(() => {
+    const total = this.totalTeachingSentences();
+
+    if (total === 0) {
+      return 0;
+    }
+
+    if (this.playbackState() === 'completed') {
+      return 100;
+    }
+
+    const index = this.activeSentenceIndex();
+
+    return Math.min(100, Math.max(0, Math.round(((index + 1) / total) * 100)));
+  });
+
+  readonly theorySentencePosition = computed(() => {
+    return Math.min(this.totalTeachingSentences(), Math.max(0, this.activeSentenceIndex() + 1));
+  });
+
+  selectTab(tab: LessonTheoryTab): void {
+    this.tab.set(tab);
+
+    afterNextRender(
+      () => {
+        const container = this.readingArea()?.nativeElement;
+        const content = this.tabContent()?.nativeElement;
+
+        if (!container || !content) {
+          return;
+        }
+
+        // Theory: return to the Learn with Ish card.
+        if (tab === 'theory') {
+          container.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+          });
+
+          return;
+        }
+        const top =
+          content.getBoundingClientRect().top -
+          container.getBoundingClientRect().top +
+          container.scrollTop -
+          12;
+
+        container.scrollTo({
+          top: Math.max(0, top),
+          behavior: 'smooth',
+        });
+      },
+      {
+        injector: this.injector,
+      },
+    );
   }
 
-  return sentences
-    .filter(
-      (sentence): sentence is string =>
-        typeof sentence === 'string'
-    )
-    .map(sentence => sentence.trim())
-    .filter(Boolean);
-});
+  readonly canStartTeaching = computed(() => {
+    const state = this.playbackState();
 
-readonly hasTeachingContent = computed(() => {
+    return (
+      this.teachingEnabled() &&
+      this.hasTeachingContent() &&
+      (state === 'idle' || state === 'completed' || state === 'error')
+    );
+  });
 
-  return this.teachingSentences().length > 0;
-});
+  readonly theoryPlaybackLabel = computed(() => {
+    switch (this.playbackState()) {
+      case 'loading':
+        return 'Preparing voice...';
 
-readonly totalTeachingSentences = computed(() => {
+      case 'teaching':
+        return 'Ish is explaining';
 
-  return this.teachingSentences().length;
-});
+      case 'paused':
+        return 'Teaching paused';
 
-readonly currentTeachingSentence = computed(() => {
+      case 'completed':
+        return 'Explanation completed';
 
-  const index = this.activeSentenceIndex();
+      case 'error':
+        return 'Voice playback unavailable';
 
-  return this.teachingSentences()[index] ?? '';
-});
+      default:
+        return 'Ready to teach';
+    }
+  });
 
-readonly theoryTeachingProgress = computed(() => {
+  readonly theoryPlaybackIcon = computed(() => {
+    switch (this.playbackState()) {
+      case 'loading':
+        return 'hourglass_top';
 
-  const total = this.totalTeachingSentences();
+      case 'teaching':
+        return 'graphic_eq';
 
-  if (total === 0) {
-    return 0;
+      case 'paused':
+        return 'pause_circle_outline';
+
+      case 'completed':
+        return 'check_circle_outline';
+
+      case 'error':
+        return 'error_outline';
+
+      default:
+        return 'record_voice_over';
+    }
+  });
+
+  // ==============================================
+  // TEACHING CONTROLS
+  // ==============================================
+
+  teach(): void {
+    const result = this.response();
+
+    if (!result || !this.canStartTeaching()) {
+      return;
+    }
+
+    this.teachRequested.emit(result);
   }
-
-  if (this.playbackState() === 'completed') {
-    return 100;
-  }
-
-  const index = this.activeSentenceIndex();
-
-  return Math.min(
-    100,
-    Math.max(
-      0,
-      Math.round(((index + 1) / total) * 100)
-    )
-  );
-});
-
-readonly theorySentencePosition = computed(() => {
-
-  return Math.min(
-    this.totalTeachingSentences(),
-    Math.max(
-      0,
-      this.activeSentenceIndex() + 1
-    )
-  );
-});
-
-readonly canStartTeaching = computed(() => {
-
-  const state = this.playbackState();
-
-  return (
-    this.teachingEnabled() &&
-    this.hasTeachingContent() &&
-    (
-      state === 'idle' ||
-      state === 'completed' ||
-      state === 'error'
-    )
-  );
-});
-
-readonly theoryPlaybackLabel = computed(() => {
-
-  switch (this.playbackState()) {
-
-    case 'loading':
-      return 'Preparing voice...';
-
-    case 'teaching':
-      return 'Ish is explaining';
-
-    case 'paused':
-      return 'Teaching paused';
-
-    case 'completed':
-      return 'Explanation completed';
-
-    case 'error':
-      return 'Voice playback unavailable';
-
-    default:
-      return 'Ready to teach';
-  }
-});
-
-readonly theoryPlaybackIcon = computed(() => {
-
-  switch (this.playbackState()) {
-
-    case 'loading':
-      return 'hourglass_top';
-
-    case 'teaching':
-      return 'graphic_eq';
-
-    case 'paused':
-      return 'pause_circle_outline';
-
-    case 'completed':
-      return 'check_circle_outline';
-
-    case 'error':
-      return 'error_outline';
-
-    default:
-      return 'record_voice_over';
-  }
-});
-
-// ==============================================
-// TEACHING CONTROLS
-// ==============================================
-
-teach(): void {
-
-  const result = this.response();
-
-  if (
-    !result ||
-    !this.canStartTeaching()
-  ) {
-    return;
-  }
-
-  this.teachRequested.emit(result);
-}
 
   // OUTPUTS
 
   readonly closed = output<void>();
 
-  readonly teachRequested =
-    output<LessonTheoryResponse>();
+  readonly teachRequested = output<LessonTheoryResponse>();
 
-  readonly saveRequested =
-    output<LessonTheoryResponse>();
+  readonly saveRequested = output<LessonTheoryResponse>();
 
   // STATE
 
-  readonly response =
-    signal<LessonTheoryResponse | null>(null);
+  readonly response = signal<LessonTheoryResponse | null>(null);
 
-  readonly state =
-    signal<LessonTheoryLoadingState>('idle');
+  readonly state = signal<LessonTheoryLoadingState>('idle');
 
   readonly errorMessage = signal('');
 
@@ -273,29 +267,28 @@ teach(): void {
     {
       id: 'theory',
       label: 'Theory',
-      icon: 'menu_book'
+      icon: 'menu_book',
     },
     {
       id: 'examples',
       label: 'Examples',
-      icon: 'lightbulb'
+      icon: 'lightbulb',
     },
     {
       id: 'practice',
       label: 'Practice',
-      icon: 'quiz'
+      icon: 'quiz',
     },
     {
       id: 'summary',
       label: 'Summary',
-      icon: 'checklist'
-    }
+      icon: 'checklist',
+    },
   ];
 
   // READING TIME
 
   readonly readingMinutes = computed(() => {
-
     const content = this.response()?.content;
 
     if (!content) {
@@ -308,27 +301,18 @@ teach(): void {
       content.whyItMatters,
       content.howItWorks,
       content.realWorldAnalogy,
-      ...content.examples.map(
-        example => example.explanation
-      ),
+      ...content.examples.map((example) => example.explanation),
       ...content.commonMistakes,
-      ...content.keyTakeaways
+      ...content.keyTakeaways,
     ].join(' ');
 
-    return Math.max(
-      1,
-      Math.ceil(
-        text.trim().split(/\s+/).length / 200
-      )
-    );
+    return Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200));
   });
 
   // LOAD THEORY
 
   constructor() {
-
-    effect(onCleanup => {
-
+    effect((onCleanup) => {
       const lessonId = this.lessonId();
       const stepId = this.stepId();
 
@@ -344,54 +328,35 @@ teach(): void {
       const subscription = this.api
         .getDetailedTheory(lessonId, stepId)
         .pipe(
-
           catchError((error: HttpErrorResponse) => {
-
             if (error.status !== 404) {
               return throwError(() => error);
             }
 
             this.state.set('generating');
 
-            return this.api.generateDetailedTheory(
-              lessonId,
-              stepId
-            );
-          })
-
+            return this.api.generateDetailedTheory(lessonId, stepId);
+          }),
         )
         .subscribe({
-
-          next: result => {
-
+          next: (result) => {
             this.response.set(result);
             this.state.set('ready');
-
           },
 
           error: (error: HttpErrorResponse) => {
-
-            this.errorMessage.set(
-              this.resolveErrorMessage(error)
-            );
+            this.errorMessage.set(this.resolveErrorMessage(error));
 
             this.state.set('error');
-
-          }
-
+          },
         });
 
       onCleanup(() => subscription.unsubscribe());
-
     });
   }
 
-  private resolveErrorMessage(
-    error: HttpErrorResponse
-  ): string {
-
+  private resolveErrorMessage(error: HttpErrorResponse): string {
     switch (error.status) {
-
       case 401:
         return 'Please sign in again.';
 
@@ -408,97 +373,69 @@ teach(): void {
   }
 
   retry(): void {
-    this.retryCount.update(value => value + 1);
+    this.retryCount.update((value) => value + 1);
   }
 
   // PRACTICE
 
   toggleAnswer(index: number): void {
-
-    this.revealed.update(items =>
-      items.includes(index)
-        ? items.filter(item => item !== index)
-        : [...items, index]
+    this.revealed.update((items) =>
+      items.includes(index) ? items.filter((item) => item !== index) : [...items, index],
     );
   }
 
   // COPY CODE
 
   async copyCode(code: string): Promise<void> {
-
     try {
-
       await navigator.clipboard.writeText(code);
 
       this.copyMessage.set('Code copied.');
-
     } catch {
-
-      this.copyMessage.set(
-        'Unable to copy. Select the code manually.'
-      );
-
+      this.copyMessage.set('Unable to copy. Select the code manually.');
     }
   }
 
   pauseTeaching(): void {
+    if (
+      !this.teachingEnabled() ||
+      (this.playbackState() !== 'teaching' && this.playbackState() !== 'loading')
+    ) {
+      return;
+    }
 
-  if (
-    !this.teachingEnabled() ||
-    (
-      this.playbackState() !== 'teaching' &&
-      this.playbackState() !== 'loading'
-    )
-  ) {
-    return;
+    this.pauseRequested.emit();
   }
 
-  this.pauseRequested.emit();
-}
+  resumeTeaching(): void {
+    if (!this.teachingEnabled() || this.playbackState() !== 'paused') {
+      return;
+    }
 
-resumeTeaching(): void {
-
-  if (
-    !this.teachingEnabled() ||
-    this.playbackState() !== 'paused'
-  ) {
-    return;
+    this.resumeRequested.emit();
   }
 
-  this.resumeRequested.emit();
-}
+  restartTeaching(): void {
+    if (!this.teachingEnabled() || !this.hasTeachingContent()) {
+      return;
+    }
 
-restartTeaching(): void {
-
-  if (
-    !this.teachingEnabled() ||
-    !this.hasTeachingContent()
-  ) {
-    return;
+    this.restartRequested.emit();
   }
 
-  this.restartRequested.emit();
-}
+  stopTeaching(): void {
+    const state = this.playbackState();
 
-stopTeaching(): void {
+    if (state !== 'loading' && state !== 'teaching' && state !== 'paused') {
+      return;
+    }
 
-  const state = this.playbackState();
-
-  if (
-    state !== 'loading' &&
-    state !== 'teaching' &&
-    state !== 'paused'
-  ) {
-    return;
+    this.stopRequested.emit();
   }
-
-  this.stopRequested.emit();
-}
 
   // SAVE NOTES
 
   save(): void {
-
     const result = this.response();
 
     if (!result || this.saving()) {
@@ -507,5 +444,4 @@ stopTeaching(): void {
 
     this.saveRequested.emit(result);
   }
-
 }

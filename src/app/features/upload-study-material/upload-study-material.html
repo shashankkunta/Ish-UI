@@ -1,4 +1,3 @@
-
 <section class="upload-page">
 
   <!-- =====================================
@@ -37,10 +36,7 @@
          PANEL 1: UPLOAD STUDY MATERIAL
     ===================================== -->
 
-    <section
-      class="panel"
-      aria-labelledby="upload-heading"
-    >
+    <section class="panel" aria-labelledby="upload-heading">
 
       <div class="panel-heading">
 
@@ -62,18 +58,10 @@
 
       <!-- FILE DROP ZONE -->
 
-      <div
-        class="drop-zone"
-        [class.dragging]="dragging()"
-        (dragover)="onDragOver($event)"
-        (dragleave)="onDragLeave($event)"
-        (drop)="onDrop($event)"
-      >
+      <div class="drop-zone" [class.dragging]="dragging()" (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
 
-        <span
-          class="upload-icon"
-          aria-hidden="true"
-        >
+        <span class="upload-icon" aria-hidden="true">
           ↑
         </span>
 
@@ -85,36 +73,21 @@
           Or browse your device to select a PDF
         </p>
 
-        <label
-          for="study-material-files"
-          class="file-button"
-        >
+        <label for="study-material-files" class="file-button">
           Choose PDF
         </label>
 
-        <input
-          id="study-material-files"
-          type="file"
-          accept=".pdf,application/pdf"
-          (change)="onFileInput($event)"
-          aria-describedby="upload-help"
-        />
+        <input id="study-material-files" type="file" accept=".pdf,application/pdf" (change)="onFileInput($event)"
+          aria-describedby="upload-help" />
 
         <!-- CAMERA: FUTURE OCR FEATURE -->
 
         <div class="upload-actions">
 
-          <button
-            type="button"
-            class="file-button camera-button"
-            disabled
-            title="Camera scanning requires OCR integration"
-          >
+          <button type="button" class="file-button camera-button" disabled
+            title="Camera scanning requires OCR integration">
 
-            <span
-              class="material-icons"
-              aria-hidden="true"
-            >
+            <span class="material-icons" aria-hidden="true">
               photo_camera
             </span>
 
@@ -149,42 +122,33 @@
             {{ knownPages() }} / {{ maxPages }}
 
             @if (pageCountPending()) {
-              · PDF page count pending
+            · PDF page count pending
             }
 
           </span>
 
         </div>
 
-        <div
-          class="progress-track"
-          role="progressbar"
-          aria-label="Selected study material pages"
-          [attr.aria-valuenow]="knownPages()"
-          aria-valuemin="0"
-          [attr.aria-valuemax]="maxPages"
-        >
+        <div class="progress-track" role="progressbar" aria-label="Selected study material pages"
+          [attr.aria-valuenow]="knownPages()" aria-valuemin="0" [attr.aria-valuemax]="maxPages">
 
-          <div
-            class="progress-fill"
-            [style.width.%]="progressPercent()"
-          ></div>
+          <div class="progress-fill" [style.width.%]="progressPercent()"></div>
 
         </div>
 
         @if (pageCountPending()) {
 
-          <p class="help small">
-            Your PDF has been selected.
-            The backend will validate its page
-            count during extraction.
-          </p>
+        <p class="help small">
+          Your PDF has been selected.
+          The backend will validate its page
+          count during extraction.
+        </p>
 
         } @else {
 
-          <p class="help small">
-            Select a PDF to begin.
-          </p>
+        <p class="help small">
+          Select a PDF to begin.
+        </p>
 
         }
 
@@ -196,60 +160,53 @@
 
       @if (files().length > 0) {
 
-        <h3 class="files-title">
-          Selected files
-        </h3>
+      <h3 class="files-title">
+        Selected files
+      </h3>
 
-        <ul class="file-list">
+      <ul class="file-list">
 
-          @for (
-            item of files();
-            track item.id
-          ) {
+        @for (
+        item of files();
+        track item.id
+        ) {
 
-            <li>
+        <li>
 
-              <span
-                class="file-symbol"
-                aria-hidden="true"
-              >
-                {{ item.isPdf ? 'PDF' : 'IMG' }}
-              </span>
+          <span class="file-symbol" aria-hidden="true">
+            {{ item.isPdf ? 'PDF' : 'IMG' }}
+          </span>
 
-              <div class="file-details">
+          <div class="file-details">
 
-                <strong>
-                  {{ item.name }}
-                </strong>
+            <strong>
+              {{ item.name }}
+            </strong>
 
-                <small>
+            <small>
 
-                  {{ formatSize(item.size) }}
+              {{ formatSize(item.size) }}
 
-                  @if (item.isPdf) {
-                    · Page count checked during upload
-                  } @else {
-                    · 1 page
-                  }
+              @if (item.isPdf) {
+              · Page count checked during upload
+              } @else {
+              · 1 page
+              }
 
-                </small>
+            </small>
 
-              </div>
+          </div>
 
-              <button
-                type="button"
-                class="remove-button"
-                [attr.aria-label]="'Remove ' + item.name"
-                (click)="removeFile(item.id)"
-              >
-                Remove
-              </button>
+          <button type="button" class="remove-button" [attr.aria-label]="'Remove ' + item.name"
+            (click)="removeFile(item.id)">
+            Remove
+          </button>
 
-            </li>
+        </li>
 
-          }
+        }
 
-        </ul>
+      </ul>
 
       }
 
@@ -259,10 +216,7 @@
          PANEL 2: COURSE PREFERENCES
     ===================================== -->
 
-    <section
-      class="panel"
-      aria-labelledby="details-heading"
-    >
+    <section class="panel" aria-labelledby="details-heading">
 
       <h2 id="details-heading">
         2. Set up your learning path
@@ -283,13 +237,8 @@
 
         <label class="radio-option">
 
-          <input
-            type="radio"
-            name="kind"
-            value="CHAPTER"
-            [checked]="materialKind() === 'CHAPTER'"
-            (change)="setKind('CHAPTER')"
-          />
+          <input type="radio" name="kind" value="CHAPTER" [checked]="materialKind() === 'CHAPTER'"
+            (change)="setKind('CHAPTER')" />
 
           Textbook chapter
 
@@ -297,13 +246,8 @@
 
         <label class="radio-option">
 
-          <input
-            type="radio"
-            name="kind"
-            value="PAGES"
-            [checked]="materialKind() === 'PAGES'"
-            (change)="setKind('PAGES')"
-          />
+          <input type="radio" name="kind" value="PAGES" [checked]="materialKind() === 'PAGES'"
+            (change)="setKind('PAGES')" />
 
           Selected textbook pages
 
@@ -311,13 +255,8 @@
 
         <label class="radio-option">
 
-          <input
-            type="radio"
-            name="kind"
-            value="NOTES"
-            [checked]="materialKind() === 'NOTES'"
-            (change)="setKind('NOTES')"
-          />
+          <input type="radio" name="kind" value="NOTES" [checked]="materialKind() === 'NOTES'"
+            (change)="setKind('NOTES')" />
 
           Class notes
 
@@ -327,22 +266,12 @@
 
       <!-- COURSE NAME -->
 
-      <label
-        for="course-name"
-        class="field-label"
-      >
+      <label for="course-name" class="field-label">
         Course or chapter name
       </label>
 
-      <input
-        id="course-name"
-        class="text-input"
-        type="text"
-        maxlength="120"
-        placeholder="e.g. Physics — Newton's Laws"
-        [ngModel]="courseName()"
-        (ngModelChange)="onCourseNameChange($event)"
-      />
+      <input id="course-name" class="text-input" type="text" maxlength="120" placeholder="e.g. Physics — Newton's Laws"
+        [ngModel]="courseName()" (ngModelChange)="onCourseNameChange($event)" />
 
       <!-- LEARNING GOAL -->
 
@@ -354,13 +283,8 @@
 
         <label class="radio-option">
 
-          <input
-            type="radio"
-            name="goal"
-            value="UNDERSTAND"
-            [checked]="learningGoal() === 'UNDERSTAND'"
-            (change)="setGoal('UNDERSTAND')"
-          />
+          <input type="radio" name="goal" value="UNDERSTAND" [checked]="learningGoal() === 'UNDERSTAND'"
+            (change)="setGoal('UNDERSTAND')" />
 
           Understand concepts step by step
 
@@ -368,13 +292,8 @@
 
         <label class="radio-option">
 
-          <input
-            type="radio"
-            name="goal"
-            value="EXAM"
-            [checked]="learningGoal() === 'EXAM'"
-            (change)="setGoal('EXAM')"
-          />
+          <input type="radio" name="goal" value="EXAM" [checked]="learningGoal() === 'EXAM'"
+            (change)="setGoal('EXAM')" />
 
           Prepare for an exam
 
@@ -382,13 +301,8 @@
 
         <label class="radio-option">
 
-          <input
-            type="radio"
-            name="goal"
-            value="REVISE"
-            [checked]="learningGoal() === 'REVISE'"
-            (change)="setGoal('REVISE')"
-          />
+          <input type="radio" name="goal" value="REVISE" [checked]="learningGoal() === 'REVISE'"
+            (change)="setGoal('REVISE')" />
 
           Revise and practice
 
@@ -398,24 +312,19 @@
 
       <!-- GENERATE BUTTON -->
 
-      <button
-        type="button"
-        class="primary-button"
-        [disabled]="!canPrepare()"
-        (click)="prepareCourse()"
-      >
+      <button type="button" class="primary-button" [disabled]="!canPrepare()" (click)="prepareCourse()">
 
         @if (studyMaterialService.uploading()) {
 
-          Uploading and extracting PDF...
+        Uploading and extracting PDF...
 
         } @else if (generating()) {
 
-          ✨ Gemini is generating your course...
+        ✨ Gemini is generating your course...
 
         } @else {
 
-          ✨ Generate Learning Path
+        ✨ Generate Learning Path
 
         }
 
@@ -432,12 +341,9 @@
 
       @if (error()) {
 
-        <p
-          class="message error"
-          role="alert"
-        >
-          {{ error() }}
-        </p>
+      <p class="message error" role="alert">
+        {{ error() }}
+      </p>
 
       }
 
@@ -445,12 +351,9 @@
 
       @if (notice()) {
 
-        <p
-          class="message success"
-          role="status"
-        >
-          {{ notice() }}
-        </p>
+      <p class="message success" role="status">
+        {{ notice() }}
+      </p>
 
       }
 
@@ -464,457 +367,357 @@
 
   @if (preview(); as course) {
 
-    <section class="preview-panel">
+  <section class="preview-panel">
 
-      <!-- PREVIEW HEADER -->
+    <!-- PREVIEW HEADER -->
 
-      <div class="preview-header">
+    <div class="preview-header">
 
-        <div>
+      <div>
 
-          <span class="eyebrow">
-            MENTORA AI · GENERATED CURRICULUM
-          </span>
-
-          <h2>
-            3. Review your learning path
-          </h2>
-
-          <p class="help">
-            Review and edit the generated course
-            before adding it to My Learning.
-          </p>
-
-        </div>
-
-        <span class="preview-badge">
-          Editable Preview
+        <span class="eyebrow">
+          MENTORA AI · GENERATED CURRICULUM
         </span>
+
+        <h2>
+          3. Review your learning path
+        </h2>
+
+        <p class="help">
+          Review and edit the generated course
+          before adding it to My Learning.
+        </p>
 
       </div>
 
-      <!-- =====================================
+      <span class="preview-badge">
+        Editable Preview
+      </span>
+
+    </div>
+
+    <!-- =====================================
            COURSE DETAILS
       ===================================== -->
 
-      <div class="preview-details">
+    <div class="preview-details">
 
-        <!-- COURSE TITLE -->
+      <!-- COURSE TITLE -->
 
-        <div class="preview-field">
+      <div class="preview-field">
 
-          <label for="preview-title">
-            Course title
-          </label>
+        <label for="preview-title">
+          Course title
+        </label>
 
-          <input
-            id="preview-title"
-            class="text-input"
-            type="text"
-            [ngModel]="course.title"
-            (ngModelChange)="updateCourseField('title', $event)"
-          />
-
-        </div>
-
-        <!-- TOPIC -->
-
-        <div class="preview-field">
-
-          <label for="preview-topic">
-            Topic
-          </label>
-
-          <input
-            id="preview-topic"
-            class="text-input"
-            type="text"
-            [ngModel]="course.topic"
-            (ngModelChange)="updateCourseField('topic', $event)"
-          />
-
-        </div>
-
-        <!-- LEARNING OBJECTIVE -->
-
-        <div class="preview-field full-width">
-
-          <label for="preview-goal">
-            Learning objective
-          </label>
-
-          <textarea
-            id="preview-goal"
-            class="text-input"
-            rows="3"
-            [ngModel]="course.goal"
-            (ngModelChange)="updateCourseField('goal', $event)"
-          ></textarea>
-
-        </div>
-
-        <!-- DIFFICULTY LEVEL -->
-
-        <div class="preview-field">
-
-          <label for="preview-level">
-            Difficulty level
-          </label>
-
-          <select
-            id="preview-level"
-            class="text-input"
-            [ngModel]="course.level"
-            (ngModelChange)="updateLevel($event)"
-          >
-
-            <option value="beginner">
-              Beginner
-            </option>
-
-            <option value="intermediate">
-              Intermediate
-            </option>
-
-            <option value="advanced">
-              Advanced
-            </option>
-
-          </select>
-
-        </div>
-
-        <!-- DURATION -->
-
-        <div class="preview-field">
-
-          <label for="preview-weeks">
-            Duration (weeks)
-          </label>
-
-          <input
-            id="preview-weeks"
-            class="text-input"
-            type="number"
-            min="1"
-            max="52"
-            step="1"
-            [ngModel]="course.durationWeeks"
-            (ngModelChange)="updateCourseNumber('durationWeeks', $event)"
-          />
-
-        </div>
-
-        <!-- HOURS PER DAY -->
-
-        <div class="preview-field">
-
-          <label for="preview-hours">
-            Hours per day
-          </label>
-
-          <input
-            id="preview-hours"
-            class="text-input"
-            type="number"
-            min="0.5"
-            max="12"
-            step="0.5"
-            [ngModel]="course.hoursPerDay"
-            (ngModelChange)="updateCourseNumber('hoursPerDay', $event)"
-          />
-
-        </div>
+        <input id="preview-title" class="text-input" type="text" [ngModel]="course.title"
+          (ngModelChange)="updateCourseField('title', $event)" />
 
       </div>
 
-      <!-- =====================================
+      <!-- TOPIC -->
+
+      <div class="preview-field">
+
+        <label for="preview-topic">
+          Topic
+        </label>
+
+        <input id="preview-topic" class="text-input" type="text" [ngModel]="course.topic"
+          (ngModelChange)="updateCourseField('topic', $event)" />
+
+      </div>
+
+      <!-- LEARNING OBJECTIVE -->
+
+      <div class="preview-field full-width">
+
+        <label for="preview-goal">
+          Learning objective
+        </label>
+
+        <textarea id="preview-goal" class="text-input" rows="3" [ngModel]="course.goal"
+          (ngModelChange)="updateCourseField('goal', $event)"></textarea>
+
+      </div>
+
+      <!-- DIFFICULTY LEVEL -->
+
+      <div class="preview-field">
+
+        <label for="preview-level">
+          Difficulty level
+        </label>
+
+        <select id="preview-level" class="text-input" [ngModel]="course.level" (ngModelChange)="updateLevel($event)">
+
+          <option value="beginner">
+            Beginner
+          </option>
+
+          <option value="intermediate">
+            Intermediate
+          </option>
+
+          <option value="advanced">
+            Advanced
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- DURATION -->
+
+      <div class="preview-field">
+
+        <label for="preview-weeks">
+          Duration (weeks)
+        </label>
+
+        <input id="preview-weeks" class="text-input" type="number" min="1" max="52" step="1"
+          [ngModel]="course.durationWeeks" (ngModelChange)="updateCourseNumber('durationWeeks', $event)" />
+
+      </div>
+
+      <!-- HOURS PER DAY -->
+
+      <div class="preview-field">
+
+        <label for="preview-hours">
+          Hours per day
+        </label>
+
+        <input id="preview-hours" class="text-input" type="number" min="0.5" max="12" step="0.5"
+          [ngModel]="course.hoursPerDay" (ngModelChange)="updateCourseNumber('hoursPerDay', $event)" />
+
+      </div>
+
+    </div>
+
+    <!-- =====================================
            CURRICULUM HEADER
       ===================================== -->
 
-      <div class="curriculum-heading">
+    <div class="curriculum-heading">
 
-        <div>
+      <div>
 
-          <h3>
-            Modules and lessons
-          </h3>
+        <h3>
+          Modules and lessons
+        </h3>
 
-          <p class="help small">
-            {{ course.modules.length }} module(s).
-            Rename, add, remove, or reorder
-            modules and lessons.
-          </p>
+        <p class="help small">
+          {{ course.modules.length }} module(s).
+          Rename, add, remove, or reorder
+          modules and lessons.
+        </p>
+
+      </div>
+
+      <button type="button" class="outline-button" [disabled]="course.modules.length >= 12" (click)="addModule()">
+        + Add Module
+      </button>
+
+    </div>
+
+    <!-- =====================================
+           MODULES
+      ===================================== -->
+
+    @for (
+    module of course.modules;
+    track $index;
+    let moduleIndex = $index
+    ) {
+
+    <article class="module-card">
+
+      <!-- MODULE HEADER -->
+
+      <div class="module-header">
+
+        <span class="module-number">
+          Module {{ moduleIndex + 1 }}
+        </span>
+
+        <div class="reorder-actions">
+
+          <button type="button" [disabled]="moduleIndex === 0" (click)="moveModule(moduleIndex, -1)"
+            [attr.aria-label]="'Move module ' + (moduleIndex + 1) + ' up'">
+            ↑
+          </button>
+
+          <button type="button" [disabled]="moduleIndex === course.modules.length - 1"
+            (click)="moveModule(moduleIndex, 1)" [attr.aria-label]="'Move module ' + (moduleIndex + 1) + ' down'">
+            ↓
+          </button>
+
+          <button type="button" class="danger-action" [disabled]="course.modules.length === 1"
+            (click)="removeModule(moduleIndex)">
+            Remove
+          </button>
 
         </div>
 
-        <button
-          type="button"
-          class="outline-button"
-          [disabled]="course.modules.length >= 12"
-          (click)="addModule()"
-        >
-          + Add Module
-        </button>
+      </div>
+
+      <!-- MODULE TITLE -->
+
+      <div class="preview-field">
+
+        <label [for]="'module-title-' + moduleIndex">
+          Module title
+        </label>
+
+        <input [id]="'module-title-' + moduleIndex" class="text-input module-title" type="text" [ngModel]="module.title"
+          (ngModelChange)="updateModuleTitle(moduleIndex, $event)" />
 
       </div>
 
       <!-- =====================================
-           MODULES
-      ===================================== -->
-
-      @for (
-        module of course.modules;
-        track $index;
-        let moduleIndex = $index
-      ) {
-
-        <article class="module-card">
-
-          <!-- MODULE HEADER -->
-
-          <div class="module-header">
-
-            <span class="module-number">
-              Module {{ moduleIndex + 1 }}
-            </span>
-
-            <div class="reorder-actions">
-
-              <button
-                type="button"
-                [disabled]="moduleIndex === 0"
-                (click)="moveModule(moduleIndex, -1)"
-                [attr.aria-label]="'Move module ' + (moduleIndex + 1) + ' up'"
-              >
-                ↑
-              </button>
-
-              <button
-                type="button"
-                [disabled]="moduleIndex === course.modules.length - 1"
-                (click)="moveModule(moduleIndex, 1)"
-                [attr.aria-label]="'Move module ' + (moduleIndex + 1) + ' down'"
-              >
-                ↓
-              </button>
-
-              <button
-                type="button"
-                class="danger-action"
-                [disabled]="course.modules.length === 1"
-                (click)="removeModule(moduleIndex)"
-              >
-                Remove
-              </button>
-
-            </div>
-
-          </div>
-
-          <!-- MODULE TITLE -->
-
-          <div class="preview-field">
-
-            <label [for]="'module-title-' + moduleIndex">
-              Module title
-            </label>
-
-            <input
-              [id]="'module-title-' + moduleIndex"
-              class="text-input module-title"
-              type="text"
-              [ngModel]="module.title"
-              (ngModelChange)="updateModuleTitle(moduleIndex, $event)"
-            />
-
-          </div>
-
-          <!-- =====================================
                LESSONS
           ===================================== -->
 
-          @for (
-            lesson of module.lessons;
-            track $index;
-            let lessonIndex = $index
-          ) {
+      @for (
+      lesson of module.lessons;
+      track $index;
+      let lessonIndex = $index
+      ) {
 
-            <div class="lesson-card">
+      <div class="lesson-card">
 
-              <!-- LESSON HEADER -->
+        <!-- LESSON HEADER -->
 
-              <div class="lesson-heading">
+        <div class="lesson-heading">
 
-                <strong>
-                  Lesson {{ lessonIndex + 1 }}
-                </strong>
+          <strong>
+            Lesson {{ lessonIndex + 1 }}
+          </strong>
 
-                <div class="reorder-actions">
+          <div class="reorder-actions">
 
-                  <button
-                    type="button"
-                    [disabled]="lessonIndex === 0"
-                    (click)="moveLesson(moduleIndex, lessonIndex, -1)"
-                    [attr.aria-label]="'Move lesson ' + (lessonIndex + 1) + ' up'"
-                  >
-                    ↑
-                  </button>
+            <button type="button" [disabled]="lessonIndex === 0" (click)="moveLesson(moduleIndex, lessonIndex, -1)"
+              [attr.aria-label]="'Move lesson ' + (lessonIndex + 1) + ' up'">
+              ↑
+            </button>
 
-                  <button
-                    type="button"
-                    [disabled]="lessonIndex === module.lessons.length - 1"
-                    (click)="moveLesson(moduleIndex, lessonIndex, 1)"
-                    [attr.aria-label]="'Move lesson ' + (lessonIndex + 1) + ' down'"
-                  >
-                    ↓
-                  </button>
+            <button type="button" [disabled]="lessonIndex === module.lessons.length - 1"
+              (click)="moveLesson(moduleIndex, lessonIndex, 1)"
+              [attr.aria-label]="'Move lesson ' + (lessonIndex + 1) + ' down'">
+              ↓
+            </button>
 
-                  <button
-                    type="button"
-                    class="danger-action"
-                    [disabled]="module.lessons.length === 1"
-                    (click)="removeLesson(moduleIndex, lessonIndex)"
-                  >
-                    Remove
-                  </button>
+            <button type="button" class="danger-action" [disabled]="module.lessons.length === 1"
+              (click)="removeLesson(moduleIndex, lessonIndex)">
+              Remove
+            </button>
 
-                </div>
+          </div>
 
-              </div>
+        </div>
 
-              <!-- LESSON TITLE -->
+        <!-- LESSON TITLE -->
 
-              <div class="preview-field">
+        <div class="preview-field">
 
-                <label
-                  [for]="'lesson-title-' + moduleIndex + '-' + lessonIndex"
-                >
-                  Lesson title
-                </label>
+          <label [for]="'lesson-title-' + moduleIndex + '-' + lessonIndex">
+            Lesson title
+          </label>
 
-                <input
-                  [id]="'lesson-title-' + moduleIndex + '-' + lessonIndex"
-                  class="text-input"
-                  type="text"
-                  [ngModel]="lesson.title"
-                  (ngModelChange)="updateLesson(
+          <input [id]="'lesson-title-' + moduleIndex + '-' + lessonIndex" class="text-input" type="text"
+            [ngModel]="lesson.title" (ngModelChange)="updateLesson(
                     moduleIndex,
                     lessonIndex,
                     'title',
                     $event
-                  )"
-                />
+                  )" />
 
-              </div>
+        </div>
 
-              <!-- LESSON DESCRIPTION -->
+        <!-- LESSON DESCRIPTION -->
 
-              <div class="preview-field">
+        <div class="preview-field">
 
-                <label
-                  [for]="'lesson-description-' + moduleIndex + '-' + lessonIndex"
-                >
-                  Description
-                </label>
+          <label [for]="'lesson-description-' + moduleIndex + '-' + lessonIndex">
+            Description
+          </label>
 
-                <textarea
-                  [id]="'lesson-description-' + moduleIndex + '-' + lessonIndex"
-                  class="text-input"
-                  rows="2"
-                  [ngModel]="lesson.description"
-                  (ngModelChange)="updateLesson(
+          <textarea [id]="'lesson-description-' + moduleIndex + '-' + lessonIndex" class="text-input" rows="2"
+            [ngModel]="lesson.description" (ngModelChange)="updateLesson(
                     moduleIndex,
                     lessonIndex,
                     'description',
                     $event
-                  )"
-                ></textarea>
+                  )"></textarea>
 
-              </div>
+        </div>
 
-              <!-- SOURCE PAGES -->
+        <!-- SOURCE PAGES -->
 
-              <div class="preview-field">
+        <div class="preview-field">
 
-                <label
-                  [for]="'lesson-pages-' + moduleIndex + '-' + lessonIndex"
-                >
-                  Source pages
-                </label>
+          <label [for]="'lesson-pages-' + moduleIndex + '-' + lessonIndex">
+            Source pages
+          </label>
 
-                <input
-                  [id]="'lesson-pages-' + moduleIndex + '-' + lessonIndex"
-                  class="text-input"
-                  type="text"
-                  placeholder="e.g. 1, 2, 3"
-                  [value]="lesson.sourcePages.join(', ')"
-                  (change)="updateSourcePages(
+          <input [id]="'lesson-pages-' + moduleIndex + '-' + lessonIndex" class="text-input" type="text"
+            placeholder="e.g. 1, 2, 3" [value]="lesson.sourcePages.join(', ')" (change)="updateSourcePages(
                     moduleIndex,
                     lessonIndex,
                     $any($event.target).value
-                  )"
-                />
+                  )" />
 
-                <small class="help">
-                  Separate page numbers with commas.
-                  These reference pages in your
-                  uploaded PDF.
-                </small>
+          <small class="help">
+            Separate page numbers with commas.
+            These reference pages in your
+            uploaded PDF.
+          </small>
 
-              </div>
-
-            </div>
-
-          }
-
-          <!-- ADD LESSON -->
-
-          <button
-            type="button"
-            class="outline-button add-lesson"
-            [disabled]="module.lessons.length >= 15"
-            (click)="addLesson(moduleIndex)"
-          >
-            + Add Lesson
-          </button>
-
-        </article>
-
-      }
-
-      <!-- =====================================
-           SAVE COURSE
-      ===================================== -->
-
-      <div class="preview-footer">
-
-       
-<p class="help small">
-  Your confirmed learning path will be saved
-  to My Learning, including its lesson descriptions
-  and source-page references.
-</p>
-
-
-        
-<button
-  type="button"
-  class="primary-button"
-  [disabled]="!canSave()"
-  (click)="saveCourse()"
->
-  @if (saving()) {
-    Saving your course...
-  } @else {
-    Save Course to My Learning
-  }
-</button>
-
+        </div>
 
       </div>
 
-    </section>
+      }
+
+      <!-- ADD LESSON -->
+
+      <button type="button" class="outline-button add-lesson" [disabled]="module.lessons.length >= 15"
+        (click)="addLesson(moduleIndex)">
+        + Add Lesson
+      </button>
+
+    </article>
+
+    }
+
+    <!-- =====================================
+           SAVE COURSE
+      ===================================== -->
+
+    <div class="preview-footer">
+
+
+      <p class="help small">
+        Your confirmed learning path will be saved
+        to My Learning, including its lesson descriptions
+        and source-page references.
+      </p>
+
+
+
+      <button type="button" class="primary-button" [disabled]="!canSave()" (click)="saveCourse()">
+        @if (saving()) {
+        Saving your course...
+        } @else {
+        Save Course to My Learning
+        }
+      </button>
+
+
+    </div>
+
+  </section>
 
   }
 

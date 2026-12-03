@@ -1,4 +1,3 @@
-
 <section class="learning-preferences">
 
   <header class="preferences-header">
@@ -14,15 +13,10 @@
     </div>
   </header>
 
-  
-@if (loading()) {
 
-  <div
-    class="learning-skeleton"
-    role="status"
-    aria-label="Loading learning preferences"
-    aria-busy="true"
-  >
+  @if (loading()) {
+
+  <div class="learning-skeleton" role="status" aria-label="Loading learning preferences" aria-busy="true">
 
     <!-- LEARNING GOALS -->
     <div class="preference-section" aria-hidden="true">
@@ -36,17 +30,17 @@
 
         @for (item of [1, 2, 3, 4]; track item) {
 
-          <div class="skeleton-choice-card">
+        <div class="skeleton-choice-card">
 
-            <div class="learning-skeleton-block skeleton-choice-icon"></div>
+          <div class="learning-skeleton-block skeleton-choice-icon"></div>
 
-            <div class="learning-skeleton-block skeleton-choice-title"></div>
+          <div class="learning-skeleton-block skeleton-choice-title"></div>
 
-            <div class="learning-skeleton-block skeleton-choice-description"></div>
+          <div class="learning-skeleton-block skeleton-choice-description"></div>
 
-            <div class="learning-skeleton-block skeleton-choice-description short"></div>
+          <div class="learning-skeleton-block skeleton-choice-description short"></div>
 
-          </div>
+        </div>
 
         }
 
@@ -66,15 +60,15 @@
 
         @for (item of [1, 2, 3, 4]; track item) {
 
-          <div class="skeleton-choice-card">
+        <div class="skeleton-choice-card">
 
-            <div class="learning-skeleton-block skeleton-choice-title"></div>
+          <div class="learning-skeleton-block skeleton-choice-title"></div>
 
-            <div class="learning-skeleton-block skeleton-choice-description"></div>
+          <div class="learning-skeleton-block skeleton-choice-description"></div>
 
-            <div class="learning-skeleton-block skeleton-choice-description short"></div>
+          <div class="learning-skeleton-block skeleton-choice-description short"></div>
 
-          </div>
+        </div>
 
         }
 
@@ -94,15 +88,15 @@
 
         @for (item of [1, 2]; track item) {
 
-          <div class="skeleton-form-field">
+        <div class="skeleton-form-field">
 
-            <div class="learning-skeleton-block skeleton-field-label"></div>
+          <div class="learning-skeleton-block skeleton-field-label"></div>
 
-            <div class="learning-skeleton-block skeleton-field-input"></div>
+          <div class="learning-skeleton-block skeleton-field-input"></div>
 
-            <div class="learning-skeleton-block skeleton-field-help"></div>
+          <div class="learning-skeleton-block skeleton-field-help"></div>
 
-          </div>
+        </div>
 
         }
 
@@ -122,7 +116,7 @@
 
         @for (day of [1, 2, 3, 4, 5, 6, 7]; track day) {
 
-          <div class="learning-skeleton-block skeleton-day"></div>
+        <div class="learning-skeleton-block skeleton-day"></div>
 
         }
 
@@ -139,160 +133,141 @@
 
   </div>
 
-}
- @else if (preferences; as settings) {
+  }
+  @else if (preferences; as settings) {
 
-    @if (error()) {
-      <div class="alert error" role="alert">
-        {{ error() }}
-      </div>
-    }
+  @if (error()) {
+  <div class="alert error" role="alert">
+    {{ error() }}
+  </div>
+  }
 
-    @if (success()) {
-      <div class="alert success" role="status">
-        {{ success() }}
-      </div>
-    }
+  @if (success()) {
+  <div class="success-overlay">
 
-    <form #preferencesForm="ngForm" (ngSubmit)="save()">
+    <div class="success-popup" role="status" aria-live="polite">
 
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>What is your learning goal?</h3>
-          <p>Choose what you want to achieve with Tutor AI.</p>
-        </div>
-
-        <div class="goal-grid">
-          @for (goal of goals; track goal.value) {
-            <button
-              type="button"
-              class="goal-card"
-              [class.selected]="settings.learningGoal === goal.value"
-              [attr.aria-pressed]="settings.learningGoal === goal.value"
-              (click)="selectGoal(goal.value)"
-            >
-              <span class="material-icons">{{ goal.icon }}</span>
-              <strong>{{ goal.label }}</strong>
-              <small>{{ goal.description }}</small>
-            </button>
-          }
-        </div>
+      <div class="success-icon">
+        <span class="material-icons">
+          check_circle
+        </span>
       </div>
 
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>Preferred Difficulty Level</h3>
-          <p>Choose the level you feel comfortable learning at.</p>
-        </div>
+      <h3>Successfully saved!</h3>
 
-        <div class="level-grid">
-          @for (level of levels; track level.value) {
-            <button
-              type="button"
-              class="level-card"
-              [class.selected]="settings.difficultyLevel === level.value"
-              [attr.aria-pressed]="settings.difficultyLevel === level.value"
-              (click)="selectLevel(level.value)"
-            >
-              <strong>{{ level.label }}</strong>
-              <small>{{ level.description }}</small>
-            </button>
-          }
-        </div>
+      <p>{{ success() }}</p>
+
+      <div class="success-progress">
+        <div class="success-progress-bar"></div>
       </div>
 
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>Study Routine</h3>
-          <p>Set your preferred daily learning schedule.</p>
-        </div>
+    </div>
 
-        <div class="duration-grid">
-          <div class="form-group">
-            <label for="dailyStudyMinutes">
-              Daily Study Goal (minutes)
-            </label>
+  </div>
+  }
 
-            <input
-              id="dailyStudyMinutes"
-              name="dailyStudyMinutes"
-              type="number"
-              [(ngModel)]="settings.dailyStudyMinutes"
-              min="10"
-              max="240"
-              required
-            />
+  <form #preferencesForm="ngForm" (ngSubmit)="save()">
 
-            <small>Between 10 and 240 minutes.</small>
-          </div>
-
-          <div class="form-group">
-            <label for="sessionMinutes">
-              Preferred Session Length (minutes)
-            </label>
-
-            <input
-              id="sessionMinutes"
-              name="sessionMinutes"
-              type="number"
-              [(ngModel)]="settings.sessionMinutes"
-              min="10"
-              max="120"
-              required
-            />
-
-            <small>Between 10 and 120 minutes.</small>
-          </div>
-        </div>
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>What is your learning goal?</h3>
+        <p>Choose what you want to achieve with Tutor AI.</p>
       </div>
 
-      <div class="preference-section">
-        <div class="section-title">
-          <h3>Preferred Study Days</h3>
-          <p>Select the days you plan to study.</p>
-        </div>
-
-        <div class="days-grid">
-          @for (day of days; track day.value) {
-            <button
-              type="button"
-              class="day-button"
-              [class.selected]="hasDay(day.value)"
-              [attr.aria-pressed]="hasDay(day.value)"
-              (click)="toggleDay(day.value)"
-            >
-              {{ day.label }}
-            </button>
-          }
-        </div>
-      </div>
-
-      <div class="form-actions">
-        <button
-          type="submit"
-          class="primary-button"
-          [disabled]="saving() || !preferencesForm.valid"
-        >
-          <span class="material-icons">save</span>
-          {{ saving() ? 'Saving...' : 'Save Preferences' }}
+      <div class="goal-grid">
+        @for (goal of goals; track goal.value) {
+        <button type="button" class="goal-card" [class.selected]="settings.learningGoal === goal.value"
+          [attr.aria-pressed]="settings.learningGoal === goal.value" (click)="selectGoal(goal.value)">
+          <span class="material-icons">{{ goal.icon }}</span>
+          <strong>{{ goal.label }}</strong>
+          <small>{{ goal.description }}</small>
         </button>
+        }
+      </div>
+    </div>
+
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>Preferred Difficulty Level</h3>
+        <p>Choose the level you feel comfortable learning at.</p>
       </div>
 
-    </form>
+      <div class="level-grid">
+        @for (level of levels; track level.value) {
+        <button type="button" class="level-card" [class.selected]="settings.difficultyLevel === level.value"
+          [attr.aria-pressed]="settings.difficultyLevel === level.value" (click)="selectLevel(level.value)">
+          <strong>{{ level.label }}</strong>
+          <small>{{ level.description }}</small>
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>Study Routine</h3>
+        <p>Set your preferred daily learning schedule.</p>
+      </div>
+
+      <div class="duration-grid">
+        <div class="form-group">
+          <label for="dailyStudyMinutes">
+            Daily Study Goal (minutes)
+          </label>
+
+          <input id="dailyStudyMinutes" name="dailyStudyMinutes" type="number" [(ngModel)]="settings.dailyStudyMinutes"
+            min="10" max="240" required />
+
+          <small>Between 10 and 240 minutes.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="sessionMinutes">
+            Preferred Session Length (minutes)
+          </label>
+
+          <input id="sessionMinutes" name="sessionMinutes" type="number" [(ngModel)]="settings.sessionMinutes" min="10"
+            max="120" required />
+
+          <small>Between 10 and 120 minutes.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="preference-section">
+      <div class="section-title">
+        <h3>Preferred Study Days</h3>
+        <p>Select the days you plan to study.</p>
+      </div>
+
+      <div class="days-grid">
+        @for (day of days; track day.value) {
+        <button type="button" class="day-button" [class.selected]="hasDay(day.value)"
+          [attr.aria-pressed]="hasDay(day.value)" (click)="toggleDay(day.value)">
+          {{ day.label }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-button" [disabled]="saving() || !preferencesForm.valid">
+        <span class="material-icons">save</span>
+        {{ saving() ? 'Saving...' : 'Save Preferences' }}
+      </button>
+    </div>
+
+  </form>
 
   } @else {
 
-    <div class="loading-state">
-      <p>Learning preferences are unavailable.</p>
+  <div class="loading-state">
+    <p>Learning preferences are unavailable.</p>
 
-      <button
-        type="button"
-        class="secondary-button"
-        (click)="load()"
-      >
-        Try Again
-      </button>
-    </div>
+    <button type="button" class="secondary-button" (click)="load()">
+      Try Again
+    </button>
+  </div>
 
   }
 

@@ -1,30 +1,20 @@
+<section #classroomScreen class="classroom-page" [class.theater-mode]="screenMode() === 'theater'"
+  [class.fullscreen-mode]="fullscreenActive()">
 
-<section class="classroom-page">
-
-@if (lessonCelebrationVisible()) {
+  @if (lessonCelebrationVisible()) {
 
   <div class="lesson-celebration-backdrop">
 
-    <div
-      class="lesson-celebration-card"
-      role="status"
-      aria-live="polite"
-    >
+    <div class="lesson-celebration-card" role="status" aria-live="polite">
 
-      <div
-        class="celebration-fireworks"
-        aria-hidden="true"
-      >
+      <div class="celebration-fireworks" aria-hidden="true">
 
         @for (
-          particle of celebrationParticles;
-          track particle
+        particle of celebrationParticles;
+        track particle
         ) {
 
-          <span
-            class="celebration-particle"
-            [style.--particle-index]="particle"
-          ></span>
+        <span class="celebration-particle" [style.--particle-index]="particle"></span>
 
         }
 
@@ -57,158 +47,124 @@
 
   </div>
 
-}
+  }
 
 
   @if (lessonLoading()) {
 
-    <div
-      class="empty-state classroom-loading-state"
-      role="status"
-      aria-live="polite"
-    >
+  <div class="empty-state classroom-loading-state" role="status" aria-live="polite">
 
-      <div class="classroom-loading-spinner"></div>
+    <div class="classroom-loading-spinner"></div>
 
-      <h2>Loading your classroom...</h2>
+    <h2>Loading your classroom...</h2>
 
-      <p>
-        Please wait while we load your lesson
-        and saved learning progress.
-      </p>
+    <p>
+      Please wait while we load your lesson
+      and saved learning progress.
+    </p>
 
-    </div>
+  </div>
 
   } @else if (lessonError()) {
 
-    <!-- ======================================== -->
-    <!-- CLASSROOM LOADING ERROR -->
-    <!-- ======================================== -->
+  <!-- ======================================== -->
+  <!-- CLASSROOM LOADING ERROR -->
+  <!-- ======================================== -->
 
-    <div
-      class="empty-state"
-      role="alert"
-    >
+  <div class="empty-state" role="alert">
 
-      <div class="classroom-error-icon">
+    <div class="classroom-error-icon">
 
-        <mat-icon>error_outline</mat-icon>
-
-      </div>
-
-      <h2>Lesson unavailable</h2>
-
-      <p>{{ lessonError() }}</p>
-
-      <div class="classroom-error-actions">
-
-        <button
-          type="button"
-          class="classroom-retry-button"
-          [disabled]="lessonLoading()"
-          (click)="retryClassroomLoading()"
-        >
-
-          <mat-icon>refresh</mat-icon>
-
-          Try Again
-
-        </button>
-
-        <a
-          routerLink="/learning"
-          class="back-link"
-        >
-
-          ← Return to My Library
-
-        </a>
-
-      </div>
+      <mat-icon>error_outline</mat-icon>
 
     </div>
 
-  } @else if (classroomPreparationRequired()) {
+    <h2>Lesson unavailable</h2>
 
-    <!-- ======================================== -->
-    <!-- BACKGROUND CLASSROOM PREPARATION -->
-    <!-- ======================================== -->
+    <p>{{ lessonError() }}</p>
 
-    <div class="classroom-preparation-wrapper">
+    <div class="classroom-error-actions">
 
-      <header class="preparation-navigation">
+      <button type="button" class="classroom-retry-button" [disabled]="lessonLoading()"
+        (click)="retryClassroomLoading()">
 
-        <a
-          routerLink="/learning"
-          class="back-link"
-        >
+        <mat-icon>refresh</mat-icon>
 
-          <mat-icon>arrow_back</mat-icon>
+        Try Again
 
-          Back to My Library
+      </button>
 
-        </a>
+      <a routerLink="/learning" class="back-link">
 
-      </header>
+        ← Return to My Library
 
-      <app-classroom-preparation
-
-        [lessonId]="lessonId()"
-
-        [lessonTitle]="lesson()?.title ?? ''"
-
-        (ready)="onClassroomPrepared($event)"
-
-      />
-
-    </div>
-
-  } @else if (lesson(); as currentLesson) {
-    @if (voiceLoadingMessage(); as message) {
-
-  <div class="voice-loading-backdrop">
-
-    <div
-      class="voice-loading-popup"
-      role="status"
-      aria-live="polite"
-    >
-
-      <span
-        class="voice-loading-spinner"
-        aria-hidden="true"
-      ></span>
-
-     <div class="voice-loading-text">
-  <strong>{{ message }}</strong>
-  <p>Please wait while Ish gets ready.</p>
-</div>
+      </a>
 
     </div>
 
   </div>
 
-}
+  } @else if (classroomPreparationRequired()) {
 
-    <header class="classroom-header">
-      <div>
-        <a routerLink="/learning" class="back-link">
-          ← Back to My Library
-        </a>
+  <!-- ======================================== -->
+  <!-- BACKGROUND CLASSROOM PREPARATION -->
+  <!-- ======================================== -->
 
-        <h1>{{ currentLesson.title }}</h1>
-        <p>
-          {{ currentLesson.subject }} /
-          {{ currentLesson.chapter }}
-        </p>
-      </div>
+  <div class="classroom-preparation-wrapper">
+
+    <header class="preparation-navigation">
+
+      <a routerLink="/learning" class="back-link">
+
+        <mat-icon>arrow_back</mat-icon>
+
+        Back to My Library
+
+      </a>
+
     </header>
-    @if (classroomPreferencesError()) {
 
-  <div
-    class="classroom-preferences-warning"
-    role="status"
-  >
+    <app-classroom-preparation [lessonId]="lessonId()" [lessonTitle]="lesson()?.title ?? ''"
+      (ready)="onClassroomPrepared($event)" />
+
+  </div>
+
+  } @else if (lesson(); as currentLesson) {
+  @if (voiceLoadingMessage(); as message) {
+
+  <div class="voice-loading-backdrop">
+
+    <div class="voice-loading-popup" role="status" aria-live="polite">
+
+      <span class="voice-loading-spinner" aria-hidden="true"></span>
+
+      <div class="voice-loading-text">
+        <strong>{{ message }}</strong>
+        <p>Please wait while Ish gets ready.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  }
+
+  <header class="classroom-header">
+    <div>
+      <a routerLink="/learning" class="back-link">
+        ← Back to My Library
+      </a>
+
+      <h1>{{ currentLesson.title }}</h1>
+      <p>
+        {{ currentLesson.subject }} /
+        {{ currentLesson.chapter }}
+      </p>
+    </div>
+  </header>
+  @if (classroomPreferencesError()) {
+
+  <div class="classroom-preferences-warning" role="status">
 
     <mat-icon>
 
@@ -224,1827 +180,1279 @@
 
   </div>
 
-}
+  }
 
-    <!-- ========================================== -->
-<!-- KNOWLEDGE CHECK MODAL -->
-<!-- ========================================== -->
+  <!-- ========================================== -->
+  <!-- KNOWLEDGE CHECK MODAL -->
+  <!-- ========================================== -->
 
-@if (knowledgeCheckOpen()) {
+  @if (knowledgeCheckOpen()) {
 
   <div class="knowledge-check-backdrop">
 
-    <section
-      id="knowledge-check-panel"
-      class="knowledge-check-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Lesson knowledge check"
-      (keydown.escape)="skipKnowledgeCheck()"
-    >
+    <section id="knowledge-check-panel" class="knowledge-check-modal" role="dialog" aria-modal="true"
+      aria-label="Lesson knowledge check" (keydown.escape)="skipKnowledgeCheck()">
 
-      <app-knowledge-check
-
-        [question]="knowledgeCheckQuestion()"
-
-        [evaluation]="knowledgeCheckEvaluation()"
-
-        [state]="knowledgeCheckState()"
-
-        [errorMessage]="
+      <app-knowledge-check [question]="knowledgeCheckQuestion()" [evaluation]="knowledgeCheckEvaluation()"
+        [state]="knowledgeCheckState()" [errorMessage]="
           knowledgeCheckError() ||
           knowledgeCheckVoiceError()
-        "
-
-        [attemptNumber]="
+        " [attemptNumber]="
           knowledgeCheckAttemptNumber()
-        "
-
-        [voiceEnabled]="
+        " [voiceEnabled]="
           knowledgeCheckVoiceEnabled()
-        "
-
-        [microphoneEnabled]="
+        " [microphoneEnabled]="
           knowledgeCheckMicrophoneEnabled()
-        "
-
-        [teacherSpeaking]="
+        " [teacherSpeaking]="
           knowledgeCheckSpeaking()
-        "
-
-        [speechTranscript]="
+        " [speechTranscript]="
           knowledgeCheckTranscript()
-        "
-
-        [liveCaption]="
+        " [liveCaption]="
   captionsEnabled()
     ? knowledgeCheckLiveCaption()
     : ''
-"
-
-        (answerSubmitted)="
+" (answerSubmitted)="
           submitKnowledgeCheckAnswer($event)
-        "
-
-        (hintRequested)="
+        " (hintRequested)="
           readKnowledgeCheckHint()
-        "
-
-        (replayQuestionRequested)="
+        " (replayQuestionRequested)="
           replayKnowledgeCheckQuestion()
-        "
-
-        (replayFeedbackRequested)="
+        " (replayFeedbackRequested)="
           replayKnowledgeCheckFeedback()
-        "
-
-        (microphoneRequested)="
+        " (microphoneRequested)="
           toggleKnowledgeCheckMicrophone()
-        "
-
-        (retryRequested)="
+        " (retryRequested)="
           retryKnowledgeCheck()
-        "
-
-        (regenerateRequested)="
+        " (regenerateRequested)="
           regenerateKnowledgeCheck()
-        "
-
-        (continueRequested)="
+        " (continueRequested)="
           continueAfterKnowledgeCheck()
-        "
-
-        (skipRequested)="
+        " (skipRequested)="
           skipKnowledgeCheck()
-        "
-
-      />
+        " />
 
     </section>
 
   </div>
 
-}
-    <!-- DETAILED THEORY MODAL -->
+  }
+  <!-- DETAILED THEORY MODAL -->
 
-@if (detailedTheoryOpen()) {
+  @if (detailedTheoryOpen()) {
 
   @if (currentStep(); as theoryStep) {
 
-    <div class="theory-modal-backdrop">
+  <div class="theory-modal-backdrop">
 
-      <section
-        id="detailed-theory-panel"
-        class="theory-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Detailed lesson theory"
-        (keydown.escape)="closeDetailedTheory()"
-      >
+    <section id="detailed-theory-panel" class="theory-modal" role="dialog" aria-modal="true"
+      aria-label="Detailed lesson theory" (keydown.escape)="closeDetailedTheory()">
 
-        <app-detailed-theory
+      <app-detailed-theory [lessonId]="currentLesson.id" [stepId]="theoryStep.id" [saving]="classroomTheory.saving()"
+        [saveError]="classroomTheory.error()" [saveSuccess]="classroomTheory.success()"
+        [teachingEnabled]="theoryTeachingEnabled()" [playbackState]="theoryPlaybackState()"
+        [activeSentenceIndex]="theoryActiveSentenceIndex()" [playbackError]="theoryPlaybackError()"
+        [classroomInterrupted]="theoryClassroomInterrupted()" (closed)="closeDetailedTheory()"
+        (teachRequested)="teachDetailedTheory($event)" (pauseRequested)="pauseDetailedTheory()"
+        (resumeRequested)="resumeDetailedTheory()" (restartRequested)="restartDetailedTheory()"
+        (stopRequested)="stopDetailedTheory()" (saveRequested)="saveDetailedTheory($event)" />
 
-  [lessonId]="currentLesson.id"
+    </section>
 
-  [stepId]="theoryStep.id"
-
-  [saving]="classroomTheory.saving()"
-
-  [saveError]="classroomTheory.error()"
-
-  [saveSuccess]="classroomTheory.success()"
-
-  [teachingEnabled]="theoryTeachingEnabled()"
-
-  [playbackState]="theoryPlaybackState()"
-
-  [activeSentenceIndex]="theoryActiveSentenceIndex()"
-
-  [playbackError]="theoryPlaybackError()"
-
-  [classroomInterrupted]="theoryClassroomInterrupted()"
-
-  (closed)="closeDetailedTheory()"
-
-  (teachRequested)="teachDetailedTheory($event)"
-
-  (pauseRequested)="pauseDetailedTheory()"
-
-  (resumeRequested)="resumeDetailedTheory()"
-
-  (restartRequested)="restartDetailedTheory()"
-
-  (stopRequested)="stopDetailedTheory()"
-
-  (saveRequested)="saveDetailedTheory($event)"
-
-/>
-
-      </section>
-
-    </div>
+  </div>
 
   }
 
-}
+  }
 
-    <div
-  class="classroom-layout"
-  [class.notes-visible]="notesOpen()"
-  [attr.inert]="
+  <div class="classroom-layout" [class.notes-visible]="notesOpen()" [attr.inert]="
     detailedTheoryOpen() ||
     knowledgeCheckOpen()
       ? ''
       : null
-  "
->
-      <main class="teaching-panel">
+  ">
+    <main class="teaching-panel">
 
-        @if (currentStep(); as step) {
+      @if (currentStep(); as step) {
 
-          <div class="lesson-heading">
-            <div>
-              <span class="eyebrow">
-                YOUR PERSONAL AI TEACHER
-              </span>
-              <h2>{{ step.title }}</h2>
-            </div>
-            <div class="tool-buttons">
-              <!-- KNOWLEDGE CHECK -->
+      <div class="lesson-heading">
+        <div>
+          <span class="eyebrow">
+            YOUR PERSONAL AI TEACHER
+          </span>
+          <h2>{{ step.title }}</h2>
+        </div>
+        <div class="tool-buttons">
+          <!-- KNOWLEDGE CHECK -->
 
-<button
-  type="button"
-  class="ask-ish-trigger knowledge-check-trigger"
+          <button type="button" class="ask-ish-trigger knowledge-check-trigger" [disabled]="knowledgeCheckDisabled()"
+            [class.active]="knowledgeCheckOpen()" [attr.aria-expanded]="knowledgeCheckOpen()"
+            aria-controls="knowledge-check-panel" (click)="openKnowledgeCheck()">
 
-  [disabled]="knowledgeCheckDisabled()"
+            <mat-icon>psychology</mat-icon>
 
-  [class.active]="knowledgeCheckOpen()"
+            <span>Knowledge Check</span>
 
-  [attr.aria-expanded]="knowledgeCheckOpen()"
+          </button>
+          <button type="button" class="ask-ish-trigger theory-trigger" [class.active]="detailedTheoryOpen()"
+            [disabled]="detailedTheoryDisabled()" [attr.aria-expanded]="detailedTheoryOpen()"
+            aria-controls="detailed-theory-panel" (click)="openDetailedTheory()">
 
-  aria-controls="knowledge-check-panel"
+            <mat-icon>menu_book</mat-icon>
 
-  (click)="openKnowledgeCheck()"
->
+            <span>Detailed Theory</span>
 
-  <mat-icon>psychology</mat-icon>
+          </button>
 
-  <span>Knowledge Check</span>
+          <!-- ASK ISH -->
 
-</button>
-  <button
-    type="button"
-    class="ask-ish-trigger theory-trigger"
-    [class.active]="detailedTheoryOpen()"
-    [disabled]="detailedTheoryDisabled()"
-    [attr.aria-expanded]="detailedTheoryOpen()"
-    aria-controls="detailed-theory-panel"
-    (click)="openDetailedTheory()"
-  >
+          <button type="button" class="ask-ish-trigger" [attr.aria-expanded]="askIshOpen()"
+            aria-controls="ask-ish-panel" (click)="openAskIsh()">
 
-    <mat-icon>menu_book</mat-icon>
+            <mat-icon>support_agent</mat-icon>
 
-    <span>Detailed Theory</span>
+            <span>Ask Ish a Question</span>
 
-  </button>
+          </button>
 
-  <!-- ASK ISH -->
+          <!-- MY NOTES -->
 
-  <button
-    type="button"
-    class="ask-ish-trigger"
-    [attr.aria-expanded]="askIshOpen()"
-    aria-controls="ask-ish-panel"
-    (click)="openAskIsh()"
-  >
-
-    <mat-icon>support_agent</mat-icon>
-
-    <span>Ask Ish a Question</span>
-
-  </button>
-
-  <!-- MY NOTES -->
-
-  <button
-    type="button"
-    class="ask-ish-trigger"
-    [class.active]="notesOpen()"
-    [attr.aria-expanded]="notesOpen()"
-    aria-controls="classroom-notes-panel"
-    (click)="toggleNotes()"
-  >
-
-    <mat-icon>
-      {{ notesOpen() ? 'close' : 'edit_note' }}
-    </mat-icon>
-
-    <span>
-      {{ notesOpen() ? 'Close Notes' : 'My Notes' }}
-    </span>
-
-  </button>
-
-</div>
-          </div>
-
-          
-<!-- ISH + TEACHING BOARD -->
-<div class="classroom-teaching-grid">
-
-  <!-- LEFT: ISH -->
-  <section
-    class="teacher-stage"
-    id="classroom-teacher-panel">
-              <div class="teacher-identity">
-                <div>
-                  <span
-                    class="teacher-status"
-                    role="status"
-                    aria-live="polite">
-
-                    @if (liveModeLoading()) {
-                      Connecting to Gemini Live...
-                    } @else if (liveModeEnabled()) {
-                      @if (geminiLive.speaking()) {
-                        ● Ish is speaking live
-                      } @else if (geminiLive.listening()) {
-                        🎤 Listening hands-free
-                      } @else {
-                        ● Live connected — microphone muted
-                      }
-                    } @else if (!teacherVoice.supported()) {
-                      Browser voice unavailable
-                    } @else {
-                      <button
-                      type="button"
-                      class="primary-button"
-                      [disabled]="
-                        playbackState() === 'listening' ||
-                        playbackState() === 'answering' ||
-                        playbackState() === 'waiting-for-student'
-                      "
-                      (click)="toggleVoicePlayback()">
-                      @switch (playbackState()) {
-                        @case ('teaching') {
-                          ● Teaching
-                        }
-                        @case ('listening') {
-                          🎤 Listening to your question
-                        }
-                        @case ('answering') {
-                          ● Answering your question
-                        }
-                        @case ('paused') {
-                          Ⅱ Paused
-                        }
-                        @case ('waiting-for-student') {
-                          Waiting for your question or Continue
-                        }
-                        @default {
-                          Ready to teach
-                        }
-                      }
-                      </button>
-                    }
-                  </span>
-                </div>
-              </div>
-
-@if (captionsEnabled()) {
-
-  <div
-    class="caption-box"
-    aria-label="Teacher explanation"
-  >
-
-    <span class="caption-label">
-
-      LIVE CAPTIONS
-
-    </span>
-
-    <div
-      #liveCaptionContainer
-      class="live-caption"
-    >
-
-      @for (
-        sentence of displayedCaptionSentences();
-        track $index;
-        let sentenceIndex = $index
-      ) {
-
-        <p
-          class="caption-sentence"
-
-          [class.active-sentence]="
-            activeCaptionSentenceIndex() === sentenceIndex
-          "
-        >
-
-          @for (
-            word of captionSentenceWords(sentence);
-            track $index;
-            let wordIndex = $index
-          ) {
-
-            <span
-              class="caption-word"
-
-              [class.active-word]="
-                activeCaptionSentenceIndex() === sentenceIndex &&
-                activeCaptionWordIndex() === wordIndex
-              "
-
-              [class.spoken-word]="
-                activeCaptionSentenceIndex() === sentenceIndex &&
-                activeCaptionWordIndex() > wordIndex
-              "
-            >
-
-              {{ word }}
-
-            </span>
-
-          }
-
-        </p>
-
-      }
-
-    </div>
-
-  </div>
-
-} @else {
-
-  <div class="captions-disabled-state">
-
-    <mat-icon>
-
-      closed_caption_off
-
-    </mat-icon>
-
-    <strong>
-
-      Live captions are off
-
-    </strong>
-
-    <p>
-
-      Ish will continue teaching normally.
-
-    </p>
-
-    <button
-      type="button"
-      class="enable-captions-button"
-
-      (click)="toggleCaptions()"
-    >
-
-      Enable Captions
-
-    </button>
-
-  </div>
-
-}
-<!-- ========================================== -->
-<!-- TEACHING PLAYBACK CONTROLS -->
-<!-- ========================================== -->
-
-@if (!liveModeEnabled() && !liveModeLoading()) {
-
-  @if (teacherVoice.supported()) {
-
-    <div class="voice-controls">
-
-      <button
-        type="button"
-        class="voice-primary-button"
-        [disabled]="
-          playbackState() === 'listening' ||
-          playbackState() === 'answering' ||
-          playbackState() === 'waiting-for-student'
-        "
-        (click)="toggleVoicePlayback()"
-      >
-
-        @switch (playbackState()) {
-
-          @case ('teaching') {
-            Ⅱ Pause Teaching
-          }
-
-          @case ('paused') {
-            ▶ Resume Teaching
-          }
-
-          @case ('listening') {
-            Listening...
-          }
-
-          @case ('answering') {
-            Answering...
-          }
-
-          @default {
-            ▶ Start Teaching
-          }
-
-        }
-
-      </button>
-
-      <button
-        type="button"
-        class="voice-stop-button"
-        [disabled]="playbackState() === 'idle'"
-        (click)="stopSpeaking()"
-      >
-        ■ Stop
-      </button>
-
-    </div>
-
-  } @else {
-
-    <p class="voice-unavailable">
-      Browser speech synthesis is unavailable.
-      You can enable Gemini Live or type your questions.
-    </p>
-
-  }
-
-}
-
-<!-- ========================================== -->
-<!-- CLASSROOM CONTROLS -->
-<!-- ========================================== -->
-
-<div
-  class="classroom-controls-panel"
-  [class.expanded]="classroomControlsExpanded()"
->
-
-  <button
-    type="button"
-    class="knowledge-check-settings-toggle classroom-controls-toggle"
-    [attr.aria-expanded]="classroomControlsExpanded()"
-    aria-controls="classroom-controls-content"
-    (click)="toggleClassroomControls()"
-  >
-
-    <span class="classroom-controls-title">
-
-      <mat-icon aria-hidden="true">
-        tune
-      </mat-icon>
-
-      <span>Classroom Controls</span>
-
-    </span>
-
-    <mat-icon
-      class="knowledge-check-expand-icon"
-      [class.rotated]="classroomControlsExpanded()"
-      aria-hidden="true"
-    >
-      expand_more
-    </mat-icon>
-
-  </button>
-
-  <div
-    id="classroom-controls-content"
-    class="knowledge-check-settings-content"
-    [class.content-expanded]="classroomControlsExpanded()"
-    [attr.inert]="classroomControlsExpanded() ? null : ''"
-    [attr.aria-hidden]="!classroomControlsExpanded()"
-  >
-
-    <div class="knowledge-check-settings-content-inner">
-
-      <div class="classroom-settings-group">
-
-  <div
-    class="knowledge-check-settings"
-    [class.expanded]="teacherVoiceSettingsExpanded()"
-  >
-
-    <button
-      type="button"
-      class="knowledge-check-settings-toggle"
-      [attr.aria-expanded]="teacherVoiceSettingsExpanded()"
-      aria-controls="teacher-voice-settings-content"
-      (click)="toggleTeacherVoiceSettings()"
-    >
-
-      <span class="knowledge-check-settings-label">
-        Teacher Voice controls
-      </span>
-
-      <mat-icon
-        class="knowledge-check-expand-icon"
-        [class.rotated]="teacherVoiceSettingsExpanded()"
-        aria-hidden="true"
-      >
-        expand_more
-      </mat-icon>
-
-    </button>
-
-    <div
-      id="teacher-voice-settings-content"
-      class="knowledge-check-settings-content"
-      [class.content-expanded]="teacherVoiceSettingsExpanded()"
-      [attr.inert]="
-        teacherVoiceSettingsExpanded() ? null : ''
-      "
-      [attr.aria-hidden]="!teacherVoiceSettingsExpanded()"
-    >
-
-      <div class="knowledge-check-settings-content-inner">
-
-        <div class="knowledge-check-settings-body">
-
-          <div class="knowledge-check-settings-heading">
-
-            <div class="knowledge-check-settings-icon">
-              <mat-icon>record_voice_over</mat-icon>
-            </div>
-
-            <div class="knowledge-check-settings-title">
-
-              <label for="classroom-teacher-voice">
-                Teacher Voice
-              </label>
-
-              <span>
-                Customize how Ish speaks
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <!-- VOICE SELECTION -->
-
-          <mat-form-field
-            appearance="outline"
-            class="knowledge-check-mode-field"
-            subscriptSizing="dynamic"
-          >
-
-            <mat-select
-              id="classroom-teacher-voice"
-              aria-label="Teacher voice"
-              panelClass="knowledge-check-mode-panel"
-              [value]="teacherVoice.selectedVoiceName()"
-              [disabled]="voiceSettingsDisabled()"
-              (selectionChange)="selectVoice($event.value)"
-            >
-
-              @for (voice of kokoroVoices; track voice.id) {
-
-                <mat-option [value]="voice.id">
-                  {{ voice.name }} — {{ voice.gender }}
-                </mat-option>
-
-              }
-
-            </mat-select>
-
-          </mat-form-field>
-
-
-          <!-- SPEAKING SPEED -->
-
-          <div class="classroom-speed-field">
-
-            <div class="classroom-speed-heading">
-
-              <label for="classroom-speech-rate">
-                Speaking Speed
-              </label>
-
-              <span class="classroom-speed-value">
-                {{ speechRate().toFixed(1) }}x
-              </span>
-
-            </div>
-
-            <input
-              id="classroom-speech-rate"
-              class="classroom-speed-slider"
-              type="range"
-              min="0.7"
-              max="1.5"
-              step="0.01"
-              [value]="speechRate()"
-              [disabled]="voiceSettingsDisabled()"
-              [attr.aria-valuetext]="
-                speechRate() + ' times speed'
-              "
-              (input)="
-                setClassroomSpeechRate(
-                  $any($event.target).valueAsNumber
-                )
-              "
-            />
-
-            <div class="classroom-speed-labels">
-
-              <span>Slower</span>
-
-              <span class="current-speed-label">
-                {{ classroomSpeechRateLabel() }}
-              </span>
-
-              <span>Faster</span>
-
-            </div>
-
-          </div>
-
-
-          <!-- VOICE SETTINGS INFORMATION -->
-
-          <div class="knowledge-check-settings-description">
+          <button type="button" class="ask-ish-trigger" [class.active]="notesOpen()" [attr.aria-expanded]="notesOpen()"
+            aria-controls="classroom-notes-panel" (click)="toggleNotes()">
 
             <mat-icon>
-              {{
-                voiceSettingsDisabled()
-                  ? 'lock_outline'
-                  : 'info_outline'
-              }}
+              {{ notesOpen() ? 'close' : 'edit_note' }}
             </mat-icon>
 
             <span>
-
-              @if (voiceSettingsDisabled()) {
-
-                Stop narration and close active teaching
-                panels before changing voice settings.
-
-              } @else {
-
-                Voice changes apply only to this session.
-
-              }
-
+              {{ notesOpen() ? 'Close Notes' : 'My Notes' }}
             </span>
 
-          </div>
+          </button>
 
         </div>
-
       </div>
 
-    </div>
 
-  </div>
-
-
-  <!-- ======================================== -->
-  <!-- CLASSROOM BEHAVIOR CONTROLS -->
-  <!-- ======================================== -->
-
-  <div
-    class="knowledge-check-settings"
-    [class.expanded]="classroomBehaviorSettingsExpanded()"
-  >
-
-    <button
-      type="button"
-      class="knowledge-check-settings-toggle"
-      [attr.aria-expanded]="
-        classroomBehaviorSettingsExpanded()
-      "
-      aria-controls="classroom-behavior-settings-content"
-      (click)="toggleClassroomBehaviorSettings()"
-    >
-
-      <span class="knowledge-check-settings-label">
-        Classroom Behavior controls
-      </span>
-
-      <mat-icon
-        class="knowledge-check-expand-icon"
-        [class.rotated]="classroomBehaviorSettingsExpanded()"
-        aria-hidden="true"
-      >
-        expand_more
-      </mat-icon>
-
-    </button>
-
-    <div
-      id="classroom-behavior-settings-content"
-      class="knowledge-check-settings-content"
-      [class.content-expanded]="
-        classroomBehaviorSettingsExpanded()
-      "
-      [attr.inert]="
-        classroomBehaviorSettingsExpanded() ? null : ''
-      "
-      [attr.aria-hidden]="
-        !classroomBehaviorSettingsExpanded()
-      "
-    >
-
-      <div class="knowledge-check-settings-content-inner">
-
-        <div class="knowledge-check-settings-body">
-
-          <!-- LIVE CAPTIONS -->
-
-          <div class="classroom-setting-toggle-row">
-
-            <div class="classroom-setting-toggle-icon">
-              <mat-icon>closed_caption</mat-icon>
-            </div>
-
-            <div class="classroom-setting-toggle-text">
-
-              <strong>Live Captions</strong>
-
-              <span>
-                Display Ish's spoken explanations as text.
-              </span>
-
-            </div>
-
-            <mat-slide-toggle
-              aria-label="Live captions"
-              [checked]="captionsEnabled()"
-              (change)="toggleCaptions()"
-            />
-
-          </div>
-
-
-          <!-- AUTO ADVANCE -->
-
-          <div class="classroom-setting-toggle-row">
-
-            <div class="classroom-setting-toggle-icon">
-              <mat-icon>skip_next</mat-icon>
-            </div>
-
-            <div class="classroom-setting-toggle-text">
-
-              <strong>Auto-advance</strong>
-
-              <span>
-                Automatically continue to the next step.
-              </span>
-
-            </div>
-
-            <mat-slide-toggle
-              aria-label="Automatically continue to next class or module"
-              [checked]="autoAdvance()"
-              (change)="toggleAutoAdvance()"
-            />
-
-          </div>
-
-          <div class="knowledge-check-settings-description">
-
-            <mat-icon>info_outline</mat-icon>
-
-            <span>
-              These settings can be changed while Ish
-              is teaching.
-            </span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- ======================================== -->
-  <!-- KNOWLEDGE CHECK CONTROLS -->
-  <!-- ======================================== -->
-
-  <div
-    class="knowledge-check-settings"
-    [class.expanded]="knowledgeCheckSettingsExpanded()"
-  >
-
-    <button
-      type="button"
-      class="knowledge-check-settings-toggle"
-      [attr.aria-expanded]="knowledgeCheckSettingsExpanded()"
-      aria-controls="knowledge-check-settings-content"
-      (click)="toggleKnowledgeCheckSettings()"
-    >
-
-      <span class="knowledge-check-settings-label">
-
-  Knowledge Check controls
-
-  <mat-icon
-    class="classroom-info-icon"
-    matTooltip="Ish asks short questions to check your understanding, identify learning gaps, and reinforce important concepts during your lesson."
-    matTooltipPosition="above"
-    [matTooltipShowDelay]="200"
-    matTooltipClass="classroom-info-tooltip"
-    (click)="$event.stopPropagation()"
-    aria-hidden="true"
-  >
-    info_outline
-  </mat-icon>
-
-</span>
-
-      <mat-icon
-        class="knowledge-check-expand-icon"
-        [class.rotated]="knowledgeCheckSettingsExpanded()"
-        aria-hidden="true"
-      >
-        expand_more
-      </mat-icon>
-
-    </button>
-
-    <div
-      id="knowledge-check-settings-content"
-      class="knowledge-check-settings-content"
-      [class.content-expanded]="knowledgeCheckSettingsExpanded()"
-      [attr.inert]="
-        knowledgeCheckSettingsExpanded() ? null : ''
-      "
-      [attr.aria-hidden]="!knowledgeCheckSettingsExpanded()"
-    >
-
-      <div class="knowledge-check-settings-content-inner">
-
-        <div class="knowledge-check-settings-body">
-
-          <div class="knowledge-check-settings-heading">
-
-            <div class="knowledge-check-settings-icon">
-              <mat-icon>psychology</mat-icon>
-            </div>
-
-            <div class="knowledge-check-settings-title">
-
-              <label for="knowledge-check-mode">
-                Knowledge Checks
-              </label>
-
-              <span>
-                Check your understanding while learning
-              </span>
-
-            </div>
-
-          </div>
-
-          <mat-form-field
-            appearance="outline"
-            class="knowledge-check-mode-field"
-            subscriptSizing="dynamic"
-          >
-
-            <mat-select
-              id="knowledge-check-mode"
-              aria-label="Knowledge check frequency"
-              panelClass="knowledge-check-mode-panel"
-              [value]="knowledgeCheckMode()"
-              [disabled]="
-                knowledgeCheckOpen() ||
-                liveModeEnabled() ||
-                liveModeLoading()
-              "
-              (selectionChange)="
-                setKnowledgeCheckMode($event.value)
-              "
-            >
-
-              <mat-option value="off">
-                Off — Manual only
-              </mat-option>
-
-              <mat-option value="adaptive">
-                Adaptive — Recommended
-              </mat-option>
-
-              <mat-option value="frequent">
-                Frequent — More practice
-              </mat-option>
-
-            </mat-select>
-
-          </mat-form-field>
-
-          <div class="knowledge-check-settings-description">
-
-            <mat-icon>info_outline</mat-icon>
-
-            <span>
-              {{ knowledgeCheckModeDescription() }}
-            </span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-      </div>
-  </div>
-</div>
-
-
-
-  <!-- ======================================== -->
-  <!-- REAL-TIME VOICE CONTROLS -->
-  <!-- ======================================== -->
-
-  <div
-    class="knowledge-check-settings"
-    [class.expanded]="realTimeVoiceSettingsExpanded()"
-  >
-
-    <button
-      type="button"
-      class="knowledge-check-settings-toggle"
-      [attr.aria-expanded]="realTimeVoiceSettingsExpanded()"
-      aria-controls="real-time-voice-settings-content"
-      (click)="toggleRealTimeVoiceSettings()"
-    >
-
-      <span class="knowledge-check-settings-label">
-
-  Real-time Voice controls
-
-  <mat-icon
-    class="classroom-info-icon"
-    matTooltip="Enable natural, hands-free conversations with Ish using Live. Speak directly, ask follow-up questions, and receive real-time spoken responses."
-    matTooltipPosition="above"
-    [matTooltipShowDelay]="200"
-    matTooltipClass="classroom-info-tooltip"
-    (click)="$event.stopPropagation()"
-    aria-hidden="true"
-  >
-    info_outline
-  </mat-icon>
-
-  @if (liveModeEnabled()) {
-
-    <span class="classroom-live-indicator">
-      ● Live
-    </span>
-
-  }
-
-</span>
-
-      <mat-icon
-        class="knowledge-check-expand-icon"
-        [class.rotated]="realTimeVoiceSettingsExpanded()"
-        aria-hidden="true"
-      >
-        expand_more
-      </mat-icon>
-
-    </button>
-
-    <div
-      id="real-time-voice-settings-content"
-      class="knowledge-check-settings-content"
-      [class.content-expanded]="realTimeVoiceSettingsExpanded()"
-      [attr.inert]="
-        realTimeVoiceSettingsExpanded() ? null : ''
-      "
-      [attr.aria-hidden]="!realTimeVoiceSettingsExpanded()"
-    >
-
-      <div class="knowledge-check-settings-content-inner">
-
-        <div class="knowledge-check-settings-body">
-
-          <div class="classroom-setting-toggle-row">
-
-            <div class="classroom-setting-toggle-icon">
-              <mat-icon>graphic_eq</mat-icon>
-            </div>
-
-            <div class="classroom-setting-toggle-text">
-
-              <strong>Real-time Voice</strong>
-
-              <span>
-                Enable hands-free conversation with Ish.
-              </span>
-
-            </div>
-
-            <mat-slide-toggle
-              aria-label="Enable real-time voice"
-              [checked]="liveModeEnabled()"
-              [disabled]="liveModeLoading()"
-              (change)="
-                liveModeEnabled()
-                  ? disableLiveMode()
-                  : enableLiveMode()
-              "
-            />
-
-          </div>
-
-          <div class="knowledge-check-settings-description">
-
-            <mat-icon>info_outline</mat-icon>
-
-            <span>
-              Speak naturally and interrupt Ish while
-              he is teaching.
-            </span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- ======================================== -->
-  <!-- SESSION PREFERENCE RESET -->
-  <!-- ======================================== -->
-
-  <div class="classroom-preference-footer">
-
-    <div
-      class="classroom-voice-settings-info"
-      [class.settings-locked]="voiceSettingsDisabled()"
-    >
-
-      <mat-icon>
-
-        @if (hasClassroomOverrides()) {
-          info_outline
-        } @else {
-          check_circle_outline
+      <!-- ISH + TEACHING BOARD -->
+      <app-classroom-player [screenMode]="screenMode()" [fullscreenActive]="fullscreenActive()"
+        [screenError]="screenError()" [progress]="progress()" [sentenceCount]="seekableSentenceCount()"
+        [sentenceIndex]="activeCaptionSentenceIndex()" [seekEnabled]="playbackNavigationAllowed()"
+        (sentenceRequested)="seekTeachingSentence($event)" (followRequested)="followCurrentExplanation()"
+        [currentStepIndex]="currentStepIndex()" [stepCount]="currentLesson.steps.length" [isLastStep]="isLastStep()"
+        [playbackState]="playbackState()" [liveModeEnabled]="liveModeEnabled()" [liveModeLoading]="liveModeLoading()"
+        [voiceSupported]="teacherVoice.supported()" [captionsEnabled]="captionsEnabled()" [speechRate]="speechRate()"
+        [voices]="kokoroVoices" [voiceName]="teacherVoice.selectedVoiceName()"
+        [voiceSettingsDisabled]="voiceSettingsDisabled()" [autoAdvance]="autoAdvance()"
+        [knowledgeCheckMode]="knowledgeCheckMode()"
+        [knowledgeCheckDisabled]="knowledgeCheckOpen() || liveModeEnabled() || liveModeLoading()"
+        [shortcutsBlocked]="knowledgeCheckOpen() || detailedTheoryOpen() || askIshOpen() || !!voiceLoadingMessage()"
+        (speechRateChanged)="setClassroomSpeechRate($event)" (voiceChanged)="selectVoice($event)"
+        (autoAdvanceRequested)="toggleAutoAdvance()" (knowledgeCheckChanged)="setKnowledgeCheckMode($event)"
+        [subtitle]="playerSubtitle()" [liveSpeaking]="geminiLive.speaking()" [liveListening]="geminiLive.listening()"
+        (screenModeChanged)="screenMode.set($event)" (fullscreenRequested)="toggleClassroomFullscreen()"
+        (previousRequested)="previousStep()" (nextRequested)="nextStep()" (playRequested)="toggleVoicePlayback()"
+        (stopRequested)="stopSpeaking()" (captionsRequested)="toggleCaptions()">
+        @if (playbackState() === 'waiting-for-student' && !askIshOpen() && !knowledgeCheckOpen() &&
+        !detailedTheoryOpen()) {
+        <button type="button" class="primary-button" (click)="continueTeaching()">Continue teaching</button>
         }
+        <div class="classroom-teaching-grid unified-teaching-grid"
+          [class.demonstration-active]="teachingPhase() !== 'CONCEPT' || conceptFinished() || demonstrationPreview() || usesWhiteboardWorkspace()">
 
-      </mat-icon>
+          <section class="teacher-stage" id="classroom-teacher-panel">
+            <div class="unified-phase-heading">
+              <span class="eyebrow">
+                {{ teachingPhase() === 'CONCEPT'
+                ? 'Theory and explanation'
+                : teachingPhase() === 'VISUAL'
+                ? 'Visual demonstration'
+                : 'Code demonstration' }}
+              </span>
 
-      <span>
+              <div class="adaptive-explanation-actions">
+                <button type="button" class="Help-button" matTooltip="Explain the current concept in simpler terms"
+                  matTooltipPosition="above" matTooltipClass="ish-arrow-tooltip"
+                  [disabled]="!playbackNavigationAllowed() || !!question().trim()"
+                  (click)="requestAdaptiveExplanation('simple')">
+                  Explain simply
+                </button>
 
-        @if (hasClassroomOverrides()) {
+                <button type="button" class="Help-button" matTooltip="Get another practical example"
+                  matTooltipPosition="above" matTooltipClass="ish-arrow-tooltip"
+                  [disabled]="!playbackNavigationAllowed() || !!question().trim()"
+                  (click)="requestAdaptiveExplanation('example')">
+                  Another example
+                </button>
 
-          Temporary classroom overrides are active.
-          Your saved preferences remain unchanged.
-
-        } @else if (classroomPreferences()) {
-
-          Using your saved AI preferences. You can also update this settings in your account settings to have them apply globally to all your classrooms
-
-        } @else {
-
-          Using default classroom preferences.
-
-        }
-
-      </span>
-
-    </div>
-
-    <button
-      type="button"
-      class="reset-classroom-preferences-button"
-      [disabled]="resetClassroomPreferencesDisabled()"
-      (click)="resetClassroomPreferences()"
-    >
-
-      <mat-icon>restart_alt</mat-icon>
-
-      <span>
-        {{ classroomPreferencesResetLabel() }}
-      </span>
-
-    </button>
-
-  </div>
-
-</div>
-
-
-<!-- ========================================== -->
-<!-- ACTIVE REAL-TIME VOICE SESSION -->
-<!-- ========================================== -->
-
-@if (liveModeEnabled()) {
-
-  <div class="voice-controls">
-
-    <button
-      type="button"
-      class="microphone-button"
-      [class.recording]="geminiLive.listening()"
-      (click)="toggleLiveMicrophone()"
-    >
-
-      {{
-        geminiLive.listening()
-          ? 'Mute Microphone'
-          : 'Unmute Microphone'
-      }}
-
-    </button>
-
-    <button
-      type="button"
-      class="voice-stop-button"
-      (click)="disableLiveMode()"
-    >
-      ■ End Live Session
-    </button>
-
-  </div>
-
-  <p class="voice-help">
-    Hands-free mode is enabled.
-    You can speak while Ish is talking to interrupt him.
-  </p>
-
-  @if (geminiLive.inputTranscript()) {
-
-    <div
-      class="speech-transcript"
-      aria-live="polite"
-    >
-
-      <strong>You said:</strong>
-
-      <p>{{ geminiLive.inputTranscript() }}</p>
-
-    </div>
-
-  }
-
-  @if (
-    captionsEnabled() &&
-    geminiLive.outputTranscript()
-  ) {
-
-    <div
-      class="speech-transcript"
-      aria-live="polite"
-    >
-
-      <strong>Ish:</strong>
-
-      <p>{{ geminiLive.outputTranscript() }}</p>
-
-    </div>
-
-  }
-
-}
-
-@if (liveModeError()) {
-
-  <p class="speech-error" role="alert">
-    {{ liveModeError() }}
-  </p>
-
-}
-
-@if (geminiLive.error()) {
-
-  <p class="speech-error" role="alert">
-    {{ geminiLive.error() }}
-  </p>
-
-}
-            </section>
-
-<!-- DRAGGABLE SPLIT-VIEW DIVIDER -->
-<div
-  class="classroom-splitter"
-  appClassroomSplitter
-  role="separator"
-  tabindex="0"
-  aria-label="Resize teacher and teaching board"
-  aria-orientation="vertical"
-  aria-controls="classroom-teacher-panel classroom-board-panel"
-  aria-valuemin="20"
-  aria-valuemax="80"
-  aria-valuenow="43"
-  title="Drag to resize. Double-click to reset.">
-
-  <span
-    class="classroom-splitter-grip"
-    aria-hidden="true">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </span>
-
-</div>
-
-
-            <!-- RIGHT: ALWAYS-VISIBLE TEACHING BOARD -->
-            
-<section
-  class="teaching-board"
-  id="classroom-board-panel"
-  aria-label="Lesson teaching board">
-
-
-              <div class="teaching-board-header">
-                <div>
-                  <span class="eyebrow">
-                    VISUAL LEARNING
-                  </span>
-                  <h3>Teaching Board</h3>
-                </div>
-
-                <span class="board-status">
-                  {{ playbackState() === 'teaching'
-                    ? '● Teaching'
-                    : 'Ready' }}
-                </span>
+                <button type="button" class="Help-button" matTooltip="Get a hint without revealing the answer"
+                  matTooltipPosition="above" matTooltipClass="ish-arrow-tooltip"
+                  [disabled]="!playbackNavigationAllowed() || !!question().trim()"
+                  (click)="requestAdaptiveExplanation('hint')">
+                  Give a hint
+                </button>
               </div>
+            </div>
 
-              <div class="teaching-board-content">
 
-                @if (workspaceLoading()) {
 
-                  <div class="workspace-loading" role="status">
-                    Loading teaching workspace...
-                  </div>
+            @if (bookmarkError()) { <p role="status">{{ bookmarkError() }}</p> }
+            @if (teachingBookmarks().length) {
+            <details class="teaching-bookmarks">
+              <summary>Saved bookmarks ({{ teachingBookmarks().length }})</summary>
+              @for (bookmark of teachingBookmarks(); track bookmark.id) {
+              <div class="teaching-bookmark-row">
+                <span>Step {{ bookmark.position.stepIndex + 1 }} · {{ bookmark.text }}</span>
+                <button type="button"
+                  [disabled]="!playbackNavigationAllowed() || bookmark.position.stepIndex !== currentStepIndex()"
+                  (click)="playTeachingBookmark(bookmark.position)">Play</button>
+                <button type="button" (click)="removeTeachingBookmark(bookmark.id)">Remove</button>
+              </div>
+              }
+            </details>
+            }
 
-                } @else if (effectiveWorkspaceConfig(); as config) {
+            @if (captionsEnabled()) {
 
-<app-adaptive-teaching-stage
+            <div class="caption-box" aria-label="Teacher explanation">
 
-  [workspace]="config"
+              <span class="caption-label">
 
-  [subject]="currentLesson.subject"
+                CURRENT TEACHING TRANSCRIPT
 
-  [practiceCode]="studentPracticeCode()"
+              </span>
+              <div #liveCaptionContainer class="live-caption">
 
-  [practiceEnabled]="studentPracticeAvailable()"
+                @for (
+                sentence of visibleTeachingTranscript();
+                track $index;
+                let sentenceIndex = $index
+                ) {
 
-  [practiceModified]="studentPracticeModified()"
-  [practiceLanguage]="studentPracticeLanguage()"
+                <p class="caption-sentence" [class.active-sentence]="
+            activeCaptionSentenceIndex() === sentenceIndex
+          ">
 
-(practiceLanguageChanged)="
-  onStudentPracticeLanguageChanged($event)
-"
+                  <button type="button" class="transcript-seek" [disabled]="!playbackNavigationAllowed()"
+                    (click)="seekTeachingSentence(sentenceIndex)"
+                    [attr.aria-label]="'Play from sentence ' + (sentenceIndex + 1)">▶</button>
+                  @for (
+                  word of captionSentenceWords(sentence);
+                  track $index;
+                  let wordIndex = $index
+                  ) {
 
-  (practiceReset)="resetStudentPracticeCode()"
-  [exerciseMode]="codingPracticeMode()"
+                  <span class="caption-word" [class.active-word]="
+                activeCaptionSentenceIndex() === sentenceIndex &&
+                activeCaptionWordIndex() === wordIndex
+              " [class.spoken-word]="
+                activeCaptionSentenceIndex() === sentenceIndex &&
+                activeCaptionWordIndex() > wordIndex
+              ">
 
-[exerciseDifficulty]="codingPracticeDifficulty()"
+                    {{ word }}
 
-[exerciseTab]="codingPracticeTab()"
+                  </span>
 
-[exercise]="codingPracticeExercise()"
+                  }
 
-[exerciseState]="codingPracticeState()"
-
-[exerciseBusy]="codingPracticeBusy()"
-
-[exerciseCanGenerate]="codingPracticeCanGenerate()"
-
-[exerciseError]="codingPracticeError()"
-
-[exerciseHistory]="codingPracticeHistory()"
-
-[exerciseHistoryLoading]="codingPracticeHistoryLoading()"
-
-[exerciseHistoryError]="codingPracticeHistoryError()"
-
-(exerciseModeChanged)="
-  onCodingPracticeModeChanged($event)
-"
-
-(exerciseDifficultyChanged)="
-  onCodingPracticeDifficultyChanged($event)
-"
-
-(exerciseTabChanged)="
-  onCodingPracticeTabChanged($event)
-"
-
-(exerciseGenerate)="
-  generateCodingPracticeExercise()
-"
-
-(exerciseOpen)="
-  openCodingPracticeExercise($event)
-"
-
-(exerciseErrorDismiss)="
-  clearCodingPracticeError()
-"
-
-(exerciseHistoryRefresh)="
-  loadCodingPracticeHistory(0)
-"
-
-(exerciseHistoryPrevious)="
-  previousCodingPracticeHistoryPage()
-"
-
-(exerciseHistoryNext)="
-  nextCodingPracticeHistoryPage()
-"
-
-(practiceWorkspaceChanged)="
-  onPracticeWorkspaceChanged($event)
-"
-
-  [stepTitle]="step.title"
-
-  [visualSpec]="currentVisualSpec()"
-
-  [code]="classroomCode()"
-
-  [codeLanguage]="classroomCodeLanguage()"
-
-  [highlightedCodeLine]="highlightedCodeLine()"
-
-  (codeChanged)="onStudentCodeChanged($event)"
-
-  [whiteboardActions]="classroomWhiteboardActions()"
-
-  [whiteboardSentenceIndex]="
-    classroomWhiteboardSentenceIndex()
-  "
-
-  [whiteboardPlaybackStatus]="
-    classroomWhiteboardPlaybackStatus()
-  "
-
-  [whiteboardLoading]="
-    classroomWhiteboardLoading()
-  "
-
-  [whiteboardError]="
-    classroomWhiteboardError()
-  "
-
-  [diagramActions]="diagramActions()"
-
-  [visualAction]="activeVisualAction()"
-
-  [teachingCue]="classroomVisualCue()"
-
-  [lessonId]="lessonId()"
-
-[stepId]="currentStep()?.id ?? null"
-
-  [visualValue]="activeVisualValue()">
-
-</app-adaptive-teaching-stage>
-}
-   @else if (workspaceError()) {
-
-                  <div class="workspace-error" role="alert">
-                    {{ workspaceError() }}
-                  </div>
-
-                } @else {
-
-                  <div class="board-placeholder">
-                    <span aria-hidden="true">📚</span>
-                    <h4>Your teaching board</h4>
-                    <p>
-                      The lesson's code, diagrams,
-                      or whiteboard will appear here.
-                    </p>
-                  </div>
+                </p>
 
                 }
 
               </div>
 
-              @if (codeLoading()) {
-                <p class="board-info">
-                  Loading code example...
-                </p>
-              }
-
-              @if (codeError()) {
-                <p class="speech-error" role="alert">
-                  {{ codeError() }}
-                </p>
-              }
-
-              <!-- EXISTING LESSON EXAMPLE -->
-              @if (step.example) {
-                <div class="example-card">
-                  <div class="example-heading">
-                    <span aria-hidden="true">💡</span>
-                    <h3>Lesson Example</h3>
-                  </div>
-
-                  <p>{{ step.example }}</p>
-                </div>
-              }
-
-            </section>
-
-          </div>
-
-          <!-- LESSON PROGRESS -->
-          <div class="lesson-progress">
-
-            <div class="progress-heading">
-              <span>Lesson progress</span>
-              <strong>{{ progress() }}%</strong>
             </div>
 
-            <div
-              class="progress-track"
-              role="progressbar"
-              [attr.aria-valuenow]="progress()"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-label="Lesson progress">
+            } @else {
 
-              <div
-                class="progress-fill"
-                [style.width.%]="progress()">
+            <div class="captions-disabled-state">
+
+              <mat-icon>
+
+                closed_caption_off
+
+              </mat-icon>
+
+              <strong>
+
+                Live captions are off
+
+              </strong>
+
+              <p>
+
+                Ish will continue teaching normally.
+
+              </p>
+
+              <button type="button" class="enable-captions-button" (click)="toggleCaptions()">
+
+                Enable Captions
+
+              </button>
+
+            </div>
+
+            }
+            <!-- ========================================== -->
+            <!-- CLASSROOM CONTROLS -->
+            <!-- ========================================== -->
+
+            @if (liveModeEnabled()) {
+
+            <div class="voice-controls">
+
+              <button type="button" class="microphone-button" [class.recording]="geminiLive.listening()"
+                (click)="toggleLiveMicrophone()">
+
+                {{
+                geminiLive.listening()
+                ? 'Mute Microphone'
+                : 'Unmute Microphone'
+                }}
+
+              </button>
+
+              <button type="button" class="voice-stop-button" (click)="disableLiveMode()">
+                ■ End Live Session
+              </button>
+
+            </div>
+
+            <p class="voice-help">
+              Hands-free mode is enabled.
+              You can speak while Ish is talking to interrupt him.
+            </p>
+
+            @if (geminiLive.inputTranscript()) {
+
+            <div class="speech-transcript" aria-live="polite">
+
+              <strong>You said:</strong>
+
+              <p>{{ geminiLive.inputTranscript() }}</p>
+
+            </div>
+
+            }
+
+            @if (
+            captionsEnabled() &&
+            geminiLive.outputTranscript()
+            ) {
+
+            <div class="speech-transcript" aria-live="polite">
+
+              <strong>Ish:</strong>
+
+              <p>{{ geminiLive.outputTranscript() }}</p>
+
+            </div>
+
+            }
+
+            }
+
+            @if (liveModeError()) {
+
+            <p class="speech-error" role="alert">
+              {{ liveModeError() }}
+            </p>
+
+            }
+
+            @if (geminiLive.error()) {
+
+            <p class="speech-error" role="alert">
+              {{ geminiLive.error() }}
+            </p>
+
+            }
+          </section>
+
+          <div class="unified-example"><!-- EXISTING LESSON EXAMPLE -->
+            @if (step.example) {
+            <div class="example-card">
+              <div class="example-heading">
+                <span aria-hidden="true">💡</span>
+                <h3>Lesson Example</h3>
               </div>
 
+              <p>{{ step.example }}</p>
             </div>
-          </div>
-
-          <!-- LESSON NAVIGATION -->
-          <div class="lesson-controls">
-
-            <button
-              type="button"
-              class="secondary-button"
-              (click)="previousStep()"
-              [disabled]="currentStepIndex() === 0">
-              <mat-icon>arrow_left</mat-icon>
-              Previous
-            </button>
-            
-<div class="restart-step-group">
-
-  <button
-    type="button"
-    class="restart-button"
-    (click)="restartLesson()"
-  >
-    <mat-icon>restart_alt</mat-icon>
-    <span>Restart Lesson</span>
-  </button>
-
-  <span class="step-counter">
-    Step {{ currentStepIndex() + 1 }}
-    of {{ currentLesson.steps.length }}
-  </span>
-
-</div>
-
-            <button
-              type="button"
-              class="secondary-button"
-              (click)="nextStep()"
-              [disabled]="isLastStep()">
-              Next Step
-              <mat-icon>arrow_right</mat-icon>
-            </button>
+            }
 
           </div>
+          <section class="teaching-board" id="classroom-board-panel" aria-label="Lesson teaching board">
 
-          <!-- LESSON COMPLETION -->
-          @if (isLastStep()) {
 
-            <div class="completion-message">
+            <div class="teaching-board-header">
+              <div>
+                <span class="eyebrow">
+                  VISUAL LEARNING
+                </span>
+                <h3>Teaching Board</h3>
+              </div>
 
-              @if (isCompleted()) {
+              <span class="board-status">
+                {{ playbackState() === 'teaching'
+                ? '● Teaching'
+                : 'Ready' }}
+              </span>
+            </div>
 
-                <p>
-                  🎉 Congratulations! You have completed
-                  this lesson.
-                </p>
 
-                <a
-                  routerLink="/learning"
-                  class="back-link">
-                  ← Return to My Library
-                </a>
+            <div class="teaching-board-content">
+
+              @if (workspaceLoading()) {
+
+              <div class="workspace-loading" role="status">
+                Loading teaching workspace...
+              </div>
+
+              } @else if (effectiveWorkspaceConfig(); as config) {
+
+              <app-adaptive-teaching-stage [workspace]="config" [subject]="currentLesson.subject"
+                [practiceCode]="studentPracticeCode()" [practiceEnabled]="studentPracticeAvailable()"
+                [practiceModified]="studentPracticeModified()" [practiceLanguage]="studentPracticeLanguage()"
+                (practiceLanguageChanged)="
+  onStudentPracticeLanguageChanged($event)
+" (practiceReset)="resetStudentPracticeCode()" [exerciseMode]="codingPracticeMode()"
+                [exerciseDifficulty]="codingPracticeDifficulty()" [exerciseTab]="codingPracticeTab()"
+                [exercise]="codingPracticeExercise()" [exerciseState]="codingPracticeState()"
+                [exerciseBusy]="codingPracticeBusy()" [exerciseCanGenerate]="codingPracticeCanGenerate()"
+                [exerciseError]="codingPracticeError()" [exerciseHistory]="codingPracticeHistory()"
+                [exerciseHistoryLoading]="codingPracticeHistoryLoading()"
+                [exerciseHistoryError]="codingPracticeHistoryError()" (exerciseModeChanged)="
+  onCodingPracticeModeChanged($event)
+" (exerciseDifficultyChanged)="
+  onCodingPracticeDifficultyChanged($event)
+" (exerciseTabChanged)="
+  onCodingPracticeTabChanged($event)
+" (exerciseGenerate)="
+  generateCodingPracticeExercise()
+" (exerciseOpen)="
+  openCodingPracticeExercise($event)
+" (exerciseErrorDismiss)="
+  clearCodingPracticeError()
+" (exerciseHistoryRefresh)="
+  loadCodingPracticeHistory(0)
+" (exerciseHistoryPrevious)="
+  previousCodingPracticeHistoryPage()
+" (exerciseHistoryNext)="
+  nextCodingPracticeHistoryPage()
+" (practiceWorkspaceChanged)="
+  onPracticeWorkspaceChanged($event)
+" [stepTitle]="step.title" [visualSpec]="currentVisualSpec()" [code]="classroomCode()"
+                [codeLanguage]="classroomCodeLanguage()" [highlightedCodeLine]="highlightedCodeLine()"
+                (codeChanged)="onStudentCodeChanged($event)" [whiteboardActions]="classroomWhiteboardActions()"
+                [whiteboardSentenceIndex]="
+    classroomWhiteboardSentenceIndex()
+  " [whiteboardPlaybackStatus]="
+    classroomWhiteboardPlaybackStatus()
+  " [whiteboardLoading]="
+    classroomWhiteboardLoading()
+  " [whiteboardError]="
+    classroomWhiteboardError()
+  " [diagramActions]="diagramActions()" [visualAction]="activeVisualAction()" [teachingCue]="classroomVisualCue()"
+                [lessonId]="lessonId()" [stepId]="currentStep()?.id ?? null" [visualValue]="activeVisualValue()">
+
+              </app-adaptive-teaching-stage>
+              }
+              @else if (workspaceError()) {
+
+              <div class="workspace-error" role="alert">
+                {{ workspaceError() }}
+              </div>
 
               } @else {
 
+              <div class="board-placeholder">
+                <span aria-hidden="true">📚</span>
+                <h4>Your teaching board</h4>
                 <p>
-                  You've reached the final step.
-                  Mark this lesson as complete
-                  when you're ready.
+                  The lesson's code, diagrams,
+                  or whiteboard will appear here.
                 </p>
-
-                <button
-                  type="button"
-                  class="complete-button"
-                  (click)="markComplete()">
-                  ✓ Mark Lesson Complete
-                </button>
+              </div>
 
               }
 
             </div>
 
-          }
+
+            @if (codeLoading()) {
+            <p class="board-info">
+              Loading code example...
+            </p>
+            }
+
+            @if (codeError()) {
+            <p class="speech-error" role="alert">
+              {{ codeError() }}
+            </p>
+            }
+
+          </section>
+
+        </div>
+
+        <div playerSettings class="classroom-controls-panel">
+
+          <div id="classroom-controls-content" class="knowledge-check-settings-content content-expanded">
+            <div class="knowledge-check-settings-content-inner">
+
+              <div class="classroom-settings-group">
+
+                <div class="knowledge-check-settings" [class.expanded]="teacherVoiceSettingsExpanded()">
+
+                  <button type="button" class="knowledge-check-settings-toggle"
+                    [attr.aria-expanded]="teacherVoiceSettingsExpanded()" aria-controls="teacher-voice-settings-content"
+                    (click)="toggleTeacherVoiceSettings()">
+
+                    <span class="knowledge-check-settings-label">
+                      Teacher Voice controls
+                    </span>
+
+                    <mat-icon class="knowledge-check-expand-icon" [class.rotated]="teacherVoiceSettingsExpanded()"
+                      aria-hidden="true">
+                      expand_more
+                    </mat-icon>
+
+                  </button>
+
+                  <div id="teacher-voice-settings-content" class="knowledge-check-settings-content"
+                    [class.content-expanded]="teacherVoiceSettingsExpanded()" [attr.inert]="
+        teacherVoiceSettingsExpanded() ? null : ''
+      " [attr.aria-hidden]="!teacherVoiceSettingsExpanded()">
+
+                    <div class="knowledge-check-settings-content-inner">
+
+                      <div class="knowledge-check-settings-body">
+
+                        <div class="knowledge-check-settings-heading">
+
+                          <div class="knowledge-check-settings-icon">
+                            <mat-icon>record_voice_over</mat-icon>
+                          </div>
+
+                          <div class="knowledge-check-settings-title">
+
+                            <label for="classroom-teacher-voice">
+                              Teacher Voice
+                            </label>
+
+                            <span>
+                              Customize how Ish speaks
+                            </span>
+
+                          </div>
+
+                        </div>
+
+
+                        <!-- VOICE SELECTION -->
+
+                        <mat-form-field appearance="outline" class="knowledge-check-mode-field"
+                          subscriptSizing="dynamic">
+
+                          <mat-select id="classroom-teacher-voice" aria-label="Teacher voice"
+                            panelClass="knowledge-check-mode-panel" [value]="teacherVoice.selectedVoiceName()"
+                            [disabled]="voiceSettingsDisabled()" (selectionChange)="selectVoice($event.value)">
+
+                            @for (voice of kokoroVoices; track voice.id) {
+
+                            <mat-option [value]="voice.id">
+                              {{ voice.name }} — {{ voice.gender }}
+                            </mat-option>
+
+                            }
+
+                          </mat-select>
+
+                        </mat-form-field>
+
+
+                        <!-- SPEAKING SPEED -->
+
+                        <div class="classroom-speed-field">
+
+                          <div class="classroom-speed-heading">
+
+                            <label for="classroom-speech-rate">
+                              Speaking Speed
+                            </label>
+
+                            <span class="classroom-speed-value">
+                              {{ speechRate().toFixed(1) }}x
+                            </span>
+
+                          </div>
+
+                          <input id="classroom-speech-rate" class="classroom-speed-slider" type="range" min="0.7"
+                            max="1.5" step="0.01" [value]="speechRate()" [disabled]="voiceSettingsDisabled()"
+                            [attr.aria-valuetext]="
+                speechRate() + ' times speed'
+              " (input)="
+                setClassroomSpeechRate(
+                  $any($event.target).valueAsNumber
+                )
+              " />
+
+                          <div class="classroom-speed-labels">
+
+                            <span>Slower</span>
+
+                            <span class="current-speed-label">
+                              {{ classroomSpeechRateLabel() }}
+                            </span>
+
+                            <span>Faster</span>
+
+                          </div>
+
+                        </div>
+
+
+                        <!-- VOICE SETTINGS INFORMATION -->
+
+                        <div class="knowledge-check-settings-description">
+
+                          <mat-icon>
+                            {{
+                            voiceSettingsDisabled()
+                            ? 'lock_outline'
+                            : 'info_outline'
+                            }}
+                          </mat-icon>
+
+                          <span>
+
+                            @if (voiceSettingsDisabled()) {
+
+                            Stop narration and close active teaching
+                            panels before changing voice settings.
+
+                            } @else {
+
+                            Voice changes apply only to this session.
+
+                            }
+
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- ======================================== -->
+                <!-- CLASSROOM BEHAVIOR CONTROLS -->
+                <!-- ======================================== -->
+
+                <div class="knowledge-check-settings" [class.expanded]="classroomBehaviorSettingsExpanded()">
+
+                  <button type="button" class="knowledge-check-settings-toggle" [attr.aria-expanded]="
+        classroomBehaviorSettingsExpanded()
+      " aria-controls="classroom-behavior-settings-content" (click)="toggleClassroomBehaviorSettings()">
+
+                    <span class="knowledge-check-settings-label">
+                      Classroom Behavior controls
+                    </span>
+
+                    <mat-icon class="knowledge-check-expand-icon" [class.rotated]="classroomBehaviorSettingsExpanded()"
+                      aria-hidden="true">
+                      expand_more
+                    </mat-icon>
+
+                  </button>
+
+                  <div id="classroom-behavior-settings-content" class="knowledge-check-settings-content"
+                    [class.content-expanded]="
+        classroomBehaviorSettingsExpanded()
+      " [attr.inert]="
+        classroomBehaviorSettingsExpanded() ? null : ''
+      " [attr.aria-hidden]="
+        !classroomBehaviorSettingsExpanded()
+      ">
+
+                    <div class="knowledge-check-settings-content-inner">
+
+                      <div class="knowledge-check-settings-body">
+
+                        <!-- LIVE CAPTIONS -->
+
+                        <div class="classroom-setting-toggle-row">
+
+                          <div class="classroom-setting-toggle-icon">
+                            <mat-icon>closed_caption</mat-icon>
+                          </div>
+
+                          <div class="classroom-setting-toggle-text">
+
+                            <strong>Live Captions</strong>
+
+                            <span>
+                              Display Ish's spoken explanations as text.
+                            </span>
+
+                          </div>
+
+                          <mat-slide-toggle aria-label="Live captions" [checked]="captionsEnabled()"
+                            (change)="toggleCaptions()" />
+
+                        </div>
+
+
+                        <!-- AUTO ADVANCE -->
+
+                        <div class="classroom-setting-toggle-row">
+
+                          <div class="classroom-setting-toggle-icon">
+                            <mat-icon>skip_next</mat-icon>
+                          </div>
+
+                          <div class="classroom-setting-toggle-text">
+
+                            <strong>Auto-advance</strong>
+
+                            <span>
+                              Automatically continue to the next step.
+                            </span>
+
+                          </div>
+
+                          <mat-slide-toggle aria-label="Automatically continue to next class or module"
+                            [checked]="autoAdvance()" (change)="toggleAutoAdvance()" />
+
+                        </div>
+
+                        <div class="knowledge-check-settings-description">
+
+                          <mat-icon>info_outline</mat-icon>
+
+                          <span>
+                            These settings can be changed while Ish
+                            is teaching.
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- ======================================== -->
+                <!-- KNOWLEDGE CHECK CONTROLS -->
+                <!-- ======================================== -->
+
+                <div class="knowledge-check-settings" [class.expanded]="knowledgeCheckSettingsExpanded()">
+
+                  <button type="button" class="knowledge-check-settings-toggle"
+                    [attr.aria-expanded]="knowledgeCheckSettingsExpanded()"
+                    aria-controls="knowledge-check-settings-content" (click)="toggleKnowledgeCheckSettings()">
+
+                    <span class="knowledge-check-settings-label">
+
+                      Knowledge Check controls
+
+                      <mat-icon class="classroom-info-icon"
+                        matTooltip="Ish asks short questions to check your understanding, identify learning gaps, and reinforce important concepts during your lesson."
+                        matTooltipPosition="above" [matTooltipShowDelay]="200" matTooltipClass="classroom-info-tooltip"
+                        (click)="$event.stopPropagation()" aria-hidden="true">
+                        info_outline
+                      </mat-icon>
+
+                    </span>
+
+                    <mat-icon class="knowledge-check-expand-icon" [class.rotated]="knowledgeCheckSettingsExpanded()"
+                      aria-hidden="true">
+                      expand_more
+                    </mat-icon>
+
+                  </button>
+
+                  <div id="knowledge-check-settings-content" class="knowledge-check-settings-content"
+                    [class.content-expanded]="knowledgeCheckSettingsExpanded()" [attr.inert]="
+        knowledgeCheckSettingsExpanded() ? null : ''
+      " [attr.aria-hidden]="!knowledgeCheckSettingsExpanded()">
+
+                    <div class="knowledge-check-settings-content-inner">
+
+                      <div class="knowledge-check-settings-body">
+
+                        <div class="knowledge-check-settings-heading">
+
+                          <div class="knowledge-check-settings-icon">
+                            <mat-icon>psychology</mat-icon>
+                          </div>
+
+                          <div class="knowledge-check-settings-title">
+
+                            <label for="knowledge-check-mode">
+                              Knowledge Checks
+                            </label>
+
+                            <span>
+                              Check your understanding while learning
+                            </span>
+
+                          </div>
+
+                        </div>
+
+                        <mat-form-field appearance="outline" class="knowledge-check-mode-field"
+                          subscriptSizing="dynamic">
+
+                          <mat-select id="knowledge-check-mode" aria-label="Knowledge check frequency"
+                            panelClass="knowledge-check-mode-panel" [value]="knowledgeCheckMode()" [disabled]="
+                knowledgeCheckOpen() ||
+                liveModeEnabled() ||
+                liveModeLoading()
+              " (selectionChange)="
+                setKnowledgeCheckMode($event.value)
+              ">
+
+                            <mat-option value="off">
+                              Off — Manual only
+                            </mat-option>
+
+                            <mat-option value="adaptive">
+                              Adaptive — Recommended
+                            </mat-option>
+
+                            <mat-option value="frequent">
+                              Frequent — More practice
+                            </mat-option>
+
+                          </mat-select>
+
+                        </mat-form-field>
+
+                        <div class="knowledge-check-settings-description">
+
+                          <mat-icon>info_outline</mat-icon>
+
+                          <span>
+                            {{ knowledgeCheckModeDescription() }}
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+          <!-- ======================================== -->
+          <!-- REAL-TIME VOICE CONTROLS -->
+          <!-- ======================================== -->
+
+          <div class="knowledge-check-settings" [class.expanded]="realTimeVoiceSettingsExpanded()">
+
+            <button type="button" class="knowledge-check-settings-toggle"
+              [attr.aria-expanded]="realTimeVoiceSettingsExpanded()" aria-controls="real-time-voice-settings-content"
+              (click)="toggleRealTimeVoiceSettings()">
+
+              <span class="knowledge-check-settings-label">
+
+                Real-time Voice controls
+
+                <mat-icon class="classroom-info-icon"
+                  matTooltip="Enable natural, hands-free conversations with Ish using Live. Speak directly, ask follow-up questions, and receive real-time spoken responses."
+                  matTooltipPosition="above" [matTooltipShowDelay]="200" matTooltipClass="classroom-info-tooltip"
+                  (click)="$event.stopPropagation()" aria-hidden="true">
+                  info_outline
+                </mat-icon>
+
+                @if (liveModeEnabled()) {
+
+                <span class="classroom-live-indicator">
+                  ● Live
+                </span>
+
+                }
+
+              </span>
+
+              <mat-icon class="knowledge-check-expand-icon" [class.rotated]="realTimeVoiceSettingsExpanded()"
+                aria-hidden="true">
+                expand_more
+              </mat-icon>
+
+            </button>
+
+            <div id="real-time-voice-settings-content" class="knowledge-check-settings-content"
+              [class.content-expanded]="realTimeVoiceSettingsExpanded()" [attr.inert]="
+        realTimeVoiceSettingsExpanded() ? null : ''
+      " [attr.aria-hidden]="!realTimeVoiceSettingsExpanded()">
+
+              <div class="knowledge-check-settings-content-inner">
+
+                <div class="knowledge-check-settings-body">
+
+                  <div class="classroom-setting-toggle-row">
+
+                    <div class="classroom-setting-toggle-icon">
+                      <mat-icon>graphic_eq</mat-icon>
+                    </div>
+
+                    <div class="classroom-setting-toggle-text">
+
+                      <strong>Real-time Voice</strong>
+
+                      <span>
+                        Enable hands-free conversation with Ish.
+                      </span>
+
+                    </div>
+
+                    <mat-slide-toggle aria-label="Enable real-time voice" [checked]="liveModeEnabled()"
+                      [disabled]="liveModeLoading()" (change)="
+                liveModeEnabled()
+                  ? disableLiveMode()
+                  : enableLiveMode()
+              " />
+
+                  </div>
+
+                  <div class="knowledge-check-settings-description">
+
+                    <mat-icon>info_outline</mat-icon>
+
+                    <span>
+                      Speak naturally and interrupt Ish while
+                      he is teaching.
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ======================================== -->
+          <!-- SESSION PREFERENCE RESET -->
+          <!-- ======================================== -->
+
+          <div class="classroom-preference-footer">
+
+            <div class="classroom-voice-settings-info" [class.settings-locked]="voiceSettingsDisabled()">
+
+              <mat-icon>
+
+                @if (hasClassroomOverrides()) {
+                info_outline
+                } @else {
+                check_circle_outline
+                }
+
+              </mat-icon>
+
+              <span>
+
+                @if (hasClassroomOverrides()) {
+
+                Temporary classroom overrides are active.
+                Your saved preferences remain unchanged.
+
+                } @else if (classroomPreferences()) {
+
+                Using your saved AI preferences. You can also update this settings in your account settings to have them
+                apply globally to all your classrooms
+
+                } @else {
+
+                Using default classroom preferences.
+
+                }
+
+              </span>
+
+            </div>
+
+            <button type="button" class="reset-classroom-preferences-button"
+              [disabled]="resetClassroomPreferencesDisabled()" (click)="resetClassroomPreferences()">
+
+              <mat-icon>restart_alt</mat-icon>
+
+              <span>
+                {{ classroomPreferencesResetLabel() }}
+              </span>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- ========================================== -->
+
+      </app-classroom-player>
+      <div class="restart-step-group">
+
+        <button type="button" class="Help-button restart-button" matTooltip="Restart the lesson from the beginning"
+          matTooltipPosition="above" matTooltipClass="ish-arrow-tooltip" (click)="restartLesson()">
+          <mat-icon>restart_alt</mat-icon>
+          <span>Restart Lesson</span>
+        </button>
+
+        <span class="step-counter">
+          Step {{ currentStepIndex() + 1 }}
+          of {{ currentLesson.steps.length }}
+        </span>
+
+      </div>
+      <!-- LESSON COMPLETION -->
+      @if (isLastStep()) {
+
+      <div class="completion-message">
+
+        @if (isCompleted()) {
+
+        <p>
+          🎉 Congratulations! You have completed
+          this lesson.
+        </p>
+
+        <a routerLink="/learning" class="back-link">
+          ← Return to My Library
+        </a>
+
+        } @else {
+
+        <p>
+          You've reached the final step.
+          Mark this lesson as complete
+          when you're ready.
+        </p>
+
+        <button type="button" class="complete-button" (click)="markComplete()">
+          ✓ Mark Lesson Complete
+        </button>
 
         }
 
-      </main>
+      </div>
 
-      <!-- EXISTING ASK ISH PANEL -->
-      
-@if (askIshOpen()) {
+      }
 
-  <aside
-    id="ask-ish-panel"
-    class="interaction-panel ask-ish-popup"
-    role="dialog"
-    aria-modal="false"
-    aria-label="Ask Ish"
-    [class.ask-ish-expanded]="askIshExpanded()"
-    aria-describedby="ask-ish-description">
+      }
 
-        <div class="chat-header">
-          
+    </main>
 
-<div class="ask-ish-popup-heading">
+    <!-- EXISTING ASK ISH PANEL -->
 
-  <div class="ask-ish-title">
-    <h2>💬 Ask Ish</h2>
-    <p id="ask-ish-description">
-      Ask your question. Ish will answer aloud
-      while keeping the teaching board visible.
-    </p>
-  </div>
+    @if (askIshOpen()) {
 
-  <div class="ask-ish-header-actions">
+    <aside id="ask-ish-panel" class="interaction-panel ask-ish-popup" role="dialog" aria-modal="false"
+      aria-label="Ask Ish" [class.ask-ish-expanded]="askIshExpanded()" aria-describedby="ask-ish-description">
 
-    <button
-      type="button"
-      class="ask-ish-resize"
-      [attr.aria-label]="
+      <div class="chat-header">
+
+
+        <div class="ask-ish-popup-heading">
+
+          <div class="ask-ish-title">
+            <h2>💬 Ask Ish</h2>
+            <p id="ask-ish-description">
+              Ask your question. Ish will answer aloud
+              while keeping the teaching board visible.
+            </p>
+          </div>
+
+          <div class="ask-ish-header-actions">
+
+            <button type="button" class="ask-ish-resize" [attr.aria-label]="
         askIshExpanded()
           ? 'Restore Ask Ish size'
           : 'Expand Ask Ish'
-      "
-      (click)="toggleAskIshSize()"
-    >
-      <mat-icon>
-        {{ askIshExpanded() ? 'close_fullscreen' : 'open_in_full' }}
-      </mat-icon>
-    </button>
+      " (click)="toggleAskIshSize()">
+              <mat-icon>
+                {{ askIshExpanded() ? 'close_fullscreen' : 'open_in_full' }}
+              </mat-icon>
+            </button>
 
-    <button
-      type="button"
-      class="ask-ish-close"
-      aria-label="Close Ask Ish"
-      [disabled]="
+            <button type="button" class="ask-ish-close" aria-label="Close Ask Ish" [disabled]="
         playbackState() === 'listening' ||
         playbackState() === 'answering'
-      "
-      (click)="closeAskIsh()"
-    >
-      <mat-icon class="close-icon">close</mat-icon>
-    </button>
+      " (click)="closeAskIsh()">
+              <mat-icon class="close-icon">close</mat-icon>
+            </button>
 
-  </div>
-
-</div>
-
+          </div>
 
         </div>
 
-        <div
-          class="chat-messages"
-          aria-live="polite"
-          aria-label="Student and teacher conversation">
 
-          @if (messages().length === 0) {
+      </div>
 
-            <div class="empty-chat">
-              <span aria-hidden="true">💬</span>
-              <h3>Have a question?</h3>
-              <p>
-                Ask for an example, clarification,
-                or explanation of a concept.
-              </p>
-            </div>
+      <div class="chat-messages" aria-live="polite" aria-label="Student and teacher conversation">
 
-          }
+        @if (messages().length === 0) {
 
-          @for (message of messages(); track $index) {
+        <div class="empty-chat">
+          <span aria-hidden="true">💬</span>
+          <h3>Have a question?</h3>
+          <p>
+            Ask for an example, clarification,
+            or explanation of a concept.
+          </p>
+        </div>
 
-            <div
-              class="chat-message"
-              [class.student-message]="
+        }
+
+        @for (message of messages(); track $index) {
+
+        <div class="chat-message" [class.student-message]="
                 message.role === 'student'
-              "
-              [class.teacher-message]="
+              " [class.teacher-message]="
                 message.role === 'teacher'
               ">
 
-              <span class="message-author">
-                {{
-                  message.role === 'student'
-                    ? 'You'
-                    : 'Ish'
-                }}
-              </span>
+          <span class="message-author">
+            {{
+            message.role === 'student'
+            ? 'You'
+            : 'Ish'
+            }}
+          </span>
 
-              <p>{{ message.content }}</p>
+          @if (message.role === 'teacher') {
+          <app-markdown-renderer [content]="message.content" [streaming]="questionLoading()"></app-markdown-renderer>
+          } @else {
+          <p>{{ message.content }}</p>
+          }
 
-            </div>
+        </div>
+
+        }
+
+      </div>
+
+
+      @if (
+      answerSentences().length > 0 &&
+      (
+      playbackState() === 'answering' ||
+      playbackState() === 'waiting-for-student'
+      )
+      ) {
+      <section class="ish-answer-playback" aria-label="Ish answer playback">
+
+        <div class="answer-playback-heading">
+          <strong>
+            🔊 Ish's Answer
+          </strong>
+
+          <span>
+            @if (playbackState() === 'answering') {
+            {{ answerPaused() ? 'Paused' : 'Speaking' }}
+            } @else {
+            Finished
+            }
+          </span>
+        </div>
+
+        <div class="answer-sentences">
+          @for (
+          sentence of answerSentences();
+          track $index
+          ) {
+          <p [class.current-answer-sentence]="
+            answerSentenceIndex() === $index
+          " [class.completed-answer-sentence]="
+            answerSentenceIndex() > $index
+          ">
+
+            <span class="answer-sentence-number">
+              {{ $index + 1 }}
+            </span>
+
+            {{ sentence }}
+
+          </p>
+          }
+        </div>
+
+        <div class="answer-playback-controls">
+
+          @if (playbackState() === 'answering') {
+
+          @if (answerPaused()) {
+          <button type="button" (click)="resumeAnswer()">
+            ▶ Resume Answer
+          </button>
+          } @else {
+          <button type="button" (click)="pauseAnswer()">
+            Ⅱ Pause Answer
+          </button>
+          }
+
+          <button type="button" class="stop-answer-button" (click)="stopAnswer()">
+            ■ Stop Answer
+          </button>
 
           }
 
         </div>
 
-
-@if (
-  answerSentences().length > 0 &&
-  (
-    playbackState() === 'answering' ||
-    playbackState() === 'waiting-for-student'
-  )
-) {
-  <section
-    class="ish-answer-playback"
-    aria-label="Ish answer playback">
-
-    <div class="answer-playback-heading">
-      <strong>
-        🔊 Ish's Answer
-      </strong>
-
-      <span>
-        @if (playbackState() === 'answering') {
-          {{ answerPaused() ? 'Paused' : 'Speaking' }}
-        } @else {
-          Finished
-        }
-      </span>
-    </div>
-
-    <div class="answer-sentences">
-      @for (
-        sentence of answerSentences();
-        track $index
-      ) {
-        <p
-          [class.current-answer-sentence]="
-            answerSentenceIndex() === $index
-          "
-          [class.completed-answer-sentence]="
-            answerSentenceIndex() > $index
-          ">
-
-          <span class="answer-sentence-number">
-            {{ $index + 1 }}
-          </span>
-
-          {{ sentence }}
-
-        </p>
-      }
-    </div>
-
-    <div class="answer-playback-controls">
-
-      @if (playbackState() === 'answering') {
-
-        @if (answerPaused()) {
-          <button
-            type="button"
-            (click)="resumeAnswer()">
-            ▶ Resume Answer
-          </button>
-        } @else {
-          <button
-            type="button"
-            (click)="pauseAnswer()">
-            Ⅱ Pause Answer
-          </button>
-        }
-
-        <button
-          type="button"
-          class="stop-answer-button"
-          (click)="stopAnswer()">
-          ■ Stop Answer
-        </button>
-
+      </section>
       }
 
-    </div>
-
-  </section>
-}
 
 
-       
-<div class="chat-composer">
+      <div class="chat-composer">
 
-  <label for="questionInput">
-    Your question
-  </label>
+        <label for="questionInput">
+          Your question
+        </label>
 
-  <textarea
-    id="questionInput"
-    rows="3"
-    placeholder="Ask Ish something..."
-    [ngModel]="question()"
-    (ngModelChange)="question.set($event)"
-    (keydown.control.enter)="
+        <textarea id="questionInput" rows="3" placeholder="Ask Ish something..." [ngModel]="question()"
+          (ngModelChange)="question.set($event)" (keydown.control.enter)="
       !questionLoading() && askQuestion()
-    "
-    [disabled]="
+    " [disabled]="
       questionLoading() ||
       playbackState() === 'listening' ||
       playbackState() === 'answering'
     ">
   </textarea>
 
-  
 
-<div class="question-action-row">
 
-  <!-- Typed question -->
-  <button
-    type="button"
-    class="ask-button"
-    (click)="askQuestion()"
-    [disabled]="
+        <div class="question-action-row">
+
+          @if (questionRetrySeconds() > 0) {
+          <div role="status">AI request limit reached. Retry in {{ questionRetrySeconds() }} seconds.</div>
+          }
+          <!-- Typed question -->
+          <button type="button" class="ask-button" (click)="askQuestion()" [disabled]="
+      questionRetrySeconds() > 0 ||
       questionLoading() ||
       lessonLoading() ||
       liveModeEnabled() ||
@@ -2052,211 +1460,193 @@
       !question().trim() ||
       playbackState() === 'listening' ||
       playbackState() === 'answering'
-    "
-  >
-    <mat-icon>
-      {{ questionLoading() ? 'hourglass_top' : 'send' }}
-    </mat-icon>
+    ">
+            <mat-icon>
+              {{ questionLoading() ? 'hourglass_top' : 'send' }}
+            </mat-icon>
 
-    <span>
-      {{ questionLoading() ? 'Ish is thinking...' : 'Send Question' }}
-    </span>
-  </button>
-
-  <!-- Voice question -->
-  <div class="voice-question-controls">
-
-    @if (!liveModeEnabled()) {
-
-      @if (studentSpeech.supported()) {
-
-        @if (playbackState() === 'listening') {
-
-          <button
-            type="button"
-            class="microphone-button recording"
-            (click)="finishVoiceQuestion()"
-          >
-            <mat-icon>stop_circle</mat-icon>
-            <span>Finish Question</span>
+            <span>
+              {{ questionLoading() ? 'Ish is thinking...' : 'Send Question' }}
+            </span>
           </button>
 
-        } @else {
+          <!-- Voice question -->
+          <div class="voice-question-controls">
 
-          <button
-            type="button"
-            class="microphone-button"
-            [disabled]="
+            @if (!liveModeEnabled()) {
+
+            @if (studentSpeech.supported()) {
+
+            @if (playbackState() === 'listening') {
+
+            <button type="button" class="microphone-button recording" (click)="finishVoiceQuestion()">
+              <mat-icon>stop_circle</mat-icon>
+              <span>Finish Question</span>
+            </button>
+
+            } @else {
+
+            <button type="button" class="microphone-button" [disabled]="
               questionLoading() ||
               playbackState() === 'answering'
-            "
-            (click)="startVoiceQuestion()"
-          >
-            <mat-icon>mic</mat-icon>
-            <span>Ask by Voice</span>
+            " (click)="startVoiceQuestion()">
+              <mat-icon>mic</mat-icon>
+              <span>Ask by Voice</span>
+            </button>
+
+            }
+
+            }
+
+            }
+
+          </div>
+
+        </div>
+
+        <!-- Voice recording details -->
+        @if (playbackState() === 'listening') {
+
+        <div class="voice-recording-details">
+
+          <button type="button" class="microphone-cancel" (click)="cancelVoiceQuestion()">
+            Cancel Recording
           </button>
+
+          <div class="speech-transcript" aria-live="polite">
+            <strong>Listening...</strong>
+            <p>
+              {{
+              studentSpeech.transcript() ||
+              'Speak your question now.'
+              }}
+            </p>
+          </div>
+
+        </div>
 
         }
 
-      }
+        @if (studentSpeech.error()) {
+        <p class="speech-error" role="alert">
+          {{ studentSpeech.error() }}
+        </p>
+        }
 
+        @if (!liveModeEnabled() && !studentSpeech.supported()) {
+        <p class="speech-unavailable">
+          Browser voice questions are not supported.
+          You can type your question or enable Gemini Live.
+        </p>
+        }
+
+        @if (liveModeEnabled()) {
+        <p class="voice-help">
+          Your microphone is managed by Gemini Live.
+          You can interrupt Ish naturally while he is speaking.
+        </p>
+        }
+
+
+        @if (questionLoading()) {
+        <p class="voice-help" role="status">
+          Ish is preparing an answer...
+        </p>
+        }
+
+        @if (questionError()) {
+        <p class="speech-error" role="alert">
+          {{ questionError() }}
+        </p>
+        }
+
+        @if (playbackState() === 'waiting-for-student') {
+
+        <div class="follow-up-prompt">
+
+          <p>
+            Ish has finished answering.
+            Ask another question or continue
+            the lesson when you're ready.
+          </p>
+
+          <button type="button" class="voice-primary-button" (click)="continueFromAskIsh()">
+            ▶ Continue Teaching
+          </button>
+
+        </div>
+
+        }
+
+        <p class="chat-help">
+          Press Ctrl+Enter to submit your question.
+        </p>
+
+      </div>
+
+
+    </aside>
     }
 
-  </div>
+    <!-- CHAPTER NOTES -->
+    @if (notesOpen()) {
+    <div class="notes-modal-backdrop">
+      <aside id="classroom-notes-panel" class="classroom-notes-panel" role="dialog" aria-modal="true"
+        aria-label="My Chapter Notes">
 
-</div>
+        <div class="notes-panel-header">
+          <div>
+            <span class="notes-panel-eyebrow">
+              MY LEARNING NOTES
+            </span>
 
-<!-- Voice recording details -->
-@if (playbackState() === 'listening') {
+            <h2>Chapter Notes</h2>
 
-  <div class="voice-recording-details">
+            <p>
+              Notes for {{ currentLesson.chapter }}
+            </p>
+          </div>
 
-    <button
-      type="button"
-      class="microphone-cancel"
-      (click)="cancelVoiceQuestion()"
-    >
-      Cancel Recording
-    </button>
-
-    <div class="speech-transcript" aria-live="polite">
-      <strong>Listening...</strong>
-      <p>
-        {{
-          studentSpeech.transcript() ||
-          'Speak your question now.'
-        }}
-      </p>
-    </div>
-
-  </div>
-
-}
-
-@if (studentSpeech.error()) {
-  <p class="speech-error" role="alert">
-    {{ studentSpeech.error() }}
-  </p>
-}
-
-@if (!liveModeEnabled() && !studentSpeech.supported()) {
-  <p class="speech-unavailable">
-    Browser voice questions are not supported.
-    You can type your question or enable Gemini Live.
-  </p>
-}
-
-@if (liveModeEnabled()) {
-  <p class="voice-help">
-    Your microphone is managed by Gemini Live.
-    You can interrupt Ish naturally while he is speaking.
-  </p>
-}
+          <button type="button" class="ask-ish-close" aria-label="Close notes" (click)="closeNotes()">
+            <mat-icon class="close-icon">close</mat-icon>
+          </button>
+        </div>
 
 
-  @if (questionLoading()) {
-    <p class="voice-help" role="status">
-      Ish is preparing an answer...
-    </p>
-  }
-
-  @if (questionError()) {
-    <p class="speech-error" role="alert">
-      {{ questionError() }}
-    </p>
-  }
-
-  @if (playbackState() === 'waiting-for-student') {
-
-    <div class="follow-up-prompt">
-
-      <p>
-        Ish has finished answering.
-        Ask another question or continue
-        the lesson when you're ready.
-      </p>
-
-      <button
-        type="button"
-        class="voice-primary-button"
-        (click)="continueFromAskIsh()">
-        ▶ Continue Teaching
-      </button>
-
-    </div>
-
-  }
-
-  <p class="chat-help">
-    Press Ctrl+Enter to submit your question.
-  </p>
-
-</div>
-
+        <div class="notes-panel-content">
+          <app-chapter-notes [chapterId]="currentLesson.chapterId">
+          </app-chapter-notes>
+        </div>
 
       </aside>
+    </div>
+
     }
 
-      <!-- CHAPTER NOTES -->
-@if (notesOpen()) {
-  <div class="notes-modal-backdrop">
-    <aside
-      id="classroom-notes-panel"
-      class="classroom-notes-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-label="My Chapter Notes">
-
-          <div class="notes-panel-header">
-            <div>
-              <span class="notes-panel-eyebrow">
-                MY LEARNING NOTES
-              </span>
-
-              <h2>Chapter Notes</h2>
-
-              <p>
-                Notes for {{ currentLesson.chapter }}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              class="ask-ish-close"
-              aria-label="Close notes"
-              (click)="closeNotes()">
-              <mat-icon class="close-icon">close</mat-icon>
-            </button>
-          </div>
-          
-
-          <div class="notes-panel-content">
-            <app-chapter-notes
-              [chapterId]="currentLesson.chapterId">
-            </app-chapter-notes>
-          </div>
-
-        </aside>
   </div>
-
-      }
-
-    </div>
 
   } @else {
 
-    <div class="empty-state">
-      <h2>Lesson not found</h2>
-      <p>
-        This lesson is not available
-        in your learning library.
-      </p>
+  <div class="empty-state">
+    <h2>Lesson not found</h2>
+    <p>
+      This lesson is not available
+      in your learning library.
+    </p>
 
-      <a routerLink="/learning" class="back-link">
-        ← Return to My Library
-      </a>
-    </div>
+    <a routerLink="/learning" class="back-link">
+      ← Return to My Library
+    </a>
+  </div>
 
   }
 
 </section>
+
+
+@if (teachingRetrySeconds() > 0) {
+<div role="status">Teaching request limit reached. Retry in {{ teachingRetrySeconds() }} seconds.</div>
+}
+@if (teachingStreamError()) {
+<div role="alert">{{ teachingStreamError() }}</div>
+}

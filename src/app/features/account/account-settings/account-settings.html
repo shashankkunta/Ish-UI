@@ -1,4 +1,3 @@
-
 <div class="account-page">
 
   <!-- PAGE HEADER -->
@@ -16,15 +15,11 @@
   </header>
 
   <!-- INITIAL LOADING -->
-  
-@if (loading()) {
 
-  <div
-    class="account-layout account-skeleton-layout"
-    role="status"
-    aria-label="Loading account settings"
-    aria-busy="true"
-  >
+  @if (loading()) {
+
+  <div class="account-layout account-skeleton-layout" role="status" aria-label="Loading account settings"
+    aria-busy="true">
 
     <!-- SIDEBAR SKELETON -->
     <aside class="account-sidebar" aria-hidden="true">
@@ -45,18 +40,18 @@
 
         @for (item of [1, 2, 3, 4, 5, 6]; track item) {
 
-          <div class="skeleton-nav-item">
+        <div class="skeleton-nav-item">
 
-            <div class="skeleton skeleton-nav-icon"></div>
+          <div class="skeleton skeleton-nav-icon"></div>
 
-            <div class="skeleton-nav-copy">
-              <div class="skeleton skeleton-nav-title"></div>
-              <div class="skeleton skeleton-nav-description"></div>
-            </div>
-
-            <div class="skeleton skeleton-nav-arrow"></div>
-
+          <div class="skeleton-nav-copy">
+            <div class="skeleton skeleton-nav-title"></div>
+            <div class="skeleton skeleton-nav-description"></div>
           </div>
+
+          <div class="skeleton skeleton-nav-arrow"></div>
+
+        </div>
 
         }
 
@@ -82,11 +77,11 @@
 
         @for (item of [1, 2]; track item) {
 
-          <div class="form-group skeleton-form-group">
-            <div class="skeleton skeleton-form-label"></div>
-            <div class="skeleton skeleton-form-input"></div>
-            <div class="skeleton skeleton-form-help"></div>
-          </div>
+        <div class="form-group skeleton-form-group">
+          <div class="skeleton skeleton-form-label"></div>
+          <div class="skeleton skeleton-form-input"></div>
+          <div class="skeleton skeleton-form-help"></div>
+        </div>
 
         }
 
@@ -94,10 +89,10 @@
 
           @for (item of [1, 2]; track item) {
 
-            <div class="form-group skeleton-form-group">
-              <div class="skeleton skeleton-form-label"></div>
-              <div class="skeleton skeleton-form-input"></div>
-            </div>
+          <div class="form-group skeleton-form-group">
+            <div class="skeleton skeleton-form-label"></div>
+            <div class="skeleton skeleton-form-input"></div>
+          </div>
 
           }
 
@@ -116,10 +111,10 @@
 
         @for (item of [1, 2, 3]; track item) {
 
-          <div class="skeleton-info-row">
-            <div class="skeleton skeleton-info-label"></div>
-            <div class="skeleton skeleton-info-value"></div>
-          </div>
+        <div class="skeleton-info-row">
+          <div class="skeleton skeleton-info-label"></div>
+          <div class="skeleton skeleton-info-value"></div>
+        </div>
 
         }
 
@@ -129,676 +124,608 @@
 
   </div>
 
-}
- @else {
+  }
+  @else {
 
-    <div class="account-layout">
+  <div class="account-layout">
 
-      <!-- ===================================== -->
-      <!-- LEFT SIDEBAR -->
-      <!-- ===================================== -->
+    <!-- ===================================== -->
+    <!-- LEFT SIDEBAR -->
+    <!-- ===================================== -->
 
-      <aside class="account-sidebar">
+    <aside class="account-sidebar">
 
-        <!-- USER SUMMARY -->
-        <div class="user-summary">
+      <!-- USER SUMMARY -->
+      <div class="user-summary">
 
-          <div class="avatar">
-            {{ initials() }}
-          </div>
-
-          <h2>
-            {{ profile()?.fullName || 'Tutor AI User' }}
-          </h2>
-
-          <p>
-            {{ profile()?.email }}
-          </p>
-
-          <span class="role-badge">
-            {{ profile()?.role }}
-          </span>
-
+        <div class="avatar">
+          {{ initials() }}
         </div>
 
-        <!-- SETTINGS NAVIGATION -->
-        <nav
-          class="settings-nav"
-          aria-label="Account settings sections"
-        >
+        <h2>
+          {{ profile()?.fullName || 'Tutor AI User' }}
+        </h2>
 
-          @for (section of sections; track section.id) {
+        <p>
+          {{ profile()?.email }}
+        </p>
 
-            <button
-              type="button"
-              class="nav-item"
-              [class.active]="activeSection() === section.id"
-              [attr.aria-current]="
+        <span class="role-badge">
+          {{ profile()?.role }}
+        </span>
+
+      </div>
+
+      <!-- SETTINGS NAVIGATION -->
+      <nav class="settings-nav" aria-label="Account settings sections">
+
+        @for (section of sections; track section.id) {
+
+        <button type="button" class="nav-item" [class.active]="activeSection() === section.id" [attr.aria-current]="
                 activeSection() === section.id
                   ? 'page'
                   : null
-              "
-              (click)="selectSection(section.id)"
-            >
+              " (click)="selectSection(section.id)">
 
-              <span
-                class="material-icons"
-                aria-hidden="true"
-              >
-                {{ section.icon }}
-              </span>
+          <span class="material-icons" aria-hidden="true">
+            {{ section.icon }}
+          </span>
 
-              <span class="nav-copy">
-                <strong>{{ section.label }}</strong>
-                <small>{{ section.description }}</small>
-              </span>
+          <span class="nav-copy">
+            <strong>{{ section.label }}</strong>
+            <small>{{ section.description }}</small>
+          </span>
 
-              <span
-                class="material-icons arrow"
-                aria-hidden="true"
-              >
-                chevron_right
-              </span>
+          <span class="material-icons arrow" aria-hidden="true">
+            chevron_right
+          </span>
 
-            </button>
-
-          }
-
-        </nav>
-
-      </aside>
-
-      <!-- ===================================== -->
-      <!-- MAIN CONTENT -->
-      <!-- ===================================== -->
-
-      <main class="settings-content">
-
-        <!-- ===================================== -->
-        <!-- MY PROFILE -->
-        <!-- ===================================== -->
-
-        @if (activeSection() === 'profile') {
-
-          <section class="settings-card">
-
-            <div class="section-heading">
-
-              <div class="heading-icon">
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  person
-                </span>
-              </div>
-
-              <div>
-                <h2>Personal Information</h2>
-                <p>
-                  Update your profile information.
-                </p>
-              </div>
-
-            </div>
-
-            <!-- ERROR MESSAGE -->
-            @if (errorMessage()) {
-
-              <div
-                class="alert error"
-                role="alert"
-              >
-                {{ errorMessage() }}
-              </div>
-
-            }
-
-            <!-- SUCCESS MESSAGE -->
-            @if (successMessage()) {
-
-              <div
-                class="alert success"
-                role="status"
-              >
-                {{ successMessage() }}
-              </div>
-
-            }
-
-            <!-- PROFILE FORM -->
-            <form
-              #profileForm="ngForm"
-              (ngSubmit)="saveProfile()"
-            >
-
-              <!-- FULL NAME -->
-              <div class="form-group">
-
-                <label for="fullName">
-                  Full Name
-                </label>
-
-                <input
-                  id="fullName"
-                  name="fullName"
-                  type="text"
-                  [(ngModel)]="fullName"
-                  required
-                  maxlength="150"
-                  autocomplete="name"
-                  placeholder="Enter your full name"
-                />
-
-                <small>
-                  This name appears across your
-                  Tutor AI learning experience.
-                </small>
-
-              </div>
-
-              <!-- EMAIL -->
-              <div class="form-group">
-
-                <label for="email">
-                  Email Address
-                </label>
-
-                <input
-                  id="email"
-                  type="email"
-                  [value]="profile()?.email || ''"
-                  readonly
-                />
-
-                <small>
-                  Email changes require verification
-                  and are not available yet.
-                </small>
-
-              </div>
-
-              <!-- ROLE AND CREATED DATE -->
-              <div class="form-grid">
-
-                <div class="form-group">
-
-                  <label for="role">
-                    Account Role
-                  </label>
-
-                  <input
-                    id="role"
-                    type="text"
-                    [value]="profile()?.role || ''"
-                    readonly
-                  />
-
-                </div>
-
-                <div class="form-group">
-
-                  <label for="createdAt">
-                    Member Since
-                  </label>
-
-                  <input
-                    id="createdAt"
-                    type="text"
-                    [value]="
-                      profile()?.createdAt
-                        ? (profile()!.createdAt | date:'mediumDate')
-                        : 'Not available'
-                    "
-                    readonly
-                  />
-
-                </div>
-
-              </div>
-
-              <!-- FORM ACTIONS -->
-              <div class="form-actions">
-
-                <button
-                  type="button"
-                  class="secondary-button"
-                  [disabled]="saving()"
-                  (click)="resetChanges()"
-                >
-                  Cancel Changes
-                </button>
-
-                <button
-                  type="submit"
-                  class="primary-button"
-                  [disabled]="
-                    saving() ||
-                    !profileForm.valid ||
-                    fullName.trim() === profile()?.fullName
-                  "
-                >
-
-                  <span
-                    class="material-icons"
-                    aria-hidden="true"
-                  >
-                    save
-                  </span>
-
-                  {{
-                    saving()
-                      ? 'Saving...'
-                      : 'Save Changes'
-                  }}
-
-                </button>
-
-              </div>
-
-            </form>
-
-          </section>
-
-          <!-- ACCOUNT INFORMATION -->
-          <section class="settings-card account-info">
-
-            <h2>Account Information</h2>
-
-            <div class="info-row">
-              <span>Account ID</span>
-              <strong>{{ profile()?.id }}</strong>
-            </div>
-
-            <div class="info-row">
-              <span>Account Status</span>
-
-              <span class="status-active">
-                Active
-              </span>
-            </div>
-
-            <div class="info-row">
-              <span>Account Type</span>
-              <strong>{{ profile()?.role }}</strong>
-            </div>
-
-          </section>
+        </button>
 
         }
 
-        <!-- ===================================== -->
-        <!-- CONNECTED ACCOUNTS -->
-        <!-- ===================================== -->
+      </nav>
 
-        @else if (activeSection() === 'connected') {
+    </aside>
 
-          <section class="settings-card">
+    <!-- ===================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ===================================== -->
 
-            <!-- SECTION HEADER -->
-            <div class="section-heading">
+    <main class="settings-content">
 
-              <div class="heading-icon">
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  link
-                </span>
-              </div>
+      <!-- ===================================== -->
+      <!-- MY PROFILE -->
+      <!-- ===================================== -->
 
-              <div>
-                <h2>Connected Accounts</h2>
+      @if (activeSection() === 'profile') {
 
-                <p>
-                  Manage the methods you use to sign
-                  in to Tutor AI.
-                </p>
-              </div>
+      <section class="settings-card">
 
-            </div>
+        <div class="section-heading">
 
-            <!-- CONNECTION ERROR -->
-            @if (connectionError()) {
+          <div class="heading-icon">
+            <span class="material-icons" aria-hidden="true">
+              person
+            </span>
+          </div>
 
-              <div
-                class="alert error"
-                role="alert"
-              >
-                {{ connectionError() }}
-              </div>
-
-            }
-
-            <!-- CONNECTION SUCCESS -->
-            @if (connectionSuccess()) {
-
-              <div
-                class="alert success"
-                role="status"
-              >
-                {{ connectionSuccess() }}
-              </div>
-
-            }
-
-            <!-- LOADING CONNECTIONS -->
-            
-@if (connectionsLoading()) {
-
-  <div
-    class="connections-skeleton"
-    role="status"
-    aria-label="Loading connected accounts"
-    aria-busy="true"
-  >
-
-    @for (item of [1, 2]; track item) {
-
-      <div class="connection-item" aria-hidden="true">
-
-        <div class="connection-details">
-
-          <div class="skeleton skeleton-connection-icon"></div>
-
-          <div class="skeleton-connection-copy">
-            <div class="skeleton skeleton-connection-title"></div>
-            <div class="skeleton skeleton-connection-text"></div>
-            <div class="skeleton skeleton-connection-status"></div>
+          <div>
+            <h2>Personal Information</h2>
+            <p>
+              Update your profile information.
+            </p>
           </div>
 
         </div>
 
-        <div class="skeleton skeleton-connection-button"></div>
+        <!-- ERROR MESSAGE -->
+        @if (errorMessage()) {
 
-      </div>
+        <div class="alert error" role="alert">
+          {{ errorMessage() }}
+        </div>
 
-    }
+        }
 
-  </div>
+        <!-- SUCCESS MESSAGE -->
+        @if (successMessage()) {
+        <div class="success-overlay">
 
-}
+          <div class="success-popup" role="status" aria-live="polite">
 
+            <div class="success-icon">
+              <span class="material-icons">
+                check_circle
+              </span>
+            </div>
 
-            <!-- CONNECTIONS LOADED -->
-            @else if (connections(); as accounts) {
+            <h3>Successfully saved!</h3>
 
-              <!-- ================================= -->
-              <!-- EMAIL AND PASSWORD -->
-              <!-- ================================= -->
+            <p>{{ successMessage() }}</p>
 
-              <div class="connection-item">
+            <div class="success-progress">
+              <div class="success-progress-bar"></div>
+            </div>
 
-                <div class="connection-details">
+          </div>
 
-                  <div class="connection-icon">
-                    <span
-                      class="material-icons"
-                      aria-hidden="true"
-                    >
-                      password
-                    </span>
-                  </div>
+        </div>
+        }
 
-                  <div>
+        <!-- PROFILE FORM -->
+        <form #profileForm="ngForm" (ngSubmit)="saveProfile()">
 
-                    <h3>Email &amp; Password</h3>
+          <!-- FULL NAME -->
+          <div class="form-group">
 
-                    <p>
-                      Sign in using your email address
-                      and password.
-                    </p>
+            <label for="fullName">
+              Full Name
+            </label>
 
-                    <span
-                      class="connection-status"
-                      [class.connected]="
-                        accounts.passwordConnected
-                      "
-                    >
-                      {{
-                        accounts.passwordConnected
-                          ? 'Connected'
-                          : 'Not configured'
-                      }}
-                    </span>
+            <input id="fullName" name="fullName" type="text" [(ngModel)]="fullName" required maxlength="150"
+              autocomplete="name" placeholder="Enter your full name" />
 
-                  </div>
+            <small>
+              This name appears across your
+              Tutor AI learning experience.
+            </small>
 
-                </div>
+          </div>
 
+          <!-- EMAIL -->
+          <div class="form-group">
+
+            <label for="email">
+              Email Address
+            </label>
+
+            <input id="email" type="email" [value]="profile()?.email || ''" readonly />
+
+            <small>
+              Email changes require verification
+              and are not available yet.
+            </small>
+
+          </div>
+
+          <!-- ROLE AND CREATED DATE -->
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label for="role">
+                Account Role
+              </label>
+
+              <input id="role" type="text" [value]="profile()?.role || ''" readonly />
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="createdAt">
+                Member Since
+              </label>
+
+              <input id="createdAt" type="text" [value]="
+                      profile()?.createdAt
+                        ? (profile()!.createdAt | date:'mediumDate')
+                        : 'Not available'
+                    " readonly />
+
+            </div>
+
+          </div>
+
+          <!-- FORM ACTIONS -->
+          <div class="form-actions">
+
+            <button type="button" class="secondary-button" [disabled]="saving()" (click)="resetChanges()">
+              Cancel Changes
+            </button>
+
+            <button type="submit" class="primary-button" [disabled]="
+                    saving() ||
+                    !profileForm.valid ||
+                    fullName.trim() === profile()?.fullName
+                  ">
+
+              <span class="material-icons" aria-hidden="true">
+                save
+              </span>
+
+              {{
+              saving()
+              ? 'Saving...'
+              : 'Save Changes'
+              }}
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- ACCOUNT INFORMATION -->
+      <section class="settings-card account-info">
+
+        <h2>Account Information</h2>
+
+        <div class="info-row">
+          <span>Account ID</span>
+          <strong>{{ profile()?.id }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Account Status</span>
+
+          <span class="status-active">
+            Active
+          </span>
+        </div>
+
+        <div class="info-row">
+          <span>Account Type</span>
+          <strong>{{ profile()?.role }}</strong>
+        </div>
+
+      </section>
+
+      }
+
+      <!-- ===================================== -->
+      <!-- CONNECTED ACCOUNTS -->
+      <!-- ===================================== -->
+
+      @else if (activeSection() === 'connected') {
+
+      <section class="settings-card">
+
+        <!-- SECTION HEADER -->
+        <div class="section-heading">
+
+          <div class="heading-icon">
+            <span class="material-icons" aria-hidden="true">
+              link
+            </span>
+          </div>
+
+          <div>
+            <h2>Connected Accounts</h2>
+
+            <p>
+              Manage the methods you use to sign
+              in to Tutor AI.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- CONNECTION ERROR -->
+        @if (connectionError()) {
+
+        <div class="alert error" role="alert">
+          {{ connectionError() }}
+        </div>
+
+        }
+
+        <!-- CONNECTION SUCCESS -->
+        @if (connectionSuccess()) {
+
+        <div class="alert success" role="status">
+          {{ connectionSuccess() }}
+        </div>
+
+        }
+
+        <!-- LOADING CONNECTIONS -->
+
+        @if (connectionsLoading()) {
+
+        <div class="connections-skeleton" role="status" aria-label="Loading connected accounts" aria-busy="true">
+
+          @for (item of [1, 2]; track item) {
+
+          <div class="connection-item" aria-hidden="true">
+
+            <div class="connection-details">
+
+              <div class="skeleton skeleton-connection-icon"></div>
+
+              <div class="skeleton-connection-copy">
+                <div class="skeleton skeleton-connection-title"></div>
+                <div class="skeleton skeleton-connection-text"></div>
+                <div class="skeleton skeleton-connection-status"></div>
               </div>
 
-              <!-- ================================= -->
-              <!-- GOOGLE ACCOUNT -->
-              <!-- ================================= -->
+            </div>
 
-              <div class="connection-item">
+            <div class="skeleton skeleton-connection-button"></div>
 
-                <div class="connection-details">
+          </div>
 
-                  <div class="connection-icon google-icon">
-                    G
-                  </div>
+          }
 
-                  <div>
-
-                    <h3>Google</h3>
-
-                    <p>
-                      Sign in securely using your
-                      Google account.
-                    </p>
-
-                    <span
-                      class="connection-status"
-                      [class.connected]="
-                        accounts.googleConnected
-                      "
-                    >
-                      {{
-                        accounts.googleConnected
-                          ? 'Connected'
-                          : 'Not connected'
-                      }}
-                    </span>
-
-                  </div>
-
-                </div>
-
-                <!-- GOOGLE ACTIONS -->
-                <div class="connection-action">
-
-                  @if (accounts.googleConnected) {
-
-                    <!-- DISCONNECT GOOGLE -->
-                    <button
-                      type="button"
-                      class="disconnect-button"
-                      [disabled]="
-                        connectionSaving() ||
-                        !accounts.passwordConnected
-                      "
-                      (click)="disconnectGoogle()"
-                    >
-                      {{
-                        connectionSaving()
-                          ? 'Processing...'
-                          : 'Disconnect'
-                      }}
-                    </button>
-
-                    <!-- GOOGLE ONLY ACCOUNT -->
-                    @if (!accounts.passwordConnected) {
-
-                      <small>
-                        Set a password before
-                        disconnecting Google.
-                      </small>
-
-                    }
-
-                  } @else {
-
-                    <!-- CONNECT GOOGLE -->
-                    <div
-                      id="connect-google-button"
-                      aria-label="Connect Google account"
-                    ></div>
-
-                    @if (connectionSaving()) {
-                      <small>
-                        Connecting Google account...
-                      </small>
-                    }
-
-                  }
-
-                </div>
-
-              </div>
-
-              <!-- SECURITY NOTE -->
-              <p class="connection-note">
-                Your connected sign-in methods are
-                managed securely. Connecting Google
-                does not change your existing courses,
-                learning progress, or exam history.
-              </p>
-
-            }
-
-            <!-- UNAVAILABLE STATE -->
-            @else {
-
-              <div class="coming-soon">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  error_outline
-                </span>
-
-                <h3>Connections unavailable</h3>
-
-                <p>
-                  We couldn't retrieve your connected
-                  accounts. Please try again.
-                </p>
-
-                <button
-                  type="button"
-                  class="secondary-button"
-                  (click)="loadConnections()"
-                >
-                  Try Again
-                </button>
-
-              </div>
-
-            }
-
-          </section>
+        </div>
 
         }
 
 
-@else if (activeSection() === 'security') {
+        <!-- CONNECTIONS LOADED -->
+        @else if (connections(); as accounts) {
 
-  <section class="settings-card">
+        <!-- ================================= -->
+        <!-- EMAIL AND PASSWORD -->
+        <!-- ================================= -->
 
-    <div class="section-heading">
-      <div class="heading-icon">
-        <span class="material-icons">
-          shield
-        </span>
-      </div>
+        <div class="connection-item">
 
-      <div>
-        <h2>Security Settings</h2>
-        <p>
-          Manage your password and protect your account.
+          <div class="connection-details">
+
+            <div class="connection-icon">
+              <span class="material-icons" aria-hidden="true">
+                password
+              </span>
+            </div>
+
+            <div>
+
+              <h3>Email &amp; Password</h3>
+
+              <p>
+                Sign in using your email address
+                and password.
+              </p>
+
+              <span class="connection-status" [class.connected]="
+                        accounts.passwordConnected
+                      ">
+                {{
+                accounts.passwordConnected
+                ? 'Connected'
+                : 'Not configured'
+                }}
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- GOOGLE ACCOUNT -->
+        <!-- ================================= -->
+
+        <div class="connection-item">
+
+          <div class="connection-details">
+
+            <div class="connection-icon google-icon">
+              G
+            </div>
+
+            <div>
+
+              <h3>Google</h3>
+
+              <p>
+                Sign in securely using your
+                Google account.
+              </p>
+
+              <span class="connection-status" [class.connected]="
+                        accounts.googleConnected
+                      ">
+                {{
+                accounts.googleConnected
+                ? 'Connected'
+                : 'Not connected'
+                }}
+              </span>
+
+            </div>
+
+          </div>
+          <div class="Google-row">
+            <!-- GOOGLE ACTIONS -->
+            @if (accounts.passwordConnected) {
+            <div class="connection-password-label">
+              <label for="connection-password">
+                Current password :
+              </label>
+              <input id="connection-password" type="password" autocomplete="current-password" class="input-place"
+                [ngModel]="connectionPassword()" (ngModelChange)="connectionPassword.set($event)"
+                [ngModelOptions]="{standalone: true}" [disabled]="connectionSaving()" />
+              <mat-icon class="connection-info-icon"
+                matTooltip="Enter your current password to connect or disconnect your Google account."
+                matTooltipPosition="above" aria-label="Password requirement information" tabindex="0">
+                info_outline
+              </mat-icon>
+            </div>
+            }
+            <div class="connection-action">
+
+              @if (accounts.googleConnected) {
+
+              <!-- DISCONNECT GOOGLE -->
+              <button type="button" class="disconnect-button" [disabled]="
+    connectionSaving() ||
+    !accounts.passwordConnected ||
+    !connectionPassword()
+  " (click)="disconnectGoogle()">
+
+                {{
+                connectionSaving()
+                ? 'Processing...'
+                : 'Disconnect'
+                }}
+
+              </button>
+
+              <!-- GOOGLE ONLY ACCOUNT -->
+              @if (!accounts.passwordConnected) {
+
+              <small>
+                Set a password before
+                disconnecting Google.
+              </small>
+
+              }
+
+              } @else {
+
+
+              <div id="connect-google-button" aria-label="Connect Google account">
+
+              </div>
+
+              @if (connectionSaving()) {
+              <small>
+                Connecting Google account...
+              </small>
+              }
+
+              }
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SECURITY NOTE -->
+        <p class="connection-note">
+          Your connected sign-in methods are
+          managed securely. Connecting Google
+          does not change your existing courses,
+          learning progress, or exam history.
         </p>
-      </div>
-    </div>
 
-    @if (securityError()) {
-      <div class="alert error" role="alert">
-        {{ securityError() }}
-      </div>
-    }
+        }
 
-    @if (securitySuccess()) {
-      <div class="alert success" role="status">
-        {{ securitySuccess() }}
-      </div>
-    }
+        <!-- UNAVAILABLE STATE -->
+        @else {
 
-    
-@if (securityLoading()) {
+        <div class="coming-soon">
 
-  <div
-    class="security-skeleton"
-    role="status"
-    aria-label="Loading security settings"
-    aria-busy="true"
-  >
+          <span class="material-icons" aria-hidden="true">
+            error_outline
+          </span>
 
-    <div class="skeleton-security-status" aria-hidden="true">
-
-      <div class="skeleton skeleton-security-icon"></div>
-
-      <div class="skeleton-security-copy">
-        <div class="skeleton skeleton-security-title"></div>
-        <div class="skeleton skeleton-security-text"></div>
-      </div>
-
-    </div>
-
-    @for (item of [1, 2, 3]; track item) {
-
-      <div class="form-group" aria-hidden="true">
-        <div class="skeleton skeleton-form-label"></div>
-        <div class="skeleton skeleton-form-input"></div>
-      </div>
-
-    }
-
-    <div class="form-actions" aria-hidden="true">
-      <div class="skeleton skeleton-action-primary"></div>
-    </div>
-
-  </div>
-
-}
-@else if (securityDetails(); as security) {
-
-      <div class="security-status">
-        <span class="material-icons">
-          {{ security.passwordConfigured ? 'verified_user' : 'info' }}
-        </span>
-
-        <div>
-          <strong>
-            {{
-              security.passwordConfigured
-                ? 'Password configured'
-                : 'No password configured'
-            }}
-          </strong>
+          <h3>Connections unavailable</h3>
 
           <p>
-            {{
-              security.passwordConfigured
-                ? 'You can update your password below.'
-                : 'Your account currently uses Google Sign-In.'
-            }}
+            We couldn't retrieve your connected
+            accounts. Please try again.
           </p>
-        </div>
-      </div>
 
-      @if (security.passwordConfigured) {
+          <button type="button" class="secondary-button" (click)="loadConnections()">
+            Try Again
+          </button>
+
+        </div>
+
+        }
+
+      </section>
+
+      }
+
+
+      @else if (activeSection() === 'security') {
+
+      <section class="settings-card">
+
+        <div class="section-heading">
+          <div class="heading-icon">
+            <span class="material-icons">
+              shield
+            </span>
+          </div>
+
+          <div>
+            <h2>Security Settings</h2>
+            <p>
+              Manage your password and protect your account.
+            </p>
+          </div>
+        </div>
+
+        @if (securityError()) {
+        <div class="alert error" role="alert">
+          {{ securityError() }}
+        </div>
+        }
+
+        @if (securitySuccess()) {
+        <div class="alert success" role="status">
+          {{ securitySuccess() }}
+        </div>
+        }
+
+
+        @if (securityLoading()) {
+
+        <div class="security-skeleton" role="status" aria-label="Loading security settings" aria-busy="true">
+
+          <div class="skeleton-security-status" aria-hidden="true">
+
+            <div class="skeleton skeleton-security-icon"></div>
+
+            <div class="skeleton-security-copy">
+              <div class="skeleton skeleton-security-title"></div>
+              <div class="skeleton skeleton-security-text"></div>
+            </div>
+
+          </div>
+
+          @for (item of [1, 2, 3]; track item) {
+
+          <div class="form-group" aria-hidden="true">
+            <div class="skeleton skeleton-form-label"></div>
+            <div class="skeleton skeleton-form-input"></div>
+          </div>
+
+          }
+
+          <div class="form-actions" aria-hidden="true">
+            <div class="skeleton skeleton-action-primary"></div>
+          </div>
+
+        </div>
+
+        }
+        @else if (securityDetails(); as security) {
+
+        <div class="security-status">
+          <span class="material-icons">
+            {{ security.passwordConfigured ? 'verified_user' : 'info' }}
+          </span>
+
+          <div>
+            <strong>
+              {{
+              security.passwordConfigured
+              ? 'Password configured'
+              : 'No password configured'
+              }}
+            </strong>
+
+            <p>
+              {{
+              security.passwordConfigured
+              ? 'You can update your password below.'
+              : 'Your account currently uses Google Sign-In.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        @if (security.passwordConfigured) {
 
         <form (ngSubmit)="changePassword()">
 
@@ -807,14 +734,8 @@
               Current Password
             </label>
 
-            <input
-              id="currentPassword"
-              name="currentPassword"
-              type="password"
-              [(ngModel)]="currentPassword"
-              autocomplete="current-password"
-              required
-            />
+            <input id="currentPassword" name="currentPassword" type="password" [(ngModel)]="currentPassword"
+              autocomplete="current-password" required />
           </div>
 
           <div class="form-group">
@@ -822,16 +743,8 @@
               New Password
             </label>
 
-            <input
-              id="newPassword"
-              name="newPassword"
-              type="password"
-              [(ngModel)]="newPassword"
-              autocomplete="new-password"
-              minlength="12"
-              maxlength="128"
-              required
-            />
+            <input id="newPassword" name="newPassword" type="password" [(ngModel)]="newPassword"
+              autocomplete="new-password" minlength="12" maxlength="128" required />
 
             <small>
               Use at least 12 characters.
@@ -843,275 +756,305 @@
               Confirm New Password
             </label>
 
-            <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type="password"
-              [(ngModel)]="confirmPassword"
-              autocomplete="new-password"
-              required
-            />
+            <input id="confirmPassword" name="confirmPassword" type="password" [(ngModel)]="confirmPassword"
+              autocomplete="new-password" required />
           </div>
 
           <div class="form-actions">
-            <button
-              type="submit"
-              class="primary-button"
-              [disabled]="securitySaving()"
-            >
+            <button type="submit" class="primary-button" [disabled]="securitySaving()">
               <span class="material-icons">
                 lock_reset
               </span>
 
               {{
-                securitySaving()
-                  ? 'Updating...'
-                  : 'Update Password'
+              securitySaving()
+              ? 'Updating...'
+              : 'Update Password'
               }}
             </button>
           </div>
 
         </form>
 
-      } @else {
+        } @else {
 
-       
-<div class="google-password-setup">
 
-  <div class="security-status">
-    <span class="material-icons">
-      verified_user
-    </span>
+        <div class="google-password-setup">
 
-    <div>
-      <strong>Google Sign-In Account</strong>
-      <p>
-        Verify your Google account to create a password
-        for email and password login.
-      </p>
-    </div>
-  </div>
+          <div class="security-status">
+            <span class="material-icons">
+              verified_user
+            </span>
 
-  @if (!googlePasswordVerified()) {
+            <div>
+              <strong>Google Sign-In Account</strong>
+              <p>
+                Verify your Google account to create a password
+                for email and password login.
+              </p>
+            </div>
+          </div>
 
-    <button
-      type="button"
-      class="primary-button google-button"
-      [disabled]="googleVerificationLoading()"
-      (click)="verifyGoogleForPassword()"
-    >
-      <span class="material-icons">
-        verified_user
-      </span>
+          @if (!googlePasswordVerified()) {
 
-      {{
-        googleVerificationLoading()
-          ? 'Verifying...'
-          : 'Verify with Google'
-      }}
-    </button>
+          <button type="button" class="primary-button google-button" [disabled]="googleVerificationLoading()"
+            (click)="verifyGoogleForPassword()">
+            <span class="material-icons">
+              verified_user
+            </span>
 
-  } @else {
+            {{
+            googleVerificationLoading()
+            ? 'Verifying...'
+            : 'Verify with Google'
+            }}
+          </button>
 
-    <form (ngSubmit)="setGooglePassword()">
+          } @else {
 
-      <div class="form-group">
-        <label for="googleNewPassword">
-          New Password
-        </label>
+          <form (ngSubmit)="setGooglePassword()">
 
-        <input
-          id="googleNewPassword"
-          name="googleNewPassword"
-          type="password"
-          [(ngModel)]="newPassword"
-          minlength="12"
-          maxlength="128"
-          autocomplete="new-password"
-          required
-        />
+            <div class="form-group">
+              <label for="googleNewPassword">
+                New Password
+              </label>
 
-        <small>
-          Use at least 12 characters.
-        </small>
-      </div>
+              <input id="googleNewPassword" name="googleNewPassword" type="password" [(ngModel)]="newPassword"
+                minlength="12" maxlength="128" autocomplete="new-password" required />
 
-      <div class="form-group">
-        <label for="googleConfirmPassword">
-          Confirm Password
-        </label>
+              <small>
+                Use at least 12 characters.
+              </small>
+            </div>
 
-        <input
-          id="googleConfirmPassword"
-          name="googleConfirmPassword"
-          type="password"
-          [(ngModel)]="confirmPassword"
-          autocomplete="new-password"
-          required
-        />
-      </div>
+            <div class="form-group">
+              <label for="googleConfirmPassword">
+                Confirm Password
+              </label>
 
-      <div class="form-actions">
-        <button
-          type="submit"
-          class="primary-button"
-          [disabled]="
+              <input id="googleConfirmPassword" name="googleConfirmPassword" type="password"
+                [(ngModel)]="confirmPassword" autocomplete="new-password" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button" [disabled]="
             securitySaving() ||
             newPassword.length < 12 ||
             newPassword !== confirmPassword
-          "
-        >
-          <span class="material-icons">
-            lock
-          </span>
-
-          {{
-            securitySaving()
-              ? 'Creating Password...'
-              : 'Create Password'
-          }}
-        </button>
-      </div>
-
-    </form>
-
-  }
-
-</div>
-
-
-      }
-
-    } @else {
-
-      <div class="coming-soon">
-        <h3>Security settings unavailable</h3>
-
-        <button
-          type="button"
-          class="secondary-button"
-          (click)="loadSecurity()"
-        >
-          Try Again
-        </button>
-      </div>
-
-    }
-
-  </section>
-
-}
-
-
-@else if (activeSection() === 'learning') {
-
-  <section class="settings-card">
-    <app-learning-preferences />
-  </section>
-
-}
-
-
-@else if (activeSection() === 'ai') {
-
-  <section class="settings-card">
-    <app-ai-preferences />
-  </section>
-
-}
-
-
-@else if (activeSection() === 'notifications') {
-  <section class="settings-card">
-    <app-notification-settings />
-  </section>
-}
-
-
-@else if (activeSection() === 'privacy') {
-  <section class="settings-card">
-    <app-privacy-settings />
-  </section>
-}
-
-
-        <!-- ===================================== -->
-        <!-- OTHER ACCOUNT SETTINGS -->
-        <!-- ===================================== -->
-
-        @else {
-
-          <section class="settings-card">
-
-            <div class="section-heading">
-
-              <div class="heading-icon">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  {{
-                    activeSection() === 'learning'
-                      ? 'school'
-                      : activeSection() === 'ai'
-                      ? 'psychology'
-                      : activeSection() === 'notifications'
-                      ? 'notifications'
-                      : activeSection() === 'security'
-                      ? 'shield'
-                      : 'lock'
-                  }}
+          ">
+                <span class="material-icons">
+                  lock
                 </span>
 
-              </div>
-
-              <div>
-
-                <h2>
-                  @for (section of sections; track section.id) {
-                    @if (section.id === activeSection()) {
-                      {{ section.label }}
-                    }
-                  }
-                </h2>
-
-                <p>
-                  This section will be available
-                  in a future update.
-                </p>
-
-              </div>
-
+                {{
+                securitySaving()
+                ? 'Creating Password...'
+                : 'Create Password'
+                }}
+              </button>
             </div>
 
-            <div class="coming-soon">
+          </form>
 
-              <span
-                class="material-icons"
-                aria-hidden="true"
-              >
-                construction
-              </span>
+          }
 
-              <h3>Coming Soon</h3>
+        </div>
 
-              <p>
-                We're preparing these account settings.
-                Your existing learning data and login
-                methods will remain unchanged.
-              </p>
-
-            </div>
-
-          </section>
 
         }
 
-      </main>
+        } @else {
+
+        <div class="coming-soon">
+          <h3>Security settings unavailable</h3>
+
+          <button type="button" class="secondary-button" (click)="loadSecurity()">
+            Try Again
+          </button>
+        </div>
+
+        }
+
+      </section>
+
+      }
+
+
+      @else if (activeSection() === 'learning') {
+
+      <section class="settings-card">
+        <app-learning-preferences />
+      </section>
+
+      }
+
+
+      @else if (activeSection() === 'ai') {
+
+      <section class="settings-card">
+        <app-ai-preferences />
+      </section>
+
+      }
+
+
+      @else if (activeSection() === 'notifications') {
+      <section class="settings-card">
+        <app-notification-settings />
+      </section>
+      }
+
+
+      @else if (activeSection() === 'privacy') {
+      <section class="settings-card">
+        <app-privacy-settings />
+      </section>
+      }
+
+
+      <!-- ===================================== -->
+      <!-- OTHER ACCOUNT SETTINGS -->
+      <!-- ===================================== -->
+
+      @else {
+
+      <section class="settings-card">
+
+        <div class="section-heading">
+
+          <div class="heading-icon">
+
+            <span class="material-icons" aria-hidden="true">
+              {{
+              activeSection() === 'learning'
+              ? 'school'
+              : activeSection() === 'ai'
+              ? 'psychology'
+              : activeSection() === 'notifications'
+              ? 'notifications'
+              : activeSection() === 'security'
+              ? 'shield'
+              : 'lock'
+              }}
+            </span>
+
+          </div>
+
+          <div>
+
+            <h2>
+              @for (section of sections; track section.id) {
+              @if (section.id === activeSection()) {
+              {{ section.label }}
+              }
+              }
+            </h2>
+
+            <p>
+              This section will be available
+              in a future update.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="coming-soon">
+
+          <span class="material-icons" aria-hidden="true">
+            construction
+          </span>
+
+          <h3>Coming Soon</h3>
+
+          <p>
+            We're preparing these account settings.
+            Your existing learning data and login
+            methods will remain unchanged.
+          </p>
+
+        </div>
+
+      </section>
+
+      }
+
+    </main>
+
+  </div>
+
+  }
+
+  <!-- ===================================== -->
+  <!-- DISCONNECT GOOGLE CONFIRMATION MODAL -->
+  <!-- ===================================== -->
+
+  <ng-template #disconnectGoogleDialog>
+
+    <div class="disconnect-modal">
+
+      <!-- CLOSE BUTTON -->
+      <button type="button" class="modal-close-button" [mat-dialog-close]="false"
+        aria-label="Close confirmation dialog">
+
+        <mat-icon>close</mat-icon>
+
+      </button>
+
+      <!-- WARNING ICON -->
+      <div class="disconnect-modal-icon">
+        <mat-icon>link_off</mat-icon>
+      </div>
+
+      <!-- TITLE -->
+      <h2 id="disconnect-dialog-title">
+        Disconnect Google account?
+      </h2>
+
+      <!-- DESCRIPTION -->
+      <p id="disconnect-dialog-description" class="disconnect-modal-description">
+
+        You will no longer be able to sign in
+        using your Google account.
+
+        You can still access your account using
+        your email and password.
+
+      </p>
+
+      <!-- SECURITY NOTE -->
+      <div class="disconnect-modal-note">
+
+        <mat-icon>info_outline</mat-icon>
+
+        <span>
+          You may need to sign in again after
+          disconnecting your Google account.
+        </span>
+
+      </div>
+
+      <!-- MODAL ACTIONS -->
+      <div class="disconnect-modal-actions">
+
+        <button type="button" class="modal-cancel-button" [mat-dialog-close]="false">
+
+          Cancel
+
+        </button>
+
+        <button type="button" class="modal-confirm-button" [mat-dialog-close]="true">
+
+          <mat-icon>link_off</mat-icon>
+
+          Disconnect
+
+        </button>
+
+      </div>
 
     </div>
 
-  }
+  </ng-template>
 
 </div>

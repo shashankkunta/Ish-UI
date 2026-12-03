@@ -27,7 +27,7 @@ type DisplayExam = {
   standalone: true,
   imports: [RouterLink, BackButton],
   templateUrl: './exam-taking.html',
-  styleUrl: './exam-taking.scss'
+  styleUrl: './exam-taking.scss',
 })
 export class ExamTaking implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
@@ -36,9 +36,9 @@ export class ExamTaking implements OnInit, OnDestroy {
   private readonly backendExamService = inject(BackendExamService);
 
   readonly isBackendExam = this.route.snapshot.paramMap.has('attemptId');
-  readonly examId = Number(this.route.snapshot.paramMap.get(
-    this.isBackendExam ? 'attemptId' : 'examId'
-  ));
+  readonly examId = Number(
+    this.route.snapshot.paramMap.get(this.isBackendExam ? 'attemptId' : 'examId'),
+  );
 
   readonly exam = signal<DisplayExam | null>(null);
   readonly loading = signal(this.isBackendExam);
@@ -60,16 +60,12 @@ export class ExamTaking implements OnInit, OnDestroy {
   private readonly storageKey = `tutorai:backend-exam-draft:${this.examId}`;
 
   readonly totalQuestions = computed(() => this.exam()?.questions.length ?? 0);
-  readonly currentQuestion = computed(() =>
-    this.exam()?.questions[this.currentQuestionIndex()]
-  );
-  readonly answeredCount = computed(() =>
-    this.exam()?.questions.filter(q => this.answers()[q.id] !== undefined).length ?? 0
+  readonly currentQuestion = computed(() => this.exam()?.questions[this.currentQuestionIndex()]);
+  readonly answeredCount = computed(
+    () => this.exam()?.questions.filter((q) => this.answers()[q.id] !== undefined).length ?? 0,
   );
   readonly progressPercentage = computed(() =>
-    this.totalQuestions()
-      ? Math.round(this.answeredCount() / this.totalQuestions() * 100)
-      : 0
+    this.totalQuestions() ? Math.round((this.answeredCount() / this.totalQuestions()) * 100) : 0,
   );
   readonly formattedTime = computed(() => {
     const remaining = this.remainingSeconds();
@@ -124,17 +120,19 @@ export class ExamTaking implements OnInit, OnDestroy {
       ? Date.parse(draft.deadlineAt)
       : Date.now() + exam.durationMinutes * 60_000;
     this.currentQuestionIndex.set(draft?.currentQuestionIndex ?? 0);
-    this.answers.set(Object.fromEntries(
-      (draft?.answers ?? [])
-        .filter(a => a.selectedAnswerIndex !== null)
-        .map(a => [a.questionId, a.selectedAnswerIndex as number])
-    ));
+    this.answers.set(
+      Object.fromEntries(
+        (draft?.answers ?? [])
+          .filter((a) => a.selectedAnswerIndex !== null)
+          .map((a) => [a.questionId, a.selectedAnswerIndex as number]),
+      ),
+    );
     this.exam.set({
       id: exam.id,
       title: exam.title,
       subject: exam.subject,
       type: exam.type,
-      questions: exam.questions
+      questions: exam.questions,
     });
     this.saveCurrentDraft();
   }
@@ -158,7 +156,7 @@ export class ExamTaking implements OnInit, OnDestroy {
         title: `${details.mode === 'PRACTICE' ? 'Practice' : 'Exam'} · ${details.difficulty}`,
         subject: `Subject ${details.subjectId}`,
         type: 'backend',
-        questions: details.questions
+        questions: details.questions,
       });
       this.restoreBackendDraft();
     } catch (err: unknown) {
@@ -180,7 +178,7 @@ export class ExamTaking implements OnInit, OnDestroy {
         currentQuestionIndex?: number;
         answers?: Record<string, number>;
       };
-      const allowed = new Map(this.exam()!.questions.map(q => [q.id, q.options.length]));
+      const allowed = new Map(this.exam()!.questions.map((q) => [q.id, q.options.length]));
       const restored: Record<number, number> = {};
       for (const [idText, value] of Object.entries(draft.answers ?? {})) {
         const id = Number(idText);
@@ -203,11 +201,16 @@ export class ExamTaking implements OnInit, OnDestroy {
     if (this.isBackendExam) {
       if (typeof localStorage === 'undefined') return;
       try {
-        localStorage.setItem(this.storageKey, JSON.stringify({
-          currentQuestionIndex: this.currentQuestionIndex(),
-          answers: this.answers()
-        }));
-      } catch { /* Storage may be disabled. */ }
+        localStorage.setItem(
+          this.storageKey,
+          JSON.stringify({
+            currentQuestionIndex: this.currentQuestionIndex(),
+            answers: this.answers(),
+          }),
+        );
+      } catch {
+        /* Storage may be disabled. */
+      }
       return;
     }
     if (!this.legacyExam) return;
@@ -216,10 +219,10 @@ export class ExamTaking implements OnInit, OnDestroy {
       startedAt: this.startedAt,
       deadlineAt: new Date(this.deadline).toISOString(),
       currentQuestionIndex: this.currentQuestionIndex(),
-      answers: this.legacyExam.questions.map(q => ({
+      answers: this.legacyExam.questions.map((q) => ({
         questionId: q.id,
-        selectedAnswerIndex: this.answers()[q.id] ?? null
-      }))
+        selectedAnswerIndex: this.answers()[q.id] ?? null,
+      })),
     };
     this.examService.saveDraft(draft);
   }
@@ -234,7 +237,9 @@ export class ExamTaking implements OnInit, OnDestroy {
       this.expired.set(true);
       this.showSubmitConfirmation.set(false);
       this.saveCurrentDraft();
-      this.error.set('Time has expired. The backend currently rejects late submissions. Your local answers are preserved; an expiry-finalization endpoint is needed to grade this attempt.');
+      this.error.set(
+        'Time has expired. The backend currently rejects late submissions. Your local answers are preserved; an expiry-finalization endpoint is needed to grade this attempt.',
+      );
     } else if (!this.submitting()) {
       void this.submitExam(true);
     }
@@ -243,9 +248,15 @@ export class ExamTaking implements OnInit, OnDestroy {
   selectAnswer(questionId: number, optionIndex: number): void {
     this.updateTimer();
     if (this.locked()) return;
-    const question = this.exam()?.questions.find(q => q.id === questionId);
-    if (!question || !Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= question.options.length) return;
-    this.answers.update(current => ({ ...current, [questionId]: optionIndex }));
+    const question = this.exam()?.questions.find((q) => q.id === questionId);
+    if (
+      !question ||
+      !Number.isInteger(optionIndex) ||
+      optionIndex < 0 ||
+      optionIndex >= question.options.length
+    )
+      return;
+    this.answers.update((current) => ({ ...current, [questionId]: optionIndex }));
     this.saveCurrentDraft();
   }
 
@@ -261,18 +272,26 @@ export class ExamTaking implements OnInit, OnDestroy {
     this.currentQuestionIndex.set(index);
     this.saveCurrentDraft();
   }
-  nextQuestion(): void { this.goToQuestion(this.currentQuestionIndex() + 1); }
-  previousQuestion(): void { this.goToQuestion(this.currentQuestionIndex() - 1); }
+  nextQuestion(): void {
+    this.goToQuestion(this.currentQuestionIndex() + 1);
+  }
+  previousQuestion(): void {
+    this.goToQuestion(this.currentQuestionIndex() - 1);
+  }
   requestSubmit(): void {
     this.updateTimer();
     if (!this.locked()) this.showSubmitConfirmation.set(true);
   }
-  cancelSubmit(): void { this.showSubmitConfirmation.set(false); }
+  cancelSubmit(): void {
+    this.showSubmitConfirmation.set(false);
+  }
 
   canLeave(): boolean {
     if (this.submitted() || typeof window === 'undefined') return true;
     this.saveCurrentDraft();
-    return window.confirm('Your exam is still in progress. Your answers are saved on this device, but the timer will continue running. Leave this page?');
+    return window.confirm(
+      'Your exam is still in progress. Your answers are saved on this device, but the timer will continue running. Leave this page?',
+    );
   }
 
   async submitExam(fromTimer = false): Promise<void> {
@@ -284,9 +303,9 @@ export class ExamTaking implements OnInit, OnDestroy {
     this.error.set('');
     this.stopTimer();
 
-    const answers: ExamAnswer[] = this.exam()!.questions.map(q => ({
+    const answers: ExamAnswer[] = this.exam()!.questions.map((q) => ({
       questionId: q.id,
-      selectedAnswerIndex: this.answers()[q.id] ?? null
+      selectedAnswerIndex: this.answers()[q.id] ?? null,
     }));
     try {
       if (this.isBackendExam) {
@@ -302,7 +321,9 @@ export class ExamTaking implements OnInit, OnDestroy {
       }
     } catch (err: unknown) {
       console.error('Exam submission failed:', err);
-      this.error.set('Submission failed. Your answers are saved. Check your connection and retry before the deadline.');
+      this.error.set(
+        'Submission failed. Your answers are saved. Check your connection and retry before the deadline.',
+      );
       this.saveCurrentDraft();
     } finally {
       this.submitting.set(false);

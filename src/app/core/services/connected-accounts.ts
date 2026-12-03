@@ -26,17 +26,17 @@ export class ConnectedAccountsService {
   }
 
   connectGoogle(
-    credential: string
+    credential: string, currentPassword: string
   ): Observable<ConnectedAccountsResponse> {
     return this.http.post<ConnectedAccountsResponse>(
       `${this.apiUrl}/google`,
-      { credential }
+      { credential, currentPassword }
     );
   }
 
-  disconnectGoogle(): Observable<ConnectedAccountsResponse> {
-    return this.http.delete<ConnectedAccountsResponse>(
-      `${this.apiUrl}/google`
+  disconnectGoogle(currentPassword: string): Observable<ConnectedAccountsResponse> {
+    return this.http.post<ConnectedAccountsResponse>(
+      `${this.apiUrl}/google/disconnect`, { currentPassword }
     );
   }
 }

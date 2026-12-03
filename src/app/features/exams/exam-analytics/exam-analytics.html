@@ -1,4 +1,3 @@
-
 <section class="analytics-page">
 
   <!-- ===================================== -->
@@ -23,7 +22,7 @@
 
     </div>
 
-      <app-back-button fallbackUrl="/exams" />
+    <app-back-button fallbackUrl="/exams" />
 
   </header>
 
@@ -33,872 +32,744 @@
 
   @if (analyticsLoading()) {
 
-    <!-- Statistics Skeleton -->
+  <!-- Statistics Skeleton -->
 
-    <div
-      class="analytics-stats"
-      role="status"
-      aria-label="Loading exam performance statistics"
-      aria-busy="true"
-    >
+  <div class="analytics-stats" role="status" aria-label="Loading exam performance statistics" aria-busy="true">
 
-      @for (item of [1, 2, 3, 4, 5, 6, 7]; track item) {
+    @for (item of [1, 2, 3, 4, 5, 6, 7]; track item) {
 
-        <article
-          class="stat-card skeleton-stat-card"
-          aria-hidden="true"
-        >
+    <article class="stat-card skeleton-stat-card" aria-hidden="true">
 
-          <div
-            class="skeleton skeleton-stat-label"
-          ></div>
+      <div class="skeleton skeleton-stat-label"></div>
 
-          <div
-            class="skeleton skeleton-stat-value"
-          ></div>
+      <div class="skeleton skeleton-stat-value"></div>
 
-        </article>
+    </article>
+
+    }
+
+  </div>
+
+  <!-- Subject Performance Skeleton -->
+
+  <section class="analytics-section" role="status" aria-label="Loading subject performance" aria-busy="true">
+
+    <div class="skeleton skeleton-section-title" aria-hidden="true"></div>
+
+    <div class="subject-grid">
+
+      @for (item of [1, 2, 3]; track item) {
+
+      <article class="subject-card skeleton-subject-card" aria-hidden="true">
+
+        <div class="subject-heading">
+
+          <div class="skeleton skeleton-subject-title"></div>
+
+          <div class="skeleton skeleton-subject-score"></div>
+
+        </div>
+
+        <div class="skeleton skeleton-score-track"></div>
+
+        <div class="skeleton skeleton-subject-attempts"></div>
+
+        <div class="skeleton skeleton-subject-status"></div>
+
+      </article>
 
       }
 
     </div>
 
-    <!-- Subject Performance Skeleton -->
+  </section>
 
-    <section
-      class="analytics-section"
-      role="status"
-      aria-label="Loading subject performance"
-      aria-busy="true"
-    >
+  <!-- Recommendations Skeleton -->
 
-      <div
-        class="skeleton skeleton-section-title"
-        aria-hidden="true"
-      ></div>
+  <section class="analytics-section" role="status" aria-label="Loading learning recommendations" aria-busy="true">
 
-      <div class="subject-grid">
+    <div class="skeleton skeleton-section-title" aria-hidden="true"></div>
 
-        @for (item of [1, 2, 3]; track item) {
+    <div class="skeleton skeleton-section-subtitle" aria-hidden="true"></div>
 
-          <article
-            class="subject-card skeleton-subject-card"
-            aria-hidden="true"
-          >
+    <div class="recommendation-grid">
 
-            <div class="subject-heading">
+      @for (item of [1, 2]; track item) {
 
-              <div
-                class="skeleton skeleton-subject-title"
-              ></div>
+      <article class="recommendation-card skeleton-recommendation-card" aria-hidden="true">
 
-              <div
-                class="skeleton skeleton-subject-score"
-              ></div>
+        <div class="recommendation-top">
 
-            </div>
+          <div class="skeleton skeleton-recommendation-icon"></div>
 
-            <div
-              class="skeleton skeleton-score-track"
-            ></div>
+          <div class="skeleton skeleton-accuracy-label"></div>
 
-            <div
-              class="skeleton skeleton-subject-attempts"
-            ></div>
+        </div>
 
-            <div
-              class="skeleton skeleton-subject-status"
-            ></div>
+        <div class="skeleton skeleton-recommendation-subject"></div>
 
-          </article>
+        <div class="skeleton skeleton-recommendation-title"></div>
 
-        }
+        <div class="skeleton skeleton-recommendation-text"></div>
 
-      </div>
+        <div class="skeleton skeleton-recommendation-text-short"></div>
 
-    </section>
+        <div class="skeleton skeleton-question-summary"></div>
 
-    <!-- Recommendations Skeleton -->
+        <div class="skeleton skeleton-revision-button"></div>
 
-    <section
-      class="analytics-section"
-      role="status"
-      aria-label="Loading learning recommendations"
-      aria-busy="true"
-    >
+      </article>
 
-      <div
-        class="skeleton skeleton-section-title"
-        aria-hidden="true"
-      ></div>
+      }
 
-      <div
-        class="skeleton skeleton-section-subtitle"
-        aria-hidden="true"
-      ></div>
+    </div>
 
-      <div class="recommendation-grid">
+  </section>
 
-        @for (item of [1, 2]; track item) {
+  <!-- Recent Attempts Skeleton -->
 
-          <article
-            class="recommendation-card skeleton-recommendation-card"
-            aria-hidden="true"
-          >
+  <section class="analytics-section" role="status" aria-label="Loading recent exam attempts" aria-busy="true">
 
-            <div class="recommendation-top">
+    <div class="skeleton skeleton-section-title" aria-hidden="true"></div>
 
-              <div
-                class="skeleton skeleton-recommendation-icon"
-              ></div>
+    <div class="history-list">
 
-              <div
-                class="skeleton skeleton-accuracy-label"
-              ></div>
+      @for (item of [1, 2, 3]; track item) {
 
-            </div>
+      <article class="history-item skeleton-history-item" aria-hidden="true">
 
-            <div
-              class="skeleton skeleton-recommendation-subject"
-            ></div>
+        <div class="skeleton-history-content">
 
-            <div
-              class="skeleton skeleton-recommendation-title"
-            ></div>
+          <div class="skeleton skeleton-history-title"></div>
 
-            <div
-              class="skeleton skeleton-recommendation-text"
-            ></div>
+          <div class="skeleton skeleton-history-subtitle"></div>
 
-            <div
-              class="skeleton skeleton-recommendation-text-short"
-            ></div>
+        </div>
 
-            <div
-              class="skeleton skeleton-question-summary"
-            ></div>
+        <div class="history-result">
 
-            <div
-              class="skeleton skeleton-revision-button"
-            ></div>
+          <div class="skeleton skeleton-history-score"></div>
 
-          </article>
+          <div class="skeleton skeleton-history-status"></div>
 
-        }
+          <div class="skeleton skeleton-history-link"></div>
 
-      </div>
+        </div>
 
-    </section>
+      </article>
 
-    <!-- Recent Attempts Skeleton -->
+      }
 
-    <section
-      class="analytics-section"
-      role="status"
-      aria-label="Loading recent exam attempts"
-      aria-busy="true"
-    >
+    </div>
 
-      <div
-        class="skeleton skeleton-section-title"
-        aria-hidden="true"
-      ></div>
-
-      <div class="history-list">
-
-        @for (item of [1, 2, 3]; track item) {
-
-          <article
-            class="history-item skeleton-history-item"
-            aria-hidden="true"
-          >
-
-            <div class="skeleton-history-content">
-
-              <div
-                class="skeleton skeleton-history-title"
-              ></div>
-
-              <div
-                class="skeleton skeleton-history-subtitle"
-              ></div>
-
-            </div>
-
-            <div class="history-result">
-
-              <div
-                class="skeleton skeleton-history-score"
-              ></div>
-
-              <div
-                class="skeleton skeleton-history-status"
-              ></div>
-
-              <div
-                class="skeleton skeleton-history-link"
-              ></div>
-
-            </div>
-
-          </article>
-
-        }
-
-      </div>
-
-    </section>
+  </section>
 
   } @else if (analyticsError()) {
 
-    <!-- ===================================== -->
-    <!-- ERROR STATE -->
-    <!-- ===================================== -->
+  <!-- ===================================== -->
+  <!-- ERROR STATE -->
+  <!-- ===================================== -->
 
-    <div class="empty-state" role="alert">
+  <div class="empty-state" role="alert">
 
-      <div class="empty-icon">⚠️</div>
+    <div class="empty-icon">⚠️</div>
 
-      <h2>Unable to load exam performance</h2>
+    <h2>Unable to load exam performance</h2>
 
-      <p>{{ analyticsError() }}</p>
+    <p>{{ analyticsError() }}</p>
 
-      <button
-        type="button"
-        class="primary-link"
-        (click)="loadAnalytics()"
-      >
-        Try Again
-      </button>
+    <button type="button" class="primary-link" (click)="loadAnalytics()">
+      Try Again
+    </button>
 
-    </div>
+  </div>
 
   } @else {
 
-    <!-- ===================================== -->
-    <!-- PERFORMANCE STATISTICS -->
-    <!-- ===================================== -->
+  <!-- ===================================== -->
+  <!-- PERFORMANCE STATISTICS -->
+  <!-- ===================================== -->
 
-    <div class="analytics-stats">
+  <div class="analytics-stats">
 
-      <article class="stat-card">
+    <article class="stat-card">
 
-        <span class="stat-label">
-          📝 Total Attempts
-        </span>
+      <span class="stat-label">
+        📝 Total Attempts
+      </span>
 
-        <strong>{{ totalAttempts() }}</strong>
+      <strong>{{ totalAttempts() }}</strong>
 
-        <small>
-          Completed assessments
-        </small>
+      <small>
+        Completed assessments
+      </small>
 
-      </article>
+    </article>
 
-      <article class="stat-card">
+    <article class="stat-card">
 
-        <span class="stat-label">
-          🏆 Passed Attempts
-        </span>
+      <span class="stat-label">
+        🏆 Passed Attempts
+      </span>
 
-        <strong>{{ passedAttempts() }}</strong>
+      <strong>{{ passedAttempts() }}</strong>
 
-        <small>
-          Successfully passed
-        </small>
+      <small>
+        Successfully passed
+      </small>
 
-      </article>
+    </article>
 
-      <article class="stat-card">
+    <article class="stat-card">
 
-        <span class="stat-label">
-          📊 Average Score
-        </span>
+      <span class="stat-label">
+        📊 Average Score
+      </span>
 
-        <strong>{{ averageScore() }}%</strong>
+      <strong>{{ averageScore() }}%</strong>
 
-        <small>
-          Across all attempts
-        </small>
+      <small>
+        Across all attempts
+      </small>
 
-      </article>
+    </article>
 
-      <article class="stat-card">
+    <article class="stat-card">
 
-        <span class="stat-label">
-          ⭐ Best Score
-        </span>
+      <span class="stat-label">
+        ⭐ Best Score
+      </span>
 
-        <strong>{{ bestScore() }}%</strong>
+      <strong>{{ bestScore() }}%</strong>
 
-        <small>
-          Highest exam score
-        </small>
+      <small>
+        Highest exam score
+      </small>
 
-      </article>
+    </article>
 
-      <article class="stat-card">
+    <article class="stat-card">
 
-        <span class="stat-label">
-          🎯 Pass Rate
-        </span>
+      <span class="stat-label">
+        🎯 Pass Rate
+      </span>
 
-        <strong>{{ passRate() }}%</strong>
+      <strong>{{ passRate() }}%</strong>
 
-        <small>
-          Exams passed
-        </small>
+      <small>
+        Exams passed
+      </small>
 
-      </article>
+    </article>
 
-      <article class="stat-card">
+    <article class="stat-card">
 
-        <span class="stat-label">
-          ✓ Question Accuracy
-        </span>
+      <span class="stat-label">
+        ✓ Question Accuracy
+      </span>
 
-        <strong>{{ questionAccuracy() }}%</strong>
+      <strong>{{ questionAccuracy() }}%</strong>
 
-        <small>
-          {{ correctAnswers() }} of
-          {{ totalQuestions() }} correct
-        </small>
+      <small>
+        {{ correctAnswers() }} of
+        {{ totalQuestions() }} correct
+      </small>
 
-      </article>
+    </article>
 
-      <article class="stat-card trend-stat-card">
+    <article class="stat-card trend-stat-card">
 
-        <span class="stat-label">
-          📈 Score Trend
-        </span>
+      <span class="stat-label">
+        📈 Score Trend
+      </span>
 
-        <strong
-          [class.trend-positive]="
+      <strong [class.trend-positive]="
             improvement() !== null &&
             improvement()! > 0
-          "
-          [class.trend-negative]="
+          " [class.trend-negative]="
             improvement() !== null &&
             improvement()! < 0
-          "
-        >
-
-          @if (improvement() !== null) {
-
-            {{
-              improvement()! > 0
-                ? '+'
-                : ''
-            }}{{ improvement() }} pts
-
-          } @else {
-
-            —
-
-          }
-
-        </strong>
-
-        <small>
-          Recent vs earlier attempts
-        </small>
-
-      </article>
-
-    </div>
-
-    @if (totalAttempts() > 0) {
-
-      <!-- ===================================== -->
-      <!-- SUBJECT PERFORMANCE -->
-      <!-- ===================================== -->
-
-      <section class="analytics-section">
-
-        <div class="section-heading">
-
-          <div>
-            <span class="eyebrow">
-              SUBJECT ANALYSIS
-            </span>
-
-            <h2>Subject Performance</h2>
-
-            <p>
-              Compare your performance across
-              the subjects you have attempted.
-            </p>
-          </div>
-
-        </div>
-
-        @if (subjectsError()) {
-
-          <p class="inline-notice">
-            {{ subjectsError() }}
-          </p>
-
-        }
-
-        <div class="subject-grid">
-
-          @for (
-            subject of subjectPerformance();
-            track subject.subjectId
-          ) {
-
-            <article class="subject-card">
-
-              <div class="subject-heading">
-
-                <h3>{{ subject.subject }}</h3>
-
-                <strong>
-                  {{ subject.average }}%
-                </strong>
-
-              </div>
-
-              <div
-                class="score-track"
-                role="progressbar"
-                [attr.aria-label]="
-                  subject.subject + ' average score'
-                "
-                [attr.aria-valuenow]="subject.average"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-
-                <div
-                  class="score-fill"
-                  [style.width.%]="subject.average"
-                ></div>
-
-              </div>
-
-              <div class="subject-metrics">
-
-                <span>
-                  📝 {{ subject.attempts }} attempts
-                </span>
-
-                <span>
-                  🏆 {{ subject.passed }} passed
-                </span>
-
-                <span>
-                  ⭐ Best {{ subject.best }}%
-                </span>
-
-              </div>
-
-              @if (subject.needsPractice) {
-
-                <span class="practice-label">
-                  📚 More practice recommended
-                </span>
-
-              } @else {
-
-                <span class="good-label">
-                  ✓ Good progress
-                </span>
-
-              }
-
-              <a
-                class="common-button-p"
-                [routerLink]="['/exams/create']"
-                [queryParams]="{
-                  subjectId: subject.subjectId
-                }"
-              >
-                Practice This Subject
-                <mat-icon>arrow_right</mat-icon>
-              </a>
-
-            </article>
-
-          }
-
-        </div>
-
-      </section>
-
-      <!-- ===================================== -->
-      <!-- AI LEARNING RECOMMENDATIONS -->
-      <!-- ===================================== -->
-
-      <section class="analytics-section">
-
-        <div class="recommendation-heading">
-
-          <div>
-
-            <span class="eyebrow">
-              PERSONALIZED REVISION
-            </span>
-
-            <h2>AI Learning Recommendations</h2>
-
-            <p>
-              Focus on topics where your
-              assessment results show room
-              for improvement.
-            </p>
-
-          </div>
-
-        </div>
-
-        @if (topicsError()) {
-
-          <p class="inline-notice" role="alert">
-            {{ topicsError() }}
-          </p>
-
-        } @else if (recommendedTopics().length > 0) {
-
-          <div class="recommendation-grid">
-
-            @for (
-              recommendation of recommendedTopics();
-              track recommendation.subjectId +
-                ':' + recommendation.topic
-            ) {
-
-              <article class="recommendation-card">
-
-                <div class="recommendation-top">
-
-                  <span class="recommendation-icon">
-                    🎯
-                  </span>
-
-                  <span class="accuracy-label">
-                    {{ recommendation.accuracy }}%
-                    accuracy
-                  </span>
-
-                </div>
-
-                <span class="recommendation-subject">
-                  {{ recommendation.subject }}
-                </span>
-
-                <h3>
-                  {{ recommendation.topic }}
-                </h3>
-
-                <p>
-                  {{ recommendation.message }}
-                </p>
-
-                <p class="question-summary">
-                  {{ recommendation.incorrectAnswers }}
-                  incorrect out of
-                  {{ recommendation.totalQuestions }}
-                  questions
-                </p>
-
-                <a
-                  class="revision-button"
-                  [routerLink]="['/exams/create']"
-                  [queryParams]="{
-                    subjectId: recommendation.subjectId
-                  }"
-                >
-                  Practice This Subject →
-                </a>
-
-              </article>
-
-            }
-
-          </div>
+          ">
+
+        @if (improvement() !== null) {
+
+        {{
+        improvement()! > 0
+        ? '+'
+        : ''
+        }}{{ improvement() }} pts
 
         } @else {
 
-          <div class="recommendation-empty-state">
-
-            <span class="recommendation-success-icon">
-              🌟
-            </span>
-
-            <h3>No topics currently need review</h3>
-
-            <p>
-              Keep practicing to strengthen
-              your knowledge and maintain
-              your progress.
-            </p>
-
-          </div>
+        —
 
         }
 
-      </section>
+      </strong>
 
-      <!-- ===================================== -->
-      <!-- STRONGEST TOPICS -->
-      <!-- ===================================== -->
+      <small>
+        Recent vs earlier attempts
+      </small>
 
-      @if (!topicsError() && strongestTopics().length > 0) {
+    </article>
 
-        <section class="analytics-section">
+  </div>
 
-          <div class="section-heading">
+  @if (totalAttempts() > 0) {
 
-            <div>
+  <!-- ===================================== -->
+  <!-- SUBJECT PERFORMANCE -->
+  <!-- ===================================== -->
 
-              <span class="eyebrow">
-                YOUR STRENGTHS
-              </span>
+  <section class="analytics-section">
 
-              <h2>🏆 Strongest Topics</h2>
+    <div class="section-heading">
 
-              <p>
-                Topics where your assessment
-                results show stronger understanding.
-              </p>
+      <div>
+        <span class="eyebrow">
+          SUBJECT ANALYSIS
+        </span>
 
-            </div>
+        <h2>Subject Performance</h2>
 
-          </div>
+        <p>
+          Compare your performance across
+          the subjects you have attempted.
+        </p>
+      </div>
 
-          <div class="subject-grid">
+    </div>
 
-            @for (
-              topic of strongestTopics();
-              track topic.subjectId + ':' + topic.topic
-            ) {
+    @if (subjectsError()) {
 
-              <article class="subject-card">
+    <p class="inline-notice">
+      {{ subjectsError() }}
+    </p>
 
-                <div class="subject-heading">
+    }
 
-                  <h3>{{ topic.topic }}</h3>
+    <div class="subject-grid">
 
-                  <strong>
-                    {{ topic.accuracyPercentage }}%
-                  </strong>
+      @for (
+      subject of subjectPerformance();
+      track subject.subjectId
+      ) {
 
-                </div>
+      <article class="subject-card">
 
-                <p>
-                  {{ getSubjectName(topic.subjectId) }}
-                </p>
+        <div class="subject-heading">
 
-                <div
-                  class="score-track"
-                  role="progressbar"
-                  [attr.aria-label]="
-                    topic.topic + ' accuracy'
-                  "
-                  [attr.aria-valuenow]="
-                    topic.accuracyPercentage
-                  "
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                >
+          <h3>{{ subject.subject }}</h3>
 
-                  <div
-                    class="score-fill"
-                    [style.width.%]="
-                      topic.accuracyPercentage
-                    "
-                  ></div>
+          <strong>
+            {{ subject.average }}%
+          </strong>
 
-                </div>
+        </div>
 
-                <div class="subject-metrics">
+        <div class="score-track" role="progressbar" [attr.aria-label]="
+                  subject.subject + ' average score'
+                " [attr.aria-valuenow]="subject.average" aria-valuemin="0" aria-valuemax="100">
 
-                  <span>
-                    ✓ {{ topic.correctAnswers }} correct
-                  </span>
+          <div class="score-fill" [style.width.%]="subject.average"></div>
 
-                  <span>
-                    {{ topic.totalQuestions }} questions
-                  </span>
+        </div>
 
-                </div>
+        <div class="subject-metrics">
 
-                <span class="good-label">
-                  ✓ On Track
-                </span>
+          <span>
+            📝 {{ subject.attempts }} attempts
+          </span>
 
-              </article>
+          <span>
+            🏆 {{ subject.passed }} passed
+          </span>
 
-            }
-
-          </div>
-
-        </section>
-
-      }
-
-      <!-- ===================================== -->
-      <!-- RECENT EXAM ATTEMPTS -->
-      <!-- ===================================== -->
-
-      <section class="analytics-section">
-
-        <div class="section-heading history-section-heading">
-
-          <div>
-
-            <span class="eyebrow">
-              EXAM HISTORY
-            </span>
-
-            <h2>Recent Exam Attempts</h2>
-
-            <p>
-              Review your latest completed
-              assessments and results.
-            </p>
-
-          </div>
-
-          <span class="history-count">
-            {{ totalAttempts() }} total attempts
+          <span>
+            ⭐ Best {{ subject.best }}%
           </span>
 
         </div>
 
-        <div class="history-list">
+        @if (subject.needsPractice) {
 
-          @for (
-            attempt of recentAttempts();
-            track attempt.attemptId
-          ) {
+        <span class="practice-label">
+          📚 More practice recommended
+        </span>
 
-            <article class="history-item">
+        } @else {
 
-              <div class="history-content">
-
-                <div class="history-title-row">
-
-                  <h3>
-                    {{ getAiExamTitle(attempt) }}
-                  </h3>
-
-                  <span class="exam-mode">
-                    {{ attempt.mode }}
-                  </span>
-
-                </div>
-
-                <p>
-                  {{ getSubjectName(attempt.subjectId) }}
-                  · {{ formatDate(attempt.submittedAt) }}
-                </p>
-
-                <div class="history-details">
-
-                  <span>
-                    ❓ {{ attempt.totalQuestions }} questions
-                  </span>
-
-                  <span>
-                    ✓ {{ attempt.correctAnswers }} correct
-                  </span>
-
-                  <span>
-                    🎯 {{ attempt.difficulty }}
-                  </span>
-
-                </div>
-
-              </div>
-
-              <div class="history-result">
-
-                <strong>
-                  {{ attempt.scorePercentage }}%
-                </strong>
-
-                <span
-                  [class.passed]="attempt.passed"
-                  [class.failed]="!attempt.passed"
-                >
-                  {{
-                    attempt.passed
-                      ? 'Passed'
-                      : 'Needs Practice'
-                  }}
-                </span>
-
-                <a
-                  [routerLink]="[
-                    '/exams/backend',
-                    attempt.attemptId,
-                    'result'
-                  ]"
-                  class="common-button"
-                >
-                  View Result
-                  <mat-icon>arrow_right</mat-icon>
-                </a>
-
-              </div>
-
-            </article>
-
-          }
-
-        </div>
-
-        @if (totalAttempts() > recentAttempts().length) {
-
-          <div class="history-footer">
-
-            <p>
-              Showing the latest
-              {{ recentAttempts().length }}
-              of {{ totalAttempts() }} attempts.
-            </p>
-
-            <a routerLink="/exams">
-              View All Exam History →
-            </a>
-
-          </div>
+        <span class="good-label">
+          ✓ Good progress
+        </span>
 
         }
 
-      </section>
+        <a class="common-button-p" [routerLink]="['/exams/create']" [queryParams]="{
+                  subjectId: subject.subjectId
+                }">
+          Practice This Subject
+          <mat-icon>arrow_right</mat-icon>
+        </a>
 
-    } @else {
+      </article>
 
-      <!-- ===================================== -->
-      <!-- NO EXAMS YET -->
-      <!-- ===================================== -->
+      }
 
-      <div class="empty-state">
+    </div>
 
-        <div class="empty-icon">📊</div>
+  </section>
 
-        <h2>No exam history yet</h2>
+  <!-- ===================================== -->
+  <!-- AI LEARNING RECOMMENDATIONS -->
+  <!-- ===================================== -->
+
+  <section class="analytics-section">
+
+    <div class="recommendation-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          PERSONALIZED REVISION
+        </span>
+
+        <h2>AI Learning Recommendations</h2>
 
         <p>
-          Complete your first AI-generated
-          assessment to start tracking scores,
-          subject performance, and learning
-          recommendations.
+          Focus on topics where your
+          assessment results show room
+          for improvement.
         </p>
-
-        <a
-          routerLink="/exams/create"
-          class="primary-link"
-        >
-          Create Your First Exam →
-        </a>
 
       </div>
 
+    </div>
+
+    @if (topicsError()) {
+
+    <p class="inline-notice" role="alert">
+      {{ topicsError() }}
+    </p>
+
+    } @else if (recommendedTopics().length > 0) {
+
+    <div class="recommendation-grid">
+
+      @for (
+      recommendation of recommendedTopics();
+      track recommendation.subjectId +
+      ':' + recommendation.topic
+      ) {
+
+      <article class="recommendation-card">
+
+        <div class="recommendation-top">
+
+          <span class="recommendation-icon">
+            🎯
+          </span>
+
+          <span class="accuracy-label">
+            {{ recommendation.accuracy }}%
+            accuracy
+          </span>
+
+        </div>
+
+        <span class="recommendation-subject">
+          {{ recommendation.subject }}
+        </span>
+
+        <h3>
+          {{ recommendation.topic }}
+        </h3>
+
+        <p>
+          {{ recommendation.message }}
+        </p>
+
+        <p class="question-summary">
+          {{ recommendation.incorrectAnswers }}
+          incorrect out of
+          {{ recommendation.totalQuestions }}
+          questions
+        </p>
+
+        <a class="revision-button" [routerLink]="['/exams/create']" [queryParams]="{
+                    subjectId: recommendation.subjectId
+                  }">
+          Practice This Subject →
+        </a>
+
+      </article>
+
+      }
+
+    </div>
+
+    } @else {
+
+    <div class="recommendation-empty-state">
+
+      <span class="recommendation-success-icon">
+        🌟
+      </span>
+
+      <h3>No topics currently need review</h3>
+
+      <p>
+        Keep practicing to strengthen
+        your knowledge and maintain
+        your progress.
+      </p>
+
+    </div>
+
     }
+
+  </section>
+
+  <!-- ===================================== -->
+  <!-- STRONGEST TOPICS -->
+  <!-- ===================================== -->
+
+  @if (!topicsError() && strongestTopics().length > 0) {
+
+  <section class="analytics-section">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          YOUR STRENGTHS
+        </span>
+
+        <h2>🏆 Strongest Topics</h2>
+
+        <p>
+          Topics where your assessment
+          results show stronger understanding.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="subject-grid">
+
+      @for (
+      topic of strongestTopics();
+      track topic.subjectId + ':' + topic.topic
+      ) {
+
+      <article class="subject-card">
+
+        <div class="subject-heading">
+
+          <h3>{{ topic.topic }}</h3>
+
+          <strong>
+            {{ topic.accuracyPercentage }}%
+          </strong>
+
+        </div>
+
+        <p>
+          {{ getSubjectName(topic.subjectId) }}
+        </p>
+
+        <div class="score-track" role="progressbar" [attr.aria-label]="
+                    topic.topic + ' accuracy'
+                  " [attr.aria-valuenow]="
+                    topic.accuracyPercentage
+                  " aria-valuemin="0" aria-valuemax="100">
+
+          <div class="score-fill" [style.width.%]="
+                      topic.accuracyPercentage
+                    "></div>
+
+        </div>
+
+        <div class="subject-metrics">
+
+          <span>
+            ✓ {{ topic.correctAnswers }} correct
+          </span>
+
+          <span>
+            {{ topic.totalQuestions }} questions
+          </span>
+
+        </div>
+
+        <span class="good-label">
+          ✓ On Track
+        </span>
+
+      </article>
+
+      }
+
+    </div>
+
+  </section>
+
+  }
+
+  <!-- ===================================== -->
+  <!-- RECENT EXAM ATTEMPTS -->
+  <!-- ===================================== -->
+
+  <section class="analytics-section">
+
+    <div class="section-heading history-section-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          EXAM HISTORY
+        </span>
+
+        <h2>Recent Exam Attempts</h2>
+
+        <p>
+          Review your latest completed
+          assessments and results.
+        </p>
+
+      </div>
+
+      <span class="history-count">
+        {{ totalAttempts() }} total attempts
+      </span>
+
+    </div>
+
+    <div class="history-list">
+
+      @for (
+      attempt of recentAttempts();
+      track attempt.attemptId
+      ) {
+
+      <article class="history-item">
+
+        <div class="history-content">
+
+          <div class="history-title-row">
+
+            <h3>
+              {{ getAiExamTitle(attempt) }}
+            </h3>
+
+            <span class="exam-mode">
+              {{ attempt.mode }}
+            </span>
+
+          </div>
+
+          <p>
+            {{ getSubjectName(attempt.subjectId) }}
+            · {{ formatDate(attempt.submittedAt) }}
+          </p>
+
+          <div class="history-details">
+
+            <span>
+              ❓ {{ attempt.totalQuestions }} questions
+            </span>
+
+            <span>
+              ✓ {{ attempt.correctAnswers }} correct
+            </span>
+
+            <span>
+              🎯 {{ attempt.difficulty }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="history-result">
+
+          <strong>
+            {{ attempt.scorePercentage }}%
+          </strong>
+
+          <span [class.passed]="attempt.passed" [class.failed]="!attempt.passed">
+            {{
+            attempt.passed
+            ? 'Passed'
+            : 'Needs Practice'
+            }}
+          </span>
+
+          <a [routerLink]="[
+                    '/exams/backend',
+                    attempt.attemptId,
+                    'result'
+                  ]" class="common-button">
+            View Result
+            <mat-icon>arrow_right</mat-icon>
+          </a>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+    @if (totalAttempts() > recentAttempts().length) {
+
+    <div class="history-footer">
+
+      <p>
+        Showing the latest
+        {{ recentAttempts().length }}
+        of {{ totalAttempts() }} attempts.
+      </p>
+
+      <a routerLink="/exams">
+        View All Exam History →
+      </a>
+
+    </div>
+
+    }
+
+  </section>
+
+  } @else {
+
+  <!-- ===================================== -->
+  <!-- NO EXAMS YET -->
+  <!-- ===================================== -->
+
+  <div class="empty-state">
+
+    <div class="empty-icon">📊</div>
+
+    <h2>No exam history yet</h2>
+
+    <p>
+      Complete your first AI-generated
+      assessment to start tracking scores,
+      subject performance, and learning
+      recommendations.
+    </p>
+
+    <a routerLink="/exams/create" class="primary-link">
+      Create Your First Exam →
+    </a>
+
+  </div>
+
+  }
 
   }
 

@@ -1,20 +1,11 @@
-import {
-  Component,
-  computed,
-  effect,
-  input,
-  output,
-  signal
-} from '@angular/core';
+import { Component, computed, effect, input, output, signal } from '@angular/core';
 
-import {
-  MatIconModule
-} from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
 
 import type {
   KnowledgeCheckState,
   KnowledgeCheckQuestionResponse,
-  KnowledgeCheckEvaluationResponse
+  KnowledgeCheckEvaluationResponse,
 } from '../../../core/models/knowledge-check';
 
 @Component({
@@ -22,22 +13,18 @@ import type {
   standalone: true,
   imports: [MatIconModule],
   templateUrl: './knowledge-check.html',
-  styleUrl: './knowledge-check.scss'
+  styleUrl: './knowledge-check.scss',
 })
 export class KnowledgeCheck {
-
   // ==================================================
   // INPUTS
   // ==================================================
 
-  readonly question =
-    input<KnowledgeCheckQuestionResponse | null>(null);
+  readonly question = input<KnowledgeCheckQuestionResponse | null>(null);
 
-  readonly evaluation =
-    input<KnowledgeCheckEvaluationResponse | null>(null);
+  readonly evaluation = input<KnowledgeCheckEvaluationResponse | null>(null);
 
-  readonly state =
-    input<KnowledgeCheckState>('idle');
+  readonly state = input<KnowledgeCheckState>('idle');
 
   readonly errorMessage = input('');
 
@@ -89,138 +76,81 @@ export class KnowledgeCheck {
   // COMPUTED STATE
   // ==================================================
 
-  readonly answerLength = computed(() =>
-    this.studentAnswer().length
-  );
+  readonly answerLength = computed(() => this.studentAnswer().length);
 
   readonly busy = computed(() => {
-
     const state = this.state();
 
-    return (
-      state === 'generating' ||
-      state === 'evaluating'
-    );
+    return state === 'generating' || state === 'evaluating';
   });
 
   readonly answerEditable = computed(() => {
-
     const state = this.state();
 
     return (
       state === 'waiting-for-answer' ||
       state === 'listening' ||
-      (
-        state === 'error' &&
-        this.question() !== null &&
-        this.evaluation() === null
-      )
+      (state === 'error' && this.question() !== null && this.evaluation() === null)
     );
   });
 
   readonly canSubmitAnswer = computed(() => {
-
     const answer = this.studentAnswer().trim();
 
     const state = this.state();
 
     return (
-
       this.question() !== null &&
-
       this.evaluation() === null &&
-
-      (
-        state === 'waiting-for-answer' ||
-        state === 'error'
-      ) &&
-
+      (state === 'waiting-for-answer' || state === 'error') &&
       !this.teacherSpeaking() &&
-
       answer.length > 0 &&
-
       this.answerLength() <= this.maxAnswerLength
-
     );
   });
 
   readonly canReplayQuestion = computed(() => {
-
     return (
-
       this.voiceEnabled() &&
-
       this.question() !== null &&
-
       !this.teacherSpeaking() &&
-
       this.state() === 'waiting-for-answer'
-
     );
   });
 
   readonly canUseMicrophone = computed(() => {
-
     return (
-
       this.microphoneEnabled() &&
-
       !this.teacherSpeaking() &&
-
-      (
-        this.state() === 'waiting-for-answer' ||
-        this.state() === 'listening'
-      )
-
+      (this.state() === 'waiting-for-answer' || this.state() === 'listening')
     );
   });
 
   readonly canReplayFeedback = computed(() => {
-
     return (
-
       this.voiceEnabled() &&
-
       this.evaluation() !== null &&
-
       this.state() === 'feedback' &&
-
       !this.teacherSpeaking()
-
     );
   });
 
   readonly canRetry = computed(() => {
-
     return (
-
       this.state() === 'feedback' &&
-
       this.evaluation()?.retryRecommended === true &&
-
       !this.teacherSpeaking()
-
     );
   });
 
   readonly canContinue = computed(() => {
-
     return (
-
-      this.evaluation() !== null &&
-
-      (
-        this.state() === 'feedback' ||
-        this.state() === 'explaining'
-      )
-
+      this.evaluation() !== null && (this.state() === 'feedback' || this.state() === 'explaining')
     );
   });
 
   readonly difficultyLabel = computed(() => {
-
     switch (this.question()?.difficulty) {
-
       case 'ADVANCED':
         return 'Advanced';
 
@@ -233,9 +163,7 @@ export class KnowledgeCheck {
   });
 
   readonly statusLabel = computed(() => {
-
     switch (this.state()) {
-
       case 'generating':
         return 'Preparing your question';
 
@@ -272,9 +200,7 @@ export class KnowledgeCheck {
   });
 
   readonly statusIcon = computed(() => {
-
     switch (this.state()) {
-
       case 'generating':
       case 'evaluating':
         return 'hourglass_top';
@@ -303,9 +229,7 @@ export class KnowledgeCheck {
   // ==================================================
 
   readonly assessmentLabel = computed(() => {
-
     switch (this.evaluation()?.assessment) {
-
       case 'CORRECT':
         return 'Correct answer';
 
@@ -321,9 +245,7 @@ export class KnowledgeCheck {
   });
 
   readonly assessmentIcon = computed(() => {
-
     switch (this.evaluation()?.assessment) {
-
       case 'CORRECT':
         return 'check_circle';
 
@@ -339,9 +261,7 @@ export class KnowledgeCheck {
   });
 
   readonly assessmentClass = computed(() => {
-
     switch (this.evaluation()?.assessment) {
-
       case 'CORRECT':
         return 'correct';
 
@@ -361,11 +281,9 @@ export class KnowledgeCheck {
   // ==================================================
 
   constructor() {
-
     // Reset the local form when a new question arrives.
 
     effect(() => {
-
       this.question();
 
       this.studentAnswer.set('');
@@ -376,7 +294,6 @@ export class KnowledgeCheck {
     // Reset the answer when the parent starts a retry.
 
     effect(() => {
-
       this.attemptNumber();
 
       this.studentAnswer.set('');
@@ -385,14 +302,10 @@ export class KnowledgeCheck {
     // Synchronize the recognized student speech.
 
     effect(() => {
-
       const transcript = this.speechTranscript();
 
       if (transcript.trim()) {
-
-        this.studentAnswer.set(
-          transcript.slice(0, this.maxAnswerLength)
-        );
+        this.studentAnswer.set(transcript.slice(0, this.maxAnswerLength));
       }
     });
   }
@@ -402,37 +315,25 @@ export class KnowledgeCheck {
   // ==================================================
 
   onAnswerInput(event: Event): void {
-
     if (!this.answerEditable()) {
       return;
     }
 
-    const target =
-      event.target as HTMLTextAreaElement | null;
+    const target = event.target as HTMLTextAreaElement | null;
 
     if (!target) {
       return;
     }
 
-    this.studentAnswer.set(
-
-      target.value.slice(
-        0,
-        this.maxAnswerLength
-      )
-
-    );
+    this.studentAnswer.set(target.value.slice(0, this.maxAnswerLength));
   }
 
   submitAnswer(): void {
-
     if (!this.canSubmitAnswer()) {
       return;
     }
 
-    this.answerSubmitted.emit(
-      this.studentAnswer().trim()
-    );
+    this.answerSubmitted.emit(this.studentAnswer().trim());
   }
 
   // ==================================================
@@ -440,11 +341,7 @@ export class KnowledgeCheck {
   // ==================================================
 
   toggleHint(): void {
-
-    if (
-      !this.question()?.hint ||
-      this.busy()
-    ) {
+    if (!this.question()?.hint || this.busy()) {
       return;
     }
 
@@ -453,7 +350,6 @@ export class KnowledgeCheck {
     this.hintVisible.set(visible);
 
     if (visible) {
-
       this.hintRequested.emit();
     }
   }
@@ -463,7 +359,6 @@ export class KnowledgeCheck {
   // ==================================================
 
   replayQuestion(): void {
-
     if (!this.canReplayQuestion()) {
       return;
     }
@@ -472,7 +367,6 @@ export class KnowledgeCheck {
   }
 
   replayFeedback(): void {
-
     if (!this.canReplayFeedback()) {
       return;
     }
@@ -481,7 +375,6 @@ export class KnowledgeCheck {
   }
 
   toggleMicrophone(): void {
-
     if (!this.canUseMicrophone()) {
       return;
     }
@@ -494,7 +387,6 @@ export class KnowledgeCheck {
   // ==================================================
 
   retry(): void {
-
     if (!this.canRetry()) {
       return;
     }
@@ -503,11 +395,7 @@ export class KnowledgeCheck {
   }
 
   regenerate(): void {
-
-    if (
-      this.state() !== 'error' ||
-      this.question() !== null
-    ) {
+    if (this.state() !== 'error' || this.question() !== null) {
       return;
     }
 
@@ -519,7 +407,6 @@ export class KnowledgeCheck {
   // ==================================================
 
   continueLearning(): void {
-
     if (!this.canContinue()) {
       return;
     }
@@ -528,15 +415,10 @@ export class KnowledgeCheck {
   }
 
   skip(): void {
-
-    if (
-      this.state() === 'completed' ||
-      this.state() === 'skipped'
-    ) {
+    if (this.state() === 'completed' || this.state() === 'skipped') {
       return;
     }
 
     this.skipRequested.emit();
   }
-
 }

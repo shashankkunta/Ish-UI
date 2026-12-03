@@ -1,7 +1,4 @@
-<section
-  class="builder-page"
-  [class.is-generating]="generating()"
->
+<section class="builder-page" [class.is-generating]="generating()">
 
   <!-- ===================================== -->
   <!-- FULL-PAGE AI GENERATION SCREEN -->
@@ -9,1435 +6,958 @@
 
   @if (generating()) {
 
-    <div
-      class="generation-screen"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-      aria-label="Generating your personalized learning path"
-    >
+  <div class="generation-screen" role="status" aria-live="polite" aria-busy="true"
+    aria-label="Generating your personalized learning path">
 
-      <div class="generation-heading">
+    <div class="generation-heading">
 
-        <span class="eyebrow">
-          MENTORA AI · COURSE BUILDER
-        </span>
+      <span class="eyebrow">
+        MENTORA AI · COURSE BUILDER
+      </span>
 
-        <div class="generation-title">
+      <div class="generation-title">
 
-          <span
-            class="generation-sparkle"
-            aria-hidden="true"
-          >
-            ✨
-          </span>
-
-          <h1>
-            Creating Your Learning Path
-          </h1>
-
-        </div>
-
-        <p>
-          Ish is designing your personalized curriculum
-          based on your learning goals, current knowledge
-          and experience level.
-        </p>
-
-        <div class="generation-status">
-
-          <span
-            class="generation-status-dot"
-            aria-hidden="true"
-          ></span>
-
-          <span>
-            Preparing your curriculum and estimating
-            learning hours...
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <!-- COURSE PREVIEW SKELETON -->
-
-      <section class="preview-panel skeleton-preview-panel">
-
-        <div class="preview-heading">
-
-          <div class="skeleton-preview-heading">
-
-            <div
-              class="skeleton skeleton-preview-eyebrow"
-              aria-hidden="true"
-            ></div>
-
-            <div
-              class="skeleton skeleton-preview-title"
-              aria-hidden="true"
-            ></div>
-
-            <div
-              class="skeleton skeleton-preview-description"
-              aria-hidden="true"
-            ></div>
-
-          </div>
-
-          <div
-            class="skeleton skeleton-preview-edit"
-            aria-hidden="true"
-          ></div>
-
-        </div>
-
-
-        <!-- MODULE SKELETONS -->
-
-        <div class="module-grid">
-
-          @for (item of [1, 2, 3, 4]; track item) {
-
-            <article
-              class="module-card skeleton-module-card"
-              aria-hidden="true"
-            >
-
-              <div
-                class="skeleton skeleton-module-label"
-              ></div>
-
-              <div
-                class="skeleton skeleton-module-title"
-              ></div>
-
-              <div class="skeleton-lesson-list">
-
-                @for (lesson of [1, 2, 3]; track lesson) {
-
-                  <div class="skeleton-lesson-row">
-
-                    <div
-                      class="skeleton skeleton-lesson-dot"
-                    ></div>
-
-                    <div
-                      class="skeleton skeleton-lesson-title"
-                    ></div>
-
-                  </div>
-
-                }
-
-              </div>
-
-            </article>
-
-          }
-
-        </div>
-
-
-        <!-- APPROVAL SKELETON -->
-
-        <div
-          class="approval-panel skeleton-approval-panel"
-          aria-hidden="true"
-        >
-
-          <div class="skeleton-approval-content">
-
-            <div
-              class="skeleton skeleton-approval-title"
-            ></div>
-
-            <div
-              class="skeleton skeleton-approval-description"
-            ></div>
-
-          </div>
-
-          <div
-            class="skeleton skeleton-approval-button"
-          ></div>
-
-        </div>
-
-      </section>
-
-      <p class="generation-footer">
-        Ish is estimating the time required for teaching,
-        practice, projects, revision and assessments.
-        This may take a little time.
-      </p>
-
-    </div>
-
-  } @else if (draft(); as course) {
-
-    <!-- ===================================== -->
-    <!-- GENERATED COURSE PREVIEW -->
-    <!-- ===================================== -->
-
-    <header class="page-header">
-
-      <div>
-
-        <span class="eyebrow">
-          MENTORA AI · COURSE BUILDER
+        <span class="generation-sparkle" aria-hidden="true">
+          ✨
         </span>
 
         <h1>
-          Your Personalized Learning Path
+          Creating Your Learning Path
         </h1>
-
-        <p>
-          Review your curriculum, understand the estimated
-          learning effort and choose a study schedule
-          that works for you.
-        </p>
 
       </div>
 
-      <app-back-button fallbackUrl="/learning-path" />
+      <p>
+        Ish is designing your personalized curriculum
+        based on your learning goals, current knowledge
+        and experience level.
+      </p>
 
-    </header>
+      <div class="generation-status">
+
+        <span class="generation-status-dot" aria-hidden="true"></span>
+
+        <span>
+          Preparing your curriculum and estimating
+          learning hours...
+        </span>
+
+      </div>
+
+    </div>
 
 
-    <!-- ===================================== -->
-    <!-- COURSE OVERVIEW -->
-    <!-- ===================================== -->
+    <!-- COURSE PREVIEW SKELETON -->
 
-    <section class="preview-panel ready-preview-panel">
+    <section class="preview-panel skeleton-preview-panel">
 
       <div class="preview-heading">
 
-        <div>
+        <div class="skeleton-preview-heading">
 
-          <span class="eyebrow">
-            ISH-AI-GENERATED CURRICULUM
-          </span>
+          <div class="skeleton skeleton-preview-eyebrow" aria-hidden="true"></div>
 
-          <h2>
-            {{ course.topic }} Learning Path
-          </h2>
+          <div class="skeleton skeleton-preview-title" aria-hidden="true"></div>
 
-          <p>
-            {{ course.level }} ·
-            {{ totalModules() }} modules ·
-            {{ totalLessons() }} lessons
-          </p>
+          <div class="skeleton skeleton-preview-description" aria-hidden="true"></div>
 
         </div>
 
-        <button
-          type="button"
-          class="secondary-button"
-          [disabled]="saving()"
-          (click)="editCourse()"
-        >
-          Edit Learning Requirements
-        </button>
+        <div class="skeleton skeleton-preview-edit" aria-hidden="true"></div>
 
       </div>
 
 
-      <!-- ===================================== -->
-      <!-- LEARNING GOAL -->
-      <!-- ===================================== -->
+      <!-- MODULE SKELETONS -->
 
-      <div class="course-goal-summary">
+      <div class="module-grid">
 
-        <div class="summary-icon">
+        @for (item of [1, 2, 3, 4]; track item) {
 
-          <span
-            class="material-icons"
-            aria-hidden="true"
-          >
-            flag
-          </span>
+        <article class="module-card skeleton-module-card" aria-hidden="true">
 
-        </div>
+          <div class="skeleton skeleton-module-label"></div>
 
-        <div>
+          <div class="skeleton skeleton-module-title"></div>
 
-          <h3>Your Learning Goal</h3>
+          <div class="skeleton-lesson-list">
 
-          <p>
-            {{ course.goal }}
-          </p>
+            @for (lesson of [1, 2, 3]; track lesson) {
 
-        </div>
+            <div class="skeleton-lesson-row">
 
-      </div>
+              <div class="skeleton skeleton-lesson-dot"></div>
 
-
-      <!-- ===================================== -->
-      <!-- LEARNING EFFORT ESTIMATION -->
-      <!-- ===================================== -->
-
-      @if (hasLearningEstimate()) {
-
-        <section
-          class="learning-estimate-panel"
-          aria-labelledby="learning-estimate-title"
-        >
-
-          <div class="section-heading">
-
-            <div>
-
-              <span class="eyebrow">
-                UNDERSTAND YOUR LEARNING COMMITMENT
-              </span>
-
-              <h2 id="learning-estimate-title">
-                Recommended Learning Effort
-              </h2>
-
-              <p>
-                Ish estimates the time required to cover
-                your curriculum, including practical
-                learning and knowledge assessments.
-              </p>
+              <div class="skeleton skeleton-lesson-title"></div>
 
             </div>
-
-          </div>
-
-
-          <!-- TOTAL LEARNING HOURS -->
-
-          <div class="estimate-overview">
-
-            <div class="estimate-main">
-
-              <span class="estimate-label">
-                Estimated Total Learning Time
-              </span>
-
-              <div class="estimate-value">
-
-                {{ totalEstimatedHours() }}
-
-                <span>hours</span>
-
-              </div>
-
-              <p>
-                Based on your learning requirements
-                and generated curriculum.
-              </p>
-
-            </div>
-
-            <div class="estimate-statistics">
-
-              <div class="estimate-stat">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  auto_stories
-                </span>
-
-                <strong>
-                  {{ totalModules() }}
-                </strong>
-
-                <span>Modules</span>
-
-              </div>
-
-              <div class="estimate-stat">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  menu_book
-                </span>
-
-                <strong>
-                  {{ totalLessons() }}
-                </strong>
-
-                <span>Lessons</span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <!-- LEARNING EFFORT DISTRIBUTION -->
-
-          <div class="effort-distribution">
-
-            <h3>
-              How Your Learning Time Is Distributed
-            </h3>
-
-            <div
-              class="effort-progress-bar"
-              aria-hidden="true"
-            >
-
-              @for (
-                item of learningEffortBreakdown();
-                track item.label
-              ) {
-
-                @if (item.minutes > 0) {
-
-                  <div
-                    class="effort-progress-segment"
-                    [style.flex-grow]="item.minutes"
-                    [style.background-color]="item.color"
-                  ></div>
-
-                }
-
-              }
-
-            </div>
-
-            <div class="effort-breakdown-grid">
-
-              @for (
-                item of learningEffortBreakdown();
-                track item.label
-              ) {
-
-                <div class="effort-item">
-
-                  <div
-                    class="effort-item-icon"
-                    [style.color]="item.color"
-                  >
-
-                    <span
-                      class="material-icons"
-                      aria-hidden="true"
-                    >
-                      {{ item.icon }}
-                    </span>
-
-                  </div>
-
-                  <div class="effort-item-details">
-
-                    <span>
-                      {{ item.label }}
-                    </span>
-
-                    <strong>
-                      {{ formatLearningMinutes(item.minutes) }}
-                    </strong>
-
-                  </div>
-
-                  <span class="effort-percentage">
-
-                    {{ item.percentage }}%
-
-                  </span>
-
-                </div>
-
-              }
-
-            </div>
-
-          </div>
-
-
-          <!-- ESTIMATION INFORMATION -->
-
-          <div class="estimate-information">
-
-            <span
-              class="material-icons"
-              aria-hidden="true"
-            >
-              info
-            </span>
-
-            <p>
-              These are estimated learning hours, not a
-              guaranteed completion time. Your actual
-              learning time may vary depending on your
-              understanding, practice and progress.
-            </p>
-
-          </div>
-
-        </section>
-
-      } @else {
-
-        <div class="schedule-warning">
-
-          <span
-            class="material-icons"
-            aria-hidden="true"
-          >
-            warning_amber
-          </span>
-
-          <div>
-
-            <h3>
-              Learning Estimates Unavailable
-            </h3>
-
-            <p>
-              Your curriculum does not contain sufficient
-              learning time estimates. Please regenerate
-              your curriculum before choosing a schedule.
-            </p>
-
-            <button
-              type="button"
-              class="secondary-button"
-              [disabled]="saving()"
-              (click)="generatePreview()"
-            >
-              Regenerate Curriculum
-            </button>
-
-          </div>
-
-        </div>
-
-      }
-
-
-      <!-- ===================================== -->
-      <!-- PERSONALIZED STUDY SCHEDULE -->
-      <!-- ===================================== -->
-
-      @if (hasLearningEstimate()) {
-
-        <section
-          class="study-schedule-panel"
-          aria-labelledby="study-schedule-title"
-        >
-
-          <div class="section-heading">
-
-            <div>
-
-              <span class="eyebrow">
-                LEARN AT YOUR OWN PACE
-              </span>
-
-              <h2 id="study-schedule-title">
-                Personalize Your Study Schedule
-              </h2>
-
-              <p>
-                Choose how much time you can dedicate
-                to learning. Ish will calculate your
-                recommended completion timeline.
-              </p>
-
-            </div>
-
-            @if (scheduleConfirmed()) {
-
-              <span class="schedule-confirmed-label">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-
-                Schedule Confirmed
-
-              </span>
 
             }
 
           </div>
 
+        </article>
 
-          <!-- DAILY STUDY HOURS -->
+        }
 
-          <div class="schedule-field">
+      </div>
 
-            <label for="daily-study-hours">
 
-              How much time can you study each day?
+      <!-- APPROVAL SKELETON -->
 
-            </label>
+      <div class="approval-panel skeleton-approval-panel" aria-hidden="true">
 
-            <p class="help-text">
-              Include classroom learning, hands-on practice
-              and revision in your daily study time.
-            </p>
+        <div class="skeleton-approval-content">
 
-            <select
-              id="daily-study-hours"
-              name="dailyStudyHours"
-              class="level-select"
-              [ngModel]="selectedHoursPerDay()"
-              (ngModelChange)="setDailyStudyHours($event)"
-              [disabled]="saving()"
-            >
+          <div class="skeleton skeleton-approval-title"></div>
 
-              @for (
-                option of dailyStudyOptions;
-                track option.value
-              ) {
+          <div class="skeleton skeleton-approval-description"></div>
 
-                <option [ngValue]="option.value">
+        </div>
 
-                  {{ option.label }} per day
+        <div class="skeleton skeleton-approval-button"></div>
 
-                </option>
+      </div>
 
-              }
+    </section>
 
-            </select>
+    <p class="generation-footer">
+      Ish is estimating the time required for teaching,
+      practice, projects, revision and assessments.
+      This may take a little time.
+    </p>
+
+  </div>
+
+  } @else if (draft(); as course) {
+
+  <!-- ===================================== -->
+  <!-- GENERATED COURSE PREVIEW -->
+  <!-- ===================================== -->
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+        MENTORA AI · COURSE BUILDER
+      </span>
+
+      <h1>
+        Your Personalized Learning Path
+      </h1>
+
+      <p>
+        Review your curriculum, understand the estimated
+        learning effort and choose a study schedule
+        that works for you.
+      </p>
+
+    </div>
+
+    <app-back-button fallbackUrl="/learning-path" />
+
+  </header>
+
+
+  <!-- ===================================== -->
+  <!-- COURSE OVERVIEW -->
+  <!-- ===================================== -->
+
+  <section class="preview-panel ready-preview-panel">
+
+    <div class="preview-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          ISH-AI-GENERATED CURRICULUM
+        </span>
+
+        <h2>
+          {{ course.topic }} Learning Path
+        </h2>
+
+        <p>
+          {{ course.level }} ·
+          {{ totalModules() }} modules ·
+          {{ totalLessons() }} lessons
+        </p>
+
+      </div>
+
+      <button type="button" class="secondary-button" [disabled]="saving()" (click)="editCourse()">
+        Edit Learning Requirements
+      </button>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- LEARNING GOAL -->
+    <!-- ===================================== -->
+
+    <div class="course-goal-summary">
+
+      <div class="summary-icon">
+
+        <span class="material-icons" aria-hidden="true">
+          flag
+        </span>
+
+      </div>
+
+      <div>
+
+        <h3>Your Learning Goal</h3>
+
+        <p>
+          {{ course.goal }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- LEARNING EFFORT ESTIMATION -->
+    <!-- ===================================== -->
+
+    @if (hasLearningEstimate()) {
+
+    <section class="learning-estimate-panel" aria-labelledby="learning-estimate-title">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            UNDERSTAND YOUR LEARNING COMMITMENT
+          </span>
+
+          <h2 id="learning-estimate-title">
+            Recommended Learning Effort
+          </h2>
+
+          <p>
+            Ish estimates the time required to cover
+            your curriculum, including practical
+            learning and knowledge assessments.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- TOTAL LEARNING HOURS -->
+
+      <div class="estimate-overview">
+
+        <div class="estimate-main">
+
+          <span class="estimate-label">
+            Estimated Total Learning Time
+          </span>
+
+          <div class="estimate-value">
+
+            {{ totalEstimatedHours() }}
+
+            <span>hours</span>
 
           </div>
 
+          <p>
+            Based on your learning requirements
+            and generated curriculum.
+          </p>
 
-          <!-- STUDY DAYS PER WEEK -->
+        </div>
 
-          <div class="schedule-field">
+        <div class="estimate-statistics">
 
-            <span
-              class="schedule-field-label"
-              id="study-days-label"
-            >
-              How many days per week can you study?
+          <div class="estimate-stat">
+
+            <span class="material-icons" aria-hidden="true">
+              auto_stories
             </span>
 
-            <p class="help-text">
-              Choose a realistic weekly commitment.
-              You can include rest days in your schedule.
-            </p>
+            <strong>
+              {{ totalModules() }}
+            </strong>
 
-            <div
-              class="study-days-options"
-              role="group"
-              aria-labelledby="study-days-label"
-            >
-
-              @for (
-                days of studyDaysOptions;
-                track days
-              ) {
-
-                <button
-                  type="button"
-                  class="study-day-option"
-                  [class.selected]="
-                    selectedStudyDaysPerWeek() === days
-                  "
-                  [attr.aria-pressed]="
-                    selectedStudyDaysPerWeek() === days
-                  "
-                  [disabled]="saving()"
-                  (click)="setStudyDaysPerWeek(days)"
-                >
-
-                  <strong>
-                    {{ days }}
-                  </strong>
-
-                  <span>
-                    {{ days === 1 ? 'day' : 'days' }}
-                  </span>
-
-                </button>
-
-              }
-
-            </div>
+            <span>Modules</span>
 
           </div>
 
+          <div class="estimate-stat">
 
-          <!-- OPTIONAL TARGET DURATION -->
+            <span class="material-icons" aria-hidden="true">
+              menu_book
+            </span>
 
-          <div class="schedule-field">
+            <strong>
+              {{ totalLessons() }}
+            </strong>
 
-            <label for="target-duration">
-
-              Do you have a target completion duration?
-
-            </label>
-
-            <p class="help-text">
-              Leave this empty if you want Ish to
-              recommend a realistic duration based
-              on your study availability.
-            </p>
-
-            <div class="target-duration-controls">
-
-              <input
-                id="target-duration"
-                name="targetDuration"
-                type="number"
-                min="1"
-                step="1"
-                [ngModel]="selectedTargetWeeks()"
-                (ngModelChange)="setTargetDuration($event)"
-                [disabled]="saving()"
-                placeholder="Optional target in weeks"
-              />
-
-              @if (selectedTargetWeeks() !== null) {
-
-                <button
-                  type="button"
-                  class="secondary-button"
-                  [disabled]="saving()"
-                  (click)="useRecommendedDuration()"
-                >
-                  Use Recommended Duration
-                </button>
-
-              }
-
-            </div>
+            <span>Lessons</span>
 
           </div>
 
+        </div>
 
-          <!-- ===================================== -->
-          <!-- CALCULATED SCHEDULE SUMMARY -->
-          <!-- ===================================== -->
+      </div>
 
-          <div
-            class="schedule-summary"
-            aria-live="polite"
-          >
 
-            <div class="schedule-summary-heading">
+      <!-- LEARNING EFFORT DISTRIBUTION -->
 
-              <span
-                class="material-icons"
-                aria-hidden="true"
-              >
-                calendar_month
+      <div class="effort-distribution">
+
+        <h3>
+          How Your Learning Time Is Distributed
+        </h3>
+
+        <div class="effort-progress-bar" aria-hidden="true">
+
+          @for (
+          item of learningEffortBreakdown();
+          track item.label
+          ) {
+
+          @if (item.minutes > 0) {
+
+          <div class="effort-progress-segment" [style.flex-grow]="item.minutes" [style.background-color]="item.color">
+          </div>
+
+          }
+
+          }
+
+        </div>
+
+        <div class="effort-breakdown-grid">
+
+          @for (
+          item of learningEffortBreakdown();
+          track item.label
+          ) {
+
+          <div class="effort-item">
+
+            <div class="effort-item-icon" [style.color]="item.color">
+
+              <span class="material-icons" aria-hidden="true">
+                {{ item.icon }}
               </span>
 
-              <h3>
-                Your Estimated Learning Timeline
-              </h3>
-
             </div>
 
-            <div class="schedule-statistics-grid">
+            <div class="effort-item-details">
 
-              <div class="schedule-stat-card">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  schedule
-                </span>
-
-                <span class="schedule-stat-label">
-                  Daily Study Time
-                </span>
-
-                <strong>
-
-                  {{ formatLearningMinutes(
-                    dailyStudyMinutes()
-                  ) }}
-
-                </strong>
-
-              </div>
-
-              <div class="schedule-stat-card">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  date_range
-                </span>
-
-                <span class="schedule-stat-label">
-                  Weekly Study Time
-                </span>
-
-                <strong>
-                  {{ weeklyStudyHours() }} hrs
-                </strong>
-
-              </div>
-
-              <div class="schedule-stat-card">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  event_available
-                </span>
-
-                <span class="schedule-stat-label">
-                  Recommended Duration
-                </span>
-
-                <strong>
-
-                  {{ recommendedDurationWeeks() }}
-
-                  {{ recommendedDurationWeeks() === 1
-                    ? 'week'
-                    : 'weeks' }}
-
-                </strong>
-
-              </div>
-
-              <div class="schedule-stat-card">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  today
-                </span>
-
-                <span class="schedule-stat-label">
-                  Required Study Days
-                </span>
-
-                <strong>
-                  {{ estimatedStudyDays() }} days
-                </strong>
-
-              </div>
-
-            </div>
-
-            <p class="schedule-duration-description">
-
-              Approximately
+              <span>
+                {{ item.label }}
+              </span>
 
               <strong>
-                {{ estimatedDurationMonths() }} months
+                {{ formatLearningMinutes(item.minutes) }}
               </strong>
 
-              at your selected learning pace.
+            </div>
 
-            </p>
+            <span class="effort-percentage">
+
+              {{ item.percentage }}%
+
+            </span>
 
           </div>
 
+          }
 
-          <!-- ===================================== -->
-          <!-- TARGET DURATION COMPARISON -->
-          <!-- ===================================== -->
+        </div>
+
+      </div>
+
+
+      <!-- ESTIMATION INFORMATION -->
+
+      <div class="estimate-information">
+
+        <span class="material-icons" aria-hidden="true">
+          info
+        </span>
+
+        <p>
+          These are estimated learning hours, not a
+          guaranteed completion time. Your actual
+          learning time may vary depending on your
+          understanding, practice and progress.
+        </p>
+
+      </div>
+
+    </section>
+
+    } @else {
+
+    <div class="schedule-warning">
+
+      <span class="material-icons" aria-hidden="true">
+        warning_amber
+      </span>
+
+      <div>
+
+        <h3>
+          Learning Estimates Unavailable
+        </h3>
+
+        <p>
+          Your curriculum does not contain sufficient
+          learning time estimates. Please regenerate
+          your curriculum before choosing a schedule.
+        </p>
+
+        <button type="button" class="secondary-button" [disabled]="saving()" (click)="generatePreview()">
+          Regenerate Curriculum
+        </button>
+
+      </div>
+
+    </div>
+
+    }
+
+
+    <!-- ===================================== -->
+    <!-- PERSONALIZED STUDY SCHEDULE -->
+    <!-- ===================================== -->
+
+    @if (hasLearningEstimate()) {
+
+    <section class="study-schedule-panel" aria-labelledby="study-schedule-title">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            LEARN AT YOUR OWN PACE
+          </span>
+
+          <h2 id="study-schedule-title">
+            Personalize Your Study Schedule
+          </h2>
+
+          <p>
+            Choose how much time you can dedicate
+            to learning. Ish will calculate your
+            recommended completion timeline.
+          </p>
+
+        </div>
+
+        @if (scheduleConfirmed()) {
+
+        <span class="schedule-confirmed-label">
+
+          <span class="material-icons" aria-hidden="true">
+            check_circle
+          </span>
+
+          Schedule Confirmed
+
+        </span>
+
+        }
+
+      </div>
+
+
+      <!-- DAILY STUDY HOURS -->
+
+      <div class="schedule-field">
+
+        <label for="daily-study-hours">
+
+          How much time can you study each day?
+
+        </label>
+
+        <p class="help-text">
+          Include classroom learning, hands-on practice
+          and revision in your daily study time.
+        </p>
+
+        <select id="daily-study-hours" name="dailyStudyHours" class="level-select" [ngModel]="selectedHoursPerDay()"
+          (ngModelChange)="setDailyStudyHours($event)" [disabled]="saving()">
+
+          @for (
+          option of dailyStudyOptions;
+          track option.value
+          ) {
+
+          <option [ngValue]="option.value">
+
+            {{ option.label }} per day
+
+          </option>
+
+          }
+
+        </select>
+
+      </div>
+
+
+      <!-- STUDY DAYS PER WEEK -->
+
+      <div class="schedule-field">
+
+        <span class="schedule-field-label" id="study-days-label">
+          How many days per week can you study?
+        </span>
+
+        <p class="help-text">
+          Choose a realistic weekly commitment.
+          You can include rest days in your schedule.
+        </p>
+
+        <div class="study-days-options" role="group" aria-labelledby="study-days-label">
+
+          @for (
+          days of studyDaysOptions;
+          track days
+          ) {
+
+          <button type="button" class="study-day-option" [class.selected]="
+                    selectedStudyDaysPerWeek() === days
+                  " [attr.aria-pressed]="
+                    selectedStudyDaysPerWeek() === days
+                  " [disabled]="saving()" (click)="setStudyDaysPerWeek(days)">
+
+            <strong>
+              {{ days }}
+            </strong>
+
+            <span>
+              {{ days === 1 ? 'day' : 'days' }}
+            </span>
+
+          </button>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <!-- OPTIONAL TARGET DURATION -->
+
+      <div class="schedule-field">
+
+        <label for="target-duration">
+
+          Do you have a target completion duration?
+
+        </label>
+
+        <p class="help-text">
+          Leave this empty if you want Ish to
+          recommend a realistic duration based
+          on your study availability.
+        </p>
+
+        <div class="target-duration-controls">
+
+          <input id="target-duration" name="targetDuration" type="number" min="1" step="1"
+            [ngModel]="selectedTargetWeeks()" (ngModelChange)="setTargetDuration($event)" [disabled]="saving()"
+            placeholder="Optional target in weeks" />
 
           @if (selectedTargetWeeks() !== null) {
 
-            <div class="target-comparison">
-
-              <h3>
-                Your Target Duration
-              </h3>
-
-              <div class="target-comparison-grid">
-
-                <div>
-
-                  <span>Target completion</span>
-
-                  <strong>
-                    {{ selectedTargetWeeks() }} weeks
-                  </strong>
-
-                </div>
-
-                <div>
-
-                  <span>Available study time</span>
-
-                  <strong>
-                    {{ targetAvailableHours() }} hrs
-                  </strong>
-
-                </div>
-
-                <div>
-
-                  <span>Required learning time</span>
-
-                  <strong>
-                    {{ totalEstimatedHours() }} hrs
-                  </strong>
-
-                </div>
-
-              </div>
-
-            </div>
+          <button type="button" class="secondary-button" [disabled]="saving()" (click)="useRecommendedDuration()">
+            Use Recommended Duration
+          </button>
 
           }
 
+        </div>
 
-          <!-- ===================================== -->
-          <!-- SCHEDULE CONFLICT WARNING -->
-          <!-- ===================================== -->
+      </div>
 
-          @if (scheduleConflict()) {
 
-            <div
-              class="schedule-warning"
-              role="alert"
-            >
+      <!-- ===================================== -->
+      <!-- CALCULATED SCHEDULE SUMMARY -->
+      <!-- ===================================== -->
 
-              <span
-                class="material-icons"
-                aria-hidden="true"
-              >
-                warning_amber
-              </span>
+      <div class="schedule-summary" aria-live="polite">
 
-              <div class="schedule-warning-content">
+        <div class="schedule-summary-heading">
 
-                <h3>
-                  Your Target Needs More Learning Time
-                </h3>
+          <span class="material-icons" aria-hidden="true">
+            calendar_month
+          </span>
 
-                <p>
-                  Your current schedule is approximately
-                  {{ additionalHoursRequired() }} hours
-                  short of the estimated learning effort.
-                </p>
+          <h3>
+            Your Estimated Learning Timeline
+          </h3>
 
-                <p>
-                  To complete the full curriculum,
-                  consider extending your target to
+        </div>
 
-                  <strong>
-                    {{ recommendedDurationWeeks() }} weeks
-                  </strong>
+        <div class="schedule-statistics-grid">
 
-                  @if (
-                    requiredDailyHoursForTarget() !== null
-                  ) {
+          <div class="schedule-stat-card">
 
-                    or increasing your daily study time to
+            <span class="material-icons" aria-hidden="true">
+              schedule
+            </span>
 
-                    <strong>
-                      {{ requiredDailyHoursForTarget() }}
-                      hours per day
-                    </strong>
+            <span class="schedule-stat-label">
+              Daily Study Time
+            </span>
 
-                  }
+            <strong>
 
-                  .
-                </p>
+              {{ formatLearningMinutes(
+              dailyStudyMinutes()
+              ) }}
 
-                @if (
-                  requiredDailyHoursForTarget() !== null &&
-                  requiredDailyHoursForTarget()! > 12
-                ) {
-
-                  <p>
-                    The required daily study time exceeds
-                    the supported daily limit. Extend your
-                    target duration instead.
-                  </p>
-
-                }
-
-                <button
-                  type="button"
-                  class="secondary-button"
-                  [disabled]="saving()"
-                  (click)="useRecommendedDuration()"
-                >
-                  Use Ish's Recommended Duration
-                </button>
-
-              </div>
-
-            </div>
-
-          }
-
-
-          <!-- ===================================== -->
-          <!-- STORAGE LIMIT WARNING -->
-          <!-- ===================================== -->
-
-          @if (!persistenceCompatible()) {
-
-            <div
-              class="schedule-warning"
-              role="alert"
-            >
-
-              <span
-                class="material-icons"
-                aria-hidden="true"
-              >
-                info
-              </span>
-
-              <div>
-
-                <h3>
-                  Extended Learning Schedule
-                </h3>
-
-                <p>
-                  Your selected schedule requires
-                  {{ effectiveDurationWeeks() }} weeks.
-                  The current course storage supports
-                  durations of up to 52 weeks.
-                </p>
-
-                <p>
-                  Your curriculum will not be shortened
-                  to fit this limit.
-                </p>
-
-              </div>
-
-            </div>
-
-          }
-
-
-          <!-- ===================================== -->
-          <!-- ISH SCHEDULE RECOMMENDATION -->
-          <!-- ===================================== -->
-
-          @if (
-            !scheduleConflict() &&
-            persistenceCompatible()
-          ) {
-
-            <div class="ish-schedule-recommendation">
-
-              <div class="ish-recommendation-avatar">
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  smart_toy
-                </span>
-
-              </div>
-
-              <div>
-
-                <span class="recommendation-author">
-                  Ish's Recommendation
-                </span>
-
-                <p>
-                  {{ scheduleRecommendation() }}
-                </p>
-
-                <p class="recommendation-note">
-                  Changing your study schedule does not
-                  reduce or regenerate your curriculum.
-                </p>
-
-              </div>
-
-            </div>
-
-          }
-
-
-          <!-- ===================================== -->
-          <!-- CONFIRM STUDY SCHEDULE -->
-          <!-- ===================================== -->
-
-          <div class="schedule-confirmation">
-
-            <div>
-
-              <h3>
-                @if (scheduleConfirmed()) {
-
-                  Your Study Schedule Is Confirmed
-
-                } @else {
-
-                  Happy With Your Study Schedule?
-
-                }
-              </h3>
-
-              <p>
-                @if (scheduleConfirmed()) {
-
-                  {{ selectedHoursPerDay() }} hours per day ·
-                  {{ selectedStudyDaysPerWeek() }} days per week ·
-                  {{ effectiveDurationWeeks() }} weeks
-
-                } @else {
-
-                  Confirm your preferred learning pace
-                  before adding the course to your
-                  learning path.
-
-                }
-              </p>
-
-            </div>
-
-            <button
-              type="button"
-              class="send-button schedule-confirm-button"
-              [class.confirmed]="scheduleConfirmed()"
-              [disabled]="
-                saving() ||
-                generating() ||
-                scheduleConflict() ||
-                !persistenceCompatible() ||
-                scheduleConfirmed()
-              "
-              (click)="confirmSchedule()"
-            >
-
-              <span
-                class="material-icons"
-                aria-hidden="true"
-              >
-                {{ scheduleConfirmed()
-                  ? 'check_circle'
-                  : 'event_available' }}
-              </span>
-
-              {{ scheduleConfirmed()
-                ? 'Schedule Confirmed'
-                : 'Confirm Study Schedule' }}
-
-            </button>
+            </strong>
 
           </div>
 
-        </section>
+          <div class="schedule-stat-card">
+
+            <span class="material-icons" aria-hidden="true">
+              date_range
+            </span>
+
+            <span class="schedule-stat-label">
+              Weekly Study Time
+            </span>
+
+            <strong>
+              {{ weeklyStudyHours() }} hrs
+            </strong>
+
+          </div>
+
+          <div class="schedule-stat-card">
+
+            <span class="material-icons" aria-hidden="true">
+              event_available
+            </span>
+
+            <span class="schedule-stat-label">
+              Recommended Duration
+            </span>
+
+            <strong>
+
+              {{ recommendedDurationWeeks() }}
+
+              {{ recommendedDurationWeeks() === 1
+              ? 'week'
+              : 'weeks' }}
+
+            </strong>
+
+          </div>
+
+          <div class="schedule-stat-card">
+
+            <span class="material-icons" aria-hidden="true">
+              today
+            </span>
+
+            <span class="schedule-stat-label">
+              Required Study Days
+            </span>
+
+            <strong>
+              {{ estimatedStudyDays() }} days
+            </strong>
+
+          </div>
+
+        </div>
+
+        <p class="schedule-duration-description">
+
+          Approximately
+
+          <strong>
+            {{ estimatedDurationMonths() }} months
+          </strong>
+
+          at your selected learning pace.
+
+        </p>
+
+      </div>
+
+
+      <!-- ===================================== -->
+      <!-- TARGET DURATION COMPARISON -->
+      <!-- ===================================== -->
+
+      @if (selectedTargetWeeks() !== null) {
+
+      <div class="target-comparison">
+
+        <h3>
+          Your Target Duration
+        </h3>
+
+        <div class="target-comparison-grid">
+
+          <div>
+
+            <span>Target completion</span>
+
+            <strong>
+              {{ selectedTargetWeeks() }} weeks
+            </strong>
+
+          </div>
+
+          <div>
+
+            <span>Available study time</span>
+
+            <strong>
+              {{ targetAvailableHours() }} hrs
+            </strong>
+
+          </div>
+
+          <div>
+
+            <span>Required learning time</span>
+
+            <strong>
+              {{ totalEstimatedHours() }} hrs
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
 
       }
 
 
       <!-- ===================================== -->
-      <!-- GENERATED CURRICULUM -->
+      <!-- SCHEDULE CONFLICT WARNING -->
       <!-- ===================================== -->
 
-      <section
-        class="curriculum-section"
-        aria-labelledby="curriculum-title"
-      >
+      @if (scheduleConflict()) {
 
-        <div class="section-heading">
+      <div class="schedule-warning" role="alert">
 
-          <div>
+        <span class="material-icons" aria-hidden="true">
+          warning_amber
+        </span>
 
-            <span class="eyebrow">
-              YOUR COMPLETE LEARNING ROADMAP
-            </span>
+        <div class="schedule-warning-content">
 
-            <h2 id="curriculum-title">
-              Curriculum Preview
-            </h2>
+          <h3>
+            Your Target Needs More Learning Time
+          </h3>
 
-            <p>
-              Review the modules and lessons Ish has
-              prepared to help you achieve your goal.
-            </p>
+          <p>
+            Your current schedule is approximately
+            {{ additionalHoursRequired() }} hours
+            short of the estimated learning effort.
+          </p>
 
-          </div>
+          <p>
+            To complete the full curriculum,
+            consider extending your target to
 
-          <span class="curriculum-count">
-            {{ totalModules() }} modules ·
-            {{ totalLessons() }} lessons
-          </span>
+            <strong>
+              {{ recommendedDurationWeeks() }} weeks
+            </strong>
 
-        </div>
+            @if (
+            requiredDailyHoursForTarget() !== null
+            ) {
 
+            or increasing your daily study time to
 
-        <!-- GENERATED MODULES -->
+            <strong>
+              {{ requiredDailyHoursForTarget() }}
+              hours per day
+            </strong>
 
-        <div class="module-grid">
+            }
 
-          @for (
-            module of course.modules;
-            track module.id;
-            let i = $index
+            .
+          </p>
+
+          @if (
+          requiredDailyHoursForTarget() !== null &&
+          requiredDailyHoursForTarget()! > 12
           ) {
 
-            <article class="module-card curriculum-module">
-
-              <div class="module-card-header">
-
-                <span class="module-number">
-                  Module {{ i + 1 }}
-                </span>
-
-                <span class="module-lesson-count">
-
-                  {{ module.lessons.length }}
-
-                  {{ module.lessons.length === 1
-                    ? 'lesson'
-                    : 'lessons' }}
-
-                </span>
-
-              </div>
-
-              <h3>
-                {{ module.title }}
-              </h3>
-
-              <div class="curriculum-lesson-list">
-
-                @for (
-                  lesson of module.lessons;
-                  track lesson.id;
-                  let lessonIndex = $index
-                ) {
-
-                  <div class="curriculum-lesson">
-
-                    <div class="curriculum-lesson-number">
-
-                      {{ lessonIndex + 1 }}
-
-                    </div>
-
-                    <div class="curriculum-lesson-content">
-
-                      <h4>
-                        {{ lesson.title }}
-                      </h4>
-
-                      @if (lesson.description) {
-
-                        <p class="lesson-description">
-                          {{ lesson.description }}
-                        </p>
-
-                      }
-
-
-                      <!-- LESSON TIME ESTIMATES -->
-
-                      @if (
-                        lesson.estimatedTeachingMinutes != null ||
-                        lesson.estimatedPracticeMinutes != null
-                      ) {
-
-                        <div class="lesson-time-estimates">
-
-                          @if (
-                            lesson.estimatedTeachingMinutes != null
-                          ) {
-
-                            <span class="lesson-time">
-
-                              <span
-                                class="material-icons"
-                                aria-hidden="true"
-                              >
-                                school
-                              </span>
-
-                              {{ formatLearningMinutes(
-                                lesson.estimatedTeachingMinutes
-                              ) }}
-
-                              teaching
-
-                            </span>
-
-                          }
-
-                          @if (
-                            lesson.estimatedPracticeMinutes != null &&
-                            lesson.estimatedPracticeMinutes > 0
-                          ) {
-
-                            <span class="lesson-time">
-
-                              <span
-                                class="material-icons"
-                                aria-hidden="true"
-                              >
-                                edit_note
-                              </span>
-
-                              {{ formatLearningMinutes(
-                                lesson.estimatedPracticeMinutes
-                              ) }}
-
-                              practice
-
-                            </span>
-
-                          }
-
-                        </div>
-
-                      }
-
-
-                      <!-- LEARNING OBJECTIVES -->
-
-                      @if (
-                        lesson.learningObjectives?.length
-                      ) {
-
-                        <details class="lesson-objectives">
-
-                          <summary>
-                            Learning Objectives
-                          </summary>
-
-                          <ul>
-
-                            @for (
-                              objective of lesson.learningObjectives;
-                              track $index
-                            ) {
-
-                              <li>
-                                {{ objective }}
-                              </li>
-
-                            }
-
-                          </ul>
-
-                        </details>
-
-                      }
-
-                    </div>
-
-                  </div>
-
-                }
-
-              </div>
-
-            </article>
+          <p>
+            The required daily study time exceeds
+            the supported daily limit. Extend your
+            target duration instead.
+          </p>
 
           }
 
+          <button type="button" class="secondary-button" [disabled]="saving()" (click)="useRecommendedDuration()">
+            Use Ish's Recommended Duration
+          </button>
+
         </div>
 
-      </section>
+      </div>
+
+      }
 
 
       <!-- ===================================== -->
-      <!-- FINAL COURSE CONFIRMATION -->
+      <!-- STORAGE LIMIT WARNING -->
       <!-- ===================================== -->
 
-      <div class="approval-panel final-approval-panel">
+      @if (!persistenceCompatible()) {
+
+      <div class="schedule-warning" role="alert">
+
+        <span class="material-icons" aria-hidden="true">
+          info
+        </span>
 
         <div>
 
           <h3>
-            Ready to Begin Your Learning Journey?
+            Extended Learning Schedule
           </h3>
 
-          @if (scheduleConfirmed()) {
+          <p>
+            Your selected schedule requires
+            {{ effectiveDurationWeeks() }} weeks.
+            The current course storage supports
+            durations of up to 52 weeks.
+          </p>
 
-            <p>
-              Your personalized curriculum and study
-              schedule are ready for review and confirmation.
-            </p>
-
-            <div class="final-schedule-summary">
-
-              <span>
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  schedule
-                </span>
-
-                {{ selectedHoursPerDay() }} hrs/day
-
-              </span>
-
-              <span>
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  date_range
-                </span>
-
-                {{ selectedStudyDaysPerWeek() }} days/week
-
-              </span>
-
-              <span>
-
-                <span
-                  class="material-icons"
-                  aria-hidden="true"
-                >
-                  event_available
-                </span>
-
-                {{ effectiveDurationWeeks() }} weeks
-
-              </span>
-
-            </div>
-
-          } @else {
-
-            <p>
-              Review your curriculum and confirm your
-              preferred study schedule to continue.
-            </p>
-
-          }
+          <p>
+            Your curriculum will not be shortened
+            to fit this limit.
+          </p>
 
         </div>
 
-        <button
-          type="button"
-          class="send-button"
-          [disabled]="!canConfirmCourse()"
-          (click)="openConfirmModal()"
-        >
+      </div>
 
-          @if (saving()) {
+      }
 
-            Saving Your Course...
 
-          } @else {
+      <!-- ===================================== -->
+      <!-- ISH SCHEDULE RECOMMENDATION -->
+      <!-- ===================================== -->
 
-            ✓ Confirm & Add to My Learning Path
+      @if (
+      !scheduleConflict() &&
+      persistenceCompatible()
+      ) {
 
-          }
+      <div class="ish-schedule-recommendation">
+
+        <div class="ish-recommendation-avatar">
+
+          <span class="material-icons" aria-hidden="true">
+            smart_toy
+          </span>
+
+        </div>
+
+        <div>
+
+          <span class="recommendation-author">
+            Ish's Recommendation
+          </span>
+
+          <p>
+            {{ scheduleRecommendation() }}
+          </p>
+
+          <p class="recommendation-note">
+            Changing your study schedule does not
+            reduce or regenerate your curriculum.
+          </p>
+
+        </div>
+
+      </div>
+
+      }
+
+
+      <!-- ===================================== -->
+      <!-- CONFIRM STUDY SCHEDULE -->
+      <!-- ===================================== -->
+
+      <div class="schedule-confirmation">
+
+        <div>
+
+          <h3>
+            @if (scheduleConfirmed()) {
+
+            Your Study Schedule Is Confirmed
+
+            } @else {
+
+            Happy With Your Study Schedule?
+
+            }
+          </h3>
+
+          <p>
+            @if (scheduleConfirmed()) {
+
+            {{ selectedHoursPerDay() }} hours per day ·
+            {{ selectedStudyDaysPerWeek() }} days per week ·
+            {{ effectiveDurationWeeks() }} weeks
+
+            } @else {
+
+            Confirm your preferred learning pace
+            before adding the course to your
+            learning path.
+
+            }
+          </p>
+
+        </div>
+
+        <button type="button" class="send-button schedule-confirm-button" [class.confirmed]="scheduleConfirmed()"
+          [disabled]="
+                saving() ||
+                generating() ||
+                scheduleConflict() ||
+                !persistenceCompatible() ||
+                scheduleConfirmed()
+              " (click)="confirmSchedule()">
+
+          <span class="material-icons" aria-hidden="true">
+            {{ scheduleConfirmed()
+            ? 'check_circle'
+            : 'event_available' }}
+          </span>
+
+          {{ scheduleConfirmed()
+          ? 'Schedule Confirmed'
+          : 'Confirm Study Schedule' }}
 
         </button>
 
@@ -1445,558 +965,756 @@
 
     </section>
 
-
-    <!-- PREVIEW ERROR -->
-
-    @if (error()) {
-
-      <p
-        class="error-message preview-error"
-        role="alert"
-      >
-        {{ error() }}
-      </p>
-
     }
 
-  } @else {
 
     <!-- ===================================== -->
-    <!-- LEARNING REQUIREMENTS PAGE -->
+    <!-- GENERATED CURRICULUM -->
     <!-- ===================================== -->
 
-    <header class="page-header">
+    <section class="curriculum-section" aria-labelledby="curriculum-title">
 
-      <div>
-
-        <span class="eyebrow">
-          MENTORA AI · COURSE BUILDER
-        </span>
-
-        <h1>
-          Create Learning Path with Ish AI
-        </h1>
-
-        <p>
-          Tell Ish what you want to learn and what you
-          want to achieve. Ish will prepare your curriculum
-          and recommend the learning time required.
-        </p>
-
-      </div>
-
-      <app-back-button fallbackUrl="/learning-path" />
-
-    </header>
-
-
-    <!-- ===================================== -->
-    <!-- LEARNING PATH CREATION STEPS -->
-    <!-- ===================================== -->
-
-    <div class="builder-workflow">
-
-      <div class="workflow-step active">
-
-        <span class="workflow-step-number">
-          1
-        </span>
+      <div class="section-heading">
 
         <div>
 
-          <strong>
-            Learning Requirements
-          </strong>
-
-          <span>
-            Tell Ish your learning goals
+          <span class="eyebrow">
+            YOUR COMPLETE LEARNING ROADMAP
           </span>
 
-        </div>
-
-      </div>
-
-      <span
-        class="material-icons workflow-arrow"
-        aria-hidden="true"
-      >
-        chevron_right
-      </span>
-
-      <div class="workflow-step">
-
-        <span class="workflow-step-number">
-          2
-        </span>
-
-        <div>
-
-          <strong>
-            Curriculum & Estimates
-          </strong>
-
-          <span>
-            Understand your learning effort
-          </span>
-
-        </div>
-
-      </div>
-
-      <span
-        class="material-icons workflow-arrow"
-        aria-hidden="true"
-      >
-        chevron_right
-      </span>
-
-      <div class="workflow-step">
-
-        <span class="workflow-step-number">
-          3
-        </span>
-
-        <div>
-
-          <strong>
-            Study Schedule
-          </strong>
-
-          <span>
-            Choose your learning pace
-          </span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div class="builder-grid">
-
-      <!-- ===================================== -->
-      <!-- LEFT PANEL: ISH COURSE ASSISTANT -->
-      <!-- ===================================== -->
-
-      <section class="chat-panel">
-
-        <div class="panel-heading">
-
-          <h2>
-            Ish AI Course Assistant
+          <h2 id="curriculum-title">
+            Curriculum Preview
           </h2>
 
-          <span class="demo-label">
-            Guided Setup
-          </span>
+          <p>
+            Review the modules and lessons Ish has
+            prepared to help you achieve your goal.
+          </p>
 
         </div>
 
+        <span class="curriculum-count">
+          {{ totalModules() }} modules ·
+          {{ totalLessons() }} lessons
+        </span>
 
-        <!-- CHAT MESSAGES -->
+      </div>
 
-        <div
-          class="messages"
-          role="log"
-          aria-live="polite"
-        >
 
-          @for (
-            message of messages();
-            track $index
-          ) {
+      <!-- GENERATED MODULES -->
 
-            <div
-              class="message"
-              [class.user]="message.role === 'user'"
-            >
+      <div class="module-grid">
 
-              <span class="message-author">
+        @for (
+        module of course.modules;
+        track module.id;
+        let i = $index
+        ) {
 
-                {{
-                  message.role === 'assistant'
-                    ? '🤖 Ish'
-                    : 'You'
-                }}
+        <article class="module-card curriculum-module">
 
-              </span>
+          <div class="module-card-header">
 
-              <p>
-                {{ message.content }}
-              </p>
+            <span class="module-number">
+              Module {{ i + 1 }}
+            </span>
+
+            <span class="module-lesson-count">
+
+              {{ module.lessons.length }}
+
+              {{ module.lessons.length === 1
+              ? 'lesson'
+              : 'lessons' }}
+
+            </span>
+
+          </div>
+
+          <h3>
+            {{ module.title }}
+          </h3>
+
+          <div class="curriculum-lesson-list">
+
+            @for (
+            lesson of module.lessons;
+            track lesson.id;
+            let lessonIndex = $index
+            ) {
+
+            <div class="curriculum-lesson">
+
+              <div class="curriculum-lesson-number">
+
+                {{ lessonIndex + 1 }}
+
+              </div>
+
+              <div class="curriculum-lesson-content">
+
+                <h4>
+                  {{ lesson.title }}
+                </h4>
+
+                @if (lesson.description) {
+
+                <p class="lesson-description">
+                  {{ lesson.description }}
+                </p>
+
+                }
+
+
+                <!-- LESSON TIME ESTIMATES -->
+
+                @if (
+                lesson.estimatedTeachingMinutes != null ||
+                lesson.estimatedPracticeMinutes != null
+                ) {
+
+                <div class="lesson-time-estimates">
+
+                  @if (
+                  lesson.estimatedTeachingMinutes != null
+                  ) {
+
+                  <span class="lesson-time">
+
+                    <span class="material-icons" aria-hidden="true">
+                      school
+                    </span>
+
+                    {{ formatLearningMinutes(
+                    lesson.estimatedTeachingMinutes
+                    ) }}
+
+                    teaching
+
+                  </span>
+
+                  }
+
+                  @if (
+                  lesson.estimatedPracticeMinutes != null &&
+                  lesson.estimatedPracticeMinutes > 0
+                  ) {
+
+                  <span class="lesson-time">
+
+                    <span class="material-icons" aria-hidden="true">
+                      edit_note
+                    </span>
+
+                    {{ formatLearningMinutes(
+                    lesson.estimatedPracticeMinutes
+                    ) }}
+
+                    practice
+
+                  </span>
+
+                  }
+
+                </div>
+
+                }
+
+
+                <!-- LEARNING OBJECTIVES -->
+
+                @if (
+                lesson.learningObjectives?.length
+                ) {
+
+                <details class="lesson-objectives">
+
+                  <summary>
+                    Learning Objectives
+                  </summary>
+
+                  <ul>
+
+                    @for (
+                    objective of lesson.learningObjectives;
+                    track $index
+                    ) {
+
+                    <li>
+                      {{ objective }}
+                    </li>
+
+                    }
+
+                  </ul>
+
+                </details>
+
+                }
+
+              </div>
 
             </div>
 
-          }
-
-        </div>
-
-
-        <!-- CHAT INPUT -->
-
-        <form
-          class="chat-input"
-          (ngSubmit)="sendMessage()"
-        >
-
-          <textarea
-            name="message"
-            [(ngModel)]="messageInput"
-            rows="3"
-            aria-label="Describe your learning goal to Ish"
-            [disabled]="saving() || generating()"
-            placeholder="Example: I want to become a Java full stack developer. I am a beginner and want to build real-world applications."
-          ></textarea>
-
-          <button
-            type="submit"
-            class="send-button"
-            [disabled]="
-              !messageInput.trim() ||
-              saving() ||
-              generating()
-            "
-          >
-            Send Message →
-          </button>
-
-        </form>
-
-
-        <!-- LEARNING GUIDANCE -->
-
-        <div class="assistant-guidance">
-
-          <div class="assistant-guidance-heading">
-
-            <span
-              class="material-icons"
-              aria-hidden="true"
-            >
-              lightbulb
-            </span>
-
-            <h3>
-              Help Ish Understand Your Goal
-            </h3>
+            }
 
           </div>
 
-          <p>
-            For a more personalized learning path,
-            you can tell Ish:
-          </p>
-
-          <ul>
-
-            <li>
-              What subject or skill you want to learn.
-            </li>
-
-            <li>
-              Your current knowledge and experience.
-            </li>
-
-            <li>
-              Whether you are preparing for a job,
-              an exam or personal learning.
-            </li>
-
-            <li>
-              Topics you want to focus on.
-            </li>
-
-            <li>
-              Skills or projects you want to complete.
-            </li>
-
-          </ul>
-
-          <p class="assistant-guidance-note">
-            You do not need to decide your course
-            duration yet. Ish will first estimate
-            the required learning hours.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      <!-- ===================================== -->
-      <!-- RIGHT PANEL: LEARNING REQUIREMENTS -->
-      <!-- ===================================== -->
-
-      <section class="details-panel">
-
-        <div class="panel-heading">
-
-          <h2>
-            Your Learning Requirements
-          </h2>
-
-        </div>
-
-        <p class="help-text">
-          Confirm or adjust your learning requirements
-          before Ish generates your personalized curriculum.
-        </p>
-
-
-        <!-- LEARNING GOAL -->
-
-        <label for="course-goal">
-
-          What is your learning goal?
-
-          <span class="required-indicator">*</span>
-
-        </label>
-
-        <textarea
-          id="course-goal"
-          name="goal"
-          [ngModel]="details.goal"
-          (ngModelChange)="setGoal($event)"
-          [disabled]="saving() || generating()"
-          rows="3"
-          required
-          placeholder="Example: Become a Java full stack developer and build production-ready applications."
-        ></textarea>
-
-
-        <!-- COURSE TOPIC -->
-
-        <label for="course-topic">
-
-          What would you like to learn?
-
-          <span class="required-indicator">*</span>
-
-        </label>
-
-        <input
-          id="course-topic"
-          name="topic"
-          [ngModel]="details.topic"
-          (ngModelChange)="setTopic($event)"
-          [disabled]="saving() || generating()"
-          required
-          placeholder="Example: Java Full Stack Development"
-        />
-
-
-        <!-- EXPERIENCE LEVEL -->
-
-        <label for="course-level">
-
-          What is your current experience level?
-
-          <span class="required-indicator">*</span>
-
-        </label>
-
-        <select
-          id="course-level"
-          name="level"
-          class="level-select"
-          [ngModel]="details.level ?? ''"
-          (ngModelChange)="setLevel($event)"
-          [disabled]="saving() || generating()"
-          required
-        >
-
-          <option value="">
-            Select your experience level
-          </option>
-
-          <option value="beginner">
-            Beginner
-          </option>
-
-          <option value="intermediate">
-            Intermediate
-          </option>
-
-          <option value="advanced">
-            Advanced
-          </option>
-
-        </select>
-
-
-        <!-- ===================================== -->
-        <!-- ADDITIONAL LEARNING PREFERENCES -->
-        <!-- ===================================== -->
-
-        <div class="learning-preferences">
-
-          <h3>
-            Personalize Your Learning
-          </h3>
-
-          <p class="help-text">
-            Optional: Help Ish tailor your curriculum
-            to your knowledge, interests and objectives.
-          </p>
-
-
-          <!-- LEARNING OBJECTIVE -->
-
-          <label for="learning-objective">
-
-            What would you like to achieve?
-
-          </label>
-
-          <textarea
-            id="learning-objective"
-            name="learningObjective"
-            rows="3"
-            [ngModel]="
-              learningPreferences.learningObjective ?? ''
-            "
-            (ngModelChange)="setLearningObjective($event)"
-            [disabled]="saving() || generating()"
-            placeholder="Example: Become job-ready, prepare for an exam, build practical skills or understand a subject deeply."
-          ></textarea>
-
-
-          <!-- EXISTING KNOWLEDGE -->
-
-          <label for="existing-knowledge">
-
-            What do you already know?
-
-          </label>
-
-          <textarea
-            id="existing-knowledge"
-            name="existingKnowledge"
-            rows="2"
-            [ngModel]="existingKnowledgeText"
-            (ngModelChange)="setExistingKnowledge($event)"
-            [disabled]="saving() || generating()"
-            placeholder="Example: Basic Java, SQL, HTML"
-          ></textarea>
-
-
-          <!-- PREFERRED TOPICS -->
-
-          <label for="preferred-topics">
-
-            Topics you want to focus on
-
-          </label>
-
-          <textarea
-            id="preferred-topics"
-            name="preferredTopics"
-            rows="2"
-            [ngModel]="preferredTopicsText"
-            (ngModelChange)="setPreferredTopics($event)"
-            [disabled]="saving() || generating()"
-            placeholder="Example: Spring Boot, REST APIs, Angular, Oracle"
-          ></textarea>
-
-
-          <!-- EXCLUDED TOPICS -->
-
-          <label for="excluded-topics">
-
-            Topics you want to skip
-
-          </label>
-
-          <textarea
-            id="excluded-topics"
-            name="excludedTopics"
-            rows="2"
-            [ngModel]="excludedTopicsText"
-            (ngModelChange)="setExcludedTopics($event)"
-            [disabled]="saving() || generating()"
-            placeholder="Optional: Topics you already understand"
-          ></textarea>
-
-          <p class="help-text">
-            Separate multiple topics with commas or new lines.
-            Essential prerequisites may still be recommended.
-          </p>
-
-        </div>
-
-
-        <!-- ===================================== -->
-        <!-- SCHEDULE INFORMATION -->
-        <!-- ===================================== -->
-
-        <div class="learning-schedule-information">
-
-          <span
-            class="material-icons"
-            aria-hidden="true"
-          >
-            schedule
-          </span>
-
-          <div>
-
-            <h3>
-              No Need to Choose a Duration Yet
-            </h3>
-
-            <p>
-              Ish will first determine what you need
-              to learn and estimate the required
-              learning hours.
-            </p>
-
-            <p>
-              You can then choose your daily study time,
-              study days and preferred completion duration.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- ===================================== -->
-        <!-- GENERATE CURRICULUM BUTTON -->
-        <!-- ===================================== -->
-
-        <button
-          type="button"
-          class="send-button generate-button"
-          [disabled]="!canGenerate"
-          (click)="generatePreview()"
-        >
-          ✨ Generate My Learning Path
-        </button>
-
-        <p class="generate-button-description">
-          Your course will not be saved until you review
-          and confirm it.
-        </p>
-
-
-        <!-- ERROR MESSAGE -->
-
-        @if (error()) {
-
-          <p
-            class="error-message"
-            role="alert"
-          >
-            {{ error() }}
-          </p>
+        </article>
 
         }
 
-      </section>
+      </div>
+
+    </section>
+
+
+    <!-- ===================================== -->
+    <!-- FINAL COURSE CONFIRMATION -->
+    <!-- ===================================== -->
+
+    <div class="approval-panel final-approval-panel">
+
+      <div>
+
+        <h3>
+          Ready to Begin Your Learning Journey?
+        </h3>
+
+        @if (scheduleConfirmed()) {
+
+        <p>
+          Your personalized curriculum and study
+          schedule are ready for review and confirmation.
+        </p>
+
+        <div class="final-schedule-summary">
+
+          <span>
+
+            <span class="material-icons" aria-hidden="true">
+              schedule
+            </span>
+
+            {{ selectedHoursPerDay() }} hrs/day
+
+          </span>
+
+          <span>
+
+            <span class="material-icons" aria-hidden="true">
+              date_range
+            </span>
+
+            {{ selectedStudyDaysPerWeek() }} days/week
+
+          </span>
+
+          <span>
+
+            <span class="material-icons" aria-hidden="true">
+              event_available
+            </span>
+
+            {{ effectiveDurationWeeks() }} weeks
+
+          </span>
+
+        </div>
+
+        } @else {
+
+        <p>
+          Review your curriculum and confirm your
+          preferred study schedule to continue.
+        </p>
+
+        }
+
+      </div>
+
+      <button type="button" class="send-button" [disabled]="!canConfirmCourse()" (click)="openConfirmModal()">
+
+        @if (saving()) {
+
+        Saving Your Course...
+
+        } @else {
+
+        ✓ Confirm & Add to My Learning Path
+
+        }
+
+      </button>
 
     </div>
+
+  </section>
+
+
+  <!-- PREVIEW ERROR -->
+
+  @if (error()) {
+
+  <p class="error-message preview-error" role="alert">
+    {{ error() }}
+  </p>
+
+  }
+
+  } @else {
+
+  <!-- ===================================== -->
+  <!-- LEARNING REQUIREMENTS PAGE -->
+  <!-- ===================================== -->
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+        MENTORA AI · COURSE BUILDER
+      </span>
+
+      <h1>
+        Create Learning Path with Ish AI
+      </h1>
+
+      <p>
+        Tell Ish what you want to learn and what you
+        want to achieve. Ish will prepare your curriculum
+        and recommend the learning time required.
+      </p>
+
+    </div>
+
+    <app-back-button fallbackUrl="/learning-path" />
+
+  </header>
+
+
+  <!-- ===================================== -->
+  <!-- LEARNING PATH CREATION STEPS -->
+  <!-- ===================================== -->
+
+  <div class="builder-workflow">
+
+    <div class="workflow-step active">
+
+      <span class="workflow-step-number">
+        1
+      </span>
+
+      <div>
+
+        <strong>
+          Learning Requirements
+        </strong>
+
+        <span>
+          Tell Ish your learning goals
+        </span>
+
+      </div>
+
+    </div>
+
+    <span class="material-icons workflow-arrow" aria-hidden="true">
+      chevron_right
+    </span>
+
+    <div class="workflow-step">
+
+      <span class="workflow-step-number">
+        2
+      </span>
+
+      <div>
+
+        <strong>
+          Curriculum & Estimates
+        </strong>
+
+        <span>
+          Understand your learning effort
+        </span>
+
+      </div>
+
+    </div>
+
+    <span class="material-icons workflow-arrow" aria-hidden="true">
+      chevron_right
+    </span>
+
+    <div class="workflow-step">
+
+      <span class="workflow-step-number">
+        3
+      </span>
+
+      <div>
+
+        <strong>
+          Study Schedule
+        </strong>
+
+        <span>
+          Choose your learning pace
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="builder-grid">
+
+    <!-- ===================================== -->
+    <!-- LEFT PANEL: ISH COURSE ASSISTANT -->
+    <!-- ===================================== -->
+
+    <section class="chat-panel">
+
+      <div class="panel-heading">
+
+        <h2>
+          Ish AI Course Assistant
+        </h2>
+
+        <span class="demo-label">
+          Guided Setup
+        </span>
+
+      </div>
+
+
+      <!-- CHAT MESSAGES -->
+
+      <div class="messages" role="log" aria-live="polite">
+
+        @for (
+        message of messages();
+        track $index
+        ) {
+
+        <div class="message" [class.user]="message.role === 'user'">
+
+          <span class="message-author">
+
+            {{
+            message.role === 'assistant'
+            ? '🤖 Ish'
+            : 'You'
+            }}
+
+          </span>
+
+          <p>
+            {{ message.content }}
+          </p>
+
+        </div>
+
+        }
+
+      </div>
+
+
+      <!-- CHAT INPUT -->
+
+      <form class="chat-input" (ngSubmit)="sendMessage()">
+
+        <textarea name="message" [(ngModel)]="messageInput" rows="3" aria-label="Describe your learning goal to Ish"
+          [disabled]="saving() || generating()"
+          placeholder="Example: I want to become a Java full stack developer. I am a beginner and want to build real-world applications."></textarea>
+
+        <button type="submit" class="send-button" [disabled]="
+              !messageInput.trim() ||
+              saving() ||
+              generating()
+            ">
+          Send Message →
+        </button>
+
+      </form>
+
+
+      <!-- LEARNING GUIDANCE -->
+
+      <div class="assistant-guidance">
+
+        <div class="assistant-guidance-heading">
+
+          <span class="material-icons" aria-hidden="true">
+            lightbulb
+          </span>
+
+          <h3>
+            Help Ish Understand Your Goal
+          </h3>
+
+        </div>
+
+        <p>
+          For a more personalized learning path,
+          you can tell Ish:
+        </p>
+
+        <ul>
+
+          <li>
+            What subject or skill you want to learn.
+          </li>
+
+          <li>
+            Your current knowledge and experience.
+          </li>
+
+          <li>
+            Whether you are preparing for a job,
+            an exam or personal learning.
+          </li>
+
+          <li>
+            Topics you want to focus on.
+          </li>
+
+          <li>
+            Skills or projects you want to complete.
+          </li>
+
+        </ul>
+
+        <p class="assistant-guidance-note">
+          You do not need to decide your course
+          duration yet. Ish will first estimate
+          the required learning hours.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================== -->
+    <!-- RIGHT PANEL: LEARNING REQUIREMENTS -->
+    <!-- ===================================== -->
+
+    <section class="details-panel">
+
+      <div class="panel-heading">
+
+        <h2>
+          Your Learning Requirements
+        </h2>
+
+      </div>
+
+      <p class="help-text">
+        Confirm or adjust your learning requirements
+        before Ish generates your personalized curriculum.
+      </p>
+
+
+      <!-- LEARNING GOAL -->
+
+      <label for="course-goal">
+
+        What is your learning goal?
+
+        <span class="required-indicator">*</span>
+
+      </label>
+
+      <textarea id="course-goal" name="goal" [ngModel]="details.goal" (ngModelChange)="setGoal($event)"
+        [disabled]="saving() || generating()" rows="3" required
+        placeholder="Example: Become a Java full stack developer and build production-ready applications."></textarea>
+
+
+      <!-- COURSE TOPIC -->
+
+      <label for="course-topic">
+
+        What would you like to learn?
+
+        <span class="required-indicator">*</span>
+
+      </label>
+
+      <input id="course-topic" name="topic" [ngModel]="details.topic" (ngModelChange)="setTopic($event)"
+        [disabled]="saving() || generating()" required placeholder="Example: Java Full Stack Development" />
+
+
+      <!-- EXPERIENCE LEVEL -->
+
+      <label for="course-level">
+
+        What is your current experience level?
+
+        <span class="required-indicator">*</span>
+
+      </label>
+
+      <select id="course-level" name="level" class="level-select" [ngModel]="details.level ?? ''"
+        (ngModelChange)="setLevel($event)" [disabled]="saving() || generating()" required>
+
+        <option value="">
+          Select your experience level
+        </option>
+
+        <option value="beginner">
+          Beginner
+        </option>
+
+        <option value="intermediate">
+          Intermediate
+        </option>
+
+        <option value="advanced">
+          Advanced
+        </option>
+
+      </select>
+
+
+      <!-- ===================================== -->
+      <!-- ADDITIONAL LEARNING PREFERENCES -->
+      <!-- ===================================== -->
+
+      <div class="learning-preferences">
+
+        <h3>
+          Personalize Your Learning
+        </h3>
+
+        <p class="help-text">
+          Optional: Help Ish tailor your curriculum
+          to your knowledge, interests and objectives.
+        </p>
+
+
+        <!-- LEARNING OBJECTIVE -->
+
+        <label for="learning-objective">
+
+          What would you like to achieve?
+
+        </label>
+
+        <textarea id="learning-objective" name="learningObjective" rows="3" [ngModel]="
+              learningPreferences.learningObjective ?? ''
+            " (ngModelChange)="setLearningObjective($event)" [disabled]="saving() || generating()"
+          placeholder="Example: Become job-ready, prepare for an exam, build practical skills or understand a subject deeply."></textarea>
+
+
+        <!-- EXISTING KNOWLEDGE -->
+
+        <label for="existing-knowledge">
+
+          What do you already know?
+
+        </label>
+
+        <textarea id="existing-knowledge" name="existingKnowledge" rows="2" [ngModel]="existingKnowledgeText"
+          (ngModelChange)="setExistingKnowledge($event)" [disabled]="saving() || generating()"
+          placeholder="Example: Basic Java, SQL, HTML"></textarea>
+
+
+        <!-- PREFERRED TOPICS -->
+
+        <label for="preferred-topics">
+
+          Topics you want to focus on
+
+        </label>
+
+        <textarea id="preferred-topics" name="preferredTopics" rows="2" [ngModel]="preferredTopicsText"
+          (ngModelChange)="setPreferredTopics($event)" [disabled]="saving() || generating()"
+          placeholder="Example: Spring Boot, REST APIs, Angular, Oracle"></textarea>
+
+
+        <!-- EXCLUDED TOPICS -->
+
+        <label for="excluded-topics">
+
+          Topics you want to skip
+
+        </label>
+
+        <textarea id="excluded-topics" name="excludedTopics" rows="2" [ngModel]="excludedTopicsText"
+          (ngModelChange)="setExcludedTopics($event)" [disabled]="saving() || generating()"
+          placeholder="Optional: Topics you already understand"></textarea>
+
+        <p class="help-text">
+          Separate multiple topics with commas or new lines.
+          Essential prerequisites may still be recommended.
+        </p>
+
+      </div>
+
+
+      <!-- ===================================== -->
+      <!-- SCHEDULE INFORMATION -->
+      <!-- ===================================== -->
+
+      <div class="learning-schedule-information">
+
+        <span class="material-icons" aria-hidden="true">
+          schedule
+        </span>
+
+        <div>
+
+          <h3>
+            No Need to Choose a Duration Yet
+          </h3>
+
+          <p>
+            Ish will first determine what you need
+            to learn and estimate the required
+            learning hours.
+          </p>
+
+          <p>
+            You can then choose your daily study time,
+            study days and preferred completion duration.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===================================== -->
+      <!-- GENERATE CURRICULUM BUTTON -->
+      <!-- ===================================== -->
+
+      <button type="button" class="send-button generate-button" [disabled]="!canGenerate" (click)="generatePreview()">
+        ✨ Generate My Learning Path
+      </button>
+
+      <p class="generate-button-description">
+        Your course will not be saved until you review
+        and confirm it.
+      </p>
+
+
+      <!-- ERROR MESSAGE -->
+
+      @if (error()) {
+
+      <p class="error-message" role="alert">
+        {{ error() }}
+      </p>
+
+      }
+
+    </section>
+
+  </div>
 
   }
 
@@ -2007,196 +1725,167 @@
 
   @if (showConfirmModal()) {
 
-    <div
-      class="confirm-modal-backdrop"
-      (click)="closeConfirmModal()"
-    >
+  <div class="confirm-modal-backdrop" (click)="closeConfirmModal()">
 
-      <section
-        class="confirm-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="confirm-modal-title"
-        aria-describedby="confirm-modal-description"
-        (click)="$event.stopPropagation()"
-        (keydown.escape)="closeConfirmModal()"
-      >
+    <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title"
+      aria-describedby="confirm-modal-description" (click)="$event.stopPropagation()"
+      (keydown.escape)="closeConfirmModal()">
 
-        <button
-          type="button"
-          class="confirm-modal-close"
-          aria-label="Close confirmation"
-          [disabled]="saving()"
-          (click)="closeConfirmModal()"
-        >
-          ×
-        </button>
+      <button type="button" class="confirm-modal-close" aria-label="Close confirmation" [disabled]="saving()"
+        (click)="closeConfirmModal()">
+        ×
+      </button>
 
-        <div class="confirm-modal-icon">
+      <div class="confirm-modal-icon">
 
-          <span
-            class="material-icons"
-            aria-hidden="true"
-          >
-            auto_stories
-          </span>
+        <span class="material-icons" aria-hidden="true">
+          auto_stories
+        </span>
 
-        </div>
+      </div>
 
-        <h2 id="confirm-modal-title">
-          Add Your Personalized Learning Path?
-        </h2>
+      <h2 id="confirm-modal-title">
+        Add Your Personalized Learning Path?
+      </h2>
 
-        <p id="confirm-modal-description">
-          Review your selected learning schedule before
-          adding the course to your learning catalog.
-        </p>
+      <p id="confirm-modal-description">
+        Review your selected learning schedule before
+        adding the course to your learning catalog.
+      </p>
 
 
-        <!-- CONFIRMED COURSE SUMMARY -->
+      <!-- CONFIRMED COURSE SUMMARY -->
 
-        @if (draft(); as confirmedCourse) {
+      @if (draft(); as confirmedCourse) {
 
-          <div class="confirm-course-summary">
+      <div class="confirm-course-summary">
 
-            <h3>
-              {{ confirmedCourse.topic }}
-            </h3>
+        <h3>
+          {{ confirmedCourse.topic }}
+        </h3>
 
-            <div class="confirm-summary-row">
-
-              <span>
-                Experience level
-              </span>
-
-              <strong>
-                {{ confirmedCourse.level }}
-              </strong>
-
-            </div>
-
-            <div class="confirm-summary-row">
-
-              <span>
-                Curriculum
-              </span>
-
-              <strong>
-                {{ totalModules() }} modules ·
-                {{ totalLessons() }} lessons
-              </strong>
-
-            </div>
-
-            <div class="confirm-summary-row">
-
-              <span>
-                Estimated learning effort
-              </span>
-
-              <strong>
-                {{ totalEstimatedHours() }} hours
-              </strong>
-
-            </div>
-
-            <div class="confirm-summary-row">
-
-              <span>
-                Daily study time
-              </span>
-
-              <strong>
-
-                {{ formatLearningMinutes(
-                  dailyStudyMinutes()
-                ) }}
-
-              </strong>
-
-            </div>
-
-            <div class="confirm-summary-row">
-
-              <span>
-                Study days per week
-              </span>
-
-              <strong>
-                {{ selectedStudyDaysPerWeek() }} days
-              </strong>
-
-            </div>
-
-            <div class="confirm-summary-row">
-
-              <span>
-                Selected duration
-              </span>
-
-              <strong>
-                {{ effectiveDurationWeeks() }} weeks
-              </strong>
-
-            </div>
-
-          </div>
-
-        }
-
-
-        <div class="confirm-modal-note">
-
-          <span
-            class="material-icons"
-            aria-hidden="true"
-          >
-            info
-          </span>
+        <div class="confirm-summary-row">
 
           <span>
-            Your curriculum will be added to your learning
-            catalog after confirmation.
+            Experience level
           </span>
 
-        </div>
-
-
-        <div class="confirm-modal-actions">
-
-          <button
-            type="button"
-            class="confirm-modal-cancel"
-            [disabled]="saving()"
-            (click)="closeConfirmModal()"
-          >
-            Review Again
-          </button>
-
-          <button
-            type="button"
-            class="confirm-modal-submit"
-            [disabled]="!canConfirmCourse()"
-            (click)="confirmAndSaveCourse()"
-          >
-
-            @if (saving()) {
-
-              Saving...
-
-            } @else {
-
-              Yes, Add Course
-
-            }
-
-          </button>
+          <strong>
+            {{ confirmedCourse.level }}
+          </strong>
 
         </div>
 
-      </section>
+        <div class="confirm-summary-row">
 
-    </div>
+          <span>
+            Curriculum
+          </span>
+
+          <strong>
+            {{ totalModules() }} modules ·
+            {{ totalLessons() }} lessons
+          </strong>
+
+        </div>
+
+        <div class="confirm-summary-row">
+
+          <span>
+            Estimated learning effort
+          </span>
+
+          <strong>
+            {{ totalEstimatedHours() }} hours
+          </strong>
+
+        </div>
+
+        <div class="confirm-summary-row">
+
+          <span>
+            Daily study time
+          </span>
+
+          <strong>
+
+            {{ formatLearningMinutes(
+            dailyStudyMinutes()
+            ) }}
+
+          </strong>
+
+        </div>
+
+        <div class="confirm-summary-row">
+
+          <span>
+            Study days per week
+          </span>
+
+          <strong>
+            {{ selectedStudyDaysPerWeek() }} days
+          </strong>
+
+        </div>
+
+        <div class="confirm-summary-row">
+
+          <span>
+            Selected duration
+          </span>
+
+          <strong>
+            {{ effectiveDurationWeeks() }} weeks
+          </strong>
+
+        </div>
+
+      </div>
+
+      }
+
+
+      <div class="confirm-modal-note">
+
+        <span class="material-icons" aria-hidden="true">
+          info
+        </span>
+
+        <span>
+          Your curriculum will be added to your learning
+          catalog after confirmation.
+        </span>
+
+      </div>
+
+
+      <div class="confirm-modal-actions">
+
+        <button type="button" class="confirm-modal-cancel" [disabled]="saving()" (click)="closeConfirmModal()">
+          Review Again
+        </button>
+
+        <button type="button" class="confirm-modal-submit" [disabled]="!canConfirmCourse()"
+          (click)="confirmAndSaveCourse()">
+
+          @if (saving()) {
+
+          Saving...
+
+          } @else {
+
+          Yes, Add Course
+
+          }
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
 
   }
 

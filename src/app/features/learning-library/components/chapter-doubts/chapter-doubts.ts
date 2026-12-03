@@ -1,25 +1,14 @@
-
-import {
-  Component,
-  computed,
-  effect,
-  inject,
-  input,
-  signal
-} from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
-
-import {
-  ChapterQuestion,
-  ChapterLearning
-} from '../../../../core/services/chapter-learning';
+import { MarkdownRenderer } from '../../../../shared/components/markdown-renderer/markdown-renderer';
+import { ChapterQuestion, ChapterLearning } from '../../../../core/services/chapter-learning';
 
 @Component({
   selector: 'app-chapter-doubts',
-  imports: [FormsModule, MatIconModule],
+  imports: [FormsModule, MatIconModule, MarkdownRenderer],
   templateUrl: './chapter-doubts.html',
-  styleUrl: './chapter-doubts.scss'
+  styleUrl: './chapter-doubts.scss',
 })
 export class ChapterDoubts {
   readonly chapterId = input.required<number>();
@@ -34,26 +23,18 @@ export class ChapterDoubts {
 
   readonly expandedIds = signal<Set<number>>(new Set());
 
-  readonly totalQuestions = computed(
-    () => this.questions().length
-  );
+  readonly totalQuestions = computed(() => this.questions().length);
 
   readonly classroomCount = computed(
-    () => this.questions().filter(
-      question => question.questionSource === 'CLASSROOM'
-    ).length
+    () => this.questions().filter((question) => question.questionSource === 'CLASSROOM').length,
   );
 
   readonly libraryCount = computed(
-    () => this.questions().filter(
-      question => question.questionSource === 'LIBRARY'
-    ).length
+    () => this.questions().filter((question) => question.questionSource === 'LIBRARY').length,
   );
 
   readonly answeredCount = computed(
-    () => this.questions().filter(
-      question => !!question.answerText?.trim()
-    ).length
+    () => this.questions().filter((question) => !!question.answerText?.trim()).length,
   );
 
   question = '';
@@ -91,9 +72,7 @@ export class ChapterDoubts {
 
       console.error('Failed to load chapter questions:', error);
 
-      this.error.set(
-        'Unable to load your questions. Please try again.'
-      );
+      this.error.set('Unable to load your questions. Please try again.');
     } finally {
       if (version === this.loadVersion) {
         this.loading.set(false);
@@ -120,10 +99,7 @@ export class ChapterDoubts {
     this.success.set('');
 
     try {
-      const saved = await this.chapterLearning.askQuestion(
-        chapterId,
-        text
-      );
+      const saved = await this.chapterLearning.askQuestion(chapterId, text);
 
       // Do not add an answer to another chapter
       // if the user navigated while Ollama was responding.
@@ -131,14 +107,11 @@ export class ChapterDoubts {
         return;
       }
 
-      this.questions.update(current =>
-        this.sortNewestFirst([
-          saved,
-          ...current.filter(item => item.id !== saved.id)
-        ])
+      this.questions.update((current) =>
+        this.sortNewestFirst([saved, ...current.filter((item) => item.id !== saved.id)]),
       );
 
-      this.expandedIds.update(current => {
+      this.expandedIds.update((current) => {
         const next = new Set(current);
         next.add(saved.id);
         return next;
@@ -151,7 +124,7 @@ export class ChapterDoubts {
 
       if (this.chapterId() === chapterId) {
         this.error.set(
-          'AI could not answer your question. Check that Ollama and Spring Boot are running, then try again.'
+          'AI could not answer your question. Check that Ollama and Spring Boot are running, then try again.',
         );
       }
     } finally {
@@ -160,7 +133,7 @@ export class ChapterDoubts {
   }
 
   toggleAnswer(id: number): void {
-    this.expandedIds.update(current => {
+    this.expandedIds.update((current) => {
       const next = new Set(current);
 
       if (next.has(id)) {
@@ -193,13 +166,11 @@ export class ChapterDoubts {
       day: 'numeric',
       year: 'numeric',
       hour: 'numeric',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   }
 
-  private sortNewestFirst(
-    items: ChapterQuestion[]
-  ): ChapterQuestion[] {
+  private sortNewestFirst(items: ChapterQuestion[]): ChapterQuestion[] {
     return [...items].sort((a, b) => {
       const dateA = new Date(a.createdAt).getTime();
       const dateB = new Date(b.createdAt).getTime();

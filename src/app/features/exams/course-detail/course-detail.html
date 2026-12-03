@@ -4,513 +4,533 @@
 
   @if (course(); as currentCourse) {
 
-    <header class="course-header">
+  <header class="course-header">
 
-      <span class="eyebrow">
-        MY PERSONAL LEARNING PATH
+    <span class="eyebrow">
+      MY PERSONAL LEARNING PATH
+    </span>
+
+    <h1>{{ currentCourse.title }}</h1>
+
+    <p>{{ currentCourse.goal }}</p>
+
+    <div class="course-meta">
+
+      <button type="button" class="start-learning-button" [class.is-launching]="starting()"
+        [disabled]="starting() || loading() || curriculumBusy() || scheduleBusy()" (click)="startLearning()">
+        <span class="button-label">
+          <mat-icon>play_arrow</mat-icon>
+          Start Learning
+        </span>
+
+        <span class="launch-arrow" aria-hidden="true">
+          <mat-icon>arrow_forward</mat-icon>
+        </span>
+      </button>
+
+
+      <span class="meta-item">
+        <mat-icon>calendar_month</mat-icon>
+        <span>
+          <strong>Duration:</strong>
+          {{ currentCourse.durationWeeks }} weeks
+        </span>
       </span>
 
-      <h1>{{ currentCourse.title }}</h1>
+      <span class="meta-item">
+        <mat-icon>schedule</mat-icon>
+        <span>
+          <strong>Daily Study:</strong>
+          {{ currentCourse.hoursPerDay }} hrs/day
+        </span>
+      </span>
 
-      <p>{{ currentCourse.goal }}</p>
+      <span class="meta-item">
+        <mat-icon>school</mat-icon>
+        <span>
+          <strong>Level:</strong>
+          {{ currentCourse.level }}
+        </span>
+      </span>
 
-      <div class="course-meta">
-        
-<button
-  type="button"
-  class="start-learning-button"
-  [class.is-launching]="starting()"
-  [disabled]="starting() || loading() || curriculumBusy() || scheduleBusy()"
-  (click)="startLearning()"
->
-  <span class="button-label">
-    <mat-icon>play_arrow</mat-icon>
-    Start Learning
-  </span>
+      <span class="meta-item">
+        <mat-icon>donut_large</mat-icon>
+        <span>
+          <strong>Completion:</strong>
+          {{ progress() }}%
+        </span>
+      </span>
 
-  <span class="launch-arrow" aria-hidden="true">
-    <mat-icon>arrow_forward</mat-icon>
-  </span>
-</button>
+    </div>
 
+    @if (error()) {
+    <p class="error-message" role="alert">
+      {{ error() }}
+    </p>
+    }
 
-  <span class="meta-item">
-    <mat-icon>calendar_month</mat-icon>
-    <span>
-      <strong>Duration:</strong>
-      {{ currentCourse.durationWeeks }} weeks
-    </span>
-  </span>
+  </header>
 
-  <span class="meta-item">
-    <mat-icon>schedule</mat-icon>
-    <span>
-      <strong>Daily Study:</strong>
-      {{ currentCourse.hoursPerDay }} hrs/day
-    </span>
-  </span>
+  <section class="progress-card">
 
-  <span class="meta-item">
-    <mat-icon>school</mat-icon>
-    <span>
-      <strong>Level:</strong>
-      {{ currentCourse.level }}
-    </span>
-  </span>
+    <div class="progress-heading">
+      <h2>Course Progress</h2>
+      <strong>{{ progress() }}%</strong>
+    </div>
 
-  <span class="meta-item">
-    <mat-icon>donut_large</mat-icon>
-    <span>
-      <strong>Completion:</strong>
-      {{ progress() }}%
-    </span>
-  </span>
+    <div class="progress-track" role="progressbar" aria-label="Course completion" [attr.aria-valuenow]="progress()"
+      aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-fill" [style.width.%]="progress()"></div>
+    </div>
 
-      </div>
+  </section>
 
-      @if (error()) {
-        <p class="error-message" role="alert">
-          {{ error() }}
-        </p>
-      }
+  <section class="schedule-card" aria-label="Learning schedule">
+    <h2 class="section-heading">
+      <button type="button" class="section-toggle" [attr.aria-expanded]="scheduleExpanded()"
+        aria-controls="schedule-content" (click)="scheduleExpanded.set(!scheduleExpanded())">
+        <span class="schedule-heading">
+          <span>Learning schedule</span>
 
-    </header>
-
-    <section class="progress-card">
-
-      <div class="progress-heading">
-        <h2>Course Progress</h2>
-        <strong>{{ progress() }}%</strong>
-      </div>
-
-      <div
-        class="progress-track"
-        role="progressbar"
-        aria-label="Course completion"
-        [attr.aria-valuenow]="progress()"
-        aria-valuemin="0"
-        aria-valuemax="100"
-      >
-        <div
-          class="progress-fill"
-          [style.width.%]="progress()"
-        ></div>
-      </div>
-
-    </section>
-
-    <section class="schedule-card" aria-label="Learning schedule">
-      <h2 class="section-heading">
-        <button type="button" class="section-toggle" [attr.aria-expanded]="scheduleExpanded()" aria-controls="schedule-content" (click)="scheduleExpanded.set(!scheduleExpanded())">
-          <span class="schedule-heading">
-  <span>Learning schedule</span>
-
-  <span
-    class="schedule-status"
-    [class.status-active]="currentCourse.status === 'active'"
-    [class.status-paused]="currentCourse.status === 'paused'"
-    [class.status-completed]="currentCourse.status === 'completed'"
-  >
-    {{ currentCourse.status }}
-  </span>
-</span>
-          <mat-icon aria-hidden="true" [class.expanded]="scheduleExpanded()">expand_more</mat-icon>
-        </button>
-      </h2>
-      <div id="schedule-content" class="section-content" [hidden]="!scheduleExpanded()">
+          <span class="schedule-status" [class.status-active]="currentCourse.status === 'active'"
+            [class.status-paused]="currentCourse.status === 'paused'"
+            [class.status-completed]="currentCourse.status === 'completed'">
+            {{ currentCourse.status }}
+          </span>
+        </span>
+        <mat-icon aria-hidden="true" [class.expanded]="scheduleExpanded()">expand_more</mat-icon>
+      </button>
+    </h2>
+    <div id="schedule-content" class="section-content" [hidden]="!scheduleExpanded()">
       @if (currentCourse.schedule; as schedule) {
-        <div class="schedule-summary">
-          <div><strong>Start date</strong><span>{{ schedule.startDate }}</span></div>
-          <div><strong>Target completion</strong>
-            @if (currentCourse.status === 'paused') {
-              <span class="paused-target">—</span>
-              <small class="paused-target-note">Updated upon resume</small>
-            } @else {
-              <span>{{ schedule.targetEndDate }}</span>
+      <div class="schedule-summary">
+        <div><strong>Start date</strong><span>{{ schedule.startDate }}</span></div>
+        <div><strong>Target completion</strong>
+          @if (currentCourse.status === 'paused') {
+          <span class="paused-target">—</span>
+          <small class="paused-target-note">Updated upon resume</small>
+          } @else {
+          <span>{{ schedule.targetEndDate }}</span>
+          }
+        </div>
+        <div><strong>Study days</strong><span>{{ selectedDays(schedule.studyDaysMask) }}</span></div>
+        <div><strong>Estimated remaining study time</strong>
+          @if (schedule.unknownDurationLessons > 0 && schedule.knownRemainingMinutes === 0) {
+          <span>Not yet estimated</span>
+          } @else if (schedule.unknownDurationLessons > 0) {
+          <span>At least {{ schedule.knownRemainingMinutes / 60 | number:'1.0-1' }} hours · Partial estimate</span>
+          } @else {
+          <span>{{ schedule.knownRemainingMinutes / 60 | number:'1.0-1' }} hours</span>
+          }
+        </div>
+      </div>
+      @if (schedule.unknownDurationLessons > 0) {
+      <p>{{ schedule.unknownDurationLessons }} unfinished lessons need duration estimates.</p>
+      <button class="estimate-button" type="button"
+        [disabled]="curriculumDisabled || !!preview() || !!pendingArchive() || !!pendingOrderRestore() || editingSchedule() || pauseConfirmation()"
+        (click)="estimateStudyTime()">
+        <mat-icon>auto_awesome</mat-icon>
+        <span class="button-text">Estimate study time with Ish</span>
+      </button>
+      }
+      @if (currentCourse.status === 'paused') {
+      <div class="paused-schedule-notice" role="status"><mat-icon aria-hidden="true">pause_circle</mat-icon>
+        <div><strong>Your learning schedule is currently paused.</strong>
+          <p>Your progress and learning materials remain available. Your target completion date will be updated when you
+            resume.</p>
+        </div>
+      </div>
+      }
+      @if (currentCourse.status !== 'completed') {
+      <div class="schedule-actions">
+        <button type="button" [disabled]="scheduleBusy() || loading() || starting() || curriculumBusy() || !!preview()"
+          (click)="openSchedule()">Edit Learning Path</button>
+        <button type="button" [disabled]="scheduleBusy() || loading() || starting() || curriculumBusy() || !!preview()"
+          (click)="openPauseConfirmation()">{{ currentCourse.status === 'paused' ? 'Resume Learning' : 'Pause Learning'
+          }}</button>
+      </div>
+      }
+      @if (editingSchedule()) {
+      <form class="schedule-form" (ngSubmit)="saveSchedule()">
+        <fieldset [disabled]="scheduleBusy()">
+          <legend>Edit schedule</legend>
+          <label>Course name<input name="title" [(ngModel)]="editTitle" maxlength="120" required></label>
+          <label>Duration (weeks)<input type="number" name="weeks" [(ngModel)]="editWeeks" min="1" max="52" step="1"
+              required></label>
+          <label>Hours per day<input type="number" name="hours" [(ngModel)]="editHours" min="0.5" max="12" step="0.01"
+              required></label>
+          <div class="schedule-days" role="group" aria-label="Preferred study days">
+            @for (day of weekdays; track day; let i = $index) {
+            <button type="button" [attr.aria-pressed]="daySelected(i)" (click)="toggleDay(i)">{{ day }}</button>
             }
           </div>
-          <div><strong>Study days</strong><span>{{ selectedDays(schedule.studyDaysMask) }}</span></div>
-          <div><strong>Estimated remaining study time</strong>
-            @if (schedule.unknownDurationLessons > 0 && schedule.knownRemainingMinutes === 0) {
-              <span>Not yet estimated</span>
-            } @else if (schedule.unknownDurationLessons > 0) {
-              <span>At least {{ schedule.knownRemainingMinutes / 60 | number:'1.0-1' }} hours · Partial estimate</span>
-            } @else {
-              <span>{{ schedule.knownRemainingMinutes / 60 | number:'1.0-1' }} hours</span>
-            }
+          <p>Study days: {{ selectedDays(editMask) || 'Select at least one day' }}</p>
+          <p>Completed lessons and learning history will be preserved.</p>
+          <div class="schedule-actions"><button type="submit" [disabled]="!validSchedule || scheduleBusy()">Save
+              Changes</button><button type="button" (click)="editingSchedule.set(false)">Cancel</button></div>
+        </fieldset>
+      </form>
+      }
+      @if (scheduleError()) { <p role="alert">{{ scheduleError() }}</p> }
+      @if (scheduleNotice()) { <p role="status">{{ scheduleNotice() }}</p> }
+      <button type="button" class="history-toggle" [attr.aria-expanded]="historyOpen()" (click)="toggleHistory()">
+
+        <span>Learning path revision history</span>
+
+        <mat-icon [class.open]="historyOpen()">
+          expand_more
+        </mat-icon>
+      </button>
+      @if (historyOpen()) {
+      @if (historyBusy()) { <p>Loading history…</p> }
+      @else if (historyError()) { <p role="alert">{{ historyError() }}</p><button type="button"
+        (click)="refreshHistory()">Retry</button> }
+      @else {
+      @for (revision of revisions(); track revision.id) {
+      <article class="schedule-revision">
+        <strong>{{ revisionTitle(revision.changeType) }}</strong>
+        <p class="revision-date">{{ revisionDate(revision.createdAt) }}</p>
+        @for (change of revisionChanges(revision); track change.label) {
+        <div class="revision-change">
+          <span>{{ change.label }}</span>
+          <div><del>{{ change.before }}</del> <span aria-hidden="true">→</span> <strong>{{ change.after }}</strong>
           </div>
         </div>
-        @if (schedule.unknownDurationLessons > 0) {
-          <p>{{ schedule.unknownDurationLessons }} unfinished lessons need duration estimates.</p>
-          <button
-  class="estimate-button"
-  type="button"
-  [disabled]="curriculumDisabled || !!preview() || !!pendingArchive() || !!pendingOrderRestore() || editingSchedule() || pauseConfirmation()"
-  (click)="estimateStudyTime()">
-  <mat-icon>auto_awesome</mat-icon>
-  <span class="button-text">Estimate study time with Ish</span>
-</button>
-        }
-        @if (currentCourse.status === 'paused') {
-          <div class="paused-schedule-notice" role="status"><mat-icon aria-hidden="true">pause_circle</mat-icon><div><strong>Your learning schedule is currently paused.</strong><p>Your progress and learning materials remain available. Your target completion date will be updated when you resume.</p></div></div>
-        }
-        @if (currentCourse.status !== 'completed') {
-          <div class="schedule-actions">
-            <button type="button" [disabled]="scheduleBusy() || loading() || starting() || curriculumBusy() || !!preview()" (click)="openSchedule()">Edit Learning Path</button>
-            <button type="button" [disabled]="scheduleBusy() || loading() || starting() || curriculumBusy() || !!preview()" (click)="openPauseConfirmation()">{{ currentCourse.status === 'paused' ? 'Resume Learning' : 'Pause Learning' }}</button>
-          </div>
-        }
-        @if (editingSchedule()) {
-          <form class="schedule-form" (ngSubmit)="saveSchedule()">
-            <fieldset [disabled]="scheduleBusy()">
-              <legend>Edit schedule</legend>
-              <label>Course name<input name="title" [(ngModel)]="editTitle" maxlength="120" required></label>
-              <label>Duration (weeks)<input type="number" name="weeks" [(ngModel)]="editWeeks" min="1" max="52" step="1" required></label>
-              <label>Hours per day<input type="number" name="hours" [(ngModel)]="editHours" min="0.5" max="12" step="0.01" required></label>
-              <div class="schedule-days" role="group" aria-label="Preferred study days">
-                @for (day of weekdays; track day; let i = $index) {
-                  <button type="button" [attr.aria-pressed]="daySelected(i)" (click)="toggleDay(i)">{{ day }}</button>
-                }
-              </div>
-              <p>Study days: {{ selectedDays(editMask) || 'Select at least one day' }}</p>
-              <p>Completed lessons and learning history will be preserved.</p>
-              <div class="schedule-actions"><button type="submit" [disabled]="!validSchedule || scheduleBusy()">Save Changes</button><button type="button" (click)="editingSchedule.set(false)">Cancel</button></div>
-            </fieldset>
-          </form>
-        }
-        @if (scheduleError()) { <p role="alert">{{ scheduleError() }}</p> }
-        @if (scheduleNotice()) { <p role="status">{{ scheduleNotice() }}</p> }
-        <button
-  type="button"
-  class="history-toggle"
-  [attr.aria-expanded]="historyOpen()"
-  (click)="toggleHistory()">
-
-  <span>Learning path revision history</span>
-
-  <mat-icon [class.open]="historyOpen()">
-    expand_more
-  </mat-icon>
-</button>
-        @if (historyOpen()) {
-          @if (historyBusy()) { <p>Loading history…</p> }
-          @else if (historyError()) { <p role="alert">{{ historyError() }}</p><button type="button" (click)="refreshHistory()">Retry</button> }
-          @else {
-            @for (revision of revisions(); track revision.id) {
-              <article class="schedule-revision">
-                <strong>{{ revisionTitle(revision.changeType) }}</strong>
-                <p class="revision-date">{{ revisionDate(revision.createdAt) }}</p>
-                @for (change of revisionChanges(revision); track change.label) {
-                  <div class="revision-change">
-                    <span>{{ change.label }}</span>
-                    <div><del>{{ change.before }}</del> <span aria-hidden="true">→</span> <strong>{{ change.after }}</strong></div>
-                  </div>
-                } @empty { <p>No additional changes to display.</p> }
-              </article>
-            } @empty { <p>No revisions yet.</p> }
-          }
-        }
+        } @empty { <p>No additional changes to display.</p> }
+      </article>
+      } @empty { <p>No revisions yet.</p> }
+      }
+      }
       } @else { <p>Schedule information is unavailable. Reload the course after the System update.</p> }
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="schedule-card curriculum-card" aria-label="Curriculum management">
-      <h2 class="section-heading">
-        <button type="button" class="section-toggle" [attr.aria-expanded]="curriculumExpanded()" aria-controls="curriculum-content" (click)="curriculumExpanded.set(!curriculumExpanded())">
-          <span>Manage curriculum</span>
-          <mat-icon aria-hidden="true" [class.expanded]="curriculumExpanded()">expand_more</mat-icon>
-        </button>
-      </h2>
-      <div id="curriculum-content" class="section-content" [hidden]="!curriculumExpanded()">
+  <section class="schedule-card curriculum-card" aria-label="Curriculum management">
+    <h2 class="section-heading">
+      <button type="button" class="section-toggle" [attr.aria-expanded]="curriculumExpanded()"
+        aria-controls="curriculum-content" (click)="curriculumExpanded.set(!curriculumExpanded())">
+        <span>Manage curriculum</span>
+        <mat-icon aria-hidden="true" [class.expanded]="curriculumExpanded()">expand_more</mat-icon>
+      </button>
+    </h2>
+    <div id="curriculum-content" class="section-content" [hidden]="!curriculumExpanded()">
       <p>Archive topics you do not need now. Restore them later without losing learning history.</p>
       <div class="schedule-actions">
 
-  <button
-    type="button"
-    [disabled]="curriculumDisabled || !!preview()"
-    (click)="openCurriculum('ai')"
-  >
-    Modify with Ish
-  </button>
+        <button type="button" [disabled]="curriculumDisabled || !!preview()" (click)="openCurriculum('ai')">
+          Modify with Ish
+        </button>
 
-  <button
-    type="button"
-    [disabled]="curriculumDisabled || !!preview()"
-    (click)="openCurriculum('manual')"
-  >
-    Manage manually
-  </button>
+        <button type="button" [disabled]="curriculumDisabled || !!preview()" (click)="openCurriculum('manual')">
+          Manage manually
+        </button>
 
-  <button
-    type="button"
-    [disabled]="curriculumDisabled || !!preview()"
-    (click)="openCurriculum('archive')"
-  >
-    Archived content
-  </button>
+        <button type="button" [disabled]="curriculumDisabled || !!preview()" (click)="openCurriculum('archive')">
+          Archived content
+        </button>
 
-  @if (curriculumMode() !== 'closed') {
-    <button
-      type="button"
-      class="close-editor-button"
-      [disabled]="curriculumDisabled || !!preview()"
-      (click)="openCurriculum('closed')"
-    >
-     
-      <mat-icon aria-hidden="true">close</mat-icon>
-    </button>
-  }
+        @if (curriculumMode() !== 'closed') {
+        <button type="button" class="close-editor-button" [disabled]="curriculumDisabled || !!preview()"
+          (click)="openCurriculum('closed')">
 
-</div>
+          <mat-icon aria-hidden="true">close</mat-icon>
+        </button>
+        }
+
+      </div>
       @if (curriculumBusy()) { <p role="status">Working on your curriculum…</p> }
       @if (curriculumError()) { <p role="alert">{{ curriculumError() }}</p> }
       @if (curriculumNotice()) { <p role="status">{{ curriculumNotice() }}</p> }
       @if (pendingArchive(); as item) {
-        <div class="curriculum-item"><strong>{{ item.archive ? 'Archive' : 'Restore' }} {{ item.title }}?</strong>
-          <p>Original classroom records and progress will be preserved.</p>
-          <button type="button" [disabled]="curriculumDisabled" (click)="applyArchive()">Confirm</button>
-          <button type="button" [disabled]="curriculumDisabled" (click)="pendingArchive.set(null)">Cancel</button>
-        </div>
+      <div class="curriculum-item"><strong>{{ item.archive ? 'Archive' : 'Restore' }} {{ item.title }}?</strong>
+        <p>Original classroom records and progress will be preserved.</p>
+        <button type="button" [disabled]="curriculumDisabled" (click)="applyArchive()">Confirm</button>
+        <button type="button" [disabled]="curriculumDisabled" (click)="pendingArchive.set(null)">Cancel</button>
+      </div>
       }
       @if (curriculumMode() === 'manual') {
-        <div class="ordering-panel">
-          <h3>Learning sequence protection</h3>
-          <p>Status: {{ dependency()?.status ?? 'Unavailable' }}</p>
-          <p>Move unstarted content one step at a time. Ish checks prerequisites and the original two-position limit.</p>
-          <div class="schedule-actions">
-            <button type="button" [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore() || !currentCourse.schedule" (click)="evaluateOrder()">Analyze learning sequence with Ish</button>
-            <button type="button" [disabled]="curriculumDisabled" (click)="reloadDependency()">Refresh status</button>
-            <button type="button" [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore()" (click)="askOrderRestore('MODULES')">Restore module order</button>
-            <button type="button" [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore()" (click)="askOrderRestore('ALL')">Restore entire sequence</button>
-          </div>
-          @if (pendingOrderRestore(); as restore) {
-            <p>Restore original {{ restore.scope === 'ALL' ? 'curriculum' : restore.scope === 'MODULES' ? 'module' : 'lesson' }} order? Progress and archive status will remain unchanged.</p>
-            <button type="button" [disabled]="curriculumDisabled" (click)="applyOrderRestore()">Confirm restoration</button>
-            <button type="button" [disabled]="curriculumDisabled" (click)="pendingOrderRestore.set(null)">Cancel</button>
-          }
+      <div class="ordering-panel">
+        <h3>Learning sequence protection</h3>
+        <p>Status: {{ dependency()?.status ?? 'Unavailable' }}</p>
+        <p>Move unstarted content one step at a time. Ish checks prerequisites and the original two-position limit.</p>
+        <div class="schedule-actions">
+          <button type="button"
+            [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore() || !currentCourse.schedule"
+            (click)="evaluateOrder()">Analyze learning sequence with Ish</button>
+          <button type="button" [disabled]="curriculumDisabled" (click)="reloadDependency()">Refresh status</button>
+          <button type="button" [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore()"
+            (click)="askOrderRestore('MODULES')">Restore module order</button>
+          <button type="button" [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore()"
+            (click)="askOrderRestore('ALL')">Restore entire sequence</button>
         </div>
+        @if (pendingOrderRestore(); as restore) {
+        <p>Restore original {{ restore.scope === 'ALL' ? 'curriculum' : restore.scope === 'MODULES' ? 'module' :
+          'lesson' }} order? Progress and archive status will remain unchanged.</p>
+        <button type="button" [disabled]="curriculumDisabled" (click)="applyOrderRestore()">Confirm restoration</button>
+        <button type="button" [disabled]="curriculumDisabled" (click)="pendingOrderRestore.set(null)">Cancel</button>
+        }
+      </div>
       }
       @if (curriculumMode() === 'archive') {
-        @for (item of archivedItems(); track (item.moduleId ?? 'module') + ':' + item.id) {
-          <div class="curriculum-item"><strong>{{ item.title }}</strong><p>{{ item.moduleId === null ? 'Module' : 'Lesson' }} · {{ item.parentArchived ? 'Parent module archived' : 'Archived' }}</p>
-          <button type="button" [disabled]="curriculumDisabled || item.parentArchived" (click)="askArchive(item.id,item.title,item.moduleId === null,false)">Restore</button></div>
-        } @empty { <p>No archived content to display.</p> }
+      @for (item of archivedItems(); track (item.moduleId ?? 'module') + ':' + item.id) {
+      <div class="curriculum-item"><strong>{{ item.title }}</strong>
+        <p>{{ item.moduleId === null ? 'Module' : 'Lesson' }} · {{ item.parentArchived ? 'Parent module archived' :
+          'Archived' }}</p>
+        <button type="button" [disabled]="curriculumDisabled || item.parentArchived"
+          (click)="askArchive(item.id,item.title,item.moduleId === null,false)">Restore</button>
+      </div>
+      } @empty { <p>No archived content to display.</p> }
       }
       @if (curriculumMode() === 'ai') {
-        @if (preview(); as p) {
-          <h3>Review proposed changes</h3><p>{{ p.proposal.explanation }}</p><p>Expires {{ revisionDate(p.expiresAt) }}</p>
-          @for (op of p.proposal.operations; track $index) {
-            <div class="curriculum-item"><strong>{{ operationLabel(op) }}</strong>
-              @if (op.module; as m) { @for (l of m.lessons; track $index) { <p>{{ l.title }} — {{ l.description }}</p><p>Teaching: {{ l.estimatedTeachingMinutes }} min · Practice: {{ l.estimatedPracticeMinutes }} min</p> } }
-              @if (op.lesson; as l) { <p>{{ l.description }}</p><p>Teaching: {{ l.estimatedTeachingMinutes }} min · Practice: {{ l.estimatedPracticeMinutes }} min</p> }
-            </div>
-          }
-          @if (previewExpired(p) || p.version !== currentCourse.schedule?.version) { <p role="alert">This preview is no longer current. Discard it and generate another.</p> }
-          <div class="schedule-actions"><button type="button" [disabled]="curriculumDisabled || !p.proposal.operations.length || previewExpired(p) || p.version !== currentCourse.schedule?.version" (click)="confirmPreview()">Confirm changes</button><button type="button" [disabled]="curriculumDisabled" (click)="discardPreview()">Discard preview</button></div>
-        } @else {
-          <form (ngSubmit)="generateCurriculum()"><label for="curriculum-request">What would you like to change?</label><textarea id="curriculum-request" name="curriculumRequest" [(ngModel)]="curriculumRequest" maxlength="4000" rows="4" [disabled]="curriculumDisabled" placeholder="Add Firebase or restore TypeScript…"></textarea><button type="submit" [disabled]="curriculumDisabled || !curriculumRequest.trim() || !currentCourse.schedule">Generate preview</button></form>
-        }
-      }
+      @if (preview(); as p) {
+      <h3>Review proposed changes</h3>
+      <p>{{ p.proposal.explanation }}</p>
+      <p>Expires {{ revisionDate(p.expiresAt) }}</p>
+      @for (op of p.proposal.operations; track $index) {
+      <div class="curriculum-item"><strong>{{ operationLabel(op) }}</strong>
+        @if (op.module; as m) { @for (l of m.lessons; track $index) { <p>{{ l.title }} — {{ l.description }}</p>
+        <p>Teaching: {{ l.estimatedTeachingMinutes }} min · Practice: {{ l.estimatedPracticeMinutes }} min</p> } }
+        @if (op.lesson; as l) { <p>{{ l.description }}</p>
+        <p>Teaching: {{ l.estimatedTeachingMinutes }} min · Practice: {{ l.estimatedPracticeMinutes }} min</p> }
       </div>
-    </section>
+      }
+      @if (previewExpired(p) || p.version !== currentCourse.schedule?.version) { <p role="alert">This preview is no
+        longer current. Discard it and generate another.</p> }
+      <div class="schedule-actions"><button type="button"
+          [disabled]="curriculumDisabled || !p.proposal.operations.length || previewExpired(p) || p.version !== currentCourse.schedule?.version"
+          (click)="confirmPreview()">Confirm changes</button><button type="button" [disabled]="curriculumDisabled"
+          (click)="discardPreview()">Discard preview</button></div>
+      } @else {
+      <form (ngSubmit)="generateCurriculum()"><label for="curriculum-request">What would you like to
+          change?</label><textarea id="curriculum-request" name="curriculumRequest" [(ngModel)]="curriculumRequest"
+          maxlength="4000" rows="4" [disabled]="curriculumDisabled"
+          placeholder="Add Firebase or restore TypeScript…"></textarea><button type="submit"
+          [disabled]="curriculumDisabled || !curriculumRequest.trim() || !currentCourse.schedule">Generate
+          preview</button></form>
+      }
+      }
+    </div>
+  </section>
 
-    <div class="module-list">
+  <div class="module-list">
 
-      @for (
-        module of currentCourse.modules;
-        track module.id;
-        let index = $index
-      ) {
+    @for (
+    module of currentCourse.modules;
+    track module.id;
+    let index = $index
+    ) {
 
-        <section class="module-card">
+    <section class="module-card">
 
-          <div class="module-heading">
+      <div class="module-heading">
 
-            <div class="module-title-group">
-              <span>MODULE {{ index + 1 }}</span>
-              <h2>{{ module.title }}</h2>
-              @if (curriculumExpanded() && curriculumMode() === 'manual') { <button class="curriculum-action restore-button" type="button" [disabled]="curriculumDisabled" (click)="askArchive(module.id,module.title,true,true)">Archive module</button><div class="ordering-actions"><button type="button" [disabled]="!canMove(currentCourse.modules,currentCourse.modules.indexOf(module),-1)" (click)="moveItem(currentCourse.modules,currentCourse.modules.indexOf(module),-1)" [attr.aria-label]="'Move module up'"><mat-icon>{{ canMove(currentCourse.modules,currentCourse.modules.indexOf(module),-1) ? 'arrow_upward' : 'lock' }}</mat-icon></button><button type="button" class="order-reason" [matTooltip]="'Up: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),-1)" matTooltipPosition="above" [attr.aria-label]="'Up: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),-1)"><mat-icon>info_outline</mat-icon></button><button type="button" [disabled]="!canMove(currentCourse.modules,currentCourse.modules.indexOf(module),1)" (click)="moveItem(currentCourse.modules,currentCourse.modules.indexOf(module),1)" [attr.aria-label]="'Move module down'"><mat-icon>{{ canMove(currentCourse.modules,currentCourse.modules.indexOf(module),1) ? 'arrow_downward' : 'lock' }}</mat-icon></button><button type="button" class="order-reason" [matTooltip]="'Down: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),1)" matTooltipPosition="above" [attr.aria-label]="'Down: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),1)"><mat-icon>info_outline</mat-icon></button><button class="restore-button" type="button" [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore()" (click)="askOrderRestore('LESSONS',module.id)">Restore lesson order</button></div> }
-            </div>
+        <div class="module-title-group">
+          <span>MODULE {{ index + 1 }}</span>
+          <h2>{{ module.title }}</h2>
+          @if (curriculumExpanded() && curriculumMode() === 'manual') { <button class="curriculum-action restore-button"
+            type="button" [disabled]="curriculumDisabled" (click)="askArchive(module.id,module.title,true,true)">Archive
+            module</button>
+          <div class="ordering-actions"><button type="button"
+              [disabled]="!canMove(currentCourse.modules,currentCourse.modules.indexOf(module),-1)"
+              (click)="moveItem(currentCourse.modules,currentCourse.modules.indexOf(module),-1)"
+              [attr.aria-label]="'Move module up'"><mat-icon>{{
+                canMove(currentCourse.modules,currentCourse.modules.indexOf(module),-1) ? 'arrow_upward' : 'lock'
+                }}</mat-icon></button><button type="button" class="order-reason"
+              [matTooltip]="'Up: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),-1)"
+              matTooltipPosition="above"
+              [attr.aria-label]="'Up: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),-1)"><mat-icon>info_outline</mat-icon></button><button
+              type="button" [disabled]="!canMove(currentCourse.modules,currentCourse.modules.indexOf(module),1)"
+              (click)="moveItem(currentCourse.modules,currentCourse.modules.indexOf(module),1)"
+              [attr.aria-label]="'Move module down'"><mat-icon>{{
+                canMove(currentCourse.modules,currentCourse.modules.indexOf(module),1) ? 'arrow_downward' : 'lock'
+                }}</mat-icon></button><button type="button" class="order-reason"
+              [matTooltip]="'Down: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),1)"
+              matTooltipPosition="above"
+              [attr.aria-label]="'Down: ' + movementReason(currentCourse.modules,currentCourse.modules.indexOf(module),1)"><mat-icon>info_outline</mat-icon></button><button
+              class="restore-button" type="button"
+              [disabled]="curriculumDisabled || !!pendingArchive() || !!pendingOrderRestore()"
+              (click)="askOrderRestore('LESSONS',module.id)">Restore lesson order</button></div> }
+        </div>
 
-            <span
-              class="module-status"
-              [class.status-completed]="moduleStatus(module) === 'completed'"
-              [class.status-progress]="moduleStatus(module) === 'in-progress'"
-            >
-              @switch (moduleStatus(module)) {
+        <span class="module-status" [class.status-completed]="moduleStatus(module) === 'completed'"
+          [class.status-progress]="moduleStatus(module) === 'in-progress'">
+          @switch (moduleStatus(module)) {
+          @case ('completed') {
+          <mat-icon>check_circle</mat-icon>
+          Completed
+          }
+
+          @case ('in-progress') {
+          <mat-icon>pending</mat-icon>
+          In Progress
+          }
+
+          @default {
+          <mat-icon>radio_button_unchecked</mat-icon>
+          Not Started
+          }
+          }
+        </span>
+
+      </div>
+
+      <div class="module-progress">
+
+        <div class="module-progress-label">
+          <span>
+            {{ moduleCompletedCount(module) }}
+            of {{ module.lessons.length }}
+            lessons completed
+          </span>
+
+          <strong>{{ moduleProgress(module) }}%</strong>
+        </div>
+
+        <div class="progress-track" role="progressbar" [attr.aria-label]="module.title + ' completion'"
+          [attr.aria-valuenow]="moduleProgress(module)" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" [style.width.%]="moduleProgress(module)"></div>
+        </div>
+
+      </div>
+
+      <div class="lesson-list">
+
+        @for (
+        lesson of module.lessons;
+        track lesson.id
+        ) {
+
+        <div class="lesson-row">
+
+          <label class="lesson-info">
+
+            <mat-icon [attr.aria-label]="lessonStatus(lesson)">{{ lessonStatus(lesson) === 'completed' ? 'check_circle'
+              : 'radio_button_unchecked' }}</mat-icon>
+
+            <span class="lesson-details">
+
+              <span class="lesson-title" [class.done]="lessonStatus(lesson) === 'completed'">
+                {{ lesson.title }}
+              </span>
+
+              <span class="lesson-status" [class.status-completed]="lessonStatus(lesson) === 'completed'"
+                [class.status-progress]="lessonStatus(lesson) === 'in-progress'">
+
+                @switch (lessonStatus(lesson)) {
+
                 @case ('completed') {
-                  <mat-icon>check_circle</mat-icon>
-                  Completed
+                <mat-icon>check_circle</mat-icon>
+                Completed
                 }
 
                 @case ('in-progress') {
-                  <mat-icon>pending</mat-icon>
-                  In Progress
+                <mat-icon>pending</mat-icon>
+                In Progress
+
+                @if (lessonProgress(lesson); as saved) {
+                <span class="last-position">
+                  · Stopped at Step
+                  {{ saved.stepIndex + 1 }}
+
+                  @if (saved.totalSteps !== null) {
+                  of {{ saved.totalSteps }}
+                  }
+
+                  @if (saved.percentage !== null) {
+                  ({{ saved.percentage }}%)
+                  }
+                </span>
+                }
                 }
 
                 @default {
-                  <mat-icon>radio_button_unchecked</mat-icon>
-                  Not Started
+                <mat-icon>radio_button_unchecked</mat-icon>
+                Not Started
                 }
-              }
-            </span>
 
-          </div>
+                }
 
-          <div class="module-progress">
-
-            <div class="module-progress-label">
-              <span>
-                {{ moduleCompletedCount(module) }}
-                of {{ module.lessons.length }}
-                lessons completed
               </span>
 
-              <strong>{{ moduleProgress(module) }}%</strong>
-            </div>
+            </span>
 
-            <div
-              class="progress-track"
-              role="progressbar"
-              [attr.aria-label]="module.title + ' completion'"
-              [attr.aria-valuenow]="moduleProgress(module)"
-              aria-valuemin="0"
-              aria-valuemax="100"
-            >
-              <div
-                class="progress-fill"
-                [style.width.%]="moduleProgress(module)"
-              ></div>
-            </div>
+          </label>
 
-          </div>
+          @if (curriculumExpanded() && curriculumMode() === 'manual') { <button class="curriculum-action" type="button"
+            [disabled]="curriculumDisabled" (click)="askArchive(lesson.id,lesson.title,false,true)">Archive
+            lesson</button>
+          <div class="ordering-actions"><button type="button"
+              [disabled]="!canMove(module.lessons,module.lessons.indexOf(lesson),-1)"
+              (click)="moveItem(module.lessons,module.lessons.indexOf(lesson),-1,module.id)"
+              [attr.aria-label]="'Move lesson up'"><mat-icon>{{
+                canMove(module.lessons,module.lessons.indexOf(lesson),-1) ? 'arrow_upward' : 'lock'
+                }}</mat-icon></button><button type="button" class="order-reason"
+              [matTooltip]="'Up: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),-1)"
+              matTooltipPosition="above"
+              [attr.aria-label]="'Up: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),-1)"><mat-icon>info_outline</mat-icon></button><button
+              type="button" [disabled]="!canMove(module.lessons,module.lessons.indexOf(lesson),1)"
+              (click)="moveItem(module.lessons,module.lessons.indexOf(lesson),1,module.id)"
+              [attr.aria-label]="'Move lesson down'"><mat-icon>{{
+                canMove(module.lessons,module.lessons.indexOf(lesson),1) ? 'arrow_downward' : 'lock'
+                }}</mat-icon></button><button type="button" class="order-reason"
+              [matTooltip]="'Down: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),1)"
+              matTooltipPosition="above"
+              [attr.aria-label]="'Down: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),1)"><mat-icon>info_outline</mat-icon></button>
+          </div> }
+          <button type="button" class="lesson-start-button"
+            [disabled]="starting() || loading() || curriculumBusy() || scheduleBusy()"
+            (click)="startLesson(module, lesson)">
 
-          <div class="lesson-list">
-
-            @for (
-              lesson of module.lessons;
-              track lesson.id
-            ) {
-
-              <div class="lesson-row">
-
-                <label class="lesson-info">
-
-                  <mat-icon [attr.aria-label]="lessonStatus(lesson)">{{ lessonStatus(lesson) === 'completed' ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
-
-                  <span class="lesson-details">
-
-                    <span
-                      class="lesson-title"
-                      [class.done]="lessonStatus(lesson) === 'completed'"
-                    >
-                      {{ lesson.title }}
-                    </span>
-
-                    <span
-                      class="lesson-status"
-                      [class.status-completed]="lessonStatus(lesson) === 'completed'"
-                      [class.status-progress]="lessonStatus(lesson) === 'in-progress'"
-                    >
-
-                      @switch (lessonStatus(lesson)) {
-
-                        @case ('completed') {
-                          <mat-icon>check_circle</mat-icon>
-                          Completed
-                        }
-
-                        @case ('in-progress') {
-                          <mat-icon>pending</mat-icon>
-                          In Progress
-
-                          @if (lessonProgress(lesson); as saved) {
-                            <span class="last-position">
-                              · Stopped at Step
-                              {{ saved.stepIndex + 1 }}
-
-                              @if (saved.totalSteps !== null) {
-                                of {{ saved.totalSteps }}
-                              }
-
-                              @if (saved.percentage !== null) {
-                                ({{ saved.percentage }}%)
-                              }
-                            </span>
-                          }
-                        }
-
-                        @default {
-                          <mat-icon>radio_button_unchecked</mat-icon>
-                          Not Started
-                        }
-
-                      }
-
-                    </span>
-
-                  </span>
-
-                </label>
-
-                @if (curriculumExpanded() && curriculumMode() === 'manual') { <button class="curriculum-action" type="button" [disabled]="curriculumDisabled" (click)="askArchive(lesson.id,lesson.title,false,true)">Archive lesson</button><div class="ordering-actions"><button type="button" [disabled]="!canMove(module.lessons,module.lessons.indexOf(lesson),-1)" (click)="moveItem(module.lessons,module.lessons.indexOf(lesson),-1,module.id)" [attr.aria-label]="'Move lesson up'"><mat-icon>{{ canMove(module.lessons,module.lessons.indexOf(lesson),-1) ? 'arrow_upward' : 'lock' }}</mat-icon></button><button type="button" class="order-reason" [matTooltip]="'Up: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),-1)" matTooltipPosition="above" [attr.aria-label]="'Up: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),-1)"><mat-icon>info_outline</mat-icon></button><button type="button" [disabled]="!canMove(module.lessons,module.lessons.indexOf(lesson),1)" (click)="moveItem(module.lessons,module.lessons.indexOf(lesson),1,module.id)" [attr.aria-label]="'Move lesson down'"><mat-icon>{{ canMove(module.lessons,module.lessons.indexOf(lesson),1) ? 'arrow_downward' : 'lock' }}</mat-icon></button><button type="button" class="order-reason" [matTooltip]="'Down: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),1)" matTooltipPosition="above" [attr.aria-label]="'Down: ' + movementReason(module.lessons,module.lessons.indexOf(lesson),1)"><mat-icon>info_outline</mat-icon></button></div> }
-                <button
-                  type="button"
-                  class="lesson-start-button"
-                  [disabled]="starting() || loading() || curriculumBusy() || scheduleBusy()"
-                  (click)="startLesson(module, lesson)"
-                >
-
-                  @if (startingLessonId() === lesson.id) {
-                    <mat-icon>hourglass_top</mat-icon>
-                    Preparing...
-                  } @else if (lessonStatus(lesson) === 'completed') {
-                    <mat-icon>replay</mat-icon>
-                    Review
-                  } @else if (lessonStatus(lesson) === 'in-progress') {
-                    <mat-icon>play_arrow</mat-icon>
-                    Resume
-                  } @else {
-                    <mat-icon>play_arrow</mat-icon>
-                    Learn
-                  }
-
-                </button>
-
-              </div>
-
+            @if (startingLessonId() === lesson.id) {
+            <mat-icon>hourglass_top</mat-icon>
+            Preparing...
+            } @else if (lessonStatus(lesson) === 'completed') {
+            <mat-icon>replay</mat-icon>
+            Review
+            } @else if (lessonStatus(lesson) === 'in-progress') {
+            <mat-icon>play_arrow</mat-icon>
+            Resume
+            } @else {
+            <mat-icon>play_arrow</mat-icon>
+            Learn
             }
 
-          </div>
+          </button>
 
-        </section>
+        </div>
 
-      }
+        }
 
-    </div>
+      </div>
+
+    </section>
+
+    }
+
+  </div>
 
   } @else if (loading()) {
 
-    <div class="not-found">
-      <h2>Loading your learning path...</h2>
-    </div>
+  <div class="not-found">
+    <h2>Loading your learning path...</h2>
+  </div>
 
   } @else {
 
-    <div class="not-found">
+  <div class="not-found">
 
-      <h2>Course not found</h2>
+    <h2>Course not found</h2>
 
-      <p>
-        This course may have been removed
-        or saved in another browser.
-      </p>
+    <p>
+      This course may have been removed
+      or saved in another browser.
+    </p>
 
-      <a routerLink="/learning-path">
-        Return to My Learning Path
-      </a>
+    <a routerLink="/learning-path">
+      Return to My Learning Path
+    </a>
 
-    </div>
+  </div>
 
   }
 
@@ -519,23 +539,25 @@
 <dialog #pauseDialog class="pause-dialog" aria-labelledby="pause-dialog-title"
   aria-describedby="pause-dialog-description" (cancel)="cancelPauseDialog($event)">
   @if (course(); as currentCourse) {
-    <div class="pause-dialog-header">
-      <span class="pause-dialog-icon" [class.resume]="currentCourse.status === 'paused'">
-        <mat-icon aria-hidden="true">{{ currentCourse.status === 'paused' ? 'play_arrow' : 'pause' }}</mat-icon>
-      </span>
-      <button type="button" class="pause-dialog-close" aria-label="Close confirmation"
-        [disabled]="scheduleBusy()" (click)="pauseConfirmation.set(false)">
-        <mat-icon aria-hidden="true">close</mat-icon>
-      </button>
-    </div>
-    <h2 id="pause-dialog-title">{{ currentCourse.status === 'paused' ? 'Resume learning?' : 'Pause learning?' }}</h2>
-    <p id="pause-dialog-description">{{ currentCourse.status === 'paused' ? 'Resume your learning schedule and continue from where you left off.' : 'Pause your learning schedule? Your progress will be preserved. You can resume whenever you are ready.' }}</p>
-    @if (scheduleError()) { <p class="pause-dialog-error" role="alert">{{ scheduleError() }}</p> }
-    <div class="pause-dialog-actions">
-      <button type="button" autofocus [disabled]="scheduleBusy()" (click)="pauseConfirmation.set(false)">Cancel</button>
-      <button type="button" class="pause-dialog-confirm" [disabled]="scheduleBusy()" (click)="confirmPauseChange()">
-        {{ scheduleBusy() ? 'Updating…' : currentCourse.status === 'paused' ? 'Resume Learning' : 'Pause Learning' }}
-      </button>
-    </div>
+  <div class="pause-dialog-header">
+    <span class="pause-dialog-icon" [class.resume]="currentCourse.status === 'paused'">
+      <mat-icon aria-hidden="true">{{ currentCourse.status === 'paused' ? 'play_arrow' : 'pause' }}</mat-icon>
+    </span>
+    <button type="button" class="pause-dialog-close" aria-label="Close confirmation" [disabled]="scheduleBusy()"
+      (click)="pauseConfirmation.set(false)">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  </div>
+  <h2 id="pause-dialog-title">{{ currentCourse.status === 'paused' ? 'Resume learning?' : 'Pause learning?' }}</h2>
+  <p id="pause-dialog-description">{{ currentCourse.status === 'paused' ? 'Resume your learning schedule and continue
+    from where you left off.' : 'Pause your learning schedule? Your progress will be preserved. You can resume whenever
+    you are ready.' }}</p>
+  @if (scheduleError()) { <p class="pause-dialog-error" role="alert">{{ scheduleError() }}</p> }
+  <div class="pause-dialog-actions">
+    <button type="button" autofocus [disabled]="scheduleBusy()" (click)="pauseConfirmation.set(false)">Cancel</button>
+    <button type="button" class="pause-dialog-confirm" [disabled]="scheduleBusy()" (click)="confirmPauseChange()">
+      {{ scheduleBusy() ? 'Updating…' : currentCourse.status === 'paused' ? 'Resume Learning' : 'Pause Learning' }}
+    </button>
+  </div>
   }
 </dialog>

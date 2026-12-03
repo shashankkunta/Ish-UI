@@ -1,3 +1,4 @@
+import { AiRateLimit } from './ai-rate-limit';
 import { Injectable, inject } from '@angular/core';
 import { HttpXsrfTokenExtractor } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -15,6 +16,7 @@ export interface IshStreamEvent {
 @Injectable({providedIn: 'root'})
 export class AskIshStream {
   private readonly auth = inject(Auth);
+  private readonly limits = inject(AiRateLimit);
   private readonly xsrf = inject(HttpXsrfTokenExtractor);
 
   async stream(request: AskIshChatRequest, signal: AbortSignal,
@@ -35,7 +37,8 @@ export class AskIshStream {
       method:'POST', headers, credentials: cookie ? 'include' : 'same-origin',
       body:JSON.stringify(request), signal, cache:'no-store', redirect:'error'
     });
-    if (!response.ok || !response.body || !response.headers.get('content-type')?.includes('text/event-stream')) {
+    this.limits.checkResponse(response, 'chat', generation);
+      if (!response.ok || !response.body || !response.headers.get('content-type')?.includes('text/event-stream')) {
       await response.body?.cancel();
       throw new Error(`Streaming request failed (${response.status})`);
     }

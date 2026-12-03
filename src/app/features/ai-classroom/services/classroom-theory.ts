@@ -1,27 +1,15 @@
+import { Injectable, inject, signal } from '@angular/core';
 
-import {
-  Injectable,
-  inject,
-  signal
-} from '@angular/core';
+import { ChapterLearning } from '../../../core/services/chapter-learning';
 
-import {
-  ChapterLearning
-} from '../../../core/services/chapter-learning';
+import { TeacherVoice } from '../../../core/services/teacher-voice';
 
-import {
-  TeacherVoice
-} from '../../../core/services/teacher-voice';
-
-import type {
-  LessonTheoryResponse
-} from '../../../core/models/lesson-theory';
+import type { LessonTheoryResponse } from '../../../core/models/lesson-theory';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ClassroomTheory {
-
   private readonly learning = inject(ChapterLearning);
   private readonly teacherVoice = inject(TeacherVoice);
 
@@ -41,14 +29,10 @@ export class ClassroomTheory {
   // DETAILED THEORY NARRATION
   // ==================================================
 
-  buildTeachingSentences(
-    theory: LessonTheoryResponse
-  ): string[] {
-
+  buildTeachingSentences(theory: LessonTheoryResponse): string[] {
     const content = theory.content;
 
     const sections: string[] = [
-
       `Now, let us explore ${theory.title} in greater detail.`,
 
       content.introduction,
@@ -65,80 +49,61 @@ export class ClassroomTheory {
 
       'Consider this real-world analogy.',
 
-      content.realWorldAnalogy
+      content.realWorldAnalogy,
     ];
 
     // Explain examples without reading raw source code aloud.
 
     content.examples.forEach((example, index) => {
-
       sections.push(
         `Let us look at example number ${index + 1}.`,
         example.title,
-        example.explanation
+        example.explanation,
       );
-
     });
 
     // Explain common mistakes.
 
     if (content.commonMistakes.length > 0) {
-
-      sections.push(
-        'Here are some common mistakes you should avoid.'
-      );
+      sections.push('Here are some common mistakes you should avoid.');
 
       sections.push(...content.commonMistakes);
-
     }
 
     // Finish with important takeaways.
 
     if (content.keyTakeaways.length > 0) {
-
-      sections.push(
-        'Before we finish, let us review the key takeaways.'
-      );
+      sections.push('Before we finish, let us review the key takeaways.');
 
       sections.push(...content.keyTakeaways);
-
     }
 
     sections.push(
       'This completes our detailed explanation.',
-      'You can now explore the practice questions or continue your original lesson.'
+      'You can now explore the practice questions or continue your original lesson.',
     );
 
     return sections
-      .filter(section => section.trim().length > 0)
-      .flatMap(section =>
-        this.teacherVoice.splitSentences(section.trim())
-      )
-      .map(sentence => sentence.trim())
-      .filter(sentence => sentence.length > 0);
+      .filter((section) => section.trim().length > 0)
+      .flatMap((section) => this.teacherVoice.splitSentences(section.trim()))
+      .map((sentence) => sentence.trim())
+      .filter((sentence) => sentence.length > 0);
   }
 
   // ==================================================
   // NOTE FORMATTING
   // ==================================================
 
-  buildNoteTitle(
-    theory: LessonTheoryResponse
-  ): string {
-
+  buildNoteTitle(theory: LessonTheoryResponse): string {
     const title = `Detailed Theory: ${theory.title}`;
 
     return title.slice(0, 150);
   }
 
-  buildNoteContent(
-    theory: LessonTheoryResponse
-  ): string {
-
+  buildNoteContent(theory: LessonTheoryResponse): string {
     const content = theory.content;
 
     const sections: string[] = [
-
       theory.title,
 
       'INTRODUCTION',
@@ -154,7 +119,7 @@ export class ClassroomTheory {
       content.howItWorks,
 
       'REAL-WORLD ANALOGY',
-      content.realWorldAnalogy
+      content.realWorldAnalogy,
     ];
 
     // ==================================================
@@ -162,27 +127,15 @@ export class ClassroomTheory {
     // ==================================================
 
     if (content.examples.length > 0) {
-
       sections.push('WORKED EXAMPLES');
 
       content.examples.forEach((example, index) => {
-
-        sections.push(
-          `${index + 1}. ${example.title}`,
-          example.explanation
-        );
+        sections.push(`${index + 1}. ${example.title}`, example.explanation);
 
         if (example.code?.trim()) {
-
-          sections.push(
-            `Code (${example.language || 'text'}):`,
-            example.code
-          );
-
+          sections.push(`Code (${example.language || 'text'}):`, example.code);
         }
-
       });
-
     }
 
     // ==================================================
@@ -190,17 +143,11 @@ export class ClassroomTheory {
     // ==================================================
 
     if (content.commonMistakes.length > 0) {
-
       sections.push('COMMON MISTAKES');
 
       content.commonMistakes.forEach((mistake, index) => {
-
-        sections.push(
-          `${index + 1}. ${mistake}`
-        );
-
+        sections.push(`${index + 1}. ${mistake}`);
       });
-
     }
 
     // ==================================================
@@ -208,17 +155,11 @@ export class ClassroomTheory {
     // ==================================================
 
     if (content.keyTakeaways.length > 0) {
-
       sections.push('KEY TAKEAWAYS');
 
       content.keyTakeaways.forEach((takeaway, index) => {
-
-        sections.push(
-          `${index + 1}. ${takeaway}`
-        );
-
+        sections.push(`${index + 1}. ${takeaway}`);
       });
-
     }
 
     // ==================================================
@@ -226,48 +167,29 @@ export class ClassroomTheory {
     // ==================================================
 
     if (content.practiceQuestions.length > 0) {
-
       sections.push('PRACTICE QUESTIONS');
 
       content.practiceQuestions.forEach((question, index) => {
-
-        sections.push(
-          `Question ${index + 1}: ${question.question}`,
-          `Answer: ${question.answer}`
-        );
-
+        sections.push(`Question ${index + 1}: ${question.question}`, `Answer: ${question.answer}`);
       });
-
     }
 
-    return sections
-      .filter(section => section.trim().length > 0)
-      .join('\n\n');
+    return sections.filter((section) => section.trim().length > 0).join('\n\n');
   }
 
   // ==================================================
   // SAVE THEORY TO EXISTING CHAPTER NOTES
   // ==================================================
 
-  async saveToNotes(
-    chapterId: number,
-    theory: LessonTheoryResponse
-  ): Promise<boolean> {
-
+  async saveToNotes(chapterId: number, theory: LessonTheoryResponse): Promise<boolean> {
     if (this.savingState()) {
       return false;
     }
 
     this.clearFeedback();
 
-    if (
-      !Number.isInteger(chapterId) ||
-      chapterId <= 0
-    ) {
-
-      this.errorState.set(
-        'Unable to identify the current chapter.'
-      );
+    if (!Number.isInteger(chapterId) || chapterId <= 0) {
+      this.errorState.set('Unable to identify the current chapter.');
 
       return false;
     }
@@ -278,56 +200,34 @@ export class ClassroomTheory {
     this.savingState.set(true);
 
     try {
-
       // Load existing notes before checking duplicates.
 
       await this.learning.loadNotes(chapterId);
 
-      const existingNote = this.learning.notes().find(
-        note =>
-          note.chapterId === chapterId &&
-          note.title === title &&
-          note.content === content
-      );
+      const existingNote = this.learning
+        .notes()
+        .find(
+          (note) =>
+            note.chapterId === chapterId && note.title === title && note.content === content,
+        );
 
       if (existingNote) {
-
-        this.successState.set(
-          'This detailed theory is already saved in My Notes.'
-        );
+        this.successState.set('This detailed theory is already saved in My Notes.');
 
         return true;
       }
 
-      await this.learning.addNote(
-        chapterId,
-        title,
-        content
-      );
+      await this.learning.addNote(chapterId, title, content);
 
-      this.successState.set(
-        'Detailed theory saved successfully to My Notes.'
-      );
+      this.successState.set('Detailed theory saved successfully to My Notes.');
 
       return true;
-
     } catch (error) {
-
-      console.error(
-        '[ClassroomTheory] Unable to save theory:',
-        error
-      );
-
-      this.errorState.set(
-        'Unable to save detailed theory. Please try again.'
-      );
+      this.errorState.set('Unable to save detailed theory. Please try again.');
 
       return false;
-
     } finally {
-
       this.savingState.set(false);
-
     }
   }
 
@@ -336,10 +236,7 @@ export class ClassroomTheory {
   // ==================================================
 
   clearFeedback(): void {
-
     this.errorState.set('');
     this.successState.set('');
-
   }
-
 }

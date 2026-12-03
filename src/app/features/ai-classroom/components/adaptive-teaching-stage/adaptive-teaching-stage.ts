@@ -1,21 +1,20 @@
+import { runIsolatedJavaScript } from './practice-runner';
 import {
   Component,
+  DestroyRef,
+  inject,
   computed,
   input,
   linkedSignal,
   effect,
   untracked,
   output,
-  signal
+  signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import {
-  MatSelectModule
-} from '@angular/material/select';
-import {
-  CODING_PRACTICE_DIFFICULTIES
-} from '../../../../core/models/coding-practice';
+import { MatSelectModule } from '@angular/material/select';
+import { CODING_PRACTICE_DIFFICULTIES } from '../../../../core/models/coding-practice';
 
 import type {
   CodingPracticeMode,
@@ -23,51 +22,28 @@ import type {
   CodingPracticeExerciseTab,
   CodingPracticeExerciseResponse,
   CodingPracticeExercisePageResponse,
-  CodingPracticeExerciseState
+  CodingPracticeExerciseState,
 } from '../../../../core/models/coding-practice';
 
-import {
-  MatFormFieldModule
-} from '@angular/material/form-field';
-import {
-  VisualAction
-} from '../../../../core/models/teaching-event';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { VisualAction } from '../../../../core/models/teaching-event';
 
-import {
-  LessonWorkspaceConfig
-} from '../../../../core/services/classroom-workspace';
+import { LessonWorkspaceConfig } from '../../../../core/services/classroom-workspace';
 
-import {
-  MonacoWorkspace,
-  CodeLanguage
-} from '../monaco-workspace/monaco-workspace';
+import { MonacoWorkspace, CodeLanguage } from '../monaco-workspace/monaco-workspace';
 
-import {
-  LessonVisual,
-  DiagramAction,
-  LessonVisualSpec
-} from '../../lesson-visual/lesson-visual';
+import { LessonVisual, DiagramAction, LessonVisualSpec } from '../../lesson-visual/lesson-visual';
 
-import {
-  AiWhiteboard
-} from '../ai-whiteboard/ai-whiteboard';
+import { AiWhiteboard } from '../ai-whiteboard/ai-whiteboard';
 
-import {
-  WhiteboardAction
-} from '../../../../core/services/lesson-whiteboard-api';
+import { WhiteboardAction } from '../../../../core/services/lesson-whiteboard-api';
 
 // ==========================================
 // TEACHING WORKSPACE MODELS
 // ==========================================
 
 export type TeachingStageMode =
-  | 'AUTO'
-  | 'CODE_STUDIO'
-  | 'WHITEBOARD'
-  | 'VISUAL'
-  | 'DATA'
-  | 'PRACTICE'
-  | 'PRESENTATION';
+  'AUTO' | 'CODE_STUDIO' | 'WHITEBOARD' | 'VISUAL' | 'DATA' | 'PRACTICE' | 'PRESENTATION';
 
 interface TeachingWorkspaceOption {
   mode: TeachingStageMode;
@@ -76,16 +52,9 @@ interface TeachingWorkspaceOption {
   available: boolean;
 }
 
-export type PracticeResultTab =
-  | 'CONSOLE'
-  | 'TEST_CASES'
-  | 'AI_FEEDBACK';
+export type PracticeResultTab = 'CONSOLE' | 'TEST_CASES' | 'AI_FEEDBACK';
 
-export type PracticeExecutionStatus =
-  | 'IDLE'
-  | 'RUNNING'
-  | 'COMPLETED'
-  | 'ERROR';
+export type PracticeExecutionStatus = 'IDLE' | 'RUNNING' | 'COMPLETED' | 'ERROR';
 
 export interface PracticeExecutionResult {
   stdout: string;
@@ -114,601 +83,484 @@ export interface PracticeAiFeedback {
   selector: 'app-adaptive-teaching-stage',
   standalone: true,
   imports: [
-  NgTemplateOutlet,
-  MatIconModule,
-  MatSelectModule,
-  MatFormFieldModule,
-  LessonVisual,
-  MonacoWorkspace,
-  AiWhiteboard
-],
+    NgTemplateOutlet,
+    MatIconModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    LessonVisual,
+    MonacoWorkspace,
+    AiWhiteboard,
+  ],
   templateUrl: './adaptive-teaching-stage.html',
-  styleUrl: './adaptive-teaching-stage.scss'
+  styleUrl: './adaptive-teaching-stage.scss',
 })
 export class AdaptiveTeachingStage {
-
   // ==========================================
   // WORKSPACE CONFIGURATION
   // ==========================================
 
-  readonly workspace =
-    input.required<LessonWorkspaceConfig>();
+  readonly workspace = input.required<LessonWorkspaceConfig>();
 
-    readonly whiteboardPlaybackStatus = input<
-  'idle' | 'teaching' | 'paused' | 'answering'
->('idle');
+  readonly whiteboardPlaybackStatus = input<'idle' | 'teaching' | 'paused' | 'answering'>('idle');
 
-readonly hasWhiteboard = computed(() => {
+  readonly hasWhiteboard = computed(() => {
+    return (
+      this.visualSpec()?.type === 'whiteboard' ||
+      this.whiteboardActions().length > 0 ||
+      this.workspace().workspaceType === 'WHITEBOARD'
+    );
+  });
 
-  return (
+  readonly practiceCode = input<string>('');
 
-    this.visualSpec()?.type === 'whiteboard' ||
+  readonly practiceEnabled = input<boolean>(false);
 
-    this.whiteboardActions().length > 0 ||
+  readonly practiceModified = input<boolean>(false);
+  readonly lessonId = input<number | null>(null);
 
-    this.workspace().workspaceType === 'WHITEBOARD'
+  readonly stepId = input<number | null>(null);
+  // ============================================
+  // AI CODING EXERCISE INPUTS
+  // ============================================
 
-  );
-});
+  readonly exerciseMode = input<CodingPracticeMode>('FREE_PRACTICE');
 
+  readonly exerciseDifficulty = input<CodingPracticeDifficulty>('BEGINNER');
 
-readonly practiceCode = input<string>('');
+  readonly exerciseTab = input<CodingPracticeExerciseTab>('PROBLEM');
 
-readonly practiceEnabled = input<boolean>(false);
+  readonly exercise = input<CodingPracticeExerciseResponse | null>(null);
 
-readonly practiceModified = input<boolean>(false);
-readonly lessonId = input<number | null>(null);
+  readonly exerciseState = input<CodingPracticeExerciseState>('IDLE');
 
-readonly stepId = input<number | null>(null);
-// ============================================
-// AI CODING EXERCISE INPUTS
-// ============================================
+  readonly exerciseBusy = input(false);
 
-readonly exerciseMode =
-  input<CodingPracticeMode>('FREE_PRACTICE');
+  readonly exerciseCanGenerate = input(false);
 
-readonly exerciseDifficulty =
-  input<CodingPracticeDifficulty>('BEGINNER');
+  readonly exerciseError = input('');
 
-readonly exerciseTab =
-  input<CodingPracticeExerciseTab>('PROBLEM');
+  // ============================================
+  // EXERCISE HISTORY INPUTS
+  // ============================================
 
-readonly exercise =
-  input<CodingPracticeExerciseResponse | null>(null);
+  readonly exerciseHistory = input<CodingPracticeExercisePageResponse | null>(null);
 
-readonly exerciseState =
-  input<CodingPracticeExerciseState>('IDLE');
+  readonly exerciseHistoryLoading = input(false);
 
-readonly exerciseBusy = input(false);
+  readonly exerciseHistoryError = input('');
 
-readonly exerciseCanGenerate = input(false);
+  // ============================================
+  // EXERCISE OPTIONS
+  // ============================================
 
-readonly exerciseError = input('');
+  readonly exerciseDifficulties = CODING_PRACTICE_DIFFICULTIES;
 
-// ============================================
-// EXERCISE HISTORY INPUTS
-// ============================================
+  readonly exerciseTabs: ReadonlyArray<{
+    value: CodingPracticeExerciseTab;
+    label: string;
+    icon: string;
+  }> = [
+    {
+      value: 'PROBLEM',
+      label: 'Problem',
+      icon: 'description',
+    },
+    {
+      value: 'HINTS',
+      label: 'Hints',
+      icon: 'lightbulb',
+    },
+    {
+      value: 'HISTORY',
+      label: 'History',
+      icon: 'history',
+    },
+  ];
 
-readonly exerciseHistory =
-  input<CodingPracticeExercisePageResponse | null>(null);
+  readonly exerciseGenerating = computed(() => this.exerciseState() === 'GENERATING');
 
-readonly exerciseHistoryLoading = input(false);
+  readonly exerciseLoading = computed(() => this.exerciseState() === 'LOADING');
+  // ============================================
+  // AI CODING EXERCISE OUTPUTS
+  // ============================================
 
-readonly exerciseHistoryError = input('');
+  readonly exerciseModeChanged = output<CodingPracticeMode>();
 
-// ============================================
-// EXERCISE OPTIONS
-// ============================================
+  readonly exerciseDifficultyChanged = output<CodingPracticeDifficulty>();
 
-readonly exerciseDifficulties =
-  CODING_PRACTICE_DIFFICULTIES;
+  readonly exerciseTabChanged = output<CodingPracticeExerciseTab>();
 
-readonly exerciseTabs: ReadonlyArray<{
-  value: CodingPracticeExerciseTab;
-  label: string;
-  icon: string;
-}> = [
-  {
-    value: 'PROBLEM',
-    label: 'Problem',
-    icon: 'description'
-  },
-  {
-    value: 'HINTS',
-    label: 'Hints',
-    icon: 'lightbulb'
-  },
-  {
-    value: 'HISTORY',
-    label: 'History',
-    icon: 'history'
-  }
-];
+  readonly exerciseGenerate = output<void>();
 
-readonly exerciseGenerating = computed(() =>
-  this.exerciseState() === 'GENERATING'
-);
+  readonly exerciseOpen = output<number>();
 
-readonly exerciseLoading = computed(() =>
-  this.exerciseState() === 'LOADING'
-);
-// ============================================
-// AI CODING EXERCISE OUTPUTS
-// ============================================
+  readonly exerciseErrorDismiss = output<void>();
 
-readonly exerciseModeChanged =
-  output<CodingPracticeMode>();
+  readonly exerciseHistoryRefresh = output<void>();
 
-readonly exerciseDifficultyChanged =
-  output<CodingPracticeDifficulty>();
+  readonly exerciseHistoryPrevious = output<void>();
 
-readonly exerciseTabChanged =
-  output<CodingPracticeExerciseTab>();
+  readonly exerciseHistoryNext = output<void>();
 
-readonly exerciseGenerate = output<void>();
+  readonly practiceWorkspaceChanged = output<boolean>();
 
-readonly exerciseOpen = output<number>();
+  onExerciseModeChanged(mode: CodingPracticeMode): void {
+    if (!this.practiceAvailable() || this.exerciseBusy() || this.exerciseMode() === mode) {
+      return;
+    }
 
-readonly exerciseErrorDismiss = output<void>();
-
-readonly exerciseHistoryRefresh = output<void>();
-
-readonly exerciseHistoryPrevious = output<void>();
-
-readonly exerciseHistoryNext = output<void>();
-
-readonly practiceWorkspaceChanged = output<boolean>();
-
-onExerciseModeChanged(
-  mode: CodingPracticeMode
-): void {
-
-  if (
-    !this.practiceAvailable() ||
-    this.exerciseBusy() ||
-    this.exerciseMode() === mode
-  ) {
-    return;
+    this.exerciseModeChanged.emit(mode);
   }
 
-  this.exerciseModeChanged.emit(mode);
+  onExerciseDifficultyChanged(difficulty: CodingPracticeDifficulty): void {
+    if (this.exerciseBusy()) {
+      return;
+    }
 
-}
-
-onExerciseDifficultyChanged(
-  difficulty: CodingPracticeDifficulty
-): void {
-
-  if (this.exerciseBusy()) {
-    return;
+    this.exerciseDifficultyChanged.emit(difficulty);
   }
 
-  this.exerciseDifficultyChanged.emit(difficulty);
-
-}
-
-onExerciseTabChanged(
-  tab: CodingPracticeExerciseTab
-): void {
-
-  this.exerciseTabChanged.emit(tab);
-
-}
-
-onGenerateExercise(): void {
-
-  if (
-    !this.exerciseCanGenerate() ||
-    this.exerciseBusy()
-  ) {
-    return;
+  onExerciseTabChanged(tab: CodingPracticeExerciseTab): void {
+    this.exerciseTabChanged.emit(tab);
   }
 
-  this.exerciseGenerate.emit();
+  onGenerateExercise(): void {
+    if (!this.exerciseCanGenerate() || this.exerciseBusy()) {
+      return;
+    }
 
-}
-
-onOpenExercise(exerciseId: number): void {
-
-  if (
-    this.exerciseBusy() ||
-    !Number.isSafeInteger(exerciseId) ||
-    exerciseId <= 0
-  ) {
-    return;
+    this.exerciseGenerate.emit();
   }
 
-  this.exerciseOpen.emit(exerciseId);
+  onOpenExercise(exerciseId: number): void {
+    if (this.exerciseBusy() || !Number.isSafeInteger(exerciseId) || exerciseId <= 0) {
+      return;
+    }
 
-}
-
-formatExerciseDifficulty(
-  difficulty: CodingPracticeDifficulty
-): string {
-
-  return this.exerciseDifficulties.find(
-    option => option.value === difficulty
-  )?.label ?? difficulty;
-
-}
-
-formatExerciseLanguage(language: string): string {
-
-  switch (language) {
-
-    case 'java':
-      return 'Java';
-
-    case 'python':
-      return 'Python';
-
-    case 'javascript':
-      return 'JavaScript';
-
-    case 'typescript':
-      return 'TypeScript';
-
-    case 'sql':
-      return 'SQL';
-
-    default:
-      return language;
-
+    this.exerciseOpen.emit(exerciseId);
   }
 
-}
-
-readonly practiceAvailable = computed(() => {
-
-  return this.practiceEnabled();
-
-});
-// ==========================================
-// STUDENT PRACTICE RESULTS
-// ==========================================
-
-readonly practiceResultTab =
-  signal<PracticeResultTab>('CONSOLE');
-
-readonly practiceExecutionStatus =
-  signal<PracticeExecutionStatus>('IDLE');
-
-readonly practiceExecutionResult =
-  signal<PracticeExecutionResult | null>(null);
-
-readonly practiceTestResults =
-  signal<PracticeTestResult[]>([]);
-
-readonly practiceAiFeedback =
-  signal<PracticeAiFeedback | null>(null);
-
-readonly practiceActionMessage =
-  signal<string>('');
-
-readonly practiceResultTabs: ReadonlyArray<{
-  value: PracticeResultTab;
-  label: string;
-  icon: string;
-}> = [
-
-  {
-    value: 'CONSOLE',
-    label: 'Console',
-    icon: 'terminal'
-  },
-
-  {
-    value: 'TEST_CASES',
-    label: 'Test Cases',
-    icon: 'fact_check'
-  },
-
-  {
-    value: 'AI_FEEDBACK',
-    label: 'Ish Feedback',
-    icon: 'auto_awesome'
+  formatExerciseDifficulty(difficulty: CodingPracticeDifficulty): string {
+    return (
+      this.exerciseDifficulties.find((option) => option.value === difficulty)?.label ?? difficulty
+    );
   }
 
-];
+  formatExerciseLanguage(language: string): string {
+    switch (language) {
+      case 'java':
+        return 'Java';
 
-readonly practiceRunning = computed(() =>
+      case 'python':
+        return 'Python';
 
-  this.practiceExecutionStatus() === 'RUNNING'
+      case 'javascript':
+        return 'JavaScript';
 
-);
+      case 'typescript':
+        return 'TypeScript';
 
-readonly practiceHasCode = computed(() =>
+      case 'sql':
+        return 'SQL';
 
-  this.practiceCode().trim().length > 0
+      default:
+        return language;
+    }
+  }
 
-);
+  readonly practiceAvailable = computed(() => {
+    return this.practiceEnabled();
+  });
+  // ==========================================
+  // STUDENT PRACTICE RESULTS
+  // ==========================================
 
-readonly practiceCanRun = computed(() => {
+  readonly practiceResultTab = signal<PracticeResultTab>('CONSOLE');
 
-  return (
+  readonly practiceExecutionStatus = signal<PracticeExecutionStatus>('IDLE');
 
-    this.practiceAvailable() &&
+  readonly practiceExecutionResult = signal<PracticeExecutionResult | null>(null);
 
-    this.practiceHasCode() &&
+  readonly practiceTestResults = signal<PracticeTestResult[]>([]);
 
-    this.practiceLanguage() !== 'plaintext' &&
+  readonly practiceAiFeedback = signal<PracticeAiFeedback | null>(null);
 
-    !this.practiceRunning()
+  readonly practiceActionMessage = signal<string>('');
 
+  readonly practiceResultTabs: ReadonlyArray<{
+    value: PracticeResultTab;
+    label: string;
+    icon: string;
+  }> = [
+    {
+      value: 'CONSOLE',
+      label: 'Console',
+      icon: 'terminal',
+    },
+
+    {
+      value: 'TEST_CASES',
+      label: 'Test Cases',
+      icon: 'fact_check',
+    },
+
+    {
+      value: 'AI_FEEDBACK',
+      label: 'Ish Feedback',
+      icon: 'auto_awesome',
+    },
+  ];
+
+  readonly practiceRunning = computed(() => this.practiceExecutionStatus() === 'RUNNING');
+
+  readonly practiceHasCode = computed(() => this.practiceCode().trim().length > 0);
+
+  readonly practiceCanRun = computed(() => {
+    return (
+      this.practiceAvailable() &&
+      this.practiceHasCode() &&
+      this.practiceLanguage() === 'javascript' &&
+      !this.practiceRunning()
+    );
+  });
+
+  readonly practiceCanVerify = computed(
+    () =>
+      this.practiceCanRun() &&
+      this.exerciseMode() === 'AI_EXERCISE' &&
+      !!this.exercise()?.examples.length,
   );
 
-});
+  readonly practiceCanAskIsh = computed(() => {
+    return this.practiceAvailable() && this.practiceHasCode() && !this.practiceRunning();
+  });
 
-readonly practiceCanVerify = computed(() =>
-
-  this.practiceCanRun()
-
-);
-
-readonly practiceCanAskIsh = computed(() => {
-
-  return (
-
-    this.practiceAvailable() &&
-
-    this.practiceHasCode() &&
-
-    !this.practiceRunning()
-
+  readonly practicePassedTests = computed(
+    () => this.practiceTestResults().filter((result) => result.passed).length,
   );
 
-});
-
-readonly practicePassedTests = computed(() =>
-
-  this.practiceTestResults()
-    .filter(result => result.passed)
-    .length
-
-);
-
-readonly practiceFailedTests = computed(() =>
-
-  this.practiceTestResults()
-    .filter(result => !result.passed)
-    .length
-
-);
-
-readonly practiceExecutionLabel = computed(() => {
-
-  switch (this.practiceExecutionStatus()) {
-
-    case 'RUNNING':
-      return 'Running';
-
-    case 'COMPLETED':
-      return 'Execution completed';
-
-    case 'ERROR':
-      return 'Execution failed';
-
-    default:
-      return 'Ready to practice';
-
-  }
-
-});
-
-// ==========================================
-// STUDENT PRACTICE ACTIONS
-// ==========================================
-
-selectPracticeResultTab(
-  tab: PracticeResultTab
-): void {
-
-  this.practiceResultTab.set(tab);
-
-  this.practiceActionMessage.set('');
-
-}
-
-runPracticeCode(): void {
-
-  if (!this.practiceCanRun()) {
-    return;
-  }
-
-  this.practiceResultTab.set('CONSOLE');
-
-  // The actual execution service will be
-  // connected in Step 10.3.
-
-  this.practiceActionMessage.set(
-    'Code execution is not connected yet.'
+  readonly practiceFailedTests = computed(
+    () => this.practiceTestResults().filter((result) => !result.passed).length,
   );
 
-}
+  readonly practiceExecutionLabel = computed(() => {
+    switch (this.practiceExecutionStatus()) {
+      case 'RUNNING':
+        return 'Running';
 
-verifyPracticeCode(): void {
+      case 'COMPLETED':
+        return 'Execution completed';
 
-  if (!this.practiceCanVerify()) {
-    return;
+      case 'ERROR':
+        return 'Execution failed';
+
+      default:
+        return 'Ready to practice';
+    }
+  });
+
+  // ==========================================
+  // STUDENT PRACTICE ACTIONS
+  // ==========================================
+
+  selectPracticeResultTab(tab: PracticeResultTab): void {
+    this.practiceResultTab.set(tab);
+
+    this.practiceActionMessage.set('');
   }
 
-  this.practiceResultTab.set('TEST_CASES');
-
-  // Exercise generation and automated
-  // verification will be connected later.
-
-  this.practiceActionMessage.set(
-    'Automated code verification is not connected yet.'
+  private executionAbort: AbortController | null = null;
+  private readonly executionCleanup = inject(DestroyRef).onDestroy(() =>
+    this.executionAbort?.abort(),
   );
 
-}
-
-askIshAboutPracticeCode(): void {
-
-  if (!this.practiceCanAskIsh()) {
-    return;
+  async runPracticeCode(): Promise<void> {
+    if (!this.practiceCanRun()) return;
+    await this.executePractice(false);
   }
 
-  this.practiceResultTab.set('AI_FEEDBACK');
-
-  // The AI code review service will be
-  // connected in Step 10.5.
-
-  this.practiceActionMessage.set(
-    'Ish code review is not connected yet.'
-  );
-
-}
-
-clearPracticeResults(): void {
-
-  if (this.practiceRunning()) {
-    return;
+  async verifyPracticeCode(): Promise<void> {
+    if (!this.practiceCanVerify()) return;
+    await this.executePractice(true);
   }
 
-  this.practiceExecutionStatus.set('IDLE');
-
-  this.practiceExecutionResult.set(null);
-
-  this.practiceTestResults.set([]);
-
-  this.practiceAiFeedback.set(null);
-
-  this.practiceActionMessage.set('');
-
-}
-
-readonly practiceLanguage =
-  input<CodeLanguage>('plaintext');
-
-  readonly practiceLanguageChanged =
-  output<CodeLanguage>();
-
-readonly practiceLanguages: ReadonlyArray<{
-  value: CodeLanguage;
-  label: string;
-}> = [
-
-  {
-    value: 'java',
-    label: 'Java'
-  },
-
-  {
-    value: 'python',
-    label: 'Python'
-  },
-
-  {
-    value: 'javascript',
-    label: 'JavaScript'
-  },
-
-  {
-    value: 'typescript',
-    label: 'TypeScript'
-  },
-
-  {
-    value: 'sql',
-    label: 'SQL'
-  },
-
-  {
-    value: 'plaintext',
-    label: 'Plain Text'
+  private async executePractice(verify: boolean): Promise<void> {
+    const controller = new AbortController();
+    this.executionAbort = controller;
+    const code = this.practiceCode();
+    const examples = verify ? (this.exercise()?.examples ?? []).slice(0, 10) : [];
+    this.clearPracticeResults();
+    this.practiceResultTab.set(verify ? 'TEST_CASES' : 'CONSOLE');
+    this.practiceExecutionStatus.set('RUNNING');
+    try {
+      if (!verify) {
+        const result = await runIsolatedJavaScript(code, '', controller.signal);
+        if (controller.signal.aborted) return;
+        this.practiceExecutionResult.set(result);
+        this.practiceExecutionStatus.set(result.exitCode === 0 ? 'COMPLETED' : 'ERROR');
+      } else {
+        const results: PracticeTestResult[] = [];
+        for (const example of examples) {
+          const result = await runIsolatedJavaScript(code, example.input, controller.signal);
+          if (controller.signal.aborted) return;
+          results.push({
+            id: String(example.id),
+            name: example.name,
+            passed: result.exitCode === 0 && result.stdout.trim() === example.expectedOutput.trim(),
+            expectedOutput: example.expectedOutput,
+            actualOutput: result.stdout,
+            message: result.stderr || undefined,
+          });
+          this.practiceTestResults.set([...results]);
+        }
+        this.practiceExecutionStatus.set('COMPLETED');
+        this.practiceActionMessage.set(
+          'Public examples only (up to 10). Read input from the input variable and print using console.log.',
+        );
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        this.practiceExecutionStatus.set('ERROR');
+        this.practiceActionMessage.set(
+          error instanceof Error ? error.message : 'Execution failed.',
+        );
+      }
+    } finally {
+      if (this.executionAbort === controller) this.executionAbort = null;
+    }
   }
 
-];
+  askIshAboutPracticeCode(): void {
+    if (!this.practiceCanAskIsh()) {
+      return;
+    }
 
-onPracticeLanguageChanged(
-  language: CodeLanguage
-): void {
+    this.practiceResultTab.set('AI_FEEDBACK');
 
-  if (
+    // The AI code review service will be
+    // connected in Step 10.5.
 
-    this.activeWorkspace() !== 'PRACTICE' ||
-
-    !this.practiceAvailable() ||
-
-    this.practiceRunning()
-
-  ) {
-    return;
+    this.practiceActionMessage.set('Ish code review is not connected yet.');
   }
 
-  const supported = this.practiceLanguages.some(
-    option => option.value === language
-  );
+  clearPracticeResults(): void {
+    if (this.practiceRunning()) {
+      return;
+    }
 
-  if (!supported) {
-    return;
+    this.practiceExecutionStatus.set('IDLE');
+
+    this.practiceExecutionResult.set(null);
+
+    this.practiceTestResults.set([]);
+
+    this.practiceAiFeedback.set(null);
+
+    this.practiceActionMessage.set('');
   }
 
-  if (language === this.practiceLanguage()) {
-    return;
-  }
+  readonly practiceLanguage = input<CodeLanguage>('plaintext');
 
-  this.clearPracticeResults();
+  readonly practiceLanguageChanged = output<CodeLanguage>();
 
-  this.practiceLanguageChanged.emit(language);
+  readonly practiceLanguages: ReadonlyArray<{
+    value: CodeLanguage;
+    label: string;
+  }> = [
+    {
+      value: 'java',
+      label: 'Java',
+    },
 
+    {
+      value: 'python',
+      label: 'Python',
+    },
 
-}
+    {
+      value: 'javascript',
+      label: 'JavaScript',
+    },
 
-readonly practiceReset = output<void>();
-private readonly exerciseContextEffect = effect(() => {
+    {
+      value: 'typescript',
+      label: 'TypeScript',
+    },
 
-  this.lessonId();
+    {
+      value: 'sql',
+      label: 'SQL',
+    },
 
-  this.stepId();
+    {
+      value: 'plaintext',
+      label: 'Plain Text',
+    },
+  ];
 
-  this.exerciseMode();
+  onPracticeLanguageChanged(language: CodeLanguage): void {
+    if (
+      this.activeWorkspace() !== 'PRACTICE' ||
+      !this.practiceAvailable() ||
+      this.practiceRunning()
+    ) {
+      return;
+    }
 
-  this.exercise()?.exerciseId;
+    const supported = this.practiceLanguages.some((option) => option.value === language);
 
-  this.practiceLanguage();
+    if (!supported) {
+      return;
+    }
 
-  untracked(() => {
+    if (language === this.practiceLanguage()) {
+      return;
+    }
 
     this.clearPracticeResults();
 
+    this.practiceLanguageChanged.emit(language);
+  }
+
+  readonly practiceReset = output<void>();
+  private readonly exerciseContextEffect = effect(() => {
+    this.lessonId();
+
+    this.stepId();
+
+    this.exerciseMode();
+
+    this.exercise()?.exerciseId;
+
+    this.practiceLanguage();
+
+    untracked(() => {
+      this.executionAbort?.abort();
+      this.practiceExecutionStatus.set('IDLE');
+      this.clearPracticeResults();
+    });
   });
+  selectWorkspace(mode: TeachingStageMode): void {
+    const option = this.workspaceOptions().find((item) => item.mode === mode);
 
-});
-selectWorkspace(mode: TeachingStageMode): void {
+    if (!option?.available) {
+      return;
+    }
 
-  const option = this.workspaceOptions()
-    .find(item => item.mode === mode);
+    const wasPracticing = this.activeWorkspace() === 'PRACTICE';
 
-  if (!option?.available) {
-    return;
+    this.selectedWorkspace.set(mode);
+
+    const isPracticing = this.activeWorkspace() === 'PRACTICE';
+
+    if (wasPracticing !== isPracticing) {
+      this.practiceWorkspaceChanged.emit(isPracticing);
+    }
   }
 
-  const wasPracticing =
-    this.activeWorkspace() === 'PRACTICE';
-
-  this.selectedWorkspace.set(mode);
-
-  const isPracticing =
-    this.activeWorkspace() === 'PRACTICE';
-
-  if (wasPracticing !== isPracticing) {
-
-    this.practiceWorkspaceChanged.emit(
-      isPracticing
-    );
-
+  followTeacher(): void {
+    this.selectWorkspace('AUTO');
   }
-
-}
-
-followTeacher(): void {
-
-  this.selectWorkspace('AUTO');
-
-}
-
 
   readonly subject = input.required<string>();
 
@@ -716,57 +568,47 @@ followTeacher(): void {
 
   readonly teachingCue = input<number>(-1);
 
-  readonly visualSpec =
-    input<LessonVisualSpec | null>(null);
+  readonly visualSpec = input<LessonVisualSpec | null>(null);
 
   readonly hasVisual = computed(() => {
-
     const visual = this.visualSpec();
 
-    return visual !== null &&
-      visual.type !== 'none';
+    return visual !== null && visual.type !== 'none';
   });
 
   readonly hasCodeVisual = computed(() => {
-
     const visual = this.visualSpec();
 
-    return visual?.type === 'code' &&
-      !!visual.code?.trim();
+    return visual?.type === 'code' && !!visual.code?.trim();
   });
 
   readonly hasDataVisual = computed(() => {
-
     const type = this.visualSpec()?.type;
 
-    return type === 'table' ||
-      type === 'chart' ||
-      type === 'timeline';
+    return type === 'table' || type === 'chart' || type === 'timeline';
   });
 
   readonly hasConceptVisual = computed(() => {
-
     const type = this.visualSpec()?.type;
 
-    return type === 'diagram' ||
+    return (
+      type === 'diagram' ||
       type === 'flowchart' ||
       type === 'graph' ||
       type === 'equation' ||
-      type === 'image';
+      type === 'image'
+    );
   });
 
   // ==========================================
   // EXISTING DIAGRAM ACTIONS
   // ==========================================
 
-  readonly diagramActions =
-    input<DiagramAction[]>([]);
+  readonly diagramActions = input<DiagramAction[]>([]);
 
-  readonly visualAction =
-    input<VisualAction>('reset-visual');
+  readonly visualAction = input<VisualAction>('reset-visual');
 
-  readonly visualValue =
-    input<number>(0);
+  readonly visualValue = input<number>(0);
 
   // ==========================================
   // MONACO CODE WORKSPACE
@@ -774,119 +616,88 @@ followTeacher(): void {
 
   readonly code = input<string>('');
 
-  readonly codeLanguage =
-    input<CodeLanguage>('java');
+  readonly codeLanguage = input<CodeLanguage>('java');
 
-  readonly highlightedCodeLine =
-    input<number | null>(null);
+  readonly highlightedCodeLine = input<number | null>(null);
 
   readonly codeChanged = output<string>();
 
-  readonly hasMonacoCode = computed(() =>
-    this.code().trim().length > 0
-  );
+  readonly hasMonacoCode = computed(() => this.code().trim().length > 0);
 
-  readonly whiteboardActions =
-    input<WhiteboardAction[]>([]);
+  readonly whiteboardActions = input<WhiteboardAction[]>([]);
 
-  readonly whiteboardSentenceIndex =
-    input<number>(-1);
+  readonly whiteboardSentenceIndex = input<number>(-1);
 
-  readonly whiteboardLoading =
-    input<boolean>(false);
+  readonly whiteboardLoading = input<boolean>(false);
 
-  readonly whiteboardError =
-    input<string>('');
+  readonly whiteboardError = input<string>('');
 
-
-  readonly automaticWorkspace =
-  computed<TeachingStageMode>(() => {
-
+  readonly automaticWorkspace = computed<TeachingStageMode>(() => {
     const visual = this.visualSpec();
 
     const workspace = this.workspace();
-
 
     if (visual?.type === 'whiteboard') {
       return 'WHITEBOARD';
     }
 
-
     if (this.hasCodeVisual()) {
       return 'CODE_STUDIO';
     }
-
 
     if (this.hasDataVisual()) {
       return 'DATA';
     }
 
-
     if (this.hasConceptVisual()) {
       return 'VISUAL';
     }
 
-
     switch (workspace.workspaceType) {
-
       case 'CODE':
-
         return 'CODE_STUDIO';
 
       case 'WHITEBOARD':
-
         return 'WHITEBOARD';
 
       case 'DIAGRAM':
-
-        return this.hasConceptVisual()
-          ? 'VISUAL'
-          : 'PRESENTATION';
+        return this.hasConceptVisual() ? 'VISUAL' : 'PRESENTATION';
 
       case 'SLIDES':
-
         return 'PRESENTATION';
 
       default:
-
         return 'PRESENTATION';
     }
   });
 
+  readonly selectedWorkspace = linkedSignal<TeachingStageMode>(() => {
+    this.workspace().lessonId;
+    this.stepTitle();
+    this.visualSpec();
 
-  readonly selectedWorkspace =
-    linkedSignal<TeachingStageMode>(() => {
+    return 'AUTO';
+  });
 
-      this.workspace().lessonId;
-      this.stepTitle();
-      this.visualSpec();
-
-      return 'AUTO';
-    });
-
-  readonly followingTeacher = computed(() =>
-    this.selectedWorkspace() === 'AUTO'
-  );
+  readonly followingTeacher = computed(() => this.selectedWorkspace() === 'AUTO');
 
   // ==========================================
   // AVAILABLE WORKSPACES
   // ==========================================
 
-  readonly workspaceOptions =
-  computed<TeachingWorkspaceOption[]>(() => [
-
+  readonly workspaceOptions = computed<TeachingWorkspaceOption[]>(() => [
     {
       mode: 'AUTO',
       label: 'Follow Ish',
       icon: 'auto_awesome',
-      available: true
+      available: true,
     },
 
     {
       mode: 'WHITEBOARD',
       label: 'Whiteboard',
       icon: 'draw',
-      available: this.hasWhiteboard()
+      available: this.hasWhiteboard(),
     },
 
     {
@@ -894,63 +705,53 @@ followTeacher(): void {
       label: 'Code Studio',
       icon: 'code',
       available:
-        this.hasCodeVisual() ||
-        this.hasMonacoCode() ||
-        this.workspace().workspaceType === 'CODE'
+        this.hasCodeVisual() || this.hasMonacoCode() || this.workspace().workspaceType === 'CODE',
     },
 
     {
       mode: 'VISUAL',
       label: 'Visuals',
       icon: 'account_tree',
-      available: this.hasConceptVisual()
+      available: this.hasConceptVisual(),
     },
 
     {
       mode: 'DATA',
       label: 'Data',
       icon: 'bar_chart',
-      available: this.hasDataVisual()
+      available: this.hasDataVisual(),
     },
 
     {
       mode: 'PRACTICE',
       label: 'Coding Practice',
       icon: 'terminal',
-      available: this.practiceAvailable()
-    }
-
+      available: this.practiceAvailable(),
+    },
   ]);
 
-  readonly activeWorkspace =
-    computed<TeachingStageMode>(() => {
+  readonly activeWorkspace = computed<TeachingStageMode>(() => {
+    const selected = this.selectedWorkspace();
 
-      const selected = this.selectedWorkspace();
+    if (selected === 'AUTO') {
+      return this.automaticWorkspace();
+    }
 
-      if (selected === 'AUTO') {
-        return this.automaticWorkspace();
-      }
+    const option = this.workspaceOptions().find((item) => item.mode === selected);
 
-      const option = this.workspaceOptions()
-        .find(item => item.mode === selected);
+    // If a manually selected workspace is no
+    // longer available, return to the teacher's
+    // recommended workspace.
 
-      // If a manually selected workspace is no
-      // longer available, return to the teacher's
-      // recommended workspace.
-
-      return option?.available
-        ? selected
-        : this.automaticWorkspace();
-    });
+    return option?.available ? selected : this.automaticWorkspace();
+  });
 
   // ==========================================
   // WORKSPACE DISPLAY
   // ==========================================
 
   readonly workspaceTitle = computed(() => {
-
     switch (this.activeWorkspace()) {
-
       case 'CODE_STUDIO':
         return 'Ish Code Studio';
 
@@ -958,9 +759,7 @@ followTeacher(): void {
         return 'AI Teaching Whiteboard';
 
       case 'VISUAL':
-
         switch (this.visualSpec()?.type) {
-
           case 'graph':
             return 'Graph Explanation';
 
@@ -978,9 +777,7 @@ followTeacher(): void {
         }
 
       case 'DATA':
-
         switch (this.visualSpec()?.type) {
-
           case 'table':
             return 'Data Comparison';
 
@@ -995,7 +792,7 @@ followTeacher(): void {
         }
 
       case 'PRACTICE':
-  return 'Write your own code, experiment with concepts and practice what you have learned.';
+        return 'Write your own code, experiment with concepts and practice what you have learned.';
 
       default:
         return 'Lesson Presentation';
@@ -1003,9 +800,7 @@ followTeacher(): void {
   });
 
   readonly workspaceIcon = computed(() => {
-
     switch (this.activeWorkspace()) {
-
       case 'CODE_STUDIO':
         return 'code';
 
@@ -1013,9 +808,7 @@ followTeacher(): void {
         return 'draw';
 
       case 'VISUAL':
-
         switch (this.visualSpec()?.type) {
-
           case 'graph':
             return 'show_chart';
 
@@ -1030,9 +823,7 @@ followTeacher(): void {
         }
 
       case 'DATA':
-
         switch (this.visualSpec()?.type) {
-
           case 'table':
             return 'table_chart';
 
@@ -1052,76 +843,56 @@ followTeacher(): void {
   });
 
   readonly workspaceDescription = computed(() => {
-
     switch (this.activeWorkspace()) {
-
       case 'CODE_STUDIO':
-
         return 'Follow Ish as he explains the code step by step.';
 
       case 'WHITEBOARD':
-
         return 'Follow drawings and worked examples as the lesson progresses.';
 
       case 'VISUAL':
-
         return 'Understand the concept through a visual explanation.';
 
       case 'DATA':
-
         return 'Explore relationships, comparisons and important information.';
 
       case 'PRACTICE':
-
         return 'Experiment with the code and apply what you have learned.';
 
       default:
-
         return 'Focus on Ish’s explanation of the current concept.';
     }
   });
 
   onCodeChanged(code: string): void {
+    if (
+      this.activeWorkspace() !== 'PRACTICE' ||
+      !this.practiceAvailable() ||
+      this.practiceRunning()
+    ) {
+      return;
+    }
 
-  if (
+    if (code === this.practiceCode()) {
+      return;
+    }
 
-    this.activeWorkspace() !== 'PRACTICE' ||
+    this.clearPracticeResults();
 
-    !this.practiceAvailable() ||
-
-    this.practiceRunning()
-
-  ) {
-    return;
+    this.codeChanged.emit(code);
   }
 
-  if (code === this.practiceCode()) {
-    return;
+  onPracticeReset(): void {
+    if (
+      this.activeWorkspace() !== 'PRACTICE' ||
+      !this.practiceAvailable() ||
+      this.practiceRunning()
+    ) {
+      return;
+    }
+
+    this.clearPracticeResults();
+
+    this.practiceReset.emit();
   }
-
-  this.clearPracticeResults();
-
-  this.codeChanged.emit(code);
-
-}
-
-onPracticeReset(): void {
-
-  if (
-
-    this.activeWorkspace() !== 'PRACTICE' ||
-
-    !this.practiceAvailable() ||
-
-    this.practiceRunning()
-
-  ) {
-    return;
-  }
-
-  this.clearPracticeResults();
-
-  this.practiceReset.emit();
-
-}
 }

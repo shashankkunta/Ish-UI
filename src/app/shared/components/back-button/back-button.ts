@@ -1,31 +1,16 @@
-import {
-  Component,
-  inject,
-  input,
-  signal
-} from '@angular/core';
-
-import {
-  MatIconModule
-} from '@angular/material/icon';
-
-import {
-  NavigationHistoryService
-} from '../../../core/services/navigation-history';
+import { Component, inject, input, signal } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { NavigationHistoryService } from '../../../core/services/navigation-history';
 
 @Component({
   selector: 'app-back-button',
   standalone: true,
-  imports: [
-    MatIconModule
-  ],
+  imports: [MatIconModule],
   templateUrl: './back-button.html',
-  styleUrl: './back-button.scss'
+  styleUrl: './back-button.scss',
 })
 export class BackButton {
-
-  private readonly navigationHistory =
-    inject(NavigationHistoryService);
+  private readonly navigationHistory = inject(NavigationHistoryService);
 
   readonly fallbackUrl = input('/');
 
@@ -40,7 +25,6 @@ export class BackButton {
   readonly navigationError = signal(false);
 
   async goBack(): Promise<void> {
-
     if (this.disabled() || this.navigating()) {
       return;
     }
@@ -50,23 +34,13 @@ export class BackButton {
     this.navigationError.set(false);
 
     try {
-
-      await this.navigationHistory.goBack(
-        this.fallbackUrl()
-      );
-
+      await this.navigationHistory.goBack(this.fallbackUrl());
     } catch (error) {
-
       this.navigationError.set(true);
 
       console.error('Back navigation failed', error);
-
     } finally {
-
       this.navigating.set(false);
-
     }
-
   }
-
 }

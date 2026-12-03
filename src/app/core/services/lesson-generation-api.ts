@@ -1,3 +1,5 @@
+import { ClassroomEventStream } from './classroom-event-stream';
+import { filter, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -13,6 +15,14 @@ import {
 export class LessonGenerationApiService {
 
   private readonly http = inject(HttpClient);
+  private readonly stream = inject(ClassroomEventStream);
+
+  watchGeneration(lessonId: number): Observable<LessonGenerationStatusResponse> {
+    return this.stream.open(`/lessons/${lessonId}/generation/stream`, 'GET').pipe(
+      filter(event => event.name === 'generation.status'),
+      map(event => event.data as LessonGenerationStatusResponse)
+    );
+  }
 
   private readonly baseUrl =
     `${environment.apiUrl}/lessons`;

@@ -1,43 +1,24 @@
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 
-import {
-  Component,
-  DestroyRef,
-  inject,
-  signal
-} from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 
-import {
-  FormsModule,
-  NgForm
-} from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
-import {
-  RouterLink
-} from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 
-import {
-  HttpErrorResponse
-} from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import {
-  takeUntilDestroyed
-} from '@angular/core/rxjs-interop';
+import { Auth } from '../../../core/services/auth';
 
-import {
-  Auth
-} from '../../../core/services/auth';
-
-type RecoveryStep =
-  'email' | 'verify' | 'reset' | 'success';
+type RecoveryStep = 'email' | 'verify' | 'reset' | 'success';
 
 @Component({
   selector: 'app-forgot-password',
   imports: [FormsModule, RouterLink],
   templateUrl: './forgot-password.html',
-  styleUrl: './forgot-password.scss'
+  styleUrl: './forgot-password.scss',
 })
 export class ForgotPassword {
-
   private readonly auth = inject(Auth);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -60,7 +41,6 @@ export class ForgotPassword {
   readonly passwordMaxLength = 128;
 
   sendCode(form: NgForm): void {
-
     if (this.loading()) {
       return;
     }
@@ -74,11 +54,11 @@ export class ForgotPassword {
     this.successMessage.set('');
     this.loading.set(true);
 
-    this.auth.forgotPassword(this.email)
+    this.auth
+      .forgotPassword(this.email)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: response => {
-
+        next: (response) => {
           this.loading.set(false);
 
           this.email = this.email.trim().toLowerCase();
@@ -88,23 +68,19 @@ export class ForgotPassword {
           this.successMessage.set(response.message);
           this.step.set('verify');
         },
-        error: error => {
+        error: (error) => {
           this.loading.set(false);
           this.handleError(error);
-        }
+        },
       });
   }
 
   verifyCode(form: NgForm): void {
-
     if (this.loading()) {
       return;
     }
 
-    if (
-      form.invalid ||
-      !/^[0-9]{6}$/.test(this.code)
-    ) {
+    if (form.invalid || !/^[0-9]{6}$/.test(this.code)) {
       form.control.markAllAsTouched();
       return;
     }
@@ -113,20 +89,15 @@ export class ForgotPassword {
     this.errorMessage.set('');
     this.successMessage.set('');
 
-    this.auth.verifyResetCode(
-      this.email,
-      this.code
-    )
+    this.auth
+      .verifyResetCode(this.email, this.code)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: response => {
-
+        next: (response) => {
           this.loading.set(false);
 
           if (!response.verified || !response.resetProof) {
-            this.errorMessage.set(
-              'Invalid or expired verification code.'
-            );
+            this.errorMessage.set('Invalid or expired verification code.');
             return;
           }
 
@@ -135,15 +106,14 @@ export class ForgotPassword {
 
           this.step.set('reset');
         },
-        error: error => {
+        error: (error) => {
           this.loading.set(false);
           this.handleError(error);
-        }
+        },
       });
   }
 
   resendCode(): void {
-
     if (this.loading()) {
       return;
     }
@@ -152,25 +122,24 @@ export class ForgotPassword {
     this.errorMessage.set('');
     this.successMessage.set('');
 
-    this.auth.forgotPassword(this.email)
+    this.auth
+      .forgotPassword(this.email)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: response => {
-
+        next: (response) => {
           this.loading.set(false);
           this.code = '';
 
           this.successMessage.set(response.message);
         },
-        error: error => {
+        error: (error) => {
           this.loading.set(false);
           this.handleError(error);
-        }
+        },
       });
   }
 
   submitNewPassword(form: NgForm): void {
-
     if (this.loading()) {
       return;
     }
@@ -181,16 +150,13 @@ export class ForgotPassword {
     }
 
     if (this.newPassword !== this.confirmPassword) {
-      this.errorMessage.set(
-        'Passwords do not match.'
-      );
+      this.errorMessage.set('Passwords do not match.');
       return;
     }
 
     if (!this.resetProof) {
       this.errorMessage.set(
-        'Your verification session has expired. ' +
-        'Please request a new code.'
+        'Your verification session has expired. ' + 'Please request a new code.',
       );
       return;
     }
@@ -198,14 +164,11 @@ export class ForgotPassword {
     this.loading.set(true);
     this.errorMessage.set('');
 
-    this.auth.resetPassword(
-      this.resetProof,
-      this.newPassword
-    )
+    this.auth
+      .resetPassword(this.resetProof, this.newPassword)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: response => {
-
+        next: (response) => {
           this.loading.set(false);
 
           this.resetProof = '';
@@ -216,15 +179,14 @@ export class ForgotPassword {
           this.successMessage.set(response.message);
           this.step.set('success');
         },
-        error: error => {
+        error: (error) => {
           this.loading.set(false);
           this.handleError(error);
-        }
+        },
       });
   }
 
   changeEmail(): void {
-
     if (this.loading()) {
       return;
     }
@@ -241,7 +203,6 @@ export class ForgotPassword {
   }
 
   restart(): void {
-
     if (this.loading()) {
       return;
     }
@@ -251,37 +212,27 @@ export class ForgotPassword {
   }
 
   togglePassword(): void {
-    this.showPassword.update(value => !value);
+    this.showPassword.update((value) => !value);
   }
 
   toggleConfirmPassword(): void {
-    this.showConfirmPassword.update(value => !value);
+    this.showConfirmPassword.update((value) => !value);
   }
 
   private handleError(error: unknown): void {
-
     if (error instanceof HttpErrorResponse) {
-
       if (error.status === 0) {
-        this.errorMessage.set(
-          'Unable to connect to the server. ' +
-          'Please try again later.'
-        );
+        this.errorMessage.set('Unable to connect to the server. ' + 'Please try again later.');
         return;
       }
 
       if (error.status === 429) {
-        this.errorMessage.set(
-          'Too many requests. Please wait and try again.'
-        );
+        this.errorMessage.set('Too many requests. Please wait and try again.');
         return;
       }
 
       if (error.status >= 500) {
-        this.errorMessage.set(
-          'Something went wrong on our server. ' +
-          'Please try again later.'
-        );
+        this.errorMessage.set('Something went wrong on our server. ' + 'Please try again later.');
         return;
       }
 
@@ -289,15 +240,12 @@ export class ForgotPassword {
         this.errorMessage.set(
           this.step() === 'verify'
             ? 'Invalid or expired verification code.'
-            : 'Unable to reset your password. ' +
-              'Check your details and try again.'
+            : 'Unable to reset your password. ' + 'Check your details and try again.',
         );
         return;
       }
     }
 
-    this.errorMessage.set(
-      'Unable to complete your request. Please try again.'
-    );
+    this.errorMessage.set('Unable to complete your request. Please try again.');
   }
 }

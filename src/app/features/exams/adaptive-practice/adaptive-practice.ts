@@ -1,24 +1,11 @@
-
-import {
-  Component,
-  computed,
-  inject,
-  OnInit,
-  signal
-} from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import {
-  Router,
-  RouterLink
-} from '@angular/router';
-import {
-  ExamService,
-  ExamLearningSubject
-} from '../../../core/services/exam';
+import { Router, RouterLink } from '@angular/router';
+import { ExamService, ExamLearningSubject } from '../../../core/services/exam';
 import {
   AdaptiveTopicProgress,
   AdaptivePracticeTopic,
-  AdaptiveExamService
+  AdaptiveExamService,
 } from '../../../core/services/adaptive-exam';
 
 @Component({
@@ -26,10 +13,9 @@ import {
   standalone: true,
   imports: [RouterLink, MatIconModule],
   templateUrl: './adaptive-practice.html',
-  styleUrl: './adaptive-practice.scss'
+  styleUrl: './adaptive-practice.scss',
 })
 export class AdaptivePractice implements OnInit {
-
   private readonly router = inject(Router);
 
   private readonly examService = inject(ExamService);
@@ -38,66 +24,42 @@ export class AdaptivePractice implements OnInit {
 
   readonly progressService = inject(AdaptiveExamService);
 
-  readonly practiceTopics =
-    this.adaptiveExamService.practiceTopics;
+  readonly practiceTopics = this.adaptiveExamService.practiceTopics;
 
-  readonly loading =
-    this.adaptiveExamService.loading;
+  readonly loading = this.adaptiveExamService.loading;
 
-  readonly error =
-    this.adaptiveExamService.error;
+  readonly error = this.adaptiveExamService.error;
 
-  readonly progress =
-    this.progressService.progress;
+  readonly progress = this.progressService.progress;
 
-  readonly progressLoading =
-    this.progressService.loading;
+  readonly progressLoading = this.progressService.loading;
 
-  readonly progressError =
-    this.progressService.error;
+  readonly progressError = this.progressService.error;
 
-  readonly learningSubjects =
-    signal<ExamLearningSubject[]>([]);
+  readonly learningSubjects = signal<ExamLearningSubject[]>([]);
 
-  readonly subjectNameMap = computed(() =>
-    new Map<number, string>(
-      this.learningSubjects().map(subject => [
-        subject.id,
-        subject.name
-      ])
-    )
+  readonly subjectNameMap = computed(
+    () =>
+      new Map<number, string>(this.learningSubjects().map((subject) => [subject.id, subject.name])),
   );
 
-  readonly totalRecommendations = computed(
-    () => this.practiceTopics().length
-  );
+  readonly totalRecommendations = computed(() => this.practiceTopics().length);
 
   readonly lowestAccuracy = computed(() => {
     const topics = this.practiceTopics();
 
-    return topics.length > 0
-      ? Math.min(...topics.map(topic => topic.accuracy))
-      : null;
+    return topics.length > 0 ? Math.min(...topics.map((topic) => topic.accuracy)) : null;
   });
 
-  readonly progressTopics = computed(
-    () => this.progress()?.topics ?? []
+  readonly progressTopics = computed(() => this.progress()?.topics ?? []);
+
+  readonly totalCompletedPractices = computed(() =>
+    this.progressTopics().reduce((total, topic) => total + topic.practiceCount, 0),
   );
 
-  readonly totalCompletedPractices = computed(
-    () => this.progressTopics().reduce(
-      (total, topic) => total + topic.practiceCount,
-      0
-    )
-  );
+  readonly improvedTopics = computed(() => this.progress()?.improvedTopics ?? 0);
 
-  readonly improvedTopics = computed(
-    () => this.progress()?.improvedTopics ?? 0
-  );
-
-  readonly masteredTopics = computed(
-    () => this.progress()?.masteredTopics ?? 0
-  );
+  readonly masteredTopics = computed(() => this.progress()?.masteredTopics ?? 0);
 
   ngOnInit(): void {
     void this.loadPracticeTopics();
@@ -107,34 +69,25 @@ export class AdaptivePractice implements OnInit {
   async loadPracticeTopics(): Promise<void> {
     await Promise.all([
       this.adaptiveExamService.loadPracticeTopics(),
-      this.progressService.loadProgress()
+      this.progressService.loadProgress(),
     ]);
   }
 
   async loadLearningSubjects(): Promise<void> {
     try {
-      const subjects =
-        await this.examService.getLearningSubjects();
+      const subjects = await this.examService.getLearningSubjects();
 
       this.learningSubjects.set(subjects);
-
     } catch (error) {
-      console.error(
-        'Unable to load subject names:',
-        error
-      );
+      console.error('Unable to load subject names:', error);
     }
   }
 
   getSubjectName(subjectId: number): string {
-    return this.subjectNameMap().get(subjectId)
-      ?? `Subject #${subjectId}`;
+    return this.subjectNameMap().get(subjectId) ?? `Subject #${subjectId}`;
   }
 
-  getDifficultyLabel(
-    difficulty: AdaptivePracticeTopic['difficulty']
-  ): string {
-
+  getDifficultyLabel(difficulty: AdaptivePracticeTopic['difficulty']): string {
     switch (difficulty) {
       case 'EASY':
         return 'Foundation Practice';
@@ -147,10 +100,7 @@ export class AdaptivePractice implements OnInit {
     }
   }
 
-  getMasteryLabel(
-    masteryLevel: AdaptiveTopicProgress['masteryLevel']
-  ): string {
-
+  getMasteryLabel(masteryLevel: AdaptiveTopicProgress['masteryLevel']): string {
     switch (masteryLevel) {
       case 'NEEDS_PRACTICE':
         return 'Needs Practice';
@@ -163,22 +113,16 @@ export class AdaptivePractice implements OnInit {
     }
   }
 
-  getProgressForTopic(
-    item: AdaptivePracticeTopic
-  ): AdaptiveTopicProgress | undefined {
-
-    return this.progressTopics().find(topic =>
-      topic.subjectId === item.subjectId &&
-      topic.lessonId === item.lessonId &&
-      topic.topic.trim().toLowerCase() ===
-        item.topic.trim().toLowerCase()
+  getProgressForTopic(item: AdaptivePracticeTopic): AdaptiveTopicProgress | undefined {
+    return this.progressTopics().find(
+      (topic) =>
+        topic.subjectId === item.subjectId &&
+        topic.lessonId === item.lessonId &&
+        topic.topic.trim().toLowerCase() === item.topic.trim().toLowerCase(),
     );
   }
 
-  getProgressDifficulty(
-    item: AdaptiveTopicProgress
-  ): AdaptivePracticeTopic['difficulty'] {
-
+  getProgressDifficulty(item: AdaptiveTopicProgress): AdaptivePracticeTopic['difficulty'] {
     if (item.latestAccuracy < 50) {
       return 'EASY';
     }
@@ -191,12 +135,7 @@ export class AdaptivePractice implements OnInit {
   }
 
   startPractice(item: AdaptivePracticeTopic): void {
-    this.navigateToPractice(
-      item.subjectId,
-      item.lessonId,
-      item.topic,
-      item.difficulty
-    );
+    this.navigateToPractice(item.subjectId, item.lessonId, item.topic, item.difficulty);
   }
 
   practiceAgain(item: AdaptiveTopicProgress): void {
@@ -204,7 +143,7 @@ export class AdaptivePractice implements OnInit {
       item.subjectId,
       item.lessonId,
       item.topic,
-      this.getProgressDifficulty(item)
+      this.getProgressDifficulty(item),
     );
   }
 
@@ -212,9 +151,8 @@ export class AdaptivePractice implements OnInit {
     subjectId: number,
     lessonId: number | null,
     topic: string,
-    difficulty: AdaptivePracticeTopic['difficulty']
+    difficulty: AdaptivePracticeTopic['difficulty'],
   ): void {
-
     void this.router.navigate(['/exams/create'], {
       queryParams: {
         subjectId,
@@ -222,8 +160,8 @@ export class AdaptivePractice implements OnInit {
         mode: 'PRACTICE',
         difficulty,
         questionCount: 5,
-        topic
-      }
+        topic,
+      },
     });
   }
 }

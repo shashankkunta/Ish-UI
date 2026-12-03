@@ -1114,11 +1114,16 @@ export class Auth {
   // REGISTRATION
   // ==========================================
 
+  requestRegistrationCode(email: string): Observable<void> {
+    return this.sessionApi.initializeCsrf().pipe(switchMap(() => this.http.post<void>(`${this.apiUrl}/register/code`, { email: email.trim().toLowerCase() })));
+  }
+
   register(
     fullName: string,
     username: string,
     email: string,
-    password: string
+    password: string,
+    code: string
   ): Observable<RegisterResponse> {
 
     if (this.legacyAuth) {
@@ -1127,7 +1132,7 @@ export class Auth {
         fullName,
         username,
         email,
-        password
+        password, code
       );
 
     }
@@ -1142,7 +1147,7 @@ export class Auth {
             {
               fullName: fullName.trim(),
               email: email.trim().toLowerCase(),
-              password
+              password, code
             }
           )
         )

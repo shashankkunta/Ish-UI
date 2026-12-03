@@ -1,10 +1,4 @@
-
-import {
-  Component,
-  computed,
-  inject,
-  signal
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -13,7 +7,7 @@ import {
   StudyMaterialService,
   StudyMaterialCoursePreview,
   StudyMaterialPreviewModule,
-  StudyMaterialPreviewLesson
+  StudyMaterialPreviewLesson,
 } from '../../core/services/study-material.service';
 
 type MaterialKind = 'CHAPTER' | 'PAGES' | 'NOTES';
@@ -32,17 +26,14 @@ interface SelectedMaterial {
   standalone: true,
   imports: [FormsModule, RouterLink, BackButton],
   templateUrl: './upload-study-material.html',
-  styleUrl: './upload-study-material.scss'
+  styleUrl: './upload-study-material.scss',
 })
 export class UploadStudyMaterial {
-
-  readonly studyMaterialService =
-    inject(StudyMaterialService);
+  readonly studyMaterialService = inject(StudyMaterialService);
 
   private readonly router = inject(Router);
 
-readonly extractedPageCount = signal<number | null>(null);
-
+  readonly extractedPageCount = signal<number | null>(null);
 
   readonly maxPages = 50;
   readonly maxPdfBytes = 20 * 1024 * 1024;
@@ -60,44 +51,35 @@ readonly extractedPageCount = signal<number | null>(null);
   readonly generating = signal(false);
   readonly saving = signal(false);
 
-  readonly preview =
-    signal<StudyMaterialCoursePreview | null>(null);
+  readonly preview = signal<StudyMaterialCoursePreview | null>(null);
 
   readonly materialId = signal<number | null>(null);
 
   private nextId = 1;
 
-  readonly imageCount = computed(() =>
-    this.files().filter(item => !item.isPdf).length
-  );
+  readonly imageCount = computed(() => this.files().filter((item) => !item.isPdf).length);
 
-  readonly hasPdf = computed(() =>
-    this.files().some(item => item.isPdf)
-  );
+  readonly hasPdf = computed(() => this.files().some((item) => item.isPdf));
 
   readonly knownPages = computed(() => this.imageCount());
 
   readonly pageCountPending = computed(() => this.hasPdf());
 
-  readonly remainingPages = computed(() =>
-    Math.max(0, this.maxPages - this.knownPages())
-  );
+  readonly remainingPages = computed(() => Math.max(0, this.maxPages - this.knownPages()));
 
   readonly progressPercent = computed(() =>
-    Math.min(
-      100,
-      (this.knownPages() / this.maxPages) * 100
-    )
+    Math.min(100, (this.knownPages() / this.maxPages) * 100),
   );
 
-  readonly canPrepare = computed(() =>
-    this.files().length === 1 &&
-    this.hasPdf() &&
-    this.courseName().trim().length > 0 &&
-    this.courseName().trim().length <= 120 &&
-    !this.studyMaterialService.uploading() &&
-    !this.generating() &&
-    !this.saving()
+  readonly canPrepare = computed(
+    () =>
+      this.files().length === 1 &&
+      this.hasPdf() &&
+      this.courseName().trim().length > 0 &&
+      this.courseName().trim().length <= 120 &&
+      !this.studyMaterialService.uploading() &&
+      !this.generating() &&
+      !this.saving(),
   );
 
   readonly canSave = computed(() => {
@@ -122,15 +104,17 @@ readonly extractedPageCount = signal<number | null>(null);
     return (
       course.modules.length > 0 &&
       course.modules.length <= 12 &&
-      course.modules.every(module =>
-        module.title.trim().length > 0 &&
-        module.lessons.length > 0 &&
-        module.lessons.length <= 15 &&
-        module.lessons.every(lesson =>
-          lesson.title.trim().length > 0 &&
-          lesson.description.trim().length > 0 &&
-          lesson.sourcePages.length > 0
-        )
+      course.modules.every(
+        (module) =>
+          module.title.trim().length > 0 &&
+          module.lessons.length > 0 &&
+          module.lessons.length <= 15 &&
+          module.lessons.every(
+            (lesson) =>
+              lesson.title.trim().length > 0 &&
+              lesson.description.trim().length > 0 &&
+              lesson.sourcePages.length > 0,
+          ),
       )
     );
   });
@@ -165,8 +149,8 @@ readonly extractedPageCount = signal<number | null>(null);
 
     this.error.set(
       'Camera scanning will be available after OCR ' +
-      'and secure image storage are implemented. ' +
-      'Please upload a selectable-text PDF for now.'
+        'and secure image storage are implemented. ' +
+        'Please upload a selectable-text PDF for now.',
     );
 
     input.value = '';
@@ -199,22 +183,17 @@ readonly extractedPageCount = signal<number | null>(null);
     const failures: string[] = [];
 
     for (const file of incoming) {
-      const isPdf =
-        file.type === 'application/pdf' ||
-        /\.pdf$/i.test(file.name);
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 
       if (!isPdf) {
         failures.push(
-          `${file.name}: only PDF uploads are supported ` +
-          'until image OCR is implemented.'
+          `${file.name}: only PDF uploads are supported ` + 'until image OCR is implemented.',
         );
         continue;
       }
 
       if (file.size === 0 || file.size > this.maxPdfBytes) {
-        failures.push(
-          `${file.name}: PDF must be between 1 byte and 20 MB.`
-        );
+        failures.push(`${file.name}: PDF must be between 1 byte and 20 MB.`);
         continue;
       }
 
@@ -228,7 +207,7 @@ readonly extractedPageCount = signal<number | null>(null);
         file,
         name: file.name,
         size: file.size,
-        isPdf: true
+        isPdf: true,
       });
     }
 
@@ -244,9 +223,7 @@ readonly extractedPageCount = signal<number | null>(null);
   }
 
   removeFile(id: number): void {
-    this.files.update(current =>
-      current.filter(item => item.id !== id)
-    );
+    this.files.update((current) => current.filter((item) => item.id !== id));
 
     this.invalidatePreview();
     this.error.set('');
@@ -274,10 +251,10 @@ readonly extractedPageCount = signal<number | null>(null);
 
     try {
       const result = await this.studyMaterialService.extract({
-        files: this.files().map(item => item.file),
+        files: this.files().map((item) => item.file),
         courseName: this.courseName().trim(),
         materialKind: this.materialKind(),
-        learningGoal: this.learningGoal()
+        learningGoal: this.learningGoal(),
       });
 
       this.materialId.set(result.materialId);
@@ -285,7 +262,7 @@ readonly extractedPageCount = signal<number | null>(null);
       if (result.status !== 'TEXT_EXTRACTED') {
         this.notice.set(
           `${result.ocrRequiredPageCount} page(s) require OCR. ` +
-          'AI generation is unavailable until OCR is completed.'
+            'AI generation is unavailable until OCR is completed.',
         );
         return;
       }
@@ -293,18 +270,14 @@ readonly extractedPageCount = signal<number | null>(null);
       this.generating.set(true);
       this.extractedPageCount.set(result.pageCount);
 
-      const generated =
-        await this.studyMaterialService.generatePreview(
-          result.materialId
-        );
+      const generated = await this.studyMaterialService.generatePreview(result.materialId);
 
       this.preview.set(generated);
 
       this.notice.set(
         `Course preview generated from ${result.pageCount} pages. ` +
-        'Review and edit it before saving.'
+          'Review and edit it before saving.',
       );
-
     } catch (error: unknown) {
       this.error.set(this.errorMessage(error));
     } finally {
@@ -312,29 +285,16 @@ readonly extractedPageCount = signal<number | null>(null);
     }
   }
 
-  updateCourseField(
-    field: 'title' | 'goal' | 'topic',
-    value: string
-  ): void {
-    this.preview.update(course =>
-      course ? { ...course, [field]: value } : null
-    );
+  updateCourseField(field: 'title' | 'goal' | 'topic', value: string): void {
+    this.preview.update((course) => (course ? { ...course, [field]: value } : null));
   }
 
-  updateCourseNumber(
-    field: 'durationWeeks' | 'hoursPerDay',
-    value: number
-  ): void {
-    this.preview.update(course =>
-      course ? { ...course, [field]: value } : null
-    );
+  updateCourseNumber(field: 'durationWeeks' | 'hoursPerDay', value: number): void {
+    this.preview.update((course) => (course ? { ...course, [field]: value } : null));
   }
 
-  updateModuleTitle(
-    moduleIndex: number,
-    title: string
-  ): void {
-    this.changeModules(modules => {
+  updateModuleTitle(moduleIndex: number, title: string): void {
+    this.changeModules((modules) => {
       modules[moduleIndex].title = title;
     });
   }
@@ -343,9 +303,9 @@ readonly extractedPageCount = signal<number | null>(null);
     moduleIndex: number,
     lessonIndex: number,
     field: 'title' | 'description',
-    value: string
+    value: string,
   ): void {
-    this.changeModules(modules => {
+    this.changeModules((modules) => {
       const lesson = modules[moduleIndex].lessons[lessonIndex];
       lesson[field] = value;
     });
@@ -360,14 +320,16 @@ readonly extractedPageCount = signal<number | null>(null);
 
     const firstPage = this.firstSourcePage();
 
-    this.changeModules(modules => {
+    this.changeModules((modules) => {
       modules.push({
         title: 'New Module',
-        lessons: [{
-          title: 'New Lesson',
-          description: 'Describe what this lesson covers.',
-          sourcePages: [firstPage]
-        }]
+        lessons: [
+          {
+            title: 'New Lesson',
+            description: 'Describe what this lesson covers.',
+            sourcePages: [firstPage],
+          },
+        ],
       });
     });
   }
@@ -379,24 +341,20 @@ readonly extractedPageCount = signal<number | null>(null);
       return;
     }
 
-    this.changeModules(modules => {
+    this.changeModules((modules) => {
       modules.splice(moduleIndex, 1);
     });
   }
 
-  moveModule(
-    moduleIndex: number,
-    direction: -1 | 1
-  ): void {
-    this.changeModules(modules => {
+  moveModule(moduleIndex: number, direction: -1 | 1): void {
+    this.changeModules((modules) => {
       const target = moduleIndex + direction;
 
       if (target < 0 || target >= modules.length) {
         return;
       }
 
-      [modules[moduleIndex], modules[target]] =
-        [modules[target], modules[moduleIndex]];
+      [modules[moduleIndex], modules[target]] = [modules[target], modules[moduleIndex]];
     });
   }
 
@@ -410,19 +368,16 @@ readonly extractedPageCount = signal<number | null>(null);
 
     const firstPage = this.firstSourcePage();
 
-    this.changeModules(modules => {
+    this.changeModules((modules) => {
       modules[moduleIndex].lessons.push({
         title: 'New Lesson',
         description: 'Describe what this lesson covers.',
-        sourcePages: [firstPage]
+        sourcePages: [firstPage],
       });
     });
   }
 
-  removeLesson(
-    moduleIndex: number,
-    lessonIndex: number
-  ): void {
+  removeLesson(moduleIndex: number, lessonIndex: number): void {
     const course = this.preview();
     const module = course?.modules[moduleIndex];
 
@@ -430,17 +385,13 @@ readonly extractedPageCount = signal<number | null>(null);
       return;
     }
 
-    this.changeModules(modules => {
+    this.changeModules((modules) => {
       modules[moduleIndex].lessons.splice(lessonIndex, 1);
     });
   }
 
-  moveLesson(
-    moduleIndex: number,
-    lessonIndex: number,
-    direction: -1 | 1
-  ): void {
-    this.changeModules(modules => {
+  moveLesson(moduleIndex: number, lessonIndex: number, direction: -1 | 1): void {
+    this.changeModules((modules) => {
       const lessons = modules[moduleIndex].lessons;
       const target = lessonIndex + direction;
 
@@ -448,73 +399,56 @@ readonly extractedPageCount = signal<number | null>(null);
         return;
       }
 
-      [lessons[lessonIndex], lessons[target]] =
-        [lessons[target], lessons[lessonIndex]];
+      [lessons[lessonIndex], lessons[target]] = [lessons[target], lessons[lessonIndex]];
     });
   }
 
-  
-updateSourcePages(
-  moduleIndex: number,
-  lessonIndex: number,
-  value: string
-): void {
+  updateSourcePages(moduleIndex: number, lessonIndex: number, value: string): void {
+    const maxPage = this.extractedPageCount();
 
-  const maxPage = this.extractedPageCount();
+    const parts = value.split(',').map((item) => item.trim());
 
-  const parts = value
-    .split(',')
-    .map(item => item.trim());
+    const valid =
+      maxPage !== null &&
+      parts.length > 0 &&
+      parts.every((item) => {
+        if (!/^\d+$/.test(item)) {
+          return false;
+        }
 
-  const valid =
-    maxPage !== null &&
-    parts.length > 0 &&
-    parts.every(item => {
-      if (!/^\d+$/.test(item)) {
-        return false;
-      }
+        const page = Number(item);
 
-      const page = Number(item);
+        return Number.isSafeInteger(page) && page >= 1 && page <= maxPage;
+      });
 
-      return Number.isSafeInteger(page) &&
-        page >= 1 &&
-        page <= maxPage;
+    if (!valid) {
+      this.error.set(
+        `Enter valid page numbers between 1 and ${maxPage ?? 1}, ` + 'separated by commas.',
+      );
+      return;
+    }
+
+    const pages = [...new Set(parts.map(Number))];
+
+    this.error.set('');
+
+    this.changeModules((modules) => {
+      modules[moduleIndex].lessons[lessonIndex].sourcePages = pages;
     });
-
-  if (!valid) {
-    this.error.set(
-      `Enter valid page numbers between 1 and ${maxPage ?? 1}, ` +
-      'separated by commas.'
-    );
-    return;
   }
-
-  const pages = [
-    ...new Set(parts.map(Number))
-  ];
-
-  this.error.set('');
-
-  this.changeModules(modules => {
-    modules[moduleIndex]
-      .lessons[lessonIndex]
-      .sourcePages = pages;
-  });
-}
-
 
   private firstSourcePage(): number {
     const course = this.preview();
 
-    return course?.modules
-      .flatMap(module => module.lessons)
-      .flatMap(lesson => lesson.sourcePages)[0] ?? 1;
+    return (
+      course?.modules
+        .flatMap((module) => module.lessons)
+        .flatMap((lesson) => lesson.sourcePages)[0] ?? 1
+    );
   }
 
-  private changeModules(
-    change: (modules: StudyMaterialPreviewModule[]) => void
-  ): void {
-    this.preview.update(course => {
+  private changeModules(change: (modules: StudyMaterialPreviewModule[]) => void): void {
+    this.preview.update((course) => {
       if (!course) {
         return null;
       }
@@ -534,58 +468,33 @@ updateSourcePages(
     return 'Unable to prepare the learning path.';
   }
 
-
-updateLevel(
-  level: 'beginner' | 'intermediate' | 'advanced'
-): void {
-  this.preview.update(course =>
-    course ? { ...course, level } : null
-  );
-}
-
-
-
-async saveCourse(): Promise<void> {
-
-  const course = this.preview();
-  const materialId = this.materialId();
-
-  if (!course || materialId === null || !this.canSave()) {
-    this.error.set(
-      'Review the course details before saving.'
-    );
-    return;
+  updateLevel(level: 'beginner' | 'intermediate' | 'advanced'): void {
+    this.preview.update((course) => (course ? { ...course, level } : null));
   }
 
-  this.error.set('');
-  this.notice.set('');
-  this.saving.set(true);
+  async saveCourse(): Promise<void> {
+    const course = this.preview();
+    const materialId = this.materialId();
 
-  try {
+    if (!course || materialId === null || !this.canSave()) {
+      this.error.set('Review the course details before saving.');
+      return;
+    }
 
-    const saved =
-      await this.studyMaterialService.confirmCourse(
-        materialId,
-        course
-      );
+    this.error.set('');
+    this.notice.set('');
+    this.saving.set(true);
 
-    this.notice.set(
-      `Course "${saved.title}" saved successfully.`
-    );
+    try {
+      const saved = await this.studyMaterialService.confirmCourse(materialId, course);
 
-    await this.router.navigate(['/learning-path']);
+      this.notice.set(`Course "${saved.title}" saved successfully.`);
 
-  } catch (error: unknown) {
-
-    this.error.set(
-      error instanceof Error
-        ? error.message
-        : 'Unable to save your course.'
-    );
-
-  } finally {
-    this.saving.set(false);
+      await this.router.navigate(['/learning-path']);
+    } catch (error: unknown) {
+      this.error.set(error instanceof Error ? error.message : 'Unable to save your course.');
+    } finally {
+      this.saving.set(false);
+    }
   }
-}
-
 }

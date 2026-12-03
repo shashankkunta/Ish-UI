@@ -1,4 +1,3 @@
-
 <section class="exams-page">
 
   <!-- ================================= -->
@@ -7,107 +6,77 @@
 
 
 
-<div class="exam-header-actions">
+  <div class="exam-header-actions">
 
-  <!-- MY PERFORMANCE -->
+    <!-- MY PERFORMANCE -->
 
-  <a
-    routerLink="/exams-analytics"
-    class="exam-nav-button"
-  >
+    <a routerLink="/exams-analytics" class="exam-nav-button">
 
-    <mat-icon
-      class="exam-nav-icon"
-      aria-hidden="true"
-    >
-      bar_chart
-    </mat-icon>
+      <mat-icon class="exam-nav-icon" aria-hidden="true">
+        bar_chart
+      </mat-icon>
 
-    <span>My Performance</span>
+      <span>My Performance</span>
 
-    <mat-icon
-      class="exam-info-icon"
-      matTooltip="View your exam scores, accuracy, and performance trends. This helps you understand your progress and identify areas where you can improve."
-      matTooltipPosition="below"
-      matTooltipShowDelay="250"
-      aria-label="My Performance: View scores, accuracy, trends, and areas for improvement"
-      tabindex="0"
-      (click)="$event.preventDefault(); $event.stopPropagation()"
-      (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
-      (keydown.space)="$event.preventDefault(); $event.stopPropagation()"
-    >
-      info_outline
-    </mat-icon>
+      <mat-icon class="exam-info-icon"
+        matTooltip="View your exam scores, accuracy, and performance trends. This helps you understand your progress and identify areas where you can improve."
+        matTooltipPosition="below" matTooltipShowDelay="250"
+        aria-label="My Performance: View scores, accuracy, trends, and areas for improvement" tabindex="0"
+        (click)="$event.preventDefault(); $event.stopPropagation()"
+        (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
+        (keydown.space)="$event.preventDefault(); $event.stopPropagation()">
+        info_outline
+      </mat-icon>
 
-  </a>
+    </a>
 
 
-  <!-- ADAPTIVE PRACTICE -->
+    <!-- ADAPTIVE PRACTICE -->
 
-  <a
-    routerLink="/adaptive-practice"
-    class="exam-nav-button"
-  >
+    <a routerLink="/adaptive-practice" class="exam-nav-button">
 
-    <mat-icon
-      class="exam-nav-icon"
-      aria-hidden="true"
-    >
-      psychology
-    </mat-icon>
+      <mat-icon class="exam-nav-icon" aria-hidden="true">
+        psychology
+      </mat-icon>
 
-    <span>Adaptive Practice</span>
+      <span>Adaptive Practice</span>
 
-    <mat-icon
-      class="exam-info-icon"
-      matTooltip="Practice topics based on your exam performance. Ish AI helps you focus on weaker areas so you can improve your understanding and prepare more effectively."
-      matTooltipPosition="below"
-      matTooltipShowDelay="250"
-      aria-label="Adaptive Practice: Focus practice on topics that need improvement"
-      tabindex="0"
-      (click)="$event.preventDefault(); $event.stopPropagation()"
-      (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
-      (keydown.space)="$event.preventDefault(); $event.stopPropagation()"
-    >
-      info_outline
-    </mat-icon>
+      <mat-icon class="exam-info-icon"
+        matTooltip="Practice topics based on your exam performance. Ish AI helps you focus on weaker areas so you can improve your understanding and prepare more effectively."
+        matTooltipPosition="below" matTooltipShowDelay="250"
+        aria-label="Adaptive Practice: Focus practice on topics that need improvement" tabindex="0"
+        (click)="$event.preventDefault(); $event.stopPropagation()"
+        (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
+        (keydown.space)="$event.preventDefault(); $event.stopPropagation()">
+        info_outline
+      </mat-icon>
 
-  </a>
+    </a>
 
 
-  <!-- TOPIC MASTERY -->
+    <!-- TOPIC MASTERY -->
 
-  <a
-    routerLink="/exams/mastery"
-    class="exam-nav-button"
-  >
+    <a routerLink="/exams/mastery" class="exam-nav-button">
 
-    <mat-icon
-      class="exam-nav-icon"
-      aria-hidden="true"
-    >
-      workspace_premium
-    </mat-icon>
+      <mat-icon class="exam-nav-icon" aria-hidden="true">
+        workspace_premium
+      </mat-icon>
 
-    <span>Topic Mastery</span>
+      <span>Topic Mastery</span>
 
-    <mat-icon
-      class="exam-info-icon"
-      matTooltip="Track how well you understand individual topics based on your assessments. See which topics you have mastered and which ones still need more practice."
-      matTooltipPosition="below"
-      matTooltipShowDelay="250"
-      aria-label="Topic Mastery: Track mastered topics and topics requiring more practice"
-      tabindex="0"
-      (click)="$event.preventDefault(); $event.stopPropagation()"
-      (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
-      (keydown.space)="$event.preventDefault(); $event.stopPropagation()"
-    >
-      info_outline
-    </mat-icon>
+      <mat-icon class="exam-info-icon"
+        matTooltip="Track how well you understand individual topics based on your assessments. See which topics you have mastered and which ones still need more practice."
+        matTooltipPosition="below" matTooltipShowDelay="250"
+        aria-label="Topic Mastery: Track mastered topics and topics requiring more practice" tabindex="0"
+        (click)="$event.preventDefault(); $event.stopPropagation()"
+        (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
+        (keydown.space)="$event.preventDefault(); $event.stopPropagation()">
+        info_outline
+      </mat-icon>
 
-  </a>
+    </a>
 
-</div>
+  </div>
 
 
 
@@ -133,10 +102,7 @@
         </p>
       </div>
 
-      <a
-        routerLink="/exams/create"
-        class="create-exam-button"
-      >
+      <a routerLink="/exams/create" class="create-exam-button">
         + Create Personalized Exam
       </a>
 
@@ -147,235 +113,182 @@
 
     @if (loadingLearningSubjects()) {
 
-      <div
-        class="learning-subject-grid"
-        role="status"
-        aria-label="Loading learning subjects"
-        aria-busy="true"
-      >
+    <div class="learning-subject-grid" role="status" aria-label="Loading learning subjects" aria-busy="true">
 
-        @for (item of [1, 2, 3]; track item) {
+      @for (item of [1, 2, 3]; track item) {
 
-          <article
-            class="learning-subject-card skeleton-card"
-            aria-hidden="true"
-          >
+      <article class="learning-subject-card skeleton-card" aria-hidden="true">
 
-            <div class="learning-subject-top">
+        <div class="learning-subject-top">
 
-              <div
-                class="skeleton skeleton-learning-icon"
-              ></div>
+          <div class="skeleton skeleton-learning-icon"></div>
 
-              <div
-                class="skeleton skeleton-learning-badge"
-              ></div>
+          <div class="skeleton skeleton-learning-badge"></div>
 
-            </div>
+        </div>
 
-            <div
-              class="skeleton skeleton-learning-title"
-            ></div>
+        <div class="skeleton skeleton-learning-title"></div>
 
-            <div class="skeleton-text-group">
+        <div class="skeleton-text-group">
 
-              <div
-                class="skeleton skeleton-text"
-              ></div>
+          <div class="skeleton skeleton-text"></div>
 
-              <div
-                class="skeleton skeleton-text skeleton-text-short"
-              ></div>
+          <div class="skeleton skeleton-text skeleton-text-short"></div>
 
-            </div>
+        </div>
 
-            <div class="learning-progress-label">
+        <div class="learning-progress-label">
 
-              <div
-                class="skeleton skeleton-progress-label"
-              ></div>
+          <div class="skeleton skeleton-progress-label"></div>
 
-              <div
-                class="skeleton skeleton-progress-percent"
-              ></div>
+          <div class="skeleton skeleton-progress-percent"></div>
 
-            </div>
+        </div>
 
-            <div
-              class="skeleton skeleton-progress-bar"
-            ></div>
+        <div class="skeleton skeleton-progress-bar"></div>
 
-            <div class="learning-subject-stats">
+        <div class="learning-subject-stats">
 
-              <div
-                class="skeleton skeleton-learning-stat"
-              ></div>
+          <div class="skeleton skeleton-learning-stat"></div>
 
-              <div
-                class="skeleton skeleton-learning-stat"
-              ></div>
+          <div class="skeleton skeleton-learning-stat"></div>
 
-            </div>
+        </div>
 
-            <div
-              class="skeleton skeleton-learning-button"
-            ></div>
+        <div class="skeleton skeleton-learning-button"></div>
 
-          </article>
+      </article>
 
-        }
+      }
 
-      </div>
+    </div>
 
-      <div class="learning-summary" aria-hidden="true">
+    <div class="learning-summary" aria-hidden="true">
 
-        <div
-          class="skeleton skeleton-summary-text"
-        ></div>
+      <div class="skeleton skeleton-summary-text"></div>
 
-        <div
-          class="skeleton skeleton-summary-text"
-        ></div>
+      <div class="skeleton skeleton-summary-text"></div>
 
-      </div>
+    </div>
 
     } @else if (learningSubjectsError()) {
 
-      <div class="learning-error" role="alert">
+    <div class="learning-error" role="alert">
 
-        <p>
-          {{ learningSubjectsError() }}
-        </p>
+      <p>
+        {{ learningSubjectsError() }}
+      </p>
 
-        <button
-          type="button"
-          (click)="loadLearningSubjects()"
-        >
-          Retry
-        </button>
+      <button type="button" (click)="loadLearningSubjects()">
+        Retry
+      </button>
 
-      </div>
+    </div>
 
     } @else {
 
-      <div class="learning-subject-grid">
+    <div class="learning-subject-grid">
 
-        @for (
-          subject of learningSubjects();
-          track subject.id
-        ) {
+      @for (
+      subject of learningSubjects();
+      track subject.id
+      ) {
 
-          <article class="learning-subject-card">
+      <article class="learning-subject-card">
 
-            <div class="learning-subject-top">
+        <div class="learning-subject-top">
 
-              <span class="learning-icon">
-                📚
-              </span>
+          <span class="learning-icon">
+            📚
+          </span>
 
-              <span class="learning-badge">
-                Learning Path
-              </span>
+          <span class="learning-badge">
+            Learning Path
+          </span>
 
-            </div>
+        </div>
 
-            <h3>{{ subject.name }}</h3>
+        <h3>{{ subject.name }}</h3>
 
-            <p class="learning-description">
-              {{
-                subject.description ||
-                'Practice your knowledge in this subject.'
-              }}
-            </p>
+        <p class="learning-description">
+          {{
+          subject.description ||
+          'Practice your knowledge in this subject.'
+          }}
+        </p>
 
-            <div class="learning-progress-label">
+        <div class="learning-progress-label">
 
-              <span>Learning Progress</span>
+          <span>Learning Progress</span>
 
-              <strong>
-                {{ subject.progressPercent }}%
-              </strong>
+          <strong>
+            {{ subject.progressPercent }}%
+          </strong>
 
-            </div>
+        </div>
 
-            <div
-              class="learning-progress-track"
-              role="progressbar"
-              [attr.aria-label]="subject.name + ' learning progress'"
-              [attr.aria-valuenow]="subject.progressPercent"
-              aria-valuemin="0"
-              aria-valuemax="100"
-            >
-              <div
-                class="learning-progress-fill"
-                [style.width.%]="subject.progressPercent"
-              ></div>
-            </div>
+        <div class="learning-progress-track" role="progressbar" [attr.aria-label]="subject.name + ' learning progress'"
+          [attr.aria-valuenow]="subject.progressPercent" aria-valuemin="0" aria-valuemax="100">
+          <div class="learning-progress-fill" [style.width.%]="subject.progressPercent"></div>
+        </div>
 
-            <div class="learning-subject-stats">
+        <div class="learning-subject-stats">
 
-              <span>
-                {{ subject.completedLessons }} /
-                {{ subject.totalLessons }} lessons
-              </span>
+          <span>
+            {{ subject.completedLessons }} /
+            {{ subject.totalLessons }} lessons
+          </span>
 
-              <span>
-                {{ subject.completedChapters }} /
-                {{ subject.totalChapters }} chapters
-              </span>
+          <span>
+            {{ subject.completedChapters }} /
+            {{ subject.totalChapters }} chapters
+          </span>
 
-            </div>
+        </div>
 
-            <a
-              class="learning-subject-button"
-              [routerLink]="['/exams/create']"
-              [queryParams]="{
+        <a class="learning-subject-button" [routerLink]="['/exams/create']" [queryParams]="{
                 subjectId: subject.id
-              }"
-            >
-              Choose Assessment
-              <mat-icon>arrow_right</mat-icon>
-            </a>
+              }">
+          Choose Assessment
+          <mat-icon>arrow_right</mat-icon>
+        </a>
 
-          </article>
+      </article>
 
-        } 
-@empty {
-  <div class="empty-exams">
-    <h3>You haven't enrolled in any learning paths yet</h3>
+      }
+      @empty {
+      <div class="empty-exams">
+        <h3>You haven't enrolled in any learning paths yet</h3>
 
-    <p>
-      Your personalized learning paths and assessments
-      will appear here once you enroll in a course.
-      You can still explore subjects and take
-      public practice exams.
-    </p>
+        <p>
+          Your personalized learning paths and assessments
+          will appear here once you enroll in a course.
+          You can still explore subjects and take
+          public practice exams.
+        </p>
 
-    <a
-      routerLink="/learning"
-      class="create-exam-button"
-    >
-      Explore Learning Paths
-    </a>
-  </div>
-}
-
-
+        <a routerLink="/learning" class="create-exam-button">
+          Explore Learning Paths
+        </a>
       </div>
+      }
 
-      <div class="learning-summary">
 
-        <span>
-          📚 {{ totalLearningSubjects() }}
-          learning subjects
-        </span>
+    </div>
 
-        <span>
-          ✓ {{ totalCompletedLearningLessons() }}
-          completed lessons
-        </span>
+    <div class="learning-summary">
 
-      </div>
+      <span>
+        📚 {{ totalLearningSubjects() }}
+        learning subjects
+      </span>
+
+      <span>
+        ✓ {{ totalCompletedLearningLessons() }}
+        completed lessons
+      </span>
+
+    </div>
 
     }
 
@@ -403,15 +316,10 @@
         </p>
       </div>
 
-      <button
-        type="button"
-        class="filter-button"
-        (click)="loadAiExamHistory()"
-        [disabled]="loadingAiHistory()"
-      >
+      <button type="button" class="filter-button" (click)="loadAiExamHistory()" [disabled]="loadingAiHistory()">
         {{ loadingAiHistory()
-          ? 'Refreshing...'
-          : '↻ Refresh History' }}
+        ? 'Refreshing...'
+        : '↻ Refresh History' }}
       </button>
 
     </div>
@@ -421,393 +329,329 @@
 
     @if (loadingAiHistory()) {
 
-      <div
-        class="exam-stats"
-        role="status"
-        aria-label="Loading Ish AI exam performance"
-        aria-busy="true"
-      >
+    <div class="exam-stats" role="status" aria-label="Loading Ish AI exam performance" aria-busy="true">
 
-        @for (item of [1, 2, 3, 4]; track item) {
+      @for (item of [1, 2, 3, 4]; track item) {
 
-          <article
-            class="stat-card skeleton-card"
-            aria-hidden="true"
-          >
+      <article class="stat-card skeleton-card" aria-hidden="true">
 
-            <div
-              class="skeleton skeleton-stat-icon"
-            ></div>
+        <div class="skeleton skeleton-stat-icon"></div>
 
-            <div class="skeleton-stat-content">
+        <div class="skeleton-stat-content">
 
-              <div
-                class="skeleton skeleton-stat-label"
-              ></div>
+          <div class="skeleton skeleton-stat-label"></div>
 
-              <div
-                class="skeleton skeleton-stat-value"
-              ></div>
-
-            </div>
-
-          </article>
-
-        }
-
-      </div>
-
-
-      <!-- HISTORY HEADING SKELETON -->
-
-      <div
-        class="section-heading skeleton-history-heading"
-        aria-hidden="true"
-      >
-
-        <div class="skeleton-heading-group">
-
-          <div
-            class="skeleton skeleton-section-title"
-          ></div>
-
-          <div
-            class="skeleton skeleton-section-subtitle"
-          ></div>
+          <div class="skeleton skeleton-stat-value"></div>
 
         </div>
 
-        <div
-          class="skeleton skeleton-history-count"
-        ></div>
+      </article>
+
+      }
+
+    </div>
+
+
+    <!-- HISTORY HEADING SKELETON -->
+
+    <div class="section-heading skeleton-history-heading" aria-hidden="true">
+
+      <div class="skeleton-heading-group">
+
+        <div class="skeleton skeleton-section-title"></div>
+
+        <div class="skeleton skeleton-section-subtitle"></div>
 
       </div>
 
+      <div class="skeleton skeleton-history-count"></div>
 
-      <!-- EXAM HISTORY CARDS SKELETON -->
+    </div>
 
-      <div
-        class="exam-grid"
-        role="status"
-        aria-label="Loading Ish AI exam history"
-        aria-busy="true"
-      >
 
-        @for (item of [1, 2, 3, 4]; track item) {
+    <!-- EXAM HISTORY CARDS SKELETON -->
 
-          <article
-            class="exam-card skeleton-card"
-            aria-hidden="true"
-          >
+    <div class="exam-grid" role="status" aria-label="Loading Ish AI exam history" aria-busy="true">
 
-            <div class="exam-card-top">
+      @for (item of [1, 2, 3, 4]; track item) {
 
-              <div
-                class="skeleton skeleton-exam-icon"
-              ></div>
+      <article class="exam-card skeleton-card" aria-hidden="true">
 
-              <div
-                class="skeleton skeleton-exam-type"
-              ></div>
+        <div class="exam-card-top">
 
-            </div>
+          <div class="skeleton skeleton-exam-icon"></div>
 
-            <div
-              class="skeleton skeleton-exam-subject"
-            ></div>
+          <div class="skeleton skeleton-exam-type"></div>
 
-            <div
-              class="skeleton skeleton-exam-title"
-            ></div>
+        </div>
 
-            <div
-              class="skeleton skeleton-exam-description"
-            ></div>
+        <div class="skeleton skeleton-exam-subject"></div>
 
-            <div class="skeleton-exam-details">
+        <div class="skeleton skeleton-exam-title"></div>
 
-              <div
-                class="skeleton skeleton-exam-detail"
-              ></div>
+        <div class="skeleton skeleton-exam-description"></div>
 
-              <div
-                class="skeleton skeleton-exam-detail"
-              ></div>
+        <div class="skeleton-exam-details">
 
-              <div
-                class="skeleton skeleton-exam-detail"
-              ></div>
+          <div class="skeleton skeleton-exam-detail"></div>
 
-            </div>
+          <div class="skeleton skeleton-exam-detail"></div>
 
-            <div class="skeleton-exam-result">
+          <div class="skeleton skeleton-exam-detail"></div>
 
-              <div
-                class="skeleton skeleton-result-label"
-              ></div>
+        </div>
 
-              <div
-                class="skeleton skeleton-result-score"
-              ></div>
+        <div class="skeleton-exam-result">
 
-            </div>
+          <div class="skeleton skeleton-result-label"></div>
 
-            <div class="exam-card-footer">
+          <div class="skeleton skeleton-result-score"></div>
 
-              <div
-                class="skeleton skeleton-attempt-count"
-              ></div>
+        </div>
 
-              <div
-                class="skeleton skeleton-exam-button"
-              ></div>
+        <div class="exam-card-footer">
 
-            </div>
+          <div class="skeleton skeleton-attempt-count"></div>
 
-          </article>
+          <div class="skeleton skeleton-exam-button"></div>
 
-        }
+        </div>
 
-      </div>
+      </article>
+
+      }
+
+    </div>
 
     } @else if (aiHistoryError()) {
 
-      <div class="learning-error" role="alert">
+    <div class="learning-error" role="alert">
 
-        <p>
-          {{ aiHistoryError() }}
-        </p>
+      <p>
+        {{ aiHistoryError() }}
+      </p>
 
-        <button
-          type="button"
-          (click)="loadAiExamHistory()"
-        >
-          Retry
-        </button>
+      <button type="button" (click)="loadAiExamHistory()">
+        Retry
+      </button>
 
-      </div>
+    </div>
 
     } @else {
 
 
-      <!-- AI PERFORMANCE STATISTICS -->
+    <!-- AI PERFORMANCE STATISTICS -->
 
-      <div class="exam-stats">
+    <div class="exam-stats">
 
-        <article class="stat-card">
+      <article class="stat-card">
 
-          <span class="stat-icon">📝</span>
-
-          <div>
-            <span class="stat-label">
-              Ish AI Exams Completed
-            </span>
-
-            <strong>
-              {{ aiCompletedExams() }}
-            </strong>
-          </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-          <span class="stat-icon">📊</span>
-
-          <div>
-            <span class="stat-label">
-              Average Ish AI Score
-            </span>
-
-            <strong>
-              {{ aiAverageScore() }}%
-            </strong>
-          </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-          <span class="stat-icon">🏆</span>
-
-          <div>
-            <span class="stat-label">
-              Ish AI Pass Rate
-            </span>
-
-            <strong>
-              {{ aiPassRate() }}%
-            </strong>
-          </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-          <span class="stat-icon">🎯</span>
-
-          <div>
-            <span class="stat-label">
-              Correct Answers
-            </span>
-
-            <strong>
-              {{ aiCorrectAnswers() }}
-              /
-              {{ aiTotalQuestions() }}
-            </strong>
-          </div>
-
-        </article>
-
-      </div>
-
-
-      <!-- Ish AI EXAM HISTORY -->
-
-      <div class="section-heading">
+        <span class="stat-icon">📝</span>
 
         <div>
-          <h2>My Ish AI Exam History</h2>
+          <span class="stat-label">
+            Ish AI Exams Completed
+          </span>
 
-          <p>
-            Review your completed practice
-            quizzes and exams.
-          </p>
+          <strong>
+            {{ aiCompletedExams() }}
+          </strong>
         </div>
 
-        <span class="exam-count">
-          {{ aiCompletedExams() }} completed
-        </span>
+      </article>
 
+
+      <article class="stat-card">
+
+        <span class="stat-icon">📊</span>
+
+        <div>
+          <span class="stat-label">
+            Average Ish AI Score
+          </span>
+
+          <strong>
+            {{ aiAverageScore() }}%
+          </strong>
+        </div>
+
+      </article>
+
+
+      <article class="stat-card">
+
+        <span class="stat-icon">🏆</span>
+
+        <div>
+          <span class="stat-label">
+            Ish AI Pass Rate
+          </span>
+
+          <strong>
+            {{ aiPassRate() }}%
+          </strong>
+        </div>
+
+      </article>
+
+
+      <article class="stat-card">
+
+        <span class="stat-icon">🎯</span>
+
+        <div>
+          <span class="stat-label">
+            Correct Answers
+          </span>
+
+          <strong>
+            {{ aiCorrectAnswers() }}
+            /
+            {{ aiTotalQuestions() }}
+          </strong>
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- Ish AI EXAM HISTORY -->
+
+    <div class="section-heading">
+
+      <div>
+        <h2>My Ish AI Exam History</h2>
+
+        <p>
+          Review your completed practice
+          quizzes and exams.
+        </p>
       </div>
 
+      <span class="exam-count">
+        {{ aiCompletedExams() }} completed
+      </span>
 
-      @if (aiExamHistory().length === 0) {
+    </div>
 
-        <div class="empty-exams">
 
-          <h3>No Ish AI exams completed yet</h3>
+    @if (aiExamHistory().length === 0) {
 
-          <p>
-            Create your first personalized
-            assessment to start tracking
-            your performance.
-          </p>
+    <div class="empty-exams">
 
-          <a
-            routerLink="/exams/create"
-            class="create-exam-button"
-          >
-            + Create Ish AI Exam
+      <h3>No Ish AI exams completed yet</h3>
+
+      <p>
+        Create your first personalized
+        assessment to start tracking
+        your performance.
+      </p>
+
+      <a routerLink="/exams/create" class="create-exam-button">
+        + Create Ish AI Exam
+      </a>
+
+    </div>
+
+    } @else {
+
+    <div class="exam-grid">
+
+      @for (
+      attempt of aiExamHistory();
+      track attempt.attemptId
+      ) {
+
+      <article class="exam-card">
+
+        <div class="exam-card-top">
+
+          <span class="subject-icon">
+            🤖
+          </span>
+
+          <span class="exam-type">
+            {{ attempt.mode }}
+          </span>
+
+        </div>
+
+        <span class="exam-subject">
+          {{ getSubjectName(attempt.subjectId) }}
+        </span>
+
+        <h3>
+          {{ getAiExamTitle(attempt) }}
+        </h3>
+
+        <p class="exam-description">
+          Completed on
+          {{
+          formatAiExamDate(
+          attempt.submittedAt
+          )
+          }}
+        </p>
+
+        <div class="exam-details">
+
+          <span>
+            ❓ {{ attempt.totalQuestions }}
+            Questions
+          </span>
+
+          <span>
+            🎯 {{ attempt.difficulty }}
+          </span>
+
+          <span>
+            ✓ {{ attempt.correctAnswers }}
+            Correct
+          </span>
+
+        </div>
+
+        <div class="exam-history">
+
+          <span>
+            {{
+            attempt.passed
+            ? '🏆 Passed'
+            : '📘 Needs Improvement'
+            }}
+          </span>
+
+          <strong>
+            {{ attempt.scorePercentage }}%
+          </strong>
+
+        </div>
+
+        <div class="exam-card-footer">
+
+          <span class="attempt-count">
+            Attempt #{{ attempt.attemptId }}
+          </span>
+
+          <a class="start-exam-button" [routerLink]="[
+                    '/exams/backend',
+                    attempt.attemptId,
+                    'result'
+                  ]">
+            View Result
+            <mat-icon>arrow_right</mat-icon>
           </a>
 
         </div>
 
-      } @else {
-
-        <div class="exam-grid">
-
-          @for (
-            attempt of aiExamHistory();
-            track attempt.attemptId
-          ) {
-
-            <article class="exam-card">
-
-              <div class="exam-card-top">
-
-                <span class="subject-icon">
-                  🤖
-                </span>
-
-                <span class="exam-type">
-                  {{ attempt.mode }}
-                </span>
-
-              </div>
-
-              <span class="exam-subject">
-                {{ getSubjectName(attempt.subjectId) }}
-              </span>
-
-              <h3>
-                {{ getAiExamTitle(attempt) }}
-              </h3>
-
-              <p class="exam-description">
-                Completed on
-                {{
-                  formatAiExamDate(
-                    attempt.submittedAt
-                  )
-                }}
-              </p>
-
-              <div class="exam-details">
-
-                <span>
-                  ❓ {{ attempt.totalQuestions }}
-                  Questions
-                </span>
-
-                <span>
-                  🎯 {{ attempt.difficulty }}
-                </span>
-
-                <span>
-                  ✓ {{ attempt.correctAnswers }}
-                  Correct
-                </span>
-
-              </div>
-
-              <div class="exam-history">
-
-                <span>
-                  {{
-                    attempt.passed
-                      ? '🏆 Passed'
-                      : '📘 Needs Improvement'
-                  }}
-                </span>
-
-                <strong>
-                  {{ attempt.scorePercentage }}%
-                </strong>
-
-              </div>
-
-              <div class="exam-card-footer">
-
-                <span class="attempt-count">
-                  Attempt #{{ attempt.attemptId }}
-                </span>
-
-                <a
-                  class="start-exam-button"
-                  [routerLink]="[
-                    '/exams/backend',
-                    attempt.attemptId,
-                    'result'
-                  ]"
-                >
-                  View Result
-                  <mat-icon>arrow_right</mat-icon>
-                </a>
-
-              </div>
-
-            </article>
-
-          }
-
-        </div>
+      </article>
 
       }
+
+    </div>
+
+    }
 
     }
 
@@ -835,16 +679,11 @@
         </p>
       </div>
 
-      <button
-        type="button"
-        class="filter-button"
-        [disabled]="loadingWeakTopics()"
-        (click)="loadWeakTopics()"
-      >
+      <button type="button" class="filter-button" [disabled]="loadingWeakTopics()" (click)="loadWeakTopics()">
         {{
-          loadingWeakTopics()
-            ? 'Analyzing...'
-            : '↻ Refresh Insights'
+        loadingWeakTopics()
+        ? 'Analyzing...'
+        : '↻ Refresh Insights'
         }}
       </button>
 
@@ -855,591 +694,499 @@
 
     @if (loadingWeakTopics()) {
 
-      <div
-        class="exam-stats skeleton-insight-stats"
-        role="status"
-        aria-label="Loading learning insights"
-        aria-busy="true"
-      >
+    <div class="exam-stats skeleton-insight-stats" role="status" aria-label="Loading learning insights"
+      aria-busy="true">
 
-        @for (item of [1, 2]; track item) {
+      @for (item of [1, 2]; track item) {
 
-          <article
-            class="stat-card skeleton-card"
-            aria-hidden="true"
-          >
+      <article class="stat-card skeleton-card" aria-hidden="true">
 
-            <div
-              class="skeleton skeleton-stat-icon"
-            ></div>
+        <div class="skeleton skeleton-stat-icon"></div>
 
-            <div class="skeleton-stat-content">
+        <div class="skeleton-stat-content">
 
-              <div
-                class="skeleton skeleton-stat-label"
-              ></div>
+          <div class="skeleton skeleton-stat-label"></div>
 
-              <div
-                class="skeleton skeleton-stat-value"
-              ></div>
-
-            </div>
-
-          </article>
-
-        }
-
-      </div>
-
-
-      <!-- TOPICS HEADING SKELETON -->
-
-      <div
-        class="section-heading skeleton-history-heading"
-        aria-hidden="true"
-      >
-
-        <div class="skeleton-heading-group">
-
-          <div
-            class="skeleton skeleton-section-title"
-          ></div>
-
-          <div
-            class="skeleton skeleton-section-subtitle"
-          ></div>
+          <div class="skeleton skeleton-stat-value"></div>
 
         </div>
 
-      </div>
+      </article>
+
+      }
+
+    </div>
 
 
-      <!-- TOPIC CARDS SKELETON -->
+    <!-- TOPICS HEADING SKELETON -->
 
-      <div
-        class="exam-grid"
-        role="status"
-        aria-label="Loading topic recommendations"
-        aria-busy="true"
-      >
+    <div class="section-heading skeleton-history-heading" aria-hidden="true">
 
-        @for (item of [1, 2]; track item) {
+      <div class="skeleton-heading-group">
 
-          <article
-            class="exam-card skeleton-card"
-            aria-hidden="true"
-          >
+        <div class="skeleton skeleton-section-title"></div>
 
-            <div class="exam-card-top">
-
-              <div
-                class="skeleton skeleton-exam-icon"
-              ></div>
-
-              <div
-                class="skeleton skeleton-exam-type"
-              ></div>
-
-            </div>
-
-            <div
-              class="skeleton skeleton-exam-subject"
-            ></div>
-
-            <div
-              class="skeleton skeleton-exam-title"
-            ></div>
-
-            <div class="learning-progress-label">
-
-              <div
-                class="skeleton skeleton-progress-label"
-              ></div>
-
-              <div
-                class="skeleton skeleton-progress-percent"
-              ></div>
-
-            </div>
-
-            <div
-              class="skeleton skeleton-progress-bar"
-            ></div>
-
-            <div class="skeleton-exam-details">
-
-              <div
-                class="skeleton skeleton-exam-detail"
-              ></div>
-
-              <div
-                class="skeleton skeleton-exam-detail"
-              ></div>
-
-            </div>
-
-            <div class="skeleton-text-group">
-
-              <div
-                class="skeleton skeleton-text"
-              ></div>
-
-              <div
-                class="skeleton skeleton-text skeleton-text-short"
-              ></div>
-
-            </div>
-
-            <div class="exam-card-footer">
-
-              <div
-                class="skeleton skeleton-attempt-count"
-              ></div>
-
-              <div
-                class="skeleton skeleton-exam-button"
-              ></div>
-
-            </div>
-
-          </article>
-
-        }
+        <div class="skeleton skeleton-section-subtitle"></div>
 
       </div>
+
+    </div>
+
+
+    <!-- TOPIC CARDS SKELETON -->
+
+    <div class="exam-grid" role="status" aria-label="Loading topic recommendations" aria-busy="true">
+
+      @for (item of [1, 2]; track item) {
+
+      <article class="exam-card skeleton-card" aria-hidden="true">
+
+        <div class="exam-card-top">
+
+          <div class="skeleton skeleton-exam-icon"></div>
+
+          <div class="skeleton skeleton-exam-type"></div>
+
+        </div>
+
+        <div class="skeleton skeleton-exam-subject"></div>
+
+        <div class="skeleton skeleton-exam-title"></div>
+
+        <div class="learning-progress-label">
+
+          <div class="skeleton skeleton-progress-label"></div>
+
+          <div class="skeleton skeleton-progress-percent"></div>
+
+        </div>
+
+        <div class="skeleton skeleton-progress-bar"></div>
+
+        <div class="skeleton-exam-details">
+
+          <div class="skeleton skeleton-exam-detail"></div>
+
+          <div class="skeleton skeleton-exam-detail"></div>
+
+        </div>
+
+        <div class="skeleton-text-group">
+
+          <div class="skeleton skeleton-text"></div>
+
+          <div class="skeleton skeleton-text skeleton-text-short"></div>
+
+        </div>
+
+        <div class="exam-card-footer">
+
+          <div class="skeleton skeleton-attempt-count"></div>
+
+          <div class="skeleton skeleton-exam-button"></div>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
 
     } @else if (weakTopicsError()) {
 
-      <div class="learning-error" role="alert">
+    <div class="learning-error" role="alert">
 
-        <p>
-          {{ weakTopicsError() }}
-        </p>
+      <p>
+        {{ weakTopicsError() }}
+      </p>
 
-        <button
-          type="button"
-          (click)="loadWeakTopics()"
-        >
-          Retry
-        </button>
+      <button type="button" (click)="loadWeakTopics()">
+        Retry
+      </button>
 
-      </div>
+    </div>
 
     } @else {
 
 
-      <!-- LEARNING INSIGHT STATISTICS -->
+    <!-- LEARNING INSIGHT STATISTICS -->
 
-      <div class="exam-stats">
+    <div class="exam-stats">
 
-        <article class="stat-card">
+      <article class="stat-card">
 
-          <span class="stat-icon">📚</span>
+        <span class="stat-icon">📚</span>
 
-          <div>
-            <span class="stat-label">
-              Topics Practiced
-            </span>
+        <div>
+          <span class="stat-label">
+            Topics Practiced
+          </span>
 
-            <strong>
-              {{ totalTopicsPracticed() }}
-            </strong>
-          </div>
+          <strong>
+            {{ totalTopicsPracticed() }}
+          </strong>
+        </div>
 
-        </article>
+      </article>
 
 
-        <article class="stat-card">
+      <article class="stat-card">
 
-          <span class="stat-icon">🎯</span>
+        <span class="stat-icon">🎯</span>
 
-          <div>
-            <span class="stat-label">
-              Topics to Review
-            </span>
+        <div>
+          <span class="stat-label">
+            Topics to Review
+          </span>
 
-            <strong>
-              {{ topicsNeedingReview() }}
-            </strong>
-          </div>
+          <strong>
+            {{ topicsNeedingReview() }}
+          </strong>
+        </div>
 
-        </article>
+      </article>
 
+    </div>
+
+
+    @if (weakTopics().length === 0) {
+
+    <div class="empty-exams">
+
+      <h3>No learning insights yet</h3>
+
+      <p>
+        Complete an Ish AI exam to start
+        identifying your strengths
+        and areas for improvement.
+      </p>
+
+      <a routerLink="/exams/create" class="create-exam-button">
+        Create Ish AI Exam
+      </a>
+
+    </div>
+
+    } @else {
+
+
+    <!-- TOPICS NEEDING ATTENTION -->
+
+    <div class="section-heading">
+
+      <div>
+        <h2>Topics Needing Attention</h2>
+
+        <p>
+          Topics with accuracy below 75%
+          appear here.
+        </p>
       </div>
 
+    </div>
 
-      @if (weakTopics().length === 0) {
 
-        <div class="empty-exams">
+    @if (priorityTopics().length === 0) {
 
-          <h3>No learning insights yet</h3>
+    <div class="empty-exams">
 
-          <p>
-            Complete an Ish AI exam to start
-            identifying your strengths
-            and areas for improvement.
-          </p>
+      <h3>Great progress!</h3>
 
-          <a
-            routerLink="/exams/create"
-            class="create-exam-button"
-          >
-            Create Ish AI Exam
+      <p>
+        No topics currently fall below
+        the review threshold.
+        Keep practicing to reinforce
+        your understanding.
+      </p>
+
+    </div>
+
+    } @else {
+
+    <div class="exam-grid">
+
+      @for (
+      topic of priorityTopics();
+      track topic.subjectId + ':' + topic.topic
+      ) {
+
+      <article class="exam-card">
+
+        <div class="exam-card-top">
+
+          <span class="subject-icon">
+            🎯
+          </span>
+
+          <span class="exam-type">
+            Needs Review
+          </span>
+
+        </div>
+
+        <span class="exam-subject">
+          {{ getSubjectName(topic.subjectId) }}
+        </span>
+
+        <h3>
+          {{ topic.topic }}
+        </h3>
+
+        <div class="learning-progress-label">
+
+          <span>Topic Accuracy</span>
+
+          <strong>
+            {{ topic.accuracyPercentage }}%
+          </strong>
+
+        </div>
+
+        <div class="learning-progress-track" role="progressbar" [attr.aria-label]="topic.topic + ' accuracy'"
+          [attr.aria-valuenow]="topic.accuracyPercentage" aria-valuemin="0" aria-valuemax="100">
+          <div class="learning-progress-fill" [style.width.%]="topic.accuracyPercentage"></div>
+        </div>
+
+        <div class="exam-details">
+
+          <span>
+            ✓ {{ topic.correctAnswers }} correct
+          </span>
+
+          <span>
+            ✕ {{ topic.incorrectAnswers }} incorrect
+          </span>
+
+          <span>
+            − {{ topic.skippedQuestions }} skipped
+          </span>
+
+        </div>
+
+        <p class="exam-description">
+          {{ getTopicRecommendation(topic) }}
+        </p>
+
+        <div class="exam-card-footer">
+
+          <span class="attempt-count">
+            {{ topic.totalQuestions }}
+            questions analyzed
+          </span>
+
+          <a class="start-exam-button" [routerLink]="['/exams/create']" [queryParams]="{
+                      subjectId: topic.subjectId
+                    }">
+            Practice Subject →
           </a>
 
         </div>
 
-      } @else {
+      </article>
+
+      }
+
+    </div>
+
+    }
 
 
-        <!-- TOPICS NEEDING ATTENTION -->
+    <!-- STRONGER TOPICS -->
 
-        <div class="section-heading">
+    @if (strongestTopics().length > 0) {
 
-          <div>
-            <h2>Topics Needing Attention</h2>
+    <div class="section-heading">
 
-            <p>
-              Topics with accuracy below 75%
-              appear here.
-            </p>
-          </div>
+      <div>
+        <h2>🏆 Your Stronger Topics</h2>
+
+        <p>
+          Topics where you are currently
+          performing well.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="exam-grid">
+
+      @for (
+      topic of strongestTopics();
+      track topic.subjectId + ':' + topic.topic
+      ) {
+
+      <article class="exam-card">
+
+        <div class="exam-card-top">
+
+          <span class="subject-icon">
+            🏆
+          </span>
+
+          <span class="exam-type">
+            On Track
+          </span>
 
         </div>
 
+        <span class="exam-subject">
+          {{ getSubjectName(topic.subjectId) }}
+        </span>
 
-        @if (priorityTopics().length === 0) {
+        <h3>
+          {{ topic.topic }}
+        </h3>
 
-          <div class="empty-exams">
+        <div class="exam-history">
 
-            <h3>Great progress!</h3>
+          <span>Accuracy</span>
 
-            <p>
-              No topics currently fall below
-              the review threshold.
-              Keep practicing to reinforce
-              your understanding.
-            </p>
+          <strong>
+            {{ topic.accuracyPercentage }}%
+          </strong>
 
-          </div>
+        </div>
 
-        } @else {
+        <p class="exam-description">
+          {{ topic.correctAnswers }}
+          out of {{ topic.totalQuestions }}
+          questions answered correctly.
+        </p>
 
-          <div class="exam-grid">
-
-            @for (
-              topic of priorityTopics();
-              track topic.subjectId + ':' + topic.topic
-            ) {
-
-              <article class="exam-card">
-
-                <div class="exam-card-top">
-
-                  <span class="subject-icon">
-                    🎯
-                  </span>
-
-                  <span class="exam-type">
-                    Needs Review
-                  </span>
-
-                </div>
-
-                <span class="exam-subject">
-                  {{ getSubjectName(topic.subjectId) }}
-                </span>
-
-                <h3>
-                  {{ topic.topic }}
-                </h3>
-
-                <div class="learning-progress-label">
-
-                  <span>Topic Accuracy</span>
-
-                  <strong>
-                    {{ topic.accuracyPercentage }}%
-                  </strong>
-
-                </div>
-
-                <div
-                  class="learning-progress-track"
-                  role="progressbar"
-                  [attr.aria-label]="topic.topic + ' accuracy'"
-                  [attr.aria-valuenow]="topic.accuracyPercentage"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                >
-                  <div
-                    class="learning-progress-fill"
-                    [style.width.%]="topic.accuracyPercentage"
-                  ></div>
-                </div>
-
-                <div class="exam-details">
-
-                  <span>
-                    ✓ {{ topic.correctAnswers }} correct
-                  </span>
-
-                  <span>
-                    ✕ {{ topic.incorrectAnswers }} incorrect
-                  </span>
-
-                  <span>
-                    − {{ topic.skippedQuestions }} skipped
-                  </span>
-
-                </div>
-
-                <p class="exam-description">
-                  {{ getTopicRecommendation(topic) }}
-                </p>
-
-                <div class="exam-card-footer">
-
-                  <span class="attempt-count">
-                    {{ topic.totalQuestions }}
-                    questions analyzed
-                  </span>
-
-                  <a
-                    class="start-exam-button"
-                    [routerLink]="['/exams/create']"
-                    [queryParams]="{
-                      subjectId: topic.subjectId
-                    }"
-                  >
-                    Practice Subject →
-                  </a>
-
-                </div>
-
-              </article>
-
-            }
-
-          </div>
-
-        }
-
-
-        <!-- STRONGER TOPICS -->
-
-        @if (strongestTopics().length > 0) {
-
-          <div class="section-heading">
-
-            <div>
-              <h2>🏆 Your Stronger Topics</h2>
-
-              <p>
-                Topics where you are currently
-                performing well.
-              </p>
-            </div>
-
-          </div>
-
-          <div class="exam-grid">
-
-            @for (
-              topic of strongestTopics();
-              track topic.subjectId + ':' + topic.topic
-            ) {
-
-              <article class="exam-card">
-
-                <div class="exam-card-top">
-
-                  <span class="subject-icon">
-                    🏆
-                  </span>
-
-                  <span class="exam-type">
-                    On Track
-                  </span>
-
-                </div>
-
-                <span class="exam-subject">
-                  {{ getSubjectName(topic.subjectId) }}
-                </span>
-
-                <h3>
-                  {{ topic.topic }}
-                </h3>
-
-                <div class="exam-history">
-
-                  <span>Accuracy</span>
-
-                  <strong>
-                    {{ topic.accuracyPercentage }}%
-                  </strong>
-
-                </div>
-
-                <p class="exam-description">
-                  {{ topic.correctAnswers }}
-                  out of {{ topic.totalQuestions }}
-                  questions answered correctly.
-                </p>
-
-              </article>
-
-            }
-
-          </div>
-
-        }
+      </article>
 
       }
+
+    </div>
+
+    }
+
+    }
 
     }
 
   </section>
 
 
-<!-- ================================= -->
-<!-- EXPLORE LEARNING PATHS -->
-<!-- ================================= -->
+  <!-- ================================= -->
+  <!-- EXPLORE LEARNING PATHS -->
+  <!-- ================================= -->
 
-<section class="exam-section explore-paths-section">
+  <section class="exam-section explore-paths-section">
 
-  <div class="section-heading">
-    <div>
-      <span class="eyebrow">
-        DISCOVER SOMETHING NEW
-      </span>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">
+          DISCOVER SOMETHING NEW
+        </span>
 
-      <h2>Explore Learning Paths</h2>
+        <h2>Explore Learning Paths</h2>
 
-      <p>
-        Discover available subjects and start
-        building your learning journey.
-      </p>
+        <p>
+          Discover available subjects and start
+          building your learning journey.
+        </p>
+      </div>
+
+      <a routerLink="/learning" class="create-exam-button">
+        View Learning Library
+      </a>
     </div>
 
-    <a
-      routerLink="/learning"
-      class="create-exam-button"
-    >
-      View Learning Library
-    </a>
-  </div>
-
-  @if (loadingCatalogSubjects()) {
+    @if (loadingCatalogSubjects()) {
 
     <div class="learning-subject-grid">
       @for (item of [1, 2, 3]; track item) {
-        <article
-          class="learning-subject-card skeleton-card"
-          aria-hidden="true"
-        >
-          <div
-            class="skeleton skeleton-learning-title"
-          ></div>
+      <article class="learning-subject-card skeleton-card" aria-hidden="true">
+        <div class="skeleton skeleton-learning-title"></div>
 
-          <div
-            class="skeleton skeleton-text"
-          ></div>
+        <div class="skeleton skeleton-text"></div>
 
-          <div
-            class="skeleton skeleton-learning-button"
-          ></div>
-        </article>
+        <div class="skeleton skeleton-learning-button"></div>
+      </article>
       }
     </div>
 
-  } @else if (catalogSubjectsError()) {
+    } @else if (catalogSubjectsError()) {
 
     <div class="learning-error" role="alert">
       <p>{{ catalogSubjectsError() }}</p>
 
-      <button
-        type="button"
-        (click)="loadCatalogSubjects()"
-      >
+      <button type="button" (click)="loadCatalogSubjects()">
         Retry
       </button>
     </div>
 
-  } @else {
+    } @else {
 
     <div class="learning-subject-grid">
 
       @for (
-        subject of popularCatalogSubjects();
-        track subject.id
+      subject of popularCatalogSubjects();
+      track subject.id
       ) {
 
-        <article class="learning-subject-card">
+      <article class="learning-subject-card">
 
-          <div class="learning-subject-top">
+        <div class="learning-subject-top">
 
-            <span class="learning-icon">
-              📚
-            </span>
+          <span class="learning-icon">
+            📚
+          </span>
 
-            <span class="learning-badge">
-              Available Path
-            </span>
+          <span class="learning-badge">
+            Available Path
+          </span>
 
-          </div>
+        </div>
 
-          <h3>{{ subject.name }}</h3>
+        <h3>{{ subject.name }}</h3>
 
-          <p class="learning-description">
-            {{
-              subject.description ||
-              'Explore lessons and build your knowledge.'
-            }}
-          </p>
+        <p class="learning-description">
+          {{
+          subject.description ||
+          'Explore lessons and build your knowledge.'
+          }}
+        </p>
 
-          <div class="learning-subject-stats">
-            <span>
-              {{ subject.totalChapters }} chapters
-            </span>
+        <div class="learning-subject-stats">
+          <span>
+            {{ subject.totalChapters }} chapters
+          </span>
 
-            <span>
-              {{ subject.totalLessons }} lessons
-            </span>
-          </div>
+          <span>
+            {{ subject.totalLessons }} lessons
+          </span>
+        </div>
 
-          <a
-            class="learning-subject-button"
-            [routerLink]="['/exams/create']"
-            [queryParams]="{
+        <a class="learning-subject-button" [routerLink]="['/exams/create']" [queryParams]="{
               subjectId: subject.id
-            }"
-          >
-            Explore Assessment
-            <mat-icon>arrow_right</mat-icon>
-          </a>
+            }">
+          Explore Assessment
+          <mat-icon>arrow_right</mat-icon>
+        </a>
 
-        </article>
+      </article>
 
       } @empty {
 
-        <div class="empty-exams">
-          <h3>No learning paths available yet</h3>
+      <div class="empty-exams">
+        <h3>No learning paths available yet</h3>
 
-          <p>
-            Available subjects will appear here
-            when they are added to the course catalog.
-          </p>
-        </div>
+        <p>
+          Available subjects will appear here
+          when they are added to the course catalog.
+        </p>
+      </div>
 
       }
 
     </div>
 
-  }
+    }
 
-</section>
+  </section>
 
 
 </section>

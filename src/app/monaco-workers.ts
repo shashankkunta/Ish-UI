@@ -1,18 +1,12 @@
+import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 
-import EditorWorker from
-  'monaco-editor/esm/vs/editor/editor.worker?worker';
+import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
 
-import JsonWorker from
-  'monaco-editor/esm/vs/language/json/json.worker?worker';
+import CssWorker from 'monaco-editor/esm/vs/language/css/css.worker?worker';
 
-import CssWorker from
-  'monaco-editor/esm/vs/language/css/css.worker?worker';
+import HtmlWorker from 'monaco-editor/esm/vs/language/html/html.worker?worker';
 
-import HtmlWorker from
-  'monaco-editor/esm/vs/language/html/html.worker?worker';
-
-import TsWorker from
-  'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
+import TsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
 
 self.MonacoEnvironment = {
   getWorker(_moduleId: string, label: string): Worker {
@@ -37,5 +31,5 @@ self.MonacoEnvironment = {
       default:
         return new EditorWorker();
     }
-  }
+  },
 };

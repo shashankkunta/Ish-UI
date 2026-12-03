@@ -1,10 +1,4 @@
-
-import {
-  Component,
-  OnInit,
-  inject,
-  signal
-} from '@angular/core';
+import { Component, OnInit, inject, signal, effect } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -13,7 +7,7 @@ import {
   AccountSettingsService,
   LearningPreferences,
   LearningGoal,
-  DifficultyLevel
+  DifficultyLevel,
 } from '../../../core/services/account-settings';
 
 @Component({
@@ -21,16 +15,29 @@ import {
   standalone: true,
   imports: [FormsModule],
   templateUrl: './learning-preferences.html',
-  styleUrl: './learning-preferences.scss'
+  styleUrl: './learning-preferences.scss',
 })
 export class LearningPreferencesComponent implements OnInit {
-
   private readonly service = inject(AccountSettingsService);
 
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly error = signal('');
   readonly success = signal('');
+
+  private readonly successPopupEffect = effect((onCleanup) => {
+    if (!this.success()) {
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      this.success.set('');
+    }, 2500);
+
+    onCleanup(() => {
+      clearTimeout(timeout);
+    });
+  });
 
   preferences: LearningPreferences | null = null;
 
@@ -44,26 +51,26 @@ export class LearningPreferencesComponent implements OnInit {
       value: 'BUILD_SKILLS',
       label: 'Build Skills',
       description: 'Develop knowledge and practical abilities.',
-      icon: 'construction'
+      icon: 'construction',
     },
     {
       value: 'EXAM_PREPARATION',
       label: 'Prepare for Exams',
       description: 'Study lessons and strengthen exam readiness.',
-      icon: 'quiz'
+      icon: 'quiz',
     },
     {
       value: 'CAREER_GROWTH',
       label: 'Career Growth',
       description: 'Learn skills for professional development.',
-      icon: 'work'
+      icon: 'work',
     },
     {
       value: 'PERSONAL_INTEREST',
       label: 'Personal Interest',
       description: 'Explore subjects that interest you.',
-      icon: 'auto_stories'
-    }
+      icon: 'auto_stories',
+    },
   ];
 
   readonly levels: {
@@ -74,18 +81,18 @@ export class LearningPreferencesComponent implements OnInit {
     {
       value: 'BEGINNER',
       label: 'Beginner',
-      description: 'Start with the fundamentals.'
+      description: 'Start with the fundamentals.',
     },
     {
       value: 'INTERMEDIATE',
       label: 'Intermediate',
-      description: 'Build on existing knowledge.'
+      description: 'Build on existing knowledge.',
     },
     {
       value: 'ADVANCED',
       label: 'Advanced',
-      description: 'Explore challenging concepts.'
-    }
+      description: 'Explore challenging concepts.',
+    },
   ];
 
   readonly days = [
@@ -95,7 +102,7 @@ export class LearningPreferencesComponent implements OnInit {
     { value: 4, label: 'Thu' },
     { value: 5, label: 'Fri' },
     { value: 6, label: 'Sat' },
-    { value: 7, label: 'Sun' }
+    { value: 7, label: 'Sun' },
   ];
 
   async ngOnInit(): Promise<void> {
@@ -108,13 +115,9 @@ export class LearningPreferencesComponent implements OnInit {
     this.success.set('');
 
     try {
-      this.preferences = await firstValueFrom(
-        this.service.getLearningPreferences()
-      );
+      this.preferences = await firstValueFrom(this.service.getLearningPreferences());
     } catch {
-      this.error.set(
-        'Unable to load learning preferences. Please try again.'
-      );
+      this.error.set('Unable to load learning preferences. Please try again.');
     } finally {
       this.loading.set(false);
     }
@@ -144,11 +147,9 @@ export class LearningPreferencesComponent implements OnInit {
     if (selected.includes(day)) {
       if (selected.length === 1) return;
 
-      this.preferences.studyDays =
-        selected.filter(value => value !== day);
+      this.preferences.studyDays = selected.filter((value) => value !== day);
     } else {
-      this.preferences.studyDays =
-        [...selected, day].sort((a, b) => a - b);
+      this.preferences.studyDays = [...selected, day].sort((a, b) => a - b);
     }
 
     this.success.set('');
@@ -167,9 +168,7 @@ export class LearningPreferencesComponent implements OnInit {
       this.preferences.sessionMinutes > 120 ||
       this.preferences.studyDays.length === 0
     ) {
-      this.error.set(
-        'Please enter valid study durations and select a study day.'
-      );
+      this.error.set('Please enter valid study durations and select a study day.');
       return;
     }
 
@@ -179,16 +178,14 @@ export class LearningPreferencesComponent implements OnInit {
       const saved = await firstValueFrom(
         this.service.saveLearningPreferences({
           ...this.preferences,
-          studyDays: [...this.preferences.studyDays]
-        })
+          studyDays: [...this.preferences.studyDays],
+        }),
       );
 
       this.preferences = saved;
       this.success.set('Learning preferences saved successfully.');
     } catch {
-      this.error.set(
-        'Unable to save learning preferences. Please try again.'
-      );
+      this.error.set('Unable to save learning preferences. Please try again.');
     } finally {
       this.saving.set(false);
     }

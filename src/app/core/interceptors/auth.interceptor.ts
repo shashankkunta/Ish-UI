@@ -35,6 +35,7 @@ const PUBLIC_AUTH_PATHS = new Set([
   '/auth/login',
 
   '/auth/register',
+  '/auth/register/code',
 
   '/auth/google',
 
