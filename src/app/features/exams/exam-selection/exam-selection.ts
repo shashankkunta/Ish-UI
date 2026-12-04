@@ -1,6 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BackendExamService } from '../../../core/services/backend-exam-service';
 import { CreateBackendExamRequest } from '../../../core/models/backend-exam';
@@ -20,7 +19,7 @@ type Difficulty = 'EASY' | 'MEDIUM' | 'HARD' | 'MIXED';
 @Component({
   selector: 'app-exam-selection',
   standalone: true,
-  imports: [RouterLink, MatIconModule, BackButton],
+  imports: [MatIconModule, BackButton],
   templateUrl: './exam-selection.html',
   styleUrl: './exam-selection.scss',
 })

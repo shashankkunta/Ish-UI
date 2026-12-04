@@ -562,6 +562,10 @@
 
     }
 
+    @if (evaluation()?.retryRecommended && attemptNumber() >= 3) {
+    <p role="status">You can continue learning. Ish can check your understanding again later.</p>
+    }
+
     <button type="button" class="primary-button continue-button" (click)="continueLearning()">
 
       Continue learning

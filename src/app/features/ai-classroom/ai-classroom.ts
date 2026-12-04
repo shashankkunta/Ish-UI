@@ -47,6 +47,7 @@ import { firstValueFrom, map, timeout } from 'rxjs';
 import { KnowledgeCheckApiService } from '../../core/services/knowledge-check-api';
 
 import type {
+  KnowledgeCheckDifficulty,
   KnowledgeCheckMode,
   KnowledgeCheckState,
   KnowledgeCheckQuestionResponse,
@@ -720,6 +721,9 @@ export class AiClassroom implements OnDestroy {
 
   private readonly knowledgeCheckedSteps = new Set<string>();
 
+  private adaptiveCheckDifficulty: KnowledgeCheckDifficulty = 'BASIC';
+  private adaptiveNeedsPractice = false;
+
   private readonly completedTeachingSteps = new Set<string>();
 
   readonly knowledgeCheckDisabled = computed(() => {
@@ -898,7 +902,7 @@ export class AiClassroom implements OnDestroy {
 
           context.stepId,
 
-          'BASIC',
+          this.knowledgeCheckMode() === 'adaptive' ? this.adaptiveCheckDifficulty : 'BASIC',
         ),
       );
 
@@ -1101,6 +1105,7 @@ export class AiClassroom implements OnDestroy {
       if (
         evaluation.lessonId !== context.lessonId ||
         evaluation.stepId !== context.stepId ||
+        evaluation.questionId !== question.questionId ||
         !['CORRECT', 'PARTIALLY_CORRECT', 'INCORRECT'].includes(evaluation.assessment)
       ) {
         throw new Error('Invalid knowledge check evaluation.');
@@ -1185,6 +1190,7 @@ export class AiClassroom implements OnDestroy {
       !this.knowledgeCheckOpen() ||
       this.knowledgeCheckState() !== 'feedback' ||
       this.knowledgeCheckSpeaking() ||
+      this.knowledgeCheckAttemptNumber() >= 3 ||
       !evaluation?.retryRecommended ||
       !this.knowledgeCheckQuestion()
     ) {
@@ -1267,7 +1273,30 @@ export class AiClassroom implements OnDestroy {
     );
   });
 
+  readonly liveWhiteboardActive = computed(
+    () =>
+      this.teachingPhase() === 'CONCEPT' &&
+      this.streamKey() === `${this.lessonId()}:${this.currentStepIndex()}` &&
+      this.currentVisualSpec()?.type === 'whiteboard',
+  );
+
+  readonly liveWhiteboardActions = computed<WhiteboardAction[]>(() => {
+    const step = this.currentStep();
+    if (!step || !this.liveWhiteboardActive()) return [];
+    const actions = this.streamSentences().flatMap((sentence) =>
+      Array.isArray(sentence.whiteboardActions)
+        ? sentence.whiteboardActions.slice(0, 4).map((action, actionOrder) => ({
+            ...action,
+            sentenceIndex: sentence.sentenceIndex,
+            actionOrder,
+          }))
+        : [],
+    );
+    return toWhiteboardActions(step.id, actions);
+  });
+
   readonly classroomWhiteboardActions = computed<WhiteboardAction[]>(() => {
+    if (this.liveWhiteboardActive()) return this.liveWhiteboardActions();
     if (this.hasGeneratedWhiteboard()) {
       return this.generatedWhiteboardActions();
     }
@@ -1276,11 +1305,15 @@ export class AiClassroom implements OnDestroy {
   });
 
   readonly classroomWhiteboardLoading = computed(() => {
-    return !this.hasGeneratedWhiteboard() && this.whiteboardLoading();
+    return (
+      !this.liveWhiteboardActive() && !this.hasGeneratedWhiteboard() && this.whiteboardLoading()
+    );
   });
 
   readonly classroomWhiteboardError = computed(() => {
-    return this.hasGeneratedWhiteboard() ? '' : this.whiteboardError();
+    return this.liveWhiteboardActive() || this.hasGeneratedWhiteboard()
+      ? ''
+      : this.whiteboardError();
   });
 
   readonly classroomCode = computed(() => {
@@ -1495,6 +1528,7 @@ export class AiClassroom implements OnDestroy {
   });
 
   readonly classroomWhiteboardSentenceIndex = computed(() => {
+    if (this.liveWhiteboardActive()) return this.lastTeachingSentenceIndex();
     if (!this.hasGeneratedWhiteboard()) {
       return this.synchronizedSentenceIndex();
     }
@@ -3143,6 +3177,21 @@ export class AiClassroom implements OnDestroy {
       }
     }
 
+    if (sameStep && this.knowledgeCheckMode() === 'adaptive') {
+      if (skipped || evaluation?.assessment !== 'CORRECT') {
+        this.adaptiveNeedsPractice = true;
+        this.adaptiveCheckDifficulty = 'BASIC';
+      } else {
+        const neededRetry = this.knowledgeCheckAttempts().length > 1;
+        this.adaptiveNeedsPractice = neededRetry;
+        this.adaptiveCheckDifficulty = neededRetry
+          ? 'BASIC'
+          : this.adaptiveCheckDifficulty === 'BASIC'
+            ? 'INTERMEDIATE'
+            : 'ADVANCED';
+      }
+    }
+
     this.knowledgeCheckState.set(skipped ? 'skipped' : 'completed');
 
     // Invalidates pending API and voice callbacks.
@@ -3674,6 +3723,8 @@ export class AiClassroom implements OnDestroy {
     this.completedTeachingSteps.clear();
 
     this.knowledgeCheckedSteps.clear();
+    this.adaptiveCheckDifficulty = 'BASIC';
+    this.adaptiveNeedsPractice = false;
 
     ++this.historyRequestId;
     ++this.workspaceRequestId;
@@ -3768,11 +3819,13 @@ export class AiClassroom implements OnDestroy {
 
       const savedStepIndex = savedProgress?.stepIndex ?? 0;
 
-      const safeStepIndex = Math.max(
-        0,
-
-        Math.min(savedStepIndex, lesson.steps.length - 1),
-      );
+      const reviewStep = Number(this.route.snapshot.queryParamMap.get('reviewStep'));
+      const reviewIndex =
+        reviewStep > 0 ? lesson.steps.findIndex((step) => step.id === reviewStep) : -1;
+      const safeStepIndex =
+        reviewIndex >= 0
+          ? reviewIndex
+          : Math.max(0, Math.min(savedStepIndex, lesson.steps.length - 1));
 
       this.currentStepIndex.set(safeStepIndex);
 
@@ -3789,6 +3842,7 @@ export class AiClassroom implements OnDestroy {
       }
 
       if (
+        reviewIndex < 0 &&
         !savedProgress?.completed &&
         savedStepIndex === safeStepIndex &&
         savedProgress?.checkpoint
@@ -4032,6 +4086,20 @@ export class AiClassroom implements OnDestroy {
   private readonly streamKey = signal('');
   private readonly streamSentences = signal<TeachingSentence[]>([]);
   readonly teachingStreamError = signal('');
+  readonly spokenTeachingStage = computed(() => {
+    if (
+      this.teachingPhase() !== 'CONCEPT' ||
+      this.streamKey() !== `${this.lessonId()}:${this.currentStepIndex()}`
+    )
+      return '';
+    const index = this.activeCaptionSentenceIndex();
+    const sentence = this.streamSentences()[index];
+    return sentence?.phase === 'CONCEPT'
+      ? 'Concept explanation'
+      : sentence?.phase === 'EXAMPLE'
+        ? 'Worked example and recap'
+        : '';
+  });
   private streamAbort: AbortController | null = null;
   private streamFinished = false;
   private streamPrefetchCursor = 0;
@@ -4085,6 +4153,7 @@ export class AiClassroom implements OnDestroy {
     this.cancelLiveCode();
     this.playbackState.set('teaching');
     let next = fresh ? 0 : Math.max(0, Math.min(fromSentenceIndex, this.streamSentences().length));
+    this.lastTeachingSentenceIndex.set(next - 1);
     this.streamPrefetchCursor = next;
     this.prefetchTeachingAudio();
     let busy = false;
@@ -4522,7 +4591,7 @@ export class AiClassroom implements OnDestroy {
         return 'Ish checks your understanding every two completed steps.';
 
       default:
-        return 'Ish checks your understanding every three completed steps.';
+        return 'Ish checks your understanding early, adjusts question difficulty, and checks more often when you need practice.';
     }
   });
   private getCurrentKnowledgeCheckKey(): string | null {
@@ -4592,6 +4661,13 @@ export class AiClassroom implements OnDestroy {
 
     if (completedCount === 0) {
       return false;
+    }
+
+    if (
+      this.knowledgeCheckMode() === 'adaptive' &&
+      (completedCount === 1 || this.adaptiveNeedsPractice)
+    ) {
+      return true;
     }
 
     const interval = this.knowledgeCheckMode() === 'frequent' ? 2 : 3;

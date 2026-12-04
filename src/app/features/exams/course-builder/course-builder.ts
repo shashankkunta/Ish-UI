@@ -1,29 +1,24 @@
 import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { FormsModule } from '@angular/forms';
-
-import { Router, RouterLink } from '@angular/router';
-
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-
 import {
   IshLearningPlanHandoffService,
   IshLearningPlanIntent,
 } from '../../../core/services/ish-learning-plan-handoff';
-
 import {
   BuilderDetails,
   BuilderMessage,
   CourseBuilderService,
 } from '../../../core/services/course-builder';
-
 import { CustomLearningPathService } from '../../../core/services/custom-learning-path';
-
 import {
   LearningPathService,
   GenerateLearningPathRequest,
 } from '../../../core/services/learning-path';
-
 import { CourseDraft, CourseLevel } from '../../../core/models/custom-learning-path';
 
 // ============================================
@@ -45,7 +40,7 @@ interface LearningPreferences {
 @Component({
   selector: 'app-course-builder-page',
   standalone: true,
-  imports: [FormsModule, RouterLink, BackButton],
+  imports: [FormsModule, BackButton, MatFormFieldModule, MatSelectModule],
   templateUrl: './course-builder.html',
   styleUrl: './course-builder.scss',
 })

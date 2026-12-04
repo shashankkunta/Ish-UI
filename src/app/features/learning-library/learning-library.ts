@@ -1,7 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { BackButton } from '../../shared/components/back-button/back-button';
 import { LearningPathService } from '../../core/services/learning-path';
 import {
   CustomCourseModuleResponse,
@@ -45,7 +44,7 @@ type LibraryTab = 'classes' | 'notes' | 'doubts' | 'timeline';
 @Component({
   selector: 'app-learning-library',
   standalone: true,
-  imports: [RouterLink, ChapterNotes, ChapterDoubts, ChapterTimeline, MatIconModule, BackButton],
+  imports: [RouterLink, ChapterNotes, ChapterDoubts, ChapterTimeline, MatIconModule],
   templateUrl: './learning-library.html',
   styleUrl: './learning-library.scss',
 })

@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { BackButton } from '../../shared/components/back-button/back-button';
 import {
   StudyMaterialService,
@@ -24,7 +24,7 @@ interface SelectedMaterial {
 @Component({
   selector: 'app-upload-study-material',
   standalone: true,
-  imports: [FormsModule, RouterLink, BackButton],
+  imports: [FormsModule, BackButton],
   templateUrl: './upload-study-material.html',
   styleUrl: './upload-study-material.scss',
 })

@@ -218,5 +218,64 @@
     </div>
     }
   </section>
+  @if (authStatus() === 'authenticated' && !isLoggingOut()) {
+  <section class="intelligence-panel" aria-labelledby="insights-title">
+    <div class="insights-heading">
+      <div><span class="eyebrow">YOUR NEXT STEP</span>
+        <h2 id="insights-title">Learning insights</h2>
+        <p>Review your progress and return to topics that need attention.</p>
+      </div><mat-icon>insights</mat-icon>
+    </div>
+    <details class="insights-help">
+      <summary>How are these insights calculated?</summary>
+      <p>Mastery is the average of recorded assessment results, including retries. Fewer than three results indicate
+        limited evidence. Review dates are estimates based on your latest assessment. Ish uses lesson-step evidence to
+        adapt teaching.</p>
+    </details>
+    @if (intelligenceLoading()) { <p role="status">Loading learning insights...</p> }
+    @else if (intelligenceError()) { <p role="alert">{{ intelligenceError() }}</p><button class="insights-action"
+      type="button" (click)="loadIntelligence()">Retry</button> }
+    @else {
+    <div class="insights-stats">
+      @for (item of activityCards(); track item.type) {
+      <a class="insights-stat" [routerLink]="item.route"><span class="insights-stat-top"><mat-icon>{{ item.icon
+            }}</mat-icon><mat-icon>north_east</mat-icon></span><strong>{{ item.count }}</strong><span>{{ item.label
+          }}</span></a>
+      }
+    </div>
+    <div class="insights-columns">
+      <div class="insights-card">
+        <h3>Topics to strengthen</h3>
+        <p class="insights-muted">Up to three topics with the lowest assessment averages.</p>
+        @for (topic of mastery(); track topic.topicType + ':' + topic.topicId) {
+        <div class="insights-topic">
+          <div class="insights-topic-heading"><strong>{{ topic.title }}</strong><strong>{{ topic.masteryScore
+              }}%</strong></div><progress [value]="topic.masteryScore" max="100"
+            [attr.aria-label]="topic.title + ' mastery'"></progress>
+          <p class="insights-muted">{{ topic.level.replaceAll('_', ' ').toLowerCase() }} · {{ topic.evidenceCount }}
+            results</p><a class="insights-link" [routerLink]="topicRoute(topic)"
+            [queryParams]="topicParams(topic)">Review topic <mat-icon>arrow_forward</mat-icon></a>
+        </div>
+        } @empty { <p class="insights-muted">Complete assessments to discover your strengths.</p><a
+          class="insights-link" routerLink="/exams/create">Try an assessment</a> }
+      </div>
+      <div class="insights-card">
+        <h3>Revision due</h3>
+        <p class="insights-muted">Up to three recommended reviews, earliest due first.</p>
+        @for (topic of revision(); track topic.topicType + ':' + topic.topicId) {
+        <div class="insights-topic">
+          <div class="insights-topic-heading"><strong>{{ topic.title }}</strong><span class="insights-due">Due</span>
+          </div>
+          <p class="insights-muted">Assessment average: {{ topic.masteryScore }}%</p><a class="insights-action"
+            [routerLink]="topicRoute(topic)" [queryParams]="topicParams(topic)">Start review
+            <mat-icon>arrow_forward</mat-icon></a>
+        </div>
+        } @empty { <p class="insights-muted">No scheduled reviews due. Keep learning at your pace.</p><a
+          class="insights-link" routerLink="/learning-path">Continue learning</a> }
+      </div>
+    </div>
+    }
+  </section>
+  }
   }
 </section>

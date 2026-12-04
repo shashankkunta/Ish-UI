@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, computed, inject, signal } from '@
 import { IshAssistant } from '../../features/ish-assistant/ish-assistant';
 import { MatIcon } from '@angular/material/icon';
 import { MatRippleModule } from '@angular/material/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom, map, startWith } from 'rxjs';
@@ -14,7 +14,7 @@ type NavigationSection =
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatRippleModule, MatIcon, IshAssistant],
+  imports: [RouterOutlet, RouterLink, MatRippleModule, MatIcon, IshAssistant],
   templateUrl: './app-layout.html',
   styleUrl: './app-layout.scss',
 })

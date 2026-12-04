@@ -83,7 +83,7 @@ summary {
   gap: 24px;
   margin-bottom: 28px;
 
-  > div {
+  >div {
     min-width: 0;
   }
 
@@ -230,9 +230,38 @@ select {
   cursor: pointer;
 }
 
-.level-select {
+.level-field {
   width: 100%;
-  min-height: 46px;
+  margin-top: 8px;
+
+  --mat-form-field-container-height: 48px;
+  --mat-form-field-container-vertical-padding: 12px;
+
+  --mat-form-field-outlined-container-shape: 9px;
+  --mat-form-field-outlined-outline-color: #cbd5e1;
+  --mat-form-field-outlined-hover-outline-color: #6366f1;
+  --mat-form-field-outlined-focus-outline-color: #03085f;
+
+  --mat-select-enabled-trigger-text-color: #172033;
+  --mat-select-placeholder-text-color: #64748b;
+  --mat-select-focused-arrow-color: #03085f;
+}
+
+.Hour-field {
+  width: max-content;
+  margin-top: 8px;
+
+  --mat-form-field-container-height: 48px;
+  --mat-form-field-container-vertical-padding: 12px;
+
+  --mat-form-field-outlined-container-shape: 9px;
+  --mat-form-field-outlined-outline-color: #cbd5e1;
+  --mat-form-field-outlined-hover-outline-color: #6366f1 !important;
+  --mat-form-field-outlined-focus-outline-color: #03085f !important;
+
+  --mat-select-enabled-trigger-text-color: #172033 !important;
+  --mat-select-placeholder-text-color: #64748b;
+  --mat-select-focused-arrow-color: #03085f;
 }
 
 .help-text {
@@ -282,7 +311,7 @@ select {
   gap: 12px;
   min-width: 0;
 
-  > div {
+  >div {
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -295,7 +324,7 @@ select {
     font-weight: 650;
   }
 
-  > div > span {
+  >div>span {
     color: #94a3b8;
     font-size: 11px;
     line-height: 1.5;
@@ -311,7 +340,7 @@ select {
       color: $primary;
     }
 
-    > div > span {
+    >div>span {
       color: $text-secondary;
     }
   }
@@ -344,8 +373,7 @@ select {
 .builder-grid {
   display: grid;
   grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
+    minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 24px;
 }
@@ -530,7 +558,7 @@ select {
     margin-bottom: 0;
   }
 
-  > .help-text {
+  >.help-text {
     margin-bottom: 4px;
   }
 
@@ -570,7 +598,7 @@ select {
   border-radius: 10px;
   background: $primary-light;
 
-  > .material-icons {
+  >.material-icons {
     margin-top: 2px;
     color: $primary;
     font-size: 23px;
@@ -631,7 +659,7 @@ select {
   justify-content: space-between;
   gap: 20px;
 
-  > div {
+  >div {
     min-width: 0;
   }
 
@@ -663,7 +691,7 @@ select {
   border-radius: 12px;
   background: #fafaff;
 
-  > div:last-child {
+  >div:last-child {
     flex: 1;
     min-width: 0;
   }
@@ -708,7 +736,7 @@ select {
   justify-content: space-between;
   gap: 18px;
 
-  > div {
+  >div {
     min-width: 0;
   }
 
@@ -748,18 +776,15 @@ select {
 .estimate-overview {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.5fr)
-    minmax(0, 1fr);
+    minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   padding: 28px;
   border: 1px solid #e0e4f8;
   border-radius: 12px;
-  background: linear-gradient(
-    120deg,
-    #f0f1ff 0%,
-    #fafaff 100%
-  );
+  background: linear-gradient(120deg,
+      #f0f1ff 0%,
+      #fafaff 100%);
 }
 
 .estimate-main {
@@ -789,7 +814,7 @@ select {
   letter-spacing: -1.8px;
   overflow-wrap: anywhere;
 
-  > span {
+  >span {
     margin-left: 4px;
     color: $primary;
     font-size: 18px;
@@ -826,7 +851,7 @@ select {
     font-weight: 750;
   }
 
-  > span:last-child {
+  >span:last-child {
     color: $text-secondary;
     font-size: 12px;
   }
@@ -901,7 +926,7 @@ select {
   gap: 5px;
   min-width: 0;
 
-  > span {
+  >span {
     color: $text-secondary;
     font-size: 11px;
     line-height: 1.5;
@@ -981,7 +1006,7 @@ select {
   flex-direction: column;
   gap: 10px;
 
-  > label,
+  >label,
   .schedule-field-label {
     color: $text-primary;
     font-size: 14px;
@@ -989,7 +1014,7 @@ select {
     line-height: 1.5;
   }
 
-  > select {
+  >select {
     max-width: 420px;
   }
 }
@@ -1025,7 +1050,7 @@ select {
     font-weight: 750;
   }
 
-  > span {
+  >span {
     font-size: 11px;
   }
 
@@ -1162,12 +1187,12 @@ select {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 
-  > div {
+  >div {
     display: flex;
     flex-direction: column;
     gap: 8px;
 
-    > span {
+    >span {
       color: $text-secondary;
       font-size: 12px;
       line-height: 1.5;
@@ -1197,12 +1222,12 @@ select {
   background: #fffbeb;
   color: $warning;
 
-  > .material-icons {
+  >.material-icons {
     margin-top: 2px;
     font-size: 24px;
   }
 
-  > div {
+  >div {
     flex: 1;
     min-width: 0;
   }
@@ -1244,7 +1269,7 @@ select {
   border-radius: 12px;
   background: #fafaff;
 
-  > div:last-child {
+  >div:last-child {
     flex: 1;
     min-width: 0;
   }
@@ -1298,7 +1323,7 @@ select {
   padding-top: 22px;
   border-top: 1px solid $border;
 
-  > div {
+  >div {
     min-width: 0;
   }
 
@@ -1372,7 +1397,7 @@ select {
     box-shadow: $shadow;
   }
 
-  > h3 {
+  >h3 {
     margin: 12px 0 18px;
     color: $primary;
     font-size: 17px;
@@ -1498,11 +1523,15 @@ select {
     color: $primary;
     font-size: 11px;
     font-weight: 650;
+    width: fit-content !important;
     line-height: 1.6;
     cursor: pointer;
+    border: 1px solid #00126c;
+    border-radius: 5px;
+    padding: 5px;
 
     &:hover {
-      text-decoration: underline;
+      background-color: #e5e8fb;
     }
   }
 
@@ -1537,7 +1566,7 @@ select {
   border-radius: 12px;
   background: $primary-light;
 
-  > div {
+  >div {
     min-width: 0;
   }
 
@@ -1556,7 +1585,7 @@ select {
     line-height: 1.7;
   }
 
-  > button {
+  >button {
     flex-shrink: 0;
   }
 }
@@ -1568,7 +1597,7 @@ select {
   gap: 12px;
   margin-top: 14px;
 
-  > span {
+  >span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1605,7 +1634,7 @@ select {
   margin: 0 auto;
   text-align: center;
 
-  > p {
+  >p {
     margin: 14px auto;
     color: $text-secondary;
     font-size: 14px;
@@ -1691,12 +1720,10 @@ select {
   &::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba($white, 0.7),
-      transparent
-    );
+    background: linear-gradient(90deg,
+        transparent,
+        rgba($white, 0.7),
+        transparent);
     content: '';
     transform: translateX(-100%);
     animation: skeleton-shimmer 1.7s infinite;
@@ -1843,7 +1870,7 @@ select {
   box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
   animation: modal-enter 200ms ease-out;
 
-  > h2 {
+  >h2 {
     margin: 18px 0 10px;
     color: $primary;
     font-size: 23px;
@@ -1853,7 +1880,7 @@ select {
     text-align: center;
   }
 
-  > p {
+  >p {
     margin: 0;
     color: $text-secondary;
     font-size: 13px;
@@ -1930,7 +1957,7 @@ select {
   padding: 12px 0;
   border-top: 1px solid $border;
 
-  > span {
+  >span {
     color: $text-secondary;
     font-size: 12px;
     line-height: 1.5;
@@ -2025,6 +2052,7 @@ select {
 }
 
 @keyframes sparkle-pulse {
+
   0%,
   100% {
     opacity: 0.8;
@@ -2038,6 +2066,7 @@ select {
 }
 
 @keyframes status-pulse {
+
   0%,
   100% {
     opacity: 0.6;
@@ -2149,7 +2178,7 @@ select {
     flex-direction: column;
     align-items: stretch;
 
-    > button {
+    >button {
       width: 100%;
     }
   }
@@ -2224,7 +2253,7 @@ select {
   }
 
   .preview-heading {
-    > button {
+    >button {
       width: 100%;
     }
   }
@@ -2252,7 +2281,7 @@ select {
   .estimate-value {
     font-size: 38px;
 
-    > span {
+    >span {
       font-size: 16px;
     }
   }
@@ -2312,7 +2341,7 @@ select {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
 
-    > div {
+    >div {
       padding-bottom: 12px;
       border-bottom: 1px solid $border;
 
@@ -2365,7 +2394,7 @@ select {
     max-height: calc(100dvh - 24px);
     padding: 24px 18px;
 
-    > h2 {
+    >h2 {
       font-size: 21px;
     }
   }
@@ -2409,6 +2438,7 @@ select {
 // =====================================
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

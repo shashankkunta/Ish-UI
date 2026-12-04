@@ -491,23 +491,23 @@
           and revision in your daily study time.
         </p>
 
-        <select id="daily-study-hours" name="dailyStudyHours" class="level-select" [ngModel]="selectedHoursPerDay()"
-          (ngModelChange)="setDailyStudyHours($event)" [disabled]="saving()">
+        <mat-form-field appearance="outline" class="Hour-field">
 
-          @for (
-          option of dailyStudyOptions;
-          track option.value
-          ) {
+          <mat-select id="daily-study-hours" name="dailyStudyHours" placeholder="Select daily study hours"
+            aria-label="Daily study hours" [ngModel]="selectedHoursPerDay()"
+            (ngModelChange)="setDailyStudyHours($event)" [disabled]="saving()">
 
-          <option [ngValue]="option.value">
+            @for (option of dailyStudyOptions; track option.value) {
 
-            {{ option.label }} per day
+            <mat-option [value]="option.value">
+              {{ option.label }} per day
+            </mat-option>
 
-          </option>
+            }
 
-          }
+          </mat-select>
 
-        </select>
+        </mat-form-field>
 
       </div>
 
@@ -1551,33 +1551,31 @@
       <!-- EXPERIENCE LEVEL -->
 
       <label for="course-level">
-
         What is your current experience level?
-
         <span class="required-indicator">*</span>
-
       </label>
 
-      <select id="course-level" name="level" class="level-select" [ngModel]="details.level ?? ''"
-        (ngModelChange)="setLevel($event)" [disabled]="saving() || generating()" required>
+      <mat-form-field appearance="outline" class="level-field">
 
-        <option value="">
-          Select your experience level
-        </option>
+        <mat-select id="course-level" name="level" placeholder="Select your experience level"
+          aria-label="What is your current experience level?" [ngModel]="details.level ?? ''"
+          (ngModelChange)="setLevel($event)" [disabled]="saving() || generating()" required>
 
-        <option value="beginner">
-          Beginner
-        </option>
+          <mat-option value="beginner">
+            Beginner
+          </mat-option>
 
-        <option value="intermediate">
-          Intermediate
-        </option>
+          <mat-option value="intermediate">
+            Intermediate
+          </mat-option>
 
-        <option value="advanced">
-          Advanced
-        </option>
+          <mat-option value="advanced">
+            Advanced
+          </mat-option>
 
-      </select>
+        </mat-select>
+
+      </mat-form-field>
 
 
       <!-- ===================================== -->

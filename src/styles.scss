@@ -7,16 +7,12 @@
 
 html {
   height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
+  @include mat.theme((color: (primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
       typography: Roboto,
       density: 0,
-    )
-  );
+    ));
 }
 
 body {
@@ -36,6 +32,7 @@ body {
   margin: 0;
   height: 100%;
 }
+
 /* You can add global styles to this file, and also import other style files */
 
 body.classroom-resizing,
@@ -44,6 +41,7 @@ body.classroom-resizing * {
   user-select: none !important;
   -webkit-user-select: none !important;
 }
+
 // ============================================
 // KNOWLEDGE CHECK MATERIAL DROPDOWN
 // ============================================
@@ -102,6 +100,7 @@ body.classroom-resizing * {
     --mat-pseudo-checkbox-minimal-selected-checkmark-color: #03085f;
   }
 }
+
 /* ============================================
    AI PREFERENCES — MATERIAL DROPDOWN PANEL
    ============================================ */
@@ -155,6 +154,7 @@ body.classroom-resizing * {
       #03085f;
   }
 }
+
 // ==========================================
 // CLASSROOM VOICE SELECT DROPDOWN
 // ==========================================
@@ -248,6 +248,7 @@ body.classroom-resizing * {
     white-space: normal;
   }
 }
+
 .ish-arrow-tooltip {
   overflow: visible !important;
 

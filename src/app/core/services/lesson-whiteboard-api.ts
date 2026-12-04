@@ -1,16 +1,9 @@
 import { environment } from '../../../environments/environment';
-import {
-  Injectable,
-  inject
-} from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
-import {
-  HttpClient
-} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
-import {
-  Observable
-} from 'rxjs';
+import { Observable } from 'rxjs';
 
 // ============================================
 // SUPPORTED WHITEBOARD ACTIONS
@@ -23,14 +16,16 @@ export type WhiteboardActionType =
   | 'DRAW_RECTANGLE'
   | 'DRAW_CIRCLE'
   | 'DRAW_ARROW'
-  | 'REMOVE_ELEMENT';
+  | 'REMOVE_ELEMENT'
+  | 'HIGHLIGHT_ELEMENT'
+  | 'DRAW_LINE'
+  | 'SET_FORCE_LAB';
 
 // ============================================
 // AI-GENERATED WHITEBOARD ACTION
 // ============================================
 
 export interface GeneratedWhiteboardAction {
-
   sentenceIndex: number;
 
   actionOrder: number;
@@ -61,7 +56,6 @@ export interface GeneratedWhiteboardAction {
 // ============================================
 
 export interface WhiteboardAction {
-
   id: number;
 
   lessonStepId: number;
@@ -95,21 +89,20 @@ export interface WhiteboardAction {
 // WHITEBOARD ACTION VALIDATION
 // ============================================
 
-const SUPPORTED_ACTIONS =
-  new Set<WhiteboardActionType>([
-    'CLEAR',
-    'WRITE_TEXT',
-    'WRITE_EQUATION',
-    'DRAW_RECTANGLE',
-    'DRAW_CIRCLE',
-    'DRAW_ARROW',
-    'REMOVE_ELEMENT'
-  ]);
+const SUPPORTED_ACTIONS = new Set<WhiteboardActionType>([
+  'CLEAR',
+  'WRITE_TEXT',
+  'WRITE_EQUATION',
+  'DRAW_RECTANGLE',
+  'DRAW_CIRCLE',
+  'DRAW_ARROW',
+  'REMOVE_ELEMENT',
+  'HIGHLIGHT_ELEMENT',
+  'DRAW_LINE',
+  'SET_FORCE_LAB',
+]);
 
-export function normalizeGeneratedWhiteboardActions(
-  value: unknown
-): GeneratedWhiteboardAction[] {
-
+export function normalizeGeneratedWhiteboardActions(value: unknown): GeneratedWhiteboardAction[] {
   if (!Array.isArray(value)) {
     return [];
   }
@@ -119,26 +112,17 @@ export function normalizeGeneratedWhiteboardActions(
   const usedPositions = new Set<string>();
 
   for (const item of value.slice(0, 100)) {
-
-    if (
-      !item ||
-      typeof item !== 'object' ||
-      Array.isArray(item)
-    ) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
       continue;
     }
 
-    const raw =
-      item as Record<string, unknown>;
+    const raw = item as Record<string, unknown>;
 
-    const actionType =
-      raw['actionType'] as WhiteboardActionType;
+    const actionType = raw['actionType'] as WhiteboardActionType;
 
-    const sentenceIndex =
-      raw['sentenceIndex'];
+    const sentenceIndex = raw['sentenceIndex'];
 
-    const actionOrder =
-      raw['actionOrder'];
+    const actionOrder = raw['actionOrder'];
 
     if (!SUPPORTED_ACTIONS.has(actionType)) {
       continue;
@@ -162,38 +146,35 @@ export function normalizeGeneratedWhiteboardActions(
       continue;
     }
 
-    const position =
-      `${sentenceIndex}:${actionOrder}`;
+    const position = `${sentenceIndex}:${actionOrder}`;
 
     if (usedPositions.has(position)) {
       continue;
     }
 
-    const elementId =
-      normalizeText(raw['elementId'], 100);
+    const elementId = normalizeText(raw['elementId'], 100);
 
-    const content =
-      normalizeText(raw['content'], 250);
+    const content = normalizeText(raw['content'], 250);
 
-    if (
-      actionType !== 'CLEAR' &&
-      !elementId
-    ) {
+    if (actionType !== 'CLEAR' && !elementId) {
+      continue;
+    }
+
+    if ((actionType === 'WRITE_TEXT' || actionType === 'WRITE_EQUATION') && !content) {
       continue;
     }
 
     if (
-      (
-        actionType === 'WRITE_TEXT' ||
-        actionType === 'WRITE_EQUATION'
-      ) &&
-      !content
-    ) {
+      actionType === 'SET_FORCE_LAB' &&
+      (!/^\d{1,2},\d{1,2}$/.test(content ?? '') ||
+        !content ||
+        Number(content.split(',')[0]) < 1 ||
+        Number(content.split(',')[0]) > 20 ||
+        Number(content.split(',')[1]) > 50)
+    )
       continue;
-    }
 
     const action: GeneratedWhiteboardAction = {
-
       sentenceIndex,
 
       actionOrder,
@@ -204,33 +185,19 @@ export function normalizeGeneratedWhiteboardActions(
 
       content,
 
-      x: normalizeNumber(
-        raw['x'], 0, 1000
-      ),
+      x: normalizeNumber(raw['x'], 0, 1000),
 
-      y: normalizeNumber(
-        raw['y'], 0, 600
-      ),
+      y: normalizeNumber(raw['y'], 0, 600),
 
-      endX: normalizeNumber(
-        raw['endX'], 0, 1000
-      ),
+      endX: normalizeNumber(raw['endX'], 0, 1000),
 
-      endY: normalizeNumber(
-        raw['endY'], 0, 600
-      ),
+      endY: normalizeNumber(raw['endY'], 0, 600),
 
-      width: normalizeNumber(
-        raw['width'], 1, 1000
-      ),
+      width: normalizeNumber(raw['width'], 1, 1000),
 
-      height: normalizeNumber(
-        raw['height'], 1, 600
-      ),
+      height: normalizeNumber(raw['height'], 1, 600),
 
-      color: normalizeColor(
-        raw['color']
-      )
+      color: normalizeColor(raw['color']),
     };
 
     usedPositions.add(position);
@@ -238,28 +205,17 @@ export function normalizeGeneratedWhiteboardActions(
     actions.push(action);
   }
 
-  return actions.sort((a, b) =>
-
-    a.sentenceIndex - b.sentenceIndex ||
-
-    a.actionOrder - b.actionOrder
-  );
+  return actions.sort((a, b) => a.sentenceIndex - b.sentenceIndex || a.actionOrder - b.actionOrder);
 }
 
 // ============================================
 // CONVERT GENERATED ACTIONS FOR THE RENDERER
 // ============================================
 
-export function toWhiteboardActions(
-  lessonStepId: number,
-  value: unknown
-): WhiteboardAction[] {
-
-  const actions =
-    normalizeGeneratedWhiteboardActions(value);
+export function toWhiteboardActions(lessonStepId: number, value: unknown): WhiteboardAction[] {
+  const actions = normalizeGeneratedWhiteboardActions(value);
 
   return actions.map((action, index) => ({
-
     // Local rendering identifiers.
     // These are not Oracle database IDs.
 
@@ -289,7 +245,7 @@ export function toWhiteboardActions(
 
     height: action.height ?? null,
 
-    color: action.color ?? null
+    color: action.color ?? null,
   }));
 }
 
@@ -297,11 +253,7 @@ export function toWhiteboardActions(
 // VALIDATION HELPERS
 // ============================================
 
-function normalizeText(
-  value: unknown,
-  maxLength: number
-): string | null {
-
+function normalizeText(value: unknown, maxLength: number): string | null {
   if (typeof value !== 'string') {
     return null;
   }
@@ -315,37 +267,20 @@ function normalizeText(
   return text.slice(0, maxLength);
 }
 
-function normalizeNumber(
-  value: unknown,
-  minimum: number,
-  maximum: number
-): number | null {
-
-  if (
-    typeof value !== 'number' ||
-    !Number.isFinite(value)
-  ) {
+function normalizeNumber(value: unknown, minimum: number, maximum: number): number | null {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
     return null;
   }
 
-  return Math.max(
-    minimum,
-    Math.min(maximum, value)
-  );
+  return Math.max(minimum, Math.min(maximum, value));
 }
 
-function normalizeColor(
-  value: unknown
-): string | null {
-
+function normalizeColor(value: unknown): string | null {
   if (typeof value !== 'string') {
     return null;
   }
 
-  return /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/
-    .test(value)
-    ? value
-    : null;
+  return /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(value) ? value : null;
 }
 
 // ============================================
@@ -353,23 +288,16 @@ function normalizeColor(
 // ============================================
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LessonWhiteboardApiService {
+  private readonly http = inject(HttpClient);
 
-  private readonly http =
-    inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/lessons`;
 
-  private readonly apiUrl =
-    `${environment.apiUrl}/lessons`;
-
-  getStepWhiteboard(
-    lessonId: number,
-    stepId: number
-  ): Observable<WhiteboardAction[]> {
-
+  getStepWhiteboard(lessonId: number, stepId: number): Observable<WhiteboardAction[]> {
     return this.http.get<WhiteboardAction[]>(
-      `${this.apiUrl}/${lessonId}/steps/${stepId}/whiteboard`
+      `${this.apiUrl}/${lessonId}/steps/${stepId}/whiteboard`,
     );
   }
 }

@@ -132,6 +132,10 @@ export const routes: Routes = [
       },
 
       {
+        path: 'learning/textbooks',
+        loadComponent: () => import('./features/textbooks/textbooks').then((m) => m.Textbooks),
+      },
+      {
         path: 'learning',
         loadComponent: () =>
           import('./features/learning-library/learning-library').then((m) => m.LearningLibrary),

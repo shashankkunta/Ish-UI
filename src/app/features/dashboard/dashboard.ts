@@ -1,12 +1,25 @@
+import { environment } from '../../../environments/environment';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Auth } from '../../core/services/auth';
 import { CustomLearningPathService } from '../../core/services/custom-learning-path';
 import { LessonService } from '../../core/services/lesson';
 import { CustomLearningPath, CourseLesson } from '../../core/models/custom-learning-path';
+
+interface MasteryTopic {
+  topicType: string;
+  topicId: number;
+  lessonId: number | null;
+  title: string;
+  evidenceCount: number;
+  masteryScore: number;
+  level: string;
+  nextReviewAt: string;
+  due: boolean;
+}
 
 @Component({
   selector: 'app-dashboard',
@@ -16,6 +29,75 @@ import { CustomLearningPath, CourseLesson } from '../../core/models/custom-learn
   styleUrl: './dashboard.scss',
 })
 export class Dashboard implements OnInit {
+  private readonly http = inject(HttpClient);
+  readonly intelligenceLoading = signal(false);
+  readonly intelligenceError = signal('');
+  readonly mastery = signal<MasteryTopic[]>([]);
+  readonly revision = signal<MasteryTopic[]>([]);
+  readonly activity = signal<{ eventType: string; count: number }[]>([]);
+  readonly activityCards = computed(() =>
+    [
+      {
+        type: 'LESSON_COMPLETED',
+        label: 'Lessons completed',
+        icon: 'school',
+        route: '/learning-path',
+      },
+      {
+        type: 'KNOWLEDGE_CHECK',
+        label: 'Knowledge check attempts',
+        icon: 'psychology',
+        route: '/learning-path',
+      },
+      { type: 'EXAM_SUBMITTED', label: 'Exams submitted', icon: 'quiz', route: '/exams' },
+      {
+        type: 'CHAPTER_READ',
+        label: 'Chapters read',
+        icon: 'menu_book',
+        route: '/learning/textbooks',
+      },
+    ].map((card) => ({
+      ...card,
+      count: this.activity().find((a) => a.eventType === card.type)?.count ?? 0,
+    })),
+  );
+  topicRoute(topic: MasteryTopic): (string | number)[] {
+    if (topic.topicType === 'LESSON_STEP' && topic.lessonId) return ['/classroom', topic.lessonId];
+    if (topic.topicType === 'SUBJECT') return ['/exams/create'];
+    return ['/learning-path'];
+  }
+  topicParams(topic: MasteryTopic): Record<string, string | number> {
+    if (topic.topicType === 'LESSON_STEP' && topic.lessonId) return { reviewStep: topic.topicId };
+    if (topic.topicType === 'SUBJECT') return { subjectId: topic.topicId, mode: 'PRACTICE' };
+    return {};
+  }
+  async loadIntelligence(): Promise<void> {
+    if (this.intelligenceLoading() || this.isLoggingOut()) return;
+    const generation = this.auth.getSessionGeneration();
+    this.intelligenceLoading.set(true);
+    this.intelligenceError.set('');
+    this.mastery.set([]);
+    this.revision.set([]);
+    this.activity.set([]);
+    const url = `${environment.apiUrl}/learning-intelligence`;
+    try {
+      const [mastery, revision, activity] = await Promise.all([
+        firstValueFrom(this.http.get<MasteryTopic[]>(`${url}/mastery?limit=3`)),
+        firstValueFrom(this.http.get<MasteryTopic[]>(`${url}/revision?limit=3`)),
+        firstValueFrom(this.http.get<{ eventType: string; count: number }[]>(`${url}/summary`)),
+      ]);
+      if (!this.auth.isCurrentSession(generation) || this.isLoggingOut()) return;
+      this.mastery.set(mastery);
+      this.revision.set(revision);
+      this.activity.set(activity);
+    } catch {
+      if (this.auth.isCurrentSession(generation) && !this.isLoggingOut())
+        this.intelligenceError.set('Learning insights are temporarily unavailable.');
+    } finally {
+      this.intelligenceLoading.set(false);
+    }
+  }
+
   private readonly auth = inject(Auth);
 
   private readonly courseService = inject(CustomLearningPathService);
@@ -153,7 +235,7 @@ export class Dashboard implements OnInit {
   // =========================================
 
   async ngOnInit(): Promise<void> {
-    await Promise.all([this.loadStudentProfile(), this.loadMyCourses()]);
+    await Promise.all([this.loadStudentProfile(), this.loadMyCourses(), this.loadIntelligence()]);
   }
 
   // =========================================
@@ -334,7 +416,7 @@ export class Dashboard implements OnInit {
       return;
     }
 
-    await Promise.all([this.loadStudentProfile(), this.loadMyCourses()]);
+    await Promise.all([this.loadStudentProfile(), this.loadMyCourses(), this.loadIntelligence()]);
   }
 
   // =========================================

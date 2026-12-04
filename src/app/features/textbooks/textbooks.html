@@ -1,0 +1,155 @@
+<section class="textbooks">
+    <a class="nav-button" routerLink="/learning">← Learning Library</a>
+    <header class="page-header"><span class="eyebrow">MY LEARNING LIBRARY</span>
+        <h1>My Textbooks</h1>
+        <p>Read, organize and learn from your personal textbooks.</p>
+    </header>
+    @if(error()){<p class="error" role="alert">{{error()}}</p>}
+    @if(notice()){<p role="status">{{notice()}}</p>}
+    <div class="panel storage-panel">
+        <div class="heading">
+            <h2>Library storage</h2><span class="storage-count">{{books().length}} of 10 books</span>
+        </div>
+        <p><strong>{{size(storage())}}</strong> of 250 MiB used</p>
+        <progress [value]="storage()" [max]="250*mib" aria-label="Storage used"></progress>
+    </div>
+    <form class="panel upload-panel" (ngSubmit)="upload(pdf)">
+        <div>
+            <h2>Upload a textbook</h2>
+            <p>Add a digital PDF to your personal library.</p>
+        </div>
+        <label class="upload-zone" [class.has-file]="file !== null">
+            <span class="upload-symbol" aria-hidden="true">↑</span>
+            @if(file; as selected){<strong>{{selected.name}}</strong><span>{{size(selected.size)}} · PDF
+                selected</span>}
+            @else{<strong>Choose a PDF textbook</strong><span>PDF files up to 50 MiB</span>}
+            <input #pdf type="file" accept="application/pdf,.pdf" (change)="choose($event)" [disabled]="busy()">
+        </label>
+        <div class="form-grid">
+            <label>Textbook title<input name="title" placeholder="Enter textbook title" [(ngModel)]="title"
+                    maxlength="200" required [disabled]="busy()"></label>
+            <label>Author (optional)<input name="author" placeholder="Enter author's name" [(ngModel)]="author"
+                    maxlength="200" [disabled]="busy()"></label>
+        </div>
+        <button class="upload-button" type="submit"
+            [disabled]="busy() || !loaded() || !file || !title.trim()">{{progress() !== null ? 'Uploading textbook…' :
+            'Upload textbook'}}</button>
+        @if(progress() !== null){<div class="upload-progress">
+            <p role="status">{{progress()===100?'Validating and storing PDF…':'Uploading: '+progress()+'%'}}</p>
+            <progress [value]="progress() ?? 0" max="100" aria-label="Upload progress"></progress><small>Keep this page
+                open until the upload finishes.</small>
+        </div>}
+        <small class="info-note">Use a digital PDF containing selectable text for automatic chapter detection. OCR is
+            not currently supported.</small>
+    </form>
+    @if(readerBook(); as reading){
+    <section class="panel reader" aria-label="Textbook reader">
+        <div class="heading">
+            <h2>{{reading.title}}</h2><button type="button" (click)="closeReader()">Close reader</button>
+        </div>
+        <p>Choose a physical PDF page, including cover pages.</p>
+        <div class="actions">
+            <button type="button" (click)="setReaderPage(readerPage()-1)" [disabled]="readerPage()===1">Previous
+                page</button>
+            <label>PDF page <input #pageInput type="number" min="1" [max]="reading.pageCount" [value]="readerPage()"
+                    (change)="setReaderPage(pageInput.valueAsNumber)"></label>
+            <button type="button" (click)="setReaderPage(readerPage()+1)"
+                [disabled]="readerPage()===reading.pageCount">Next page</button>
+            <span>of {{reading.pageCount}}</span>
+        </div>
+        <a class="reader-link" [href]="readerUrl() + '#page=' + readerPage()" target="_blank"
+            rel="noopener noreferrer">Open PDF at page {{readerPage()}} (new tab)</a>
+        <button type="button" [disabled]="busy()" (click)="saveReading()">Save reading position</button><small>Uses your
+            browser PDF viewer. Some browsers may ignore the requested page; use the viewer's page navigation if
+            needed.</small>
+    </section>
+    }
+    <div class="heading">
+        <h2>Your textbooks</h2><button type="button" (click)="load()" [disabled]="busy()">Refresh</button>
+    </div>
+    @if(!loaded() && busy()){<p role="status">Loading textbooks…</p>}
+    @if(loaded() && books().length===0){<div class="empty-state"><span class="upload-symbol" aria-hidden="true">＋</span>
+        <h3>Your library is waiting</h3>
+        <p>Upload your first textbook to start building your personal learning library.</p>
+    </div>}
+    @for(book of books();track book.id){
+    <article class="panel book-card">
+        <div class="book-header">
+            <div class="book-cover" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.6">
+                    <path
+                        d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2ZM8 7h8M8 11h6" />
+                </svg><span>PDF</span></div>
+            <div class="book-details">
+                <h3>{{book.title}}</h3>
+                <p>{{book.author || 'Author not specified'}}</p>
+                <p>{{book.pageCount}} pages · {{size(book.fileSize)}}</p>
+                <span class="book-status" [attr.data-status]="book.status">@switch(book.status){@case('EXTRACTED'){Text
+                    extracted}@case('PROCESSING'){Processing PDF}@case('UPLOADED'){Awaiting
+                    extraction}@case('OCR_REQUIRED'){No selectable text}@case('FAILED'){Extraction failed}@default {
+                    {{book.status}} }}</span>
+            </div>
+        </div>
+        @if(readingProgress()[book.id]; as saved){<p>Saved PDF page:
+            {{saved.lastReadPage}}</p><button type="button" [disabled]="busy()"
+            (click)="openReader(book,saved.lastReadPage)">Resume reading</button>}
+        @if(book.status==='UPLOADED'||book.status==='PROCESSING'){<progress [value]="book.processedPages"
+            [max]="book.pageCount"></progress>
+        <p>{{book.processedPages}} / {{book.pageCount}} pages processed</p>}
+        @if(book.status==='EXTRACTED'){<p>{{book.textPages}} / {{book.pageCount}} pages contain extractable text. Review
+            or detect chapters below.</p>}
+        @if(book.status==='OCR_REQUIRED'){<p>No extractable text found. Please upload a digital-text PDF instead.</p>}
+        @if(book.status==='FAILED'){<p>Extraction failed.</p><button type="button" (click)="retry(book)"
+            [disabled]="busy()">Retry extraction</button>}
+        @if(book.status==='EXTRACTED'){
+        <button type="button" [disabled]="busy()" (click)="openChapters(book)">Manage chapters</button>
+        @if(chapterBook===book.id){
+        <div class="panel chapters-panel">
+            <h4>Textbook chapters</h4>
+            <p>{{readingProgress()[book.id]?.completedChapterIds?.length ?? 0}} / {{chapters().length}} chapters marked
+                complete</p>
+            <p>Physical PDF page numbers, including cover pages. Review detected ranges before learning.</p>
+            <button type="button" [disabled]="busy() || chapters().length>0" (click)="detectChapters()">Detect chapter
+                headings</button>
+            @for(c of chapters();track c.id){<div class="panel chapter-card"><strong>{{c.title}}</strong>
+                <p>Pages {{c.startPage}}–{{c.endPage}} · {{c.detectionSource}}</p><button type="button"
+                    [disabled]="busy() || !readingProgress()[book.id]"
+                    (click)="toggleCompleted(book.id,c)">{{readingProgress()[book.id]?.completedChapterIds?.includes(c.id)
+                    ? "Mark incomplete" : "Mark complete"}}</button><button type="button" [disabled]="busy()"
+                    (click)="editChapter(c)">Edit chapter</button><button type="button" [disabled]="busy()"
+                    (click)="openReader(book,c.startPage)">Read chapter</button>
+                @if(chapterDelete===c.id){<button type="button" [disabled]="busy()" (click)="removeChapter(c)">Confirm
+                    removal</button><button type="button" (click)="chapterDelete=null">Cancel</button>}@else{<button
+                    type="button" [disabled]="busy()" (click)="chapterDelete=c.id">Remove chapter</button>}
+            </div>}
+            <form (ngSubmit)="saveChapter()">
+                <h4>{{chapterId===null?'Add chapter':'Edit chapter'}}</h4><label>Title<input name="chapterTitle"
+                        [(ngModel)]="chapterTitle" maxlength="300" required></label><label>Start page<input
+                        type="number" name="chapterStart" [(ngModel)]="chapterStart" min="1" [max]="book.pageCount"
+                        required></label><label>End page<input type="number" name="chapterEnd" [(ngModel)]="chapterEnd"
+                        min="1" [max]="book.pageCount" required></label><button type="submit"
+                    [disabled]="busy() || !chapterTitle.trim()">Save chapter</button><button type="button"
+                    (click)="resetChapter()">Reset</button>
+            </form>
+            <button type="button" [disabled]="busy()" (click)="chapterBook=null">Close chapters</button>
+        </div>
+        }
+        }
+        @if(editId===book.id){<form (ngSubmit)="save()"><label>Title<input name="editTitle" [(ngModel)]="editTitle"
+                    maxlength="200" required [disabled]="busy()"></label><label>Author<input name="editAuthor"
+                    [(ngModel)]="editAuthor" maxlength="200" [disabled]="busy()"></label>
+            <div class="actions"><button type="submit" [disabled]="busy() || !editTitle.trim()">Save</button><button
+                    type="button" (click)="editId=null" [disabled]="busy()">Cancel</button></div>
+        </form>}
+        @else if(deleteId===book.id){<p>Delete this textbook permanently?</p>
+        <div class="actions"><button class="danger" type="button" (click)="remove(book.id)" [disabled]="busy()">Confirm
+                deletion</button><button type="button" (click)="deleteId=null" [disabled]="busy()">Cancel</button></div>
+        }
+        @else{<div class="actions"><button type="button" (click)="openReader(book)" [disabled]="busy()">Read
+                PDF</button><button type="button" (click)="download(book)" [disabled]="busy()">Download
+                PDF</button><button type="button" (click)="startEdit(book)" [disabled]="busy()">Edit</button><button
+                class="danger" type="button" (click)="deleteId=book.id; editId=null" [disabled]="busy()">Delete</button>
+        </div>}
+    </article>
+    }
+</section>

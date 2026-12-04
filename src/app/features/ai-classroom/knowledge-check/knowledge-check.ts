@@ -138,6 +138,7 @@ export class KnowledgeCheck {
   readonly canRetry = computed(() => {
     return (
       this.state() === 'feedback' &&
+      this.attemptNumber() < 3 &&
       this.evaluation()?.retryRecommended === true &&
       !this.teacherSpeaking()
     );

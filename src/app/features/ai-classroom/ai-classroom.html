@@ -418,6 +418,9 @@
               <span class="caption-label">
 
                 CURRENT TEACHING TRANSCRIPT
+                @if (spokenTeachingStage(); as stage) {
+                · {{ stage }}
+                }
 
               </span>
               <div #liveCaptionContainer class="live-caption">
